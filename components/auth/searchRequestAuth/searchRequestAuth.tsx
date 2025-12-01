@@ -85,10 +85,9 @@ const SearchRequestAuth = () => {
       canceled: { text: 'Solicitud Cancelada', icon: ReactDOMServer.renderToString(<Cancelada />) },
       modified: { text: 'Solicitud Modificada', icon: ReactDOMServer.renderToString(<Modificada />) },
       refunded: { text: 'Dinero Reembolsado con Éxito', icon: ReactDOMServer.renderToString(<Reembolso />) },
-      rejected:{ text: 'Solicitud Rechazada', icon: ReactDOMServer.renderToString(<Cancelada />) },
+      rejected: { text: 'Solicitud Rechazada', icon: ReactDOMServer.renderToString(<Cancelada />) },
       approved: { text: 'Solicitud Aprobada', icon: ReactDOMServer.renderToString(<Enviada />) },
-      refundInTransit: { text: 'Reembolso en Proceso', icon: ReactDOMServer.renderToString(<DineroEnCamino />) }
-
+      refundInTransit: { text: 'Reembolso en Proceso', icon: ReactDOMServer.renderToString(<DineroEnCamino />) },
     };
 
     const uniqueStatuses = Array.from(new Set(Object.keys(statusObject)));
@@ -115,26 +114,29 @@ const SearchRequestAuth = () => {
     setLoading(true);
     handleAddNextStatus();
     try {
-      const response = await searchRequest(data.transactionId, lastName) as SearchResponse;
+      const response = (await searchRequest(data.transactionId, lastName)) as SearchResponse;
 
       if (!response.ok) {
         Swal.fire({
-                  title: 'Error',
-                  text: response.message || 'Hubo un problema al obtener el estado de la transacción. Intente nuevamente.',
-                  icon: 'error',
-                  confirmButtonText: 'OK',
-                  background: isDark ? '#1e1e1e' : '#fff',
-                  color: isDark ? '#ebe7e0' : '#012A8E',
-                  confirmButtonColor: isDark ? '#ebe7e0' : '#012A8E',
-                });
+          title: 'Error',
+          text: response.message || 'Hubo un problema al obtener el estado de la transacción. Intente nuevamente.',
+          icon: 'error',
+          confirmButtonText: 'OK',
+          background: isDark ? '#1e1e1e' : '#fff',
+          color: isDark ? '#ebe7e0' : '#012A8E',
+          confirmButtonColor: isDark ? '#ebe7e0' : '#012A8E',
+        });
         throw new Error(response.message || 'Hubo un problema al obtener el estado de la transacción');
       }
 
       // Crear un objeto de estado basado en la respuesta
-      const statusObj = response.history?.reduce((acc, item) => {
-        acc[item.status] = item.timestamp;
-        return acc;
-      }, {} as Record<string, string>) || { [response.status || 'pending']: new Date().toISOString() };
+      const statusObj = response.history?.reduce(
+        (acc, item) => {
+          acc[item.status] = item.timestamp;
+          return acc;
+        },
+        {} as Record<string, string>,
+      ) || { [response.status || 'pending']: new Date().toISOString() };
 
       handleSearchRequest(statusObj);
 

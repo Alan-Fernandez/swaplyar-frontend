@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { FooterLink } from '../FooterLink/FooterLink';
 import Image from 'next/image';
-import LogoSwaplySVG from '@/public/LogoSwaplySVG.svg'
+import LogoSwaplySVG from '@/public/LogoSwaplySVG.svg';
 
 interface FooterLinkProps {
   href: string;
@@ -23,7 +23,7 @@ export function Section({
   return (
     <>
       {blog ? (
-        <section className="flex flex-col items-center sm:mb-4 sm:flex-row ">
+        <section className="flex flex-col items-center sm:mb-4 sm:flex-row">
           {links.map(({ href, label, view }, index) => (
             <div key={href} className="flex items-center">
               <FooterLink href={href} label={label} view={view} />
@@ -33,10 +33,11 @@ export function Section({
         </section>
       ) : (
         <section
-          className={`pb-12   flex flex-col items-center text-left sm:mb-0   ${align === 'start' ? 'sm:items-start' : align === 'end' ? 'sm:items-end' : 'sm:items-center'
-            }`}
+          className={`flex flex-col items-center pb-12 text-left sm:mb-0 ${
+            align === 'start' ? 'sm:items-start' : align === 'end' ? 'sm:items-end' : 'sm:items-center'
+          }`}
         >
-          <span className="mb-2  font-textFont text-[18px]">{title}</span>
+          <span className="mb-2 font-textFont text-[18px]">{title}</span>
 
           {links.map(({ href, label, view }) => (
             <div key={href} className="mb-3">
@@ -44,16 +45,14 @@ export function Section({
             </div>
           ))}
           {/* Conditional Rendering for the view image */}
-          {title == "Normativa" && (
-            <section className="absolute bottom-5  flex flex-grow justify-center filter dark:brightness-[0%] dark:invert sm:mb-0 sm:w-1/3 sm:justify-center">
+          {title == 'Normativa' && (
+            <section className="absolute bottom-5 flex flex-grow justify-center filter dark:brightness-[0%] dark:invert sm:mb-0 sm:w-1/3 sm:justify-center">
               <Link href="/">
                 <Image src={LogoSwaplySVG} alt="Cambiar saldo online" width={60} height={60} />
               </Link>
             </section>
           )}
-
         </section>
-
       )}
     </>
   );

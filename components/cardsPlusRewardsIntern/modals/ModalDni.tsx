@@ -37,31 +37,16 @@ const ModalDni: React.FC<ShowModalDniProps> = ({ setShowModalDni }) => {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60"
-      onClick={handleOverlayClick}
-    >
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60" onClick={handleOverlayClick}>
       <div
-        className="
-          relative w-full
-          max-w-[90%] sm:max-w-[560px]
-          rounded-2xl
-          bg-[#FFFFFB] dark:bg-custom-grayD-900
-          px-4 sm:px-6
-          pt-5 pb-6 sm:pt-6 sm:pb-8
-          flex flex-col
-          gap-5 sm:gap-6
-        "
+        className="relative flex w-full max-w-[90%] flex-col gap-5 rounded-2xl bg-[#FFFFFB] px-4 pb-6 pt-5 dark:bg-custom-grayD-900 sm:max-w-[560px] sm:gap-6 sm:px-6 sm:pb-8 sm:pt-6"
         onClick={(e) => e.stopPropagation()}
       >
         {/* HEADER */}
         <div className="flex items-center gap-2">
-          <ButtonBack
-            onClick={closeModal}
-            className="!ml-0 -ml-2"
-          />
+          <ButtonBack onClick={closeModal} className="!ml-0 -ml-2" />
 
-          <h2 className="text-[18px] sm:text-[20px] font-semibold text-[#012A8E] dark:text-custom-whiteD text-left">
+          <h2 className="text-left text-[18px] font-semibold text-[#012A8E] dark:text-custom-whiteD sm:text-[20px]">
             Ejemplos de comprobantes
           </h2>
         </div>
@@ -69,7 +54,7 @@ const ModalDni: React.FC<ShowModalDniProps> = ({ setShowModalDni }) => {
         {/* CARRUSEL */}
         <div className="relative">
           <div
-            className="flex gap-4 overflow-x-auto overflow-y-hidden scroll-smooth snap-x snap-mandatory pr-4"
+            className="flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden scroll-smooth pr-4"
             onWheel={(e) => {
               e.preventDefault();
               const element = e.currentTarget;
@@ -78,38 +63,38 @@ const ModalDni: React.FC<ShowModalDniProps> = ({ setShowModalDni }) => {
             }}
           >
             {/* IMAGEN 1 */}
-            <div className="flex-shrink-0 snap-center w-[85%] sm:w-[70%] max-w-[360px]">
+            <div className="w-[85%] max-w-[360px] flex-shrink-0 snap-center sm:w-[70%]">
               <Image
                 src="/images/ejemploFrente.png"
                 alt="Frente"
                 width={360}
                 height={240}
                 unoptimized
-                className="rounded-xl object-contain bg-transparent"
+                className="rounded-xl bg-transparent object-contain"
               />
             </div>
 
             {/* IMAGEN 2 */}
-            <div className="flex-shrink-0 snap-center w-[85%] sm:w-[70%] max-w-[360px]">
+            <div className="w-[85%] max-w-[360px] flex-shrink-0 snap-center sm:w-[70%]">
               <Image
                 src="/images/ejemploDorso.png"
                 alt="Dorso"
                 width={360}
                 height={240}
                 unoptimized
-                className="rounded-xl object-contain bg-white dark:bg-custom-grayD-800"
+                className="rounded-xl bg-white object-contain dark:bg-custom-grayD-800"
               />
             </div>
 
             {/* IMAGEN 3 */}
-            <div className="flex-shrink-0 snap-center w-[85%] sm:w-[70%] max-w-[360px]">
+            <div className="w-[85%] max-w-[360px] flex-shrink-0 snap-center sm:w-[70%]">
               <Image
                 src="/images/ejemploPerfil.png"
                 alt="Perfil"
                 width={360}
                 height={240}
                 unoptimized
-                className="rounded-xl object-contain bg-white dark:bg-custom-grayD-800"
+                className="rounded-xl bg-white object-contain dark:bg-custom-grayD-800"
               />
             </div>
           </div>

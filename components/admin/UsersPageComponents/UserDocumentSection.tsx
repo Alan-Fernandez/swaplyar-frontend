@@ -14,7 +14,7 @@ export function UserDocumentSection() {
   const [activeTab, setActiveTab] = useState<'frente' | 'dorso' | 'foto'>('frente');
   const [isExpanded, setIsExpanded] = useState(true);
   const [isVerified, setIsVerified] = useState(
-    ['verified', 'rejected'].includes(verificationById?.verification_status)
+    ['verified', 'rejected'].includes(verificationById?.verification_status),
   );
   const [carouselOpen, setCarouselOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -119,10 +119,7 @@ export function UserDocumentSection() {
         {isVerified ? (
           <UserAdditionalInfo user={verificationById} />
         ) : (
-          <UserVerificationForm
-            verification={verificationById}
-            onSave={handleSaveUserData}
-          />
+          <UserVerificationForm verification={verificationById} onSave={handleSaveUserData} />
         )}
       </div>
     </div>

@@ -26,7 +26,6 @@ export const CardRecomendation: React.FC<ICardRecomendationProps> = ({ items }) 
     setIsVisible(false);
   };
 
-
   const handleIsVisible = () => setIsVisible(!isVisible);
 
   const swipeHandlersMobile = useSwipeable({
@@ -34,7 +33,6 @@ export const CardRecomendation: React.FC<ICardRecomendationProps> = ({ items }) 
     onSwipedRight: handlePrev,
     preventScrollOnSwipe: true,
     trackMouse: true,
-
   });
 
   useEffect(() => {
@@ -68,18 +66,18 @@ export const CardRecomendation: React.FC<ICardRecomendationProps> = ({ items }) 
   }, []);
 
   return (
-    <div ref={sectionRef} className="relative  mt-[34px] h-full w-full flex-col items-center justify-between">
+    <div ref={sectionRef} className="relative mt-[34px] h-full w-full flex-col items-center justify-between">
       <section
         {...swipeHandlersMobile}
-        className="relative flex h-[350px] lg:h-[450px] items-center justify-between lg:mx-auto lg:w-[937px]"
+        className="relative flex h-[350px] items-center justify-between lg:mx-auto lg:h-[450px] lg:w-[937px]"
       >
         <button
-          className="hidden bg-[#fafafa]  dark:bg-[#323232] md:flex md:items-center md:justify-center md:rounded-full md:p-2"
+          className="hidden bg-[#fafafa] dark:bg-[#323232] md:flex md:items-center md:justify-center md:rounded-full md:p-2"
           onClick={handlePrev}
         >
           <ChevronLeft className="h-[24px] w-[24px]" />
         </button>
-        <div className="flex w-full  justify-center ">
+        <div className="flex w-full justify-center">
           {items.map((item, index: number) => {
             const isCurrent = index === currentIndex;
             const isNext = index === (currentIndex + 1) % items.length;
@@ -89,7 +87,7 @@ export const CardRecomendation: React.FC<ICardRecomendationProps> = ({ items }) 
             return (
               <article
                 key={index}
-                className={`linear  absolute cursor-pointer select-none transition-all duration-300 ${isCurrent ? 'top-0 z-20' : 'top-0 z-10'} ${isPrev ? '-translate-x-72 md:-translate-x-52 md:translate-y-28 xl:-translate-x-60' : ''} ${isNext ? 'translate-x-72 md:translate-x-52 md:translate-y-28 xl:translate-x-60' : ''}`}
+                className={`linear absolute cursor-pointer select-none transition-all duration-300 ${isCurrent ? 'top-0 z-20' : 'top-0 z-10'} ${isPrev ? '-translate-x-72 md:-translate-x-52 md:translate-y-28 xl:-translate-x-60' : ''} ${isNext ? 'translate-x-72 md:translate-x-52 md:translate-y-28 xl:translate-x-60' : ''}`}
                 style={{
                   transition: 'transform 0.3s linear, left 0.3s linear, right 0.3s linear',
                   zIndex:
@@ -103,13 +101,11 @@ export const CardRecomendation: React.FC<ICardRecomendationProps> = ({ items }) 
                     isClick && 'card-active',
                   )}
                 >
-
                   <div className="flex h-full w-full flex-col items-center rounded-2xl bg-[#fafafa] p-[6px] text-lightText shadow-lg shadow-black/30 dark:bg-[#323232] dark:text-darkText dark:shadow-[#979797]">
-
                     <Image
                       className={clsx(
-                        'absolute -top-12 lg:-top-10 left-0 md:-left-10',
-                        !isCurrent && 'hidden lg:block'
+                        'absolute -top-12 left-0 md:-left-10 lg:-top-10',
+                        !isCurrent && 'hidden lg:block',
                       )}
                       src={nube2}
                       alt="Imagen de una nube"
@@ -122,12 +118,15 @@ export const CardRecomendation: React.FC<ICardRecomendationProps> = ({ items }) 
                         <div className="flex items-center justify-between border-b border-placeholderDark pb-[7px] pl-[9px]">
                           <h3 className="font-textFont font-semibold">{item.name}</h3>
                           <Link href={item.href} target="_blank">
-                            <SquareArrowOutUpRight className="w-[23px] h-[23px] lg:h-[30px] lg:w-[30px] text-placeholderDark" />
+                            <SquareArrowOutUpRight className="h-[23px] w-[23px] text-placeholderDark lg:h-[30px] lg:w-[30px]" />
                           </Link>
                         </div>
                         <div className="flex gap-2 border-b border-placeholderDark py-[3px] pl-[9px]">
                           {Array.from({ length: 5 }).map((_, index) => (
-                            <span key={index} className="flex h-[24px] w-[24px]  lg:h-[27px] lg:w-[27px] items-center justify-center">
+                            <span
+                              key={index}
+                              className="flex h-[24px] w-[24px] items-center justify-center lg:h-[27px] lg:w-[27px]"
+                            >
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 width="27"
@@ -152,7 +151,7 @@ export const CardRecomendation: React.FC<ICardRecomendationProps> = ({ items }) 
                           width={73}
                           height={73}
                           priority
-                          className="w-14 h-14 md:w-[73px] md:h-[73px]"
+                          className="h-14 w-14 md:h-[73px] md:w-[73px]"
                         />
                       </div>
                     </div>

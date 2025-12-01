@@ -20,18 +20,18 @@ export default function HomePage() {
   return (
     <>
       <AnimatedBlurredCircles tope="top-[-175px]" />
-      <section className="mx-auto w-full max-w-[1204px] overflow-hidden container-spacing">
+      <section className="container-spacing mx-auto w-full max-w-[1204px] overflow-hidden">
         <article className="m-auto flex w-full flex-col items-center justify-center">
           <div className="mt-0 flex w-full flex-col items-center justify-center">
             <ConversionInstructions />
           </div>
-          <div className="relative mb-10 mt-8 max-w-[1000px] flex w-full flex-col items-center justify-center gap-10">
+          <div className="relative mb-10 mt-8 flex w-full max-w-[1000px] flex-col items-center justify-center gap-10">
             <InfoBlock
               title="Podes cambiar USD o EUR de tu billetera virtual por la moneda de tu preferencia"
               imageSrc={UsdArs}
               imageAlt="Cambia USD de PayPal por ARS"
               customImageWidth={237}
-              customImageContainerClassName='w-[237px]'
+              customImageContainerClassName="w-[237px]"
               customImageAlign="left"
               customImageContainerWidth={237}
               customGap={16}
@@ -50,7 +50,7 @@ export default function HomePage() {
               imageSrc={RecargaPaypal}
               imageAlt="Recarga PayPal"
               position={true}
-              customContainerClassName='w-full'
+              customContainerClassName="w-full"
               contentNode={
                 <>
                   Es tan simple que lo podes hacer en tres pasos. Colocas el monto que deseas en la calculadora,
@@ -64,7 +64,7 @@ export default function HomePage() {
               title="¿Buscas un intercambio seguro y rápido para tu dinero?"
               imageSrc={homeSearch}
               imageAlt="Intercambio seguro y rápido"
-              customContainerClassName='!flex-col lg:!flex-row w-full'
+              customContainerClassName="!flex-col lg:!flex-row w-full"
               contentNode={
                 <>
                   En SwaplyAr, ayudamos a freelancers y trabajadores remotos a cambiar sus pagos desde su billetera
@@ -80,7 +80,7 @@ export default function HomePage() {
           </div>
         </article>
         <Recommendations />
-        <div className="mt-20 flex-col gap-[14px] text-center font-textFont hidden sm:flex">
+        <div className="mt-20 hidden flex-col gap-[14px] text-center font-textFont sm:flex">
           <p className="font-light">Descubre por qué SwaplyAr es la clave que necesitas.</p>
           <Link
             href="/es/por-que-elegir-swaplyar"

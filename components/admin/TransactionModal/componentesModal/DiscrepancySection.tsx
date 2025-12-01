@@ -38,7 +38,7 @@ const DiscrepancySection = ({
   hasPassedThroughDiscrepancy = false,
   hasPassedThroughModified = false,
   currentStatus = '',
-  transactionFlow
+  transactionFlow,
 }: DiscrepancySectionProps) => {
   const [discrepancy, setDiscrepancy] = useState<boolean | null>(value);
   const [resolved, setResolved] = useState<boolean | null>(null);
@@ -125,7 +125,7 @@ const DiscrepancySection = ({
         setIsLoading(false);
         setShowConfirmDiscrepancyDialog(false);
         setShowSuccessDiscrepancyDialog(true);
-        transactionFlow.refreshStatus(); 
+        transactionFlow.refreshStatus();
       }
     } catch (error) {
       console.log('Error al enviar el motivo de discrepancia:', error);
@@ -149,7 +149,7 @@ const DiscrepancySection = ({
         setResolved(null);
         setHasMarkedAsResolved(false);
       } else {
-        transactionFlow.refreshStatus(); 
+        transactionFlow.refreshStatus();
       }
     } catch (error) {
       console.error('Error al marcar como resuelta:', error);
@@ -185,7 +185,7 @@ const DiscrepancySection = ({
         setIsLoading(false);
         setShowConfirmResolutionDialog(false);
         setShowSuccessResolutionDialog(true);
-        transactionFlow.refreshStatus(); 
+        transactionFlow.refreshStatus();
       }
     } catch (error) {
       console.error('Error en confirmResolution:', error);
@@ -242,7 +242,9 @@ const DiscrepancySection = ({
                   <Input
                     id="discrepancy-reason"
                     placeholder={
-                      ['discrepancy', 'modified', 'approved', 'in_transit', 'completed', 'refunded'].includes(trans.finalStatus)
+                      ['discrepancy', 'modified', 'approved', 'in_transit', 'completed', 'refunded'].includes(
+                        trans.finalStatus,
+                      )
                         ? 'Ya se ha registrado una discrepancia para esta transacción'
                         : 'Explica la discrepancia detalladamente'
                     }
@@ -250,7 +252,9 @@ const DiscrepancySection = ({
                     onChange={(e) => setDiscrepancyReason(e.target.value)}
                     onFocus={() => setIsInputFocused(true)}
                     onBlur={() => setIsInputFocused(false)}
-                    disabled={['discrepancy', 'modified', 'approved', 'in_transit', 'completed', 'refunded'].includes(trans.finalStatus)}
+                    disabled={['discrepancy', 'modified', 'approved', 'in_transit', 'completed', 'refunded'].includes(
+                      trans.finalStatus,
+                    )}
                     className={`h-10 transition-all duration-300 ${
                       ['discrepancy', 'modified', 'approved'].includes(trans.finalStatus)
                         ? 'cursor-not-allowed bg-gray-100 opacity-50 dark:bg-gray-600'
@@ -295,7 +299,7 @@ const DiscrepancySection = ({
                       <TooltipTrigger asChild>
                         <Button
                           onClick={handleResolvedClick}
-                          disabled={hasMarkedAsResolved || isResolvingLoading} 
+                          disabled={hasMarkedAsResolved || isResolvingLoading}
                           variant={resolved === true ? 'default' : 'outline'}
                           className={`relative rounded-3xl transition-all duration-300 ${
                             resolved === true
@@ -305,7 +309,7 @@ const DiscrepancySection = ({
                                 : 'hover:border-green-500 hover:text-green-600'
                           }`}
                         >
-                          {isResolvingLoading ? ( 
+                          {isResolvingLoading ? (
                             <Loader2 className="mr-2 h-5 w-5 animate-spin text-gray-400" />
                           ) : (
                             <CheckCircle
@@ -318,7 +322,7 @@ const DiscrepancySection = ({
                               }`}
                             />
                           )}
-                          <span>{isResolvingLoading ? 'Procesando...' : 'Sí, resuelta'}</span> 
+                          <span>{isResolvingLoading ? 'Procesando...' : 'Sí, resuelta'}</span>
                         </Button>
                       </TooltipTrigger>
                       <TooltipContent
@@ -347,7 +351,7 @@ const DiscrepancySection = ({
                       <TooltipTrigger asChild>
                         <Button
                           onClick={() => !hasMarkedAsResolved && setResolved(false)}
-                          disabled={hasMarkedAsResolved || isResolvingLoading} 
+                          disabled={hasMarkedAsResolved || isResolvingLoading}
                           variant={resolved === false ? 'destructive' : 'outline'}
                           className={`relative rounded-3xl transition-all duration-300 ${
                             resolved === false
@@ -443,7 +447,7 @@ const DiscrepancySection = ({
                         </Button>
                       </div>
                       <p className="text-muted-foreground text-xs">
-                        {[ 'approved','in_transit', 'completed'].includes(trans.finalStatus)
+                        {['approved', 'in_transit', 'completed'].includes(trans.finalStatus)
                           ? 'El motivo de resolución ya ha sido registrado para esta transacción.'
                           : 'Describe cómo se resolvió la discrepancia encontrada.'}
                       </p>
@@ -552,7 +556,7 @@ const DiscrepancySection = ({
               onClick={confirmDiscrepancy}
               className="bg-[rgb(1,42,142)] text-white hover:bg-[rgb(1,32,112)] dark:bg-blue-900 dark:hover:bg-blue-950"
             >
-              {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Confirmar"}
+              {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Confirmar'}
             </Button>
             <Button
               variant="outline"
@@ -586,7 +590,7 @@ const DiscrepancySection = ({
               onClick={confirmResolution}
               className="bg-[rgb(1,42,142)] text-white hover:bg-[rgb(1,32,112)] dark:bg-blue-900 dark:hover:bg-blue-950"
             >
-              {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Confirmar"}
+              {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Confirmar'}
             </Button>
             <Button
               variant="outline"
@@ -600,7 +604,7 @@ const DiscrepancySection = ({
         </DialogContent>
       </Dialog>
 
-     <Dialog open={showConfirmRejectionDialog} onOpenChange={setShowConfirmRejectionDialog}>
+      <Dialog open={showConfirmRejectionDialog} onOpenChange={setShowConfirmRejectionDialog}>
         <DialogContent className="border border-gray-300 bg-white text-gray-800 transition-all duration-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="text-gray-800 dark:text-gray-100">Confirmar rechazo</DialogTitle>
@@ -620,7 +624,7 @@ const DiscrepancySection = ({
               onClick={confirmRejection}
               className="bg-[rgb(1,42,142)] text-white hover:bg-[rgb(1,32,112)] dark:bg-blue-900 dark:hover:bg-blue-950"
             >
-              {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Confirmar"}
+              {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Confirmar'}
             </Button>
             <Button
               variant="outline"

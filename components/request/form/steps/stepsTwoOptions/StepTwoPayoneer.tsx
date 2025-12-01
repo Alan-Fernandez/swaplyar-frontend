@@ -17,10 +17,10 @@ const StepTwoPayoneer: React.FC<StepTwoPayoneerProps> = ({
   getValues,
   blockAll,
   formData,
-  watch
+  watch,
 }) => {
   return (
-    <div className="mx-0 grid grid-cols-1 gap-2 sm:mx-0 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-2 z-50">
+    <div className="z-50 mx-0 grid grid-cols-1 gap-2 sm:mx-0 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-2">
       <CustomInput
         label="Nombre"
         name="receiver_first_name"
@@ -28,11 +28,7 @@ const StepTwoPayoneer: React.FC<StepTwoPayoneerProps> = ({
         placeholder={errors.receiver_first_name ? 'Nombre *' : 'Nombre'}
         disabled={blockAll || formData.stepOne?.own_account === 'Si'}
         register={register}
-        value={
-          formData.stepOne?.own_account === 'Si'
-            ? formData.stepOne?.first_name
-            : watch('receiver_first_name')
-        }
+        value={formData.stepOne?.own_account === 'Si' ? formData.stepOne?.first_name : watch('receiver_first_name')}
         validation={{
           required: 'El Nombre es obligatorio',
           pattern: {
@@ -51,9 +47,7 @@ const StepTwoPayoneer: React.FC<StepTwoPayoneerProps> = ({
         disabled={blockAll || formData.stepOne?.own_account === 'Si'}
         register={register}
         value={
-          formData.stepOne?.own_account === 'Si'
-            ? formData.stepOne?.receiver_last_name
-            : watch('receiver_last_name')
+          formData.stepOne?.own_account === 'Si' ? formData.stepOne?.receiver_last_name : watch('receiver_last_name')
         }
         validation={{
           required: 'El Apellido es obligatorio',
@@ -87,7 +81,11 @@ const StepTwoPayoneer: React.FC<StepTwoPayoneerProps> = ({
         label="RE-ENTER Correo Electrónico de Payoneer"
         name="re_enter_bank_email"
         type="email"
-        placeholder={errors.re_enter_bank_email ? 'RE-ENTER Correo Electrónico de Payoneer *' : 'RE-ENTER Correo Electrónico de Payoneer'}
+        placeholder={
+          errors.re_enter_bank_email
+            ? 'RE-ENTER Correo Electrónico de Payoneer *'
+            : 'RE-ENTER Correo Electrónico de Payoneer'
+        }
         disabled={blockAll}
         register={register}
         value={watch('re_enter_bank_email')}

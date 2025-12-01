@@ -28,12 +28,12 @@ function LoyaltyProgram() {
   return (
     <>
       <AnimatedBlurredCircles tope={'top-[20px]'} />
-      <section className="mx-auto w-full max-w-[1204px] overflow-hidden px-4 md:px-8 navbar-desktop:px-4 my-[40px] md:my-[80px] navbar-desktop:my-[120px]">
-        <h1 className="mx-auto mb-3 md:mb-5 lg2:mb-10 max-w-[504px] text-center font-titleFont text-3.5xl md:text-[38px] font-medium lg2:text-[40px]">
+      <section className="mx-auto my-[40px] w-full max-w-[1204px] overflow-hidden px-4 md:my-[80px] md:px-8 navbar-desktop:my-[120px] navbar-desktop:px-4">
+        <h1 className="mx-auto mb-3 max-w-[504px] text-center font-titleFont text-3.5xl font-medium md:mb-5 md:text-[38px] lg2:mb-10 lg2:text-[40px]">
           SwaplyAr Plus Rewards™ premia tu fidelidad
         </h1>
 
-        <div className="text-center flex flex-col items-center gap-3 md:gap-5 lg:gap-10 mb-3 md:mb-5 lg2:mb-10">
+        <div className="mb-3 flex flex-col items-center gap-3 text-center md:mb-5 md:gap-5 lg:gap-10 lg2:mb-10">
           <section className="mx-auto max-w-[796px] text-center font-light">
             <strong className="text-xl">Cada transacción es una oportunidad de obtener más. </strong>
             Únete a SwaplyAr Plus Rewards y disfruta de beneficios exclusivos cada vez que realices un intercambio.
@@ -47,10 +47,10 @@ function LoyaltyProgram() {
           />
 
           <p className="mx-auto max-w-[796px] text-start font-light">
-            <strong>¿Aún no formas parte?</strong> <LinkWithHover href="/es/registro">Crea tu perfil</LinkWithHover> {' '}
-            en SwaplyAr o <LinkWithHover href="/es/iniciar-sesion">Inicia Sesión</LinkWithHover> en tu
-            cuenta y da el primer paso hacia una experiencia que te recompensa en cada movimiento. ¡Inscríbete hoy y
-            comienza a disfrutar las ventajas!
+            <strong>¿Aún no formas parte?</strong> <LinkWithHover href="/es/registro">Crea tu perfil</LinkWithHover> en
+            SwaplyAr o <LinkWithHover href="/es/iniciar-sesion">Inicia Sesión</LinkWithHover> en tu cuenta y da el
+            primer paso hacia una experiencia que te recompensa en cada movimiento. ¡Inscríbete hoy y comienza a
+            disfrutar las ventajas!
           </p>
         </div>
 

@@ -14,24 +14,16 @@ interface IconComponentProps {
 /**
  * Icono de avión con badge de success en la esquina superior izquierda
  */
-export const PlaneWithBadge: React.FC<IconComponentProps> = ({ 
-  iconType = 'success',
-  iconSize = 'large' 
-}) => {
+export const PlaneWithBadge: React.FC<IconComponentProps> = ({ iconType = 'success', iconSize = 'large' }) => {
   const numericSize = ICON_SIZE_MAP[iconSize];
-  
+
   return (
-    <div className="flex justify-center w-full">
+    <div className="flex w-full justify-center">
       <div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={plane}
-          alt="Imagen del avión"
-          width={136}
-          height={136}
-        />
+        <img src={plane} alt="Imagen del avión" width={136} height={136} />
       </div>
-      <div className={`absolute -top-2 -left-2 ${getIconSizeClass(iconSize)}`}>
+      <div className={`absolute -left-2 -top-2 ${getIconSizeClass(iconSize)}`}>
         {getIconByType(iconType, numericSize)}
       </div>
     </div>
@@ -41,20 +33,18 @@ export const PlaneWithBadge: React.FC<IconComponentProps> = ({
 /**
  * Icono con título al lado (horizontal o vertical)
  */
-export const IconWithTitle: React.FC<IconComponentProps & { isVertical?: boolean }> = ({ 
+export const IconWithTitle: React.FC<IconComponentProps & { isVertical?: boolean }> = ({
   iconType = 'success',
   iconSize = 'medium',
-  title, 
+  title,
   isVertical = false,
 }) => {
   const numericSize = ICON_SIZE_MAP[iconSize];
-  
+
   return (
-    <div className={`flex items-center justify-between gap-2 w-full mb-6 ${isVertical ? 'flex-col' : 'flex-row'}`}>
-      <div className={getIconSizeClass(iconSize)}>
-        {getIconByType(iconType, numericSize)}
-      </div>
-      <h2 className="font-textFont text-[28px] leading-8 sm-phone:text-4xl text-custom-blue font-semibold dark:text-darkText text-center">
+    <div className={`mb-6 flex w-full items-center justify-between gap-2 ${isVertical ? 'flex-col' : 'flex-row'}`}>
+      <div className={getIconSizeClass(iconSize)}>{getIconByType(iconType, numericSize)}</div>
+      <h2 className="text-center font-textFont text-[28px] font-semibold leading-8 text-custom-blue dark:text-darkText sm-phone:text-4xl">
         {title}
       </h2>
     </div>
@@ -64,14 +54,11 @@ export const IconWithTitle: React.FC<IconComponentProps & { isVertical?: boolean
 /**
  * Icono centrado grande (para info)
  */
-export const CenteredIcon: React.FC<IconComponentProps> = ({ 
-  iconType = 'info',
-  iconSize = 'large'
-}) => {
+export const CenteredIcon: React.FC<IconComponentProps> = ({ iconType = 'info', iconSize = 'large' }) => {
   const numericSize = ICON_SIZE_MAP[iconSize];
-  
+
   return (
-    <div className={`flex justify-center w-full mb-6 ${getIconSizeClass(iconSize)}`}>
+    <div className={`mb-6 flex w-full justify-center ${getIconSizeClass(iconSize)}`}>
       {getIconByType(iconType, numericSize)}
     </div>
   );
@@ -80,14 +67,11 @@ export const CenteredIcon: React.FC<IconComponentProps> = ({
 /**
  * Icono simple centrado con altura limitada (para error/warning)
  */
-export const SimpleIcon: React.FC<IconComponentProps> = ({ 
-  iconType = 'error',
-  iconSize = 'medium'
-}) => {
+export const SimpleIcon: React.FC<IconComponentProps> = ({ iconType = 'error', iconSize = 'medium' }) => {
   const numericSize = ICON_SIZE_MAP[iconSize];
-  
+
   return (
-    <div className={`flex justify-center w-full mb-6 ${getIconSizeClass(iconSize)}`}>
+    <div className={`mb-6 flex w-full justify-center ${getIconSizeClass(iconSize)}`}>
       {getIconByType(iconType, numericSize)}
     </div>
   );
@@ -108,11 +92,9 @@ export const IconWithTitleReverse: React.FC<IconComponentProps & { isVertical?: 
   const numericSize = ICON_SIZE_MAP[iconSize];
 
   return (
-    <div className={`flex flex-row-reverse items-center justify-center gap-2 w-full mb-6`}>
-      <div className={getIconSizeClass(iconSize)}>
-        {getIconByType(iconType, numericSize)}
-      </div>
-      <h2 className="font-textFont text-[28px] leading-8 sm-phone:text-4xl text-custom-blue font-semibold dark:text-darkText text-center">
+    <div className={`mb-6 flex w-full flex-row-reverse items-center justify-center gap-2`}>
+      <div className={getIconSizeClass(iconSize)}>{getIconByType(iconType, numericSize)}</div>
+      <h2 className="text-center font-textFont text-[28px] font-semibold leading-8 text-custom-blue dark:text-darkText sm-phone:text-4xl">
         {title}
       </h2>
     </div>

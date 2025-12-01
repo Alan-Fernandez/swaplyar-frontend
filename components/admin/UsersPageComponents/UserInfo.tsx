@@ -42,7 +42,7 @@ export function UserInfo() {
             <p className="text-sm text-gray-500 dark:text-gray-400">Nombre</p>
             <p className="font-medium dark:text-gray-200">{verificationById.user_profile.firstName}</p>
           </div>
-           <div>
+          <div>
             <p className="text-sm text-gray-500 dark:text-gray-400">Apellido</p>
             <p className="font-medium dark:text-gray-200">{verificationById.user_profile.lastName}</p>
           </div>

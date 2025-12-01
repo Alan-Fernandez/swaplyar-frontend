@@ -147,11 +147,7 @@ export default function VirtualWallets() {
         <Dialog open={open} onOpenChange={setOpen}>
           <div className="mb-6 flex w-full justify-end px-2 sm:justify-end sm:px-0">
             <DialogTrigger asChild>
-              <ShortButton
-              text="Añadir Cuenta"
-              onButtonClick={() => setOpen(true)}
-              fondoOscuro={true}
-            />
+              <ShortButton text="Añadir Cuenta" onButtonClick={() => setOpen(true)} fondoOscuro={true} />
             </DialogTrigger>
           </div>
           <DialogContent
@@ -179,11 +175,7 @@ export default function VirtualWallets() {
             <p className="max-w-md text-sm text-gray-600 dark:text-custom-grayD-100">
               Agrega una cuenta para recibir o enviar fondos y gestionarlas desde aquí.
             </p>
-            <ShortButton
-              text="Añadir Cuenta"
-              onButtonClick={() => setOpen(true)}
-              fondoOscuro={true}
-            />
+            <ShortButton text="Añadir Cuenta" onButtonClick={() => setOpen(true)} fondoOscuro={true} />
             <p className="mt-2 text-xs text-gray-600 dark:text-custom-grayD-100">
               ¿Necesitas ayuda?{' '}
               <Link href="/es/centro-de-ayuda" className="font-medium text-[#012A8E] underline dark:text-[#EBE7E0]">

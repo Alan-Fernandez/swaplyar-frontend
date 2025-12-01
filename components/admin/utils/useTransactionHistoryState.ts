@@ -148,7 +148,7 @@ export const useTransactionFlow = (transId: string, token: string) => {
       (currentStatus === 'approved' || currentStatus === 'in_transit' || currentStatus === 'completed') &&
       !hasPassedThroughDiscrepancy;
 
-    const isUnderReview = currentStatus === "review_payment"
+    const isUnderReview = currentStatus === 'review_payment';
 
     const isTransferInTransit = ['in_transit', 'completed', 'refunded'].includes(currentStatus);
     const canClickYesButton = currentStatus === 'approved' && !isInDiscrepancy;
@@ -188,79 +188,76 @@ export const useTransactionFlow = (transId: string, token: string) => {
     };
   }, []);
 
-  const determineComponentVisibility = useCallback(
-    (analysisResult: ReturnType<typeof analyzeStatusHistory>) => {
-      const {
-        currentStatus,
-        isTransferConfirmed,
-        hasPassedThroughDiscrepancy,
-        isApproved,
-        isRejected,
-        hasPassedThroughModified,
-        isInDiscrepancy,
-        isCurrentlyApproved,
-        hasPassedThroughReviewPayment,
-        isCompleted,
-        hasPassedThrougInTransit,
-      } = analysisResult;
+  const determineComponentVisibility = useCallback((analysisResult: ReturnType<typeof analyzeStatusHistory>) => {
+    const {
+      currentStatus,
+      isTransferConfirmed,
+      hasPassedThroughDiscrepancy,
+      isApproved,
+      isRejected,
+      hasPassedThroughModified,
+      isInDiscrepancy,
+      isCurrentlyApproved,
+      hasPassedThroughReviewPayment,
+      isCompleted,
+      hasPassedThrougInTransit,
+    } = analysisResult;
 
-      let initialConfirmButtonValue: boolean | null = false;
-      if (isTransferConfirmed) {
-        initialConfirmButtonValue = true;
-      } else if (currentStatus === 'rejected') {
-        initialConfirmButtonValue = false;
-      }
+    let initialConfirmButtonValue: boolean | null = false;
+    if (isTransferConfirmed) {
+      initialConfirmButtonValue = true;
+    } else if (currentStatus === 'rejected') {
+      initialConfirmButtonValue = false;
+    }
 
-      let initialApproveRejectValue: 'stop' | 'accepted' | 'canceled' | null = null;
-      if (hasPassedThroughDiscrepancy || isInDiscrepancy) {
-        initialApproveRejectValue = 'stop';
-      } else if (isApproved) {
-        initialApproveRejectValue = 'accepted';
-      } else if (isRejected) {
-        initialApproveRejectValue = 'canceled';
-      }
+    let initialApproveRejectValue: 'stop' | 'accepted' | 'canceled' | null = null;
+    if (hasPassedThroughDiscrepancy || isInDiscrepancy) {
+      initialApproveRejectValue = 'stop';
+    } else if (isApproved) {
+      initialApproveRejectValue = 'accepted';
+    } else if (isRejected) {
+      initialApproveRejectValue = 'canceled';
+    }
 
-      const shouldShowConfirmButton = true;
+    const shouldShowConfirmButton = true;
 
-      const wentDirectToApproved =
-        isCurrentlyApproved && hasPassedThroughReviewPayment && !hasPassedThroughDiscrepancy && !isInDiscrepancy;
+    const wentDirectToApproved =
+      isCurrentlyApproved && hasPassedThroughReviewPayment && !hasPassedThroughDiscrepancy && !isInDiscrepancy;
 
-      const shouldShowApproveReject =
-        hasPassedThroughDiscrepancy ||
-        isInDiscrepancy ||
-        wentDirectToApproved ||
-        (initialConfirmButtonValue !== null && !isCurrentlyApproved);
+    const shouldShowApproveReject =
+      hasPassedThroughDiscrepancy ||
+      isInDiscrepancy ||
+      wentDirectToApproved ||
+      (initialConfirmButtonValue !== null && !isCurrentlyApproved);
 
-      const shouldShowDiscrepancySection =
-        initialApproveRejectValue === 'stop' || hasPassedThroughDiscrepancy || isInDiscrepancy;
+    const shouldShowDiscrepancySection =
+      initialApproveRejectValue === 'stop' || hasPassedThroughDiscrepancy || isInDiscrepancy;
 
-      let shouldShowFinalSection = false;
-      if (isCurrentlyApproved && !isInDiscrepancy) {
-        shouldShowFinalSection = true;
-      } else if (['in_transit', 'completed', 'refunded'].includes(currentStatus)) {
-        shouldShowFinalSection = true;
-      } else if (isRejected && !hasPassedThroughDiscrepancy) {
-        shouldShowFinalSection = true;
-      }
+    let shouldShowFinalSection = false;
+    if (isCurrentlyApproved && !isInDiscrepancy) {
+      shouldShowFinalSection = true;
+    } else if (['in_transit', 'completed', 'refunded'].includes(currentStatus)) {
+      shouldShowFinalSection = true;
+    } else if (isRejected && !hasPassedThroughDiscrepancy) {
+      shouldShowFinalSection = true;
+    }
 
-      const shouldShowClientInformationDirectly =
-        isCurrentlyApproved ||
-        (hasPassedThroughDiscrepancy && (hasPassedThroughModified || currentStatus === 'approved')) ||
-        isCompleted ||
-        hasPassedThrougInTransit;
+    const shouldShowClientInformationDirectly =
+      isCurrentlyApproved ||
+      (hasPassedThroughDiscrepancy && (hasPassedThroughModified || currentStatus === 'approved')) ||
+      isCompleted ||
+      hasPassedThrougInTransit;
 
-      return {
-        shouldShowConfirmButton,
-        shouldShowApproveReject,
-        shouldShowDiscrepancySection,
-        shouldShowFinalSection,
-        shouldShowClientInformationDirectly,
-        initialConfirmButtonValue,
-        initialApproveRejectValue,
-      };
-    },
-    [],
-  );
+    return {
+      shouldShowConfirmButton,
+      shouldShowApproveReject,
+      shouldShowDiscrepancySection,
+      shouldShowFinalSection,
+      shouldShowClientInformationDirectly,
+      initialConfirmButtonValue,
+      initialApproveRejectValue,
+    };
+  }, []);
 
   const fetchStatusHistory = useCallback(async () => {
     if (!transId || !token) {

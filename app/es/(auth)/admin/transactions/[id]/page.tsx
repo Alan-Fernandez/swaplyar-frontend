@@ -3,7 +3,6 @@ import TransactionPageClientComponent from '@/components/admin/TransactionPageCo
 import { auth } from '@/auth';
 import { getTransactionById } from '@/actions/transactions/transactions.action';
 
-
 export default async function TransactionPage({ params }: { params: { id: string } }) {
   const session = await auth();
   const token = session?.accessToken || '';
@@ -14,14 +13,11 @@ export default async function TransactionPage({ params }: { params: { id: string
     return <div className="p-8 text-center">Transaction not found</div>;
   }
 
-
   const status = transactionV2.finalStatus || 'pending';
   const componentStates = getComponentStatesFromStatus('1'); // usar '1' o el valor adecuado
   const noteEdit = transactionV2.note && transactionV2.note.message ? transactionV2.note : null;
 
-
   // let regretCancel = null;
-
 
   // if (transaction.transaction.regret_id) {
   //   const regretResponse = await getRegretById(transaction.transaction.regret_id);

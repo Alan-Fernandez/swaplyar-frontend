@@ -23,7 +23,7 @@ import { getUserStarsAndAmount } from '@/actions/Discounts/userStarsAndAmount.ac
 import { useRewardsStore } from '@/store/useRewardsStore';
 import ErrorComponent from '../ErrorComponent';
 import { AdminDiscountsResponse } from '@/types/discounts/adminDiscounts';
-import {  useSession } from 'next-auth/react';
+import { useSession } from 'next-auth/react';
 
 interface Props {
   discounts: AdminDiscountsResponse;
@@ -34,7 +34,7 @@ interface Props {
 export default function PlusRewardInitial({ discounts, memberCode, accessToken }: Props) {
   const { stars, quantity, loading, error, setData, setLoading, setError } = useRewardsStore();
   const { data: session } = useSession();
-  
+
   console.log('🟪 Session in PlusRewardInitial:', session);
 
   useEffect(() => {
@@ -87,21 +87,19 @@ export default function PlusRewardInitial({ discounts, memberCode, accessToken }
   const haveEnoughStars = stars >= 5;
   const haveEnoughAmount = quantity >= 500;
 
- const isUserVerified = session?.user?.userValidated ?? null;
+  const isUserVerified = session?.user?.userValidated ?? null;
 
   return (
-    <section className="relative flex w-full lg:max-w-[388px] items-center lg:items-start">
-      <section className="flex w-full flex-col gap-2 justify-center rounded-lg font-light text-lightText dark:text-custom-whiteD">
-        <article className="flex flex-col md-phone:flex-row justify-between items-center lg:justify-center md-phone:gap-7">
+    <section className="relative flex w-full items-center lg:max-w-[388px] lg:items-start">
+      <section className="flex w-full flex-col justify-center gap-2 rounded-lg font-light text-lightText dark:text-custom-whiteD">
+        <article className="flex flex-col items-center justify-between md-phone:flex-row md-phone:gap-7 lg:justify-center">
           <div className="w-[187.5px]">
             <ImagePlusRewards />
           </div>
 
           <article className="text-center md-phone:text-end">
-            <p className="align-text-top text-center text-base font-light">Tu Código de Miembro:</p>
-            <p className="font-textFont text-4xl">
-              {memberCode.toUpperCase()}
-            </p>
+            <p className="text-center align-text-top text-base font-light">Tu Código de Miembro:</p>
+            <p className="font-textFont text-4xl">{memberCode.toUpperCase()}</p>
           </article>
         </article>
 

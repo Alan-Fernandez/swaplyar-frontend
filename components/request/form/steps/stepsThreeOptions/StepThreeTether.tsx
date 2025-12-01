@@ -57,9 +57,9 @@ const StepThreeTether: React.FC<StepThreeTetherProps> = ({
 
   const handleOpenUsdtPopup = () => {
     const selectedNetwork = selectedRedValue?.value || 'tron';
-    
+
     // Convertir a array el formato de NETWORKS_DATA para que sea compatible
-    const networksArray = Object.values(NETWORKS_DATA).map(network => ({
+    const networksArray = Object.values(NETWORKS_DATA).map((network) => ({
       value: network.value,
       label: network.label,
       image: network.image,
@@ -67,7 +67,7 @@ const StepThreeTether: React.FC<StepThreeTetherProps> = ({
       qrLight: network.qrLight,
       qrDark: network.qrDark,
     }));
-    
+
     PopUp({
       variant: 'usdt-deposit',
       title: 'Depósitar USDT',
@@ -77,7 +77,7 @@ const StepThreeTether: React.FC<StepThreeTetherProps> = ({
     });
   };
 
-  const handleOpenReceiptPopup = () => { 
+  const handleOpenReceiptPopup = () => {
     PopUp({
       variant: 'receipt-examples',
       isDark: isDark,
@@ -86,8 +86,9 @@ const StepThreeTether: React.FC<StepThreeTetherProps> = ({
 
   return (
     <>
-      <p className='text-left text-sm sm:text-base font-textFont leading-5 sm:leading-6 dark:text-custom-grayD-200 text-custom-grayD-600'>
-        Asegúrese de que mediante esta dirección solo se hacen depósitos de USDT. De lo contrario, los fondos que haya enviado nose añadirán a la billetera disponible ni se reembolsarán.
+      <p className="text-left font-textFont text-sm leading-5 text-custom-grayD-600 dark:text-custom-grayD-200 sm:text-base sm:leading-6">
+        Asegúrese de que mediante esta dirección solo se hacen depósitos de USDT. De lo contrario, los fondos que haya
+        enviado nose añadirán a la billetera disponible ni se reembolsarán.
       </p>
       <div className="mx-0 flex flex-col gap-4 sm-phone:mx-0 sm-phone:flex-row sm-phone:gap-8">
         <div className="flex w-full flex-col gap-4">
@@ -110,7 +111,7 @@ const StepThreeTether: React.FC<StepThreeTetherProps> = ({
             <button
               type="button"
               onClick={handleOpenUsdtPopup}
-              className="flex justify-center p-1 items-center border border-transparent hover:border-custom-blue dark:hover:border-white rounded-md"
+              className="flex items-center justify-center rounded-md border border-transparent p-1 hover:border-custom-blue dark:hover:border-white"
               title="Ver código QR"
               disabled={blockAll}
             >
@@ -160,16 +161,16 @@ const StepThreeTether: React.FC<StepThreeTetherProps> = ({
           />
 
           <div className="flex w-full flex-col gap-4">
-            <div className='flex flex-col text-start text-sm'>
-            <span className='text-sm sm:text-base font-textFont leading-5 sm:leading-6 dark:text-custom-grayD-200 text-custom-grayD-600'> 
-              Sube el comprobante de pago / los pagos 
-            </span>
-            <span className='text-sm sm:text-base font-textFont leading-5 sm:leading-6 dark:text-custom-grayD-200 text-custom-grayD-600'>
-              Si tienes dudas, puedes consultar los <span> </span>
-              <strong className="text-custom-blue dark:text-darkText cursor-pointer" onClick={handleOpenReceiptPopup}>
-                ejemplos de como subir la documentación
-              </strong>
-            </span>
+            <div className="flex flex-col text-start text-sm">
+              <span className="font-textFont text-sm leading-5 text-custom-grayD-600 dark:text-custom-grayD-200 sm:text-base sm:leading-6">
+                Sube el comprobante de pago / los pagos
+              </span>
+              <span className="font-textFont text-sm leading-5 text-custom-grayD-600 dark:text-custom-grayD-200 sm:text-base sm:leading-6">
+                Si tienes dudas, puedes consultar los <span> </span>
+                <strong className="cursor-pointer text-custom-blue dark:text-darkText" onClick={handleOpenReceiptPopup}>
+                  ejemplos de como subir la documentación
+                </strong>
+              </span>
             </div>
             <FileUpload
               label="Comprobantes"

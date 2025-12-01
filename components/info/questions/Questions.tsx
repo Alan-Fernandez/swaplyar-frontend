@@ -49,9 +49,7 @@ const AccordionSummary = styled((props: AccordionSummaryProps & { $expanded: boo
     <MuiAccordionSummary
       expandIcon={
         <div
-          className={`${
-            $expanded ? 'bg-custom-grayD-600' : 'bg-custom-grayD-200'
-          }`}
+          className={`${$expanded ? 'bg-custom-grayD-600' : 'bg-custom-grayD-200'}`}
           style={{
             display: 'flex',
             justifyContent: 'center',
@@ -62,9 +60,7 @@ const AccordionSummary = styled((props: AccordionSummaryProps & { $expanded: boo
           }}
         >
           <ExpandMore
-            className={`${
-              $expanded ? 'text-custom-whiteD' : 'text-custom-grayD-500'
-            }`}
+            className={`${$expanded ? 'text-custom-whiteD' : 'text-custom-grayD-500'}`}
             sx={{
               fontSize: '2rem',
               transition: 'color 0.3s ease',
@@ -97,16 +93,18 @@ const AccordionDetails = styled(MuiAccordionDetails)(({ theme }) => ({
 const FrequentlyQuestions = () => {
   const { questions = [] } = useQuestion({ force: true, path: '/questions', minCount: 11, scope: 'faq' });
   const { isDark } = useDarkTheme();
-  
 
   const uniqueQuestions = Array.isArray(questions)
-    ? questions.filter((q, i, self) =>
-        i ===
-        self.findIndex(
-          (x) =>
-            String(x.id) === String(q.id) ||
-            (typeof x.title === 'string' && typeof q.title === 'string' && x.title.trim().toLowerCase() === q.title.trim().toLowerCase())
-        )
+    ? questions.filter(
+        (q, i, self) =>
+          i ===
+          self.findIndex(
+            (x) =>
+              String(x.id) === String(q.id) ||
+              (typeof x.title === 'string' &&
+                typeof q.title === 'string' &&
+                x.title.trim().toLowerCase() === q.title.trim().toLowerCase()),
+          ),
       )
     : [];
 
@@ -136,17 +134,14 @@ const FrequentlyQuestions = () => {
               className="group"
               isDark={isDark}
             >
-              <AccordionSummary
-                className={`p-0`}
-                $expanded={expanded === `panel${index}`}
-              >
+              <AccordionSummary className={`p-0`} $expanded={expanded === `panel${index}`}>
                 <Typography
                   className={`text-xl ${
                     isDark
                       ? 'text-custom-whiteD'
-                      : expanded === `panel${index}` 
-                      ? 'text-custom-blue-800'
-                      : 'text-custom-grayD'
+                      : expanded === `panel${index}`
+                        ? 'text-custom-blue-800'
+                        : 'text-custom-grayD'
                   } ${expanded === `panel${index}` ? 'font-semibold' : 'font-normal'}`}
                 >
                   {dato.title}

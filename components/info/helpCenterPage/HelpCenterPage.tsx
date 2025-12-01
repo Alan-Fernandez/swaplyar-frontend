@@ -16,23 +16,23 @@ const HelpCenterPage = () => {
 
   return (
     <>
-      <div className="relative flex w-full flex-col items-center justify-center gap-20 px-4 md:px-8 navbar-desktop:px-4 my-[40px] md:my-[80px] navbar-desktop:my-[120px]">
+      <div className="relative my-[40px] flex w-full flex-col items-center justify-center gap-20 px-4 md:my-[80px] md:px-8 navbar-desktop:my-[120px] navbar-desktop:px-4">
         <AnimatedBlurredCircles tope="top-[-260px]" />
-        <div className="w-full mt-5">
+        <div className="mt-5 w-full">
           <div className="mx-auto lg2:max-w-[1205px]">
-            <h1 className="mx-auto max-w-[592px] lg2:max-w-[631px] text-center font-titleFont text-[32px] leading-[120%] md:text-[38px] font-semibold lg2:text-[40px]">
-              Bienvenido al Centro de Ayuda <span className='hidden lg2:inline'>y soporte</span> de SwaplyAr
+            <h1 className="mx-auto max-w-[592px] text-center font-titleFont text-[32px] font-semibold leading-[120%] md:text-[38px] lg2:max-w-[631px] lg2:text-[40px]">
+              Bienvenido al Centro de Ayuda <span className="hidden lg2:inline">y soporte</span> de SwaplyAr
             </h1>
-            <div className="mt-10 flex flex-col md:flex-row md:flex-wrap md:justify-center lg2:justify-between gap-3 lg2:flex-row">
+            <div className="mt-10 flex flex-col gap-3 md:flex-row md:flex-wrap md:justify-center lg2:flex-row lg2:justify-between">
               {sectionLinksHelpCenter.map((item, i: number) => (
                 <Link
                   key={i}
                   href={item.href}
-                  className="group relative flex flex-col items-center lg2:after:absolute lg2:after:-right-4 lg2:after:h-full lg2:after:w-[1px] lg2:after:bg-buttonsLigth lg2:after:content-[''] lg2:after:last:hidden lg2:after:dark:bg-darkText xl:after:-mr-6 md:w-[346px]"
+                  className="group relative flex flex-col items-center md:w-[346px] lg2:after:absolute lg2:after:-right-4 lg2:after:h-full lg2:after:w-[1px] lg2:after:bg-buttonsLigth lg2:after:content-[''] lg2:after:last:hidden lg2:after:dark:bg-darkText xl:after:-mr-6"
                 >
-                  <div className="overflow-hidden max-h-[200px] w-[200px]">
+                  <div className="max-h-[200px] w-[200px] overflow-hidden">
                     <Image
-                      className={`w-full h-[200px] object-contain drop-shadow-light dark:drop-shadow-darkmode mb-8 ${i === 0 ? 'scale-[2.5] translate-y-40' : i === 2 ? 'scale-[1.5] translate-y-14' : ''}`}
+                      className={`mb-8 h-[200px] w-full object-contain drop-shadow-light dark:drop-shadow-darkmode ${i === 0 ? 'translate-y-40 scale-[2.5]' : i === 2 ? 'translate-y-14 scale-[1.5]' : ''}`}
                       src={item.image}
                       alt={item.title}
                       width={200}
@@ -49,7 +49,7 @@ const HelpCenterPage = () => {
                   >
                     {item.title}
                   </h2>
-                  <p className="text-center font-textFont mb-none font-light">{item.text}</p>
+                  <p className="mb-none text-center font-textFont font-light">{item.text}</p>
                 </Link>
               ))}
             </div>
@@ -67,7 +67,7 @@ const HelpCenterPage = () => {
             <ContactForm />
           </section>
           <div className="mx-auto mt-10 flex max-w-[918px] flex-col items-center gap-12 md:flex-row">
-            <div className="flex flex-1 overflow-hidden flex-shrink-0">
+            <div className="flex flex-1 flex-shrink-0 overflow-hidden">
               <Image
                 className="h-[320px] w-[381px] object-contain drop-shadow-light dark:drop-shadow-darkmode lg2:h-[386px] lg2:w-[381px]"
                 src={isDark ? helpCenter4Dark : helpCenter4}
@@ -76,7 +76,7 @@ const HelpCenterPage = () => {
                 height={270}
               />
             </div>
-            <div className="flex flex-1 flex-col items-center max-w-[489px] gap-2 lg2:gap-4">
+            <div className="flex max-w-[489px] flex-1 flex-col items-center gap-2 lg2:gap-4">
               <h2 className="text-center font-textFont text-3xl md:text-[36px]">
                 SwaplyAr Plus Rewards™ premia tu fidelidad, con el programa de fidelización
               </h2>
@@ -87,11 +87,11 @@ const HelpCenterPage = () => {
                 href="/es/programa-de-fidelizacion"
                 text="Plus Rewards"
                 fondoOscuro={true}
-                className='w-full'
+                className="w-full"
               />
             </div>
           </div>
-          <div className="mx-8 md:mx-auto mt-11 mb-[50px] flex flex-col md:flex-row gap-20 md:gap-4 lg2:max-w-[989px] lg2:flex-row">
+          <div className="mx-8 mb-[50px] mt-11 flex flex-col gap-20 md:mx-auto md:flex-row md:gap-4 lg2:max-w-[989px] lg2:flex-row">
             {sectionBottomHelpCenter.map((item, i: number) => (
               <Link key={i} href={item.href} target="_blank" className="group flex flex-1 flex-col items-center gap-2">
                 <Image

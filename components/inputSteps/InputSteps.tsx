@@ -75,9 +75,9 @@ const InputSteps: React.FC<InputStepsProps> = ({
       <label
         htmlFor={id}
         className={clsx(
-          'font-textFont text-lightText dark:text-darkText ml-2.5 text-sm transition-opacity duration-300',
+          'ml-2.5 font-textFont text-sm text-lightText transition-opacity duration-300 dark:text-darkText',
           isFocused || watch(name) || errorMessage ? 'opacity-100' : 'opacity-0',
-          label === '' ? 'mb-0' : 'mb-1'
+          label === '' ? 'mb-0' : 'mb-1',
         )}
       >
         {label}

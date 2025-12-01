@@ -17,7 +17,6 @@ import FinalSection from '@/components/admin/TransactionModal/componentesModal/F
 import { useSession } from 'next-auth/react';
 import { useTransactionFlow } from '../utils/useTransactionHistoryState';
 
-
 const MySwal = withReactContent(Swal);
 
 const TransactionModal = () => {
@@ -44,7 +43,7 @@ const TransactionModal = () => {
     setComponentStates,
     setSelected,
     getStatusClient,
-    regretCancel
+    regretCancel,
   } = useTransactionStore();
 
   const transaction = trans;
@@ -204,7 +203,7 @@ const TransactionModal = () => {
             classnames="min-h-[4.25rem] border"
           />
 
-          <TransferImages trans={(transaction)} />
+          <TransferImages trans={transaction} />
 
           {transaction.regret?.id ? (
             <div className="flex flex-col">

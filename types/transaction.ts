@@ -59,7 +59,8 @@ export interface TransactionData {
   countryTransaction: string;
   message: string;
   createdAt: string;
-  finalStatus: | 'completed'
+  finalStatus:
+    | 'completed'
     | 'approved'
     | 'in_transit'
     | 'refund_in_transit'

@@ -11,7 +11,7 @@ const FooterBlog = () => {
     <div className="relative flex flex-col items-center justify-between gap-6 lg:flex-row lg:gap-0">
       <section className="order-2 mb-4 flex justify-center filter dark:brightness-[0%] dark:invert sm:mb-0 sm:justify-start lg:order-1">
         <Link href="/">
-          <Image src={SwaplyArLogoSolo} alt="Cambiar saldo online" width={65} height={70} className='scale-90'/>
+          <Image src={SwaplyArLogoSolo} alt="Cambiar saldo online" width={65} height={70} className="scale-90" />
         </Link>
       </section>
       <section className="order-1 flex flex-col items-center lg:absolute lg:left-1/2 lg:top-1/2 lg:order-2 lg:-translate-x-1/2 lg:-translate-y-1/2">

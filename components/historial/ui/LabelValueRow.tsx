@@ -13,7 +13,7 @@ const LabelValueRow = ({
   <>
     <div className={labelClass}>{label}</div>
     <div className={`${valueClassName}`}>
-      <div className="overflow-x-auto whitespace-nowrap max-w-full inline-block lg:overflow-y-hidden">
+      <div className="inline-block max-w-full overflow-x-auto whitespace-nowrap lg:overflow-y-hidden">
         {value ?? 'No disponible'}
       </div>
     </div>

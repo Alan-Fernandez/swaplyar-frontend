@@ -35,16 +35,16 @@ export const metadata: Metadata = {
 const RequestPage = () => {
   return (
     <>
-    <RequestAccessGuard>
-      <div className="flex items-center justify-center px-5 py-10 xs-phone:px-10">
-        <SolicitudFlowWrapper />
-      </div>
-      <FlyerTrabajo
-        href="/es/registro"
-        description="Para acceder a más beneficios y seguimiento en tiempo real registrate gratis"
-        nameButton="¡Me quiero registrar!"
-        imageSrc={FlyerGif}
-      />
+      <RequestAccessGuard>
+        <div className="flex items-center justify-center px-5 py-10 xs-phone:px-10">
+          <SolicitudFlowWrapper />
+        </div>
+        <FlyerTrabajo
+          href="/es/registro"
+          description="Para acceder a más beneficios y seguimiento en tiempo real registrate gratis"
+          nameButton="¡Me quiero registrar!"
+          imageSrc={FlyerGif}
+        />
       </RequestAccessGuard>
     </>
   );

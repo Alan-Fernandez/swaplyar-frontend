@@ -43,7 +43,7 @@ function TopPopUp() {
 
   return (
     <div
-      className="relative w-full  py-[3.5px] lg:py-[1.5px]"
+      className="relative w-full py-[3.5px] lg:py-[1.5px]"
       style={{
         backgroundColor: bannerColor.bg,
         color: bannerColor.text,

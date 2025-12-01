@@ -1,5 +1,10 @@
-import { logout } from "@/actions/auth/logout";
-import { UpdateProfileResponse, UpdatePhoneResponse, UpdatePictureResponse, ProfileResponse } from "@/types/profileServices";
+import { logout } from '@/actions/auth/logout';
+import {
+  UpdateProfileResponse,
+  UpdatePhoneResponse,
+  UpdatePictureResponse,
+  ProfileResponse,
+} from '@/types/profileServices';
 
 const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 
@@ -8,12 +13,12 @@ async function apiRequest<T>(
   method: string,
   token: string,
   body?: any,
-  isFormData = false
+  isFormData = false,
 ): Promise<T> {
   const headers: HeadersInit = isFormData
     ? { Authorization: `Bearer ${token}` }
     : {
-        "Content-Type": "application/json",
+        'Content-Type': 'application/json',
         Authorization: `Bearer ${token}`,
       };
 
@@ -28,9 +33,7 @@ async function apiRequest<T>(
     if (res.status === 401) {
       logout();
     }
-    throw new Error(
-      `❌ Error ${res.status} ${res.statusText}: ${errorText || "Unknown"}`
-    );
+    throw new Error(`❌ Error ${res.status} ${res.statusText}: ${errorText || 'Unknown'}`);
   }
 
   return res.json();
@@ -38,64 +41,33 @@ async function apiRequest<T>(
 
 /** Obtener perfil */
 export const getProfile = (token: string) => {
-  return apiRequest<ProfileResponse>(`/users/profiles/my-profile`, "GET", token);
-}
+  return apiRequest<ProfileResponse>(`/users/profiles/my-profile`, 'GET', token);
+};
 
 /** Editar perfil */
-export const updateProfile = (
-  token: string,
-  nickname?: string,
-  location?: { country: string; department: string }
-) =>
-  apiRequest<UpdateProfileResponse>(
-    `/users/profiles/my-profile`,
-    "PUT",
-    token,
-    {
-      ...(nickname && { nickname }), // solo si existe
-      ...(location && { location })  // solo si existe
-    }
-  );
-
+export const updateProfile = (token: string, nickname?: string, location?: { country: string; department: string }) =>
+  apiRequest<UpdateProfileResponse>(`/users/profiles/my-profile`, 'PUT', token, {
+    ...(nickname && { nickname }), // solo si existe
+    ...(location && { location }), // solo si existe
+  });
 
 /** Editar teléfono */
 export const updatePhone = (token: string, phone: string) =>
-  apiRequest<UpdatePhoneResponse>(
-    `/users/profiles/my-profile/phone`,
-     "PUT", 
-     token,
-      { phone });
-
+  apiRequest<UpdatePhoneResponse>(`/users/profiles/my-profile/phone`, 'PUT', token, { phone });
 
 /** Editar foto de perfil */
-export const updatePicture = async (token: string, file: File):Promise<UpdatePictureResponse> => {
+export const updatePicture = async (token: string, file: File): Promise<UpdatePictureResponse> => {
   const formData = new FormData();
-  formData.append("file", file);
+  formData.append('file', file);
 
-  return apiRequest(
-    `/users/profiles/my-profile/picture`,
-    "PUT",
-    token,
-    formData,
-    true
-  );
+  return apiRequest(`/users/profiles/my-profile/picture`, 'PUT', token, formData, true);
 };
 
 /** Editar email (solo admins por ahora)*/
 export const updateEmail = (token: string, email: string) =>
-  apiRequest(
-    `/users/profiles/my-profile/email`,
-    "PUT",
-    token,
-    { email }
-  );
+  apiRequest(`/users/profiles/my-profile/email`, 'PUT', token, { email });
 
 /** Modificar redes sociales */
 export const updateSocialAccounts = (token: string, socialAccounts: Record<string, string | null>) => {
-  return apiRequest(
-    `/users/profiles/socials`,
-    "PATCH",
-    token,
-    socialAccounts
-  );
-}
+  return apiRequest(`/users/profiles/socials`, 'PATCH', token, socialAccounts);
+};

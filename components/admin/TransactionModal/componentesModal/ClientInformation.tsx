@@ -26,7 +26,6 @@ const ClientInformation: React.FC<ClientInformationProps> = React.memo(({ transa
   const [select, setSelect] = useState<boolean | null>(null);
   const [transferStatus, setTransferStatus] = useState<boolean | null>(null);
   const [userClickedNoOnTransfer, setUserClickedNoOnTransfer] = useState<boolean>(false);
-  
 
   const handleStopClick = () => {
     if (select) {
@@ -36,10 +35,9 @@ const ClientInformation: React.FC<ClientInformationProps> = React.memo(({ transa
     }
   };
 
-
   const handleTransferStatusChange = (status: boolean | null) => {
     setTransferStatus(status);
-    
+
     if (status === false) {
       setUserClickedNoOnTransfer(true);
     } else {
@@ -47,7 +45,7 @@ const ClientInformation: React.FC<ClientInformationProps> = React.memo(({ transa
     }
   };
 
-const shouldDisableStopButton = transferStatus !== false && !userClickedNoOnTransfer;
+  const shouldDisableStopButton = transferStatus !== false && !userClickedNoOnTransfer;
 
   return (
     <Card className="w-full overflow-hidden border-black bg-white shadow-sm transition-all duration-300 hover:shadow-md dark:border-gray-700 dark:bg-gray-800/90 dark:hover:bg-gray-800">
@@ -62,31 +60,27 @@ const shouldDisableStopButton = transferStatus !== false && !userClickedNoOnTran
             {transaction.regret_id ? 'Información para el Reembolso' : 'Información para realizar el Pago'}
           </h2>
           <Button
-  variant="outline"
-  onClick={handleStopClick}
-  disabled={shouldDisableStopButton}
-  className={`rounded-3xl ${
-    shouldDisableStopButton
-      ? 'cursor-not-allowed bg-gray-200 text-gray-400 dark:bg-gray-700 dark:text-gray-500'
-      : select
-      ? 'bg-amber-500 text-white shadow-lg shadow-amber-200 dark:bg-amber-600 dark:shadow-amber-900/20'
-      : 'border-2 border-amber-500 bg-white text-gray-700 hover:bg-amber-50 dark:border-amber-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-amber-900/20'
-  } `}
->
+            variant="outline"
+            onClick={handleStopClick}
+            disabled={shouldDisableStopButton}
+            className={`rounded-3xl ${
+              shouldDisableStopButton
+                ? 'cursor-not-allowed bg-gray-200 text-gray-400 dark:bg-gray-700 dark:text-gray-500'
+                : select
+                  ? 'bg-amber-500 text-white shadow-lg shadow-amber-200 dark:bg-amber-600 dark:shadow-amber-900/20'
+                  : 'border-2 border-amber-500 bg-white text-gray-700 hover:bg-amber-50 dark:border-amber-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-amber-900/20'
+            } `}
+          >
             <AlertTriangle
               className={
                 shouldDisableStopButton
                   ? `h-5 w-5 text-gray-400 dark:text-gray-500`
-                  : select 
-                  ? `h-5 w-5 text-white dark:text-white` 
-                  : `h-5 w-5 text-amber-500 dark:text-amber-400`
+                  : select
+                    ? `h-5 w-5 text-white dark:text-white`
+                    : `h-5 w-5 text-amber-500 dark:text-amber-400`
               }
             />
-            <span className={
-              shouldDisableStopButton
-                ? 'font-bold text-gray-400 dark:text-gray-500'
-                : 'font-bold'
-            }>
+            <span className={shouldDisableStopButton ? 'font-bold text-gray-400 dark:text-gray-500' : 'font-bold'}>
               STOP
             </span>
           </Button>
@@ -122,20 +116,13 @@ const shouldDisableStopButton = transferStatus !== false && !userClickedNoOnTran
               </AlertDescription>
             </Alert>
             <MessageWpp text="Comunicate mediante **WhatsApp** del Remitente por si los datos del Destinarario no coincide en el momento de realizar la Transaferencia, y deja esta seccion en **STOP** hasta resolver el incombeniente  " />
-    
-            <DiscrepancySection 
-              trans={trans} 
-              value={true} 
-              transactionFlow={transactionFlow}
-            />
+
+            <DiscrepancySection trans={trans} value={true} transactionFlow={transactionFlow} />
           </div>
         )}
-        
+
         {!select && (
-          <TransferClient 
-            onTransferStatusChange={handleTransferStatusChange} 
-            transactionFlow={transactionFlow} 
-          />
+          <TransferClient onTransferStatusChange={handleTransferStatusChange} transactionFlow={transactionFlow} />
         )}
       </CardHeader>
 

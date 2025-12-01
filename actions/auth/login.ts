@@ -33,9 +33,9 @@ export const login = async (email: string, verificationCode: string) => {
 
     // Cuando authorize devuelve null (credenciales inválidas), NextAuth retorna { error: 'CredentialsSignin' }
     if (result?.error) {
-  // Simplemente devolvemos el mensaje que venga del error lanzado en authorize
-  return { ok: false, message: result.error };
-}
+      // Simplemente devolvemos el mensaje que venga del error lanzado en authorize
+      return { ok: false, message: result.error };
+    }
 
     return { ok: true };
   } catch (error: any) {

@@ -25,9 +25,9 @@ const HelpCenterPageAuth = () => {
                 href={item.hrefAuth}
                 className="group relative flex flex-1 flex-col items-center lg2:after:absolute lg2:after:-right-4 lg2:after:h-full lg2:after:w-[1px] lg2:after:bg-buttonsLigth lg2:after:content-[''] lg2:after:last:hidden lg2:after:dark:bg-darkText"
               >
-                <div className="overflow-hidden max-h-[180px] w-[200px]">
+                <div className="max-h-[180px] w-[200px] overflow-hidden">
                   <Image
-                    className="w-full object-cover object-top drop-shadow-light dark:drop-shadow-darkmode mb-8"
+                    className="mb-8 w-full object-cover object-top drop-shadow-light dark:drop-shadow-darkmode"
                     src={item.image}
                     alt={item.title}
                     width={200}

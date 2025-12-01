@@ -20,19 +20,7 @@ export const configRoutes: ConfigRoutes = {
     '/es/iniciar-sesion',
     '/es/iniciar-sesion/verificacion-email',
   ],
-  authRoutes: [
-    '/es/iniciar-sesion-o-registro',
-    '/es/iniciar-sesion-o-registro/verificacion-email',
-  ],
-  apiRoutes: [
-    '/api/login',
-    '/api/users',
-    '/api/company',
-    '/api/roles',
-    '/api/paypal',
-  ],
-  protectedRoutes: [
-    '/es/auth',
-    '/es/admin',
-  ],
+  authRoutes: ['/es/iniciar-sesion-o-registro', '/es/iniciar-sesion-o-registro/verificacion-email'],
+  apiRoutes: ['/api/login', '/api/users', '/api/company', '/api/roles', '/api/paypal'],
+  protectedRoutes: ['/es/auth', '/es/admin'],
 };

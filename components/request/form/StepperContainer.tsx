@@ -15,7 +15,7 @@ import useControlRouteRequestStore from '@/store/controlRouteRequestStore';
 import { shallow } from 'zustand/shallow';
 import type { Session } from 'next-auth';
 import AuthButton from '@/components/auth/AuthButton';
-import { useRouter } from 'next/navigation'
+import { useRouter } from 'next/navigation';
 import InfoStep from '@/components/ui/InfoStep/InfoStep';
 import PopUp from '@/components/ui/PopUp/PopUp';
 
@@ -29,13 +29,14 @@ type StepperContainerProps = {
   session: Session | null;
 };
 const StepperContainer = ({ session }: StepperContainerProps) => {
-  const { activeStep, completedSteps, setActiveStep, submitAllData, resetToDefault } = useStepperStore(
+  const { activeStep, completedSteps, setActiveStep, submitAllData, resetToDefault, formData } = useStepperStore(
     (s) => ({
       activeStep: s.activeStep,
       completedSteps: s.completedSteps,
       setActiveStep: s.setActiveStep,
       submitAllData: s.submitAllData,
       resetToDefault: s.resetToDefault,
+      formData: s.formData,
     }),
     shallow,
   );
@@ -79,7 +80,7 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
       setPassFalse();
       try {
         document.cookie = 'requestPass=; Max-Age=0; Path=/; SameSite=Lax';
-      } catch { }
+      } catch {}
     };
   }, [setPassFalse]);
 
@@ -101,8 +102,8 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
           console.log('Solicitud cancelada por el usuario.');
 
           router.push('/es/inicio/');
-        }
-      }
+        },
+      },
     });
   }, [getSwal, isDark, setBlockAll, setStop, resetToDefault, setActiveStep, setCorrectSend]);
 
@@ -111,7 +112,7 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
       PopUp({
         variant: 'simple-warning',
         title: 'Selecciona sistemas de envío y recepción antes de continuar.',
-        isDark
+        isDark,
       });
       return;
     }
@@ -131,14 +132,14 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
           text: 'Felicitaciones su solicitud fue enviada con éxito, puedes realizar un seguimiento del mismo en la sección de <strong>Centro de Ayuda - Buscar Solicitud</strong> e introduzca los datos solicitados',
           isHtml: true,
           isVertical: true,
-          isDark
+          isDark,
         });
         setBlockAll(true);
         setCorrectSend(true);
         setErrorMessage(null);
         window.scrollTo({ top: 0 });
 
-         resetToDefault();
+        resetToDefault();
       }
     } catch (error: any) {
       PopUp({
@@ -162,7 +163,7 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
       className={clsx(
         'flex w-full max-w-[800px] flex-col gap-5',
         correctSend && 'mt-48 xs:mt-32',
-        (blockAll) && 'mt-72 xs:mt-52',
+        blockAll && 'mt-72 xs:mt-52',
       )}
     >
       {blockAll && (
@@ -294,76 +295,73 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
             onClick={() => isClickable && handleStepClick(index)}
             className={clsx(
               completedSteps[index] || index == activeStep ? 'flex-col' : 'flex-row',
-              'relative flex min-h-20 w-full gap-2 rounded-2xl bg-custom-whiteD-500 p-3 sm:p-4 md:p-5 dark:bg-calculatorLight',
-              isClickable && 'cursor-pointer hover:bg-opacity-90 transition-colors duration-200'
+              'relative flex min-h-20 w-full gap-2 rounded-2xl bg-custom-whiteD-500 p-3 dark:bg-calculatorLight sm:p-4 md:p-5',
+              isClickable && 'cursor-pointer transition-colors duration-200 hover:bg-opacity-90',
             )}
           >
             <div
-              className={`relative w-full justify-between flex  ${!completedSteps[index] && index !== activeStep ? 'opacity-50' : ''
-                }`}
+              className={`relative flex w-full justify-between ${
+                !completedSteps[index] && index !== activeStep ? 'opacity-50' : ''
+              }`}
             >
-              <div
-                className="flex w-full justify-start"
-              >
-                <h2
-                  className='flex max-w-[260px] flex-col items-start justify-end w-full font-textFont text-2xl sm:text-3xl sm:text-left'
-                >
+              <div className="flex w-full justify-start">
+                <h2 className="flex w-full max-w-[260px] flex-col items-start justify-end font-textFont text-2xl sm:text-left sm:text-3xl">
                   {activeStep === 1 && !completedSteps[1]
                     ? step.title.split('del').map((part, index) => (
-                      <span key={index} className={index === 1 ? 'block' : ''}>
-                        {index === 1 ? 'del' + part : part}
-                      </span>
-                    ))
+                        <span key={index} className={index === 1 ? 'block' : ''}>
+                          {index === 1 ? 'del' + part : part}
+                        </span>
+                      ))
                     : step.title}
                 </h2>
               </div>
-              <div className='flex flex-col gap-1 justify-between'>
+              <div className="flex flex-col justify-between gap-1">
                 {index >= 1 && (
                   <div className={`flex justify-end ${completedSteps[index] ? 'hidden' : ''}`}>
                     {index >= 1 && index <= 2 && <InfoStep step={index + 1} />}
                   </div>
                 )}
                 {activeStep === index && !completedSteps[index] && (
-                  <StepIndicator currentStep={activeStep} completedSteps={completedSteps} className="w-5 h-5 sm:w-[30px] sm:h-[30px]" />
+                  <StepIndicator
+                    currentStep={activeStep}
+                    completedSteps={completedSteps}
+                    className="h-5 w-5 sm:h-[30px] sm:w-[30px]"
+                  />
                 )}
               </div>
               {(index < activeStep || completedSteps[index]) && (
-                <div className='flex flex-col justify-start gap-1'>
+                <div className="flex flex-col justify-start gap-1">
                   {index === activeStep && (
-                    <div className="flex justify-end">
-                      {index >= 1 && index <= 2 && <InfoStep step={index + 1} />}
-                    </div>
+                    <div className="flex justify-end">{index >= 1 && index <= 2 && <InfoStep step={index + 1} />}</div>
                   )}
-                  <div className='flex flex-col items-end mb-2 gap-2 z-50'>                    
-                    <div className="flex h-5 w-5 sm:h-[30px] sm:w-[30px] items-center justify-center rounded-full border-lightText bg-lightText dark:border-darkText dark:bg-darkText">
-                      <Tick color={isDark ? '#414244' : '#FCFBFA'} className='h-3 w-3 sm:h-5 sm:w-5' />
+                  <div className="z-50 mb-2 flex flex-col items-end gap-2">
+                    <div className="flex h-5 w-5 items-center justify-center rounded-full border-lightText bg-lightText dark:border-darkText dark:bg-darkText sm:h-[30px] sm:w-[30px]">
+                      <Tick color={isDark ? '#414244' : '#FCFBFA'} className="h-3 w-3 sm:h-5 sm:w-5" />
                     </div>
                     {index != activeStep && (
-                    <button
-                      disabled={blockAll}
-                      onClick={() => handleStepClick(index)}
-                      type="button"
-                      className="group flex items-center justify-center gap-1 font-textFont text-base text-lightText underline dark:text-darkText"
-                    >
-                      Tratar
-                      <div
-                        className={clsx(
-                          "flex h-5 w-5 sm:h-[30px] sm:w-[30px] items-center justify-center rounded-full border-lightText transition-all duration-300",
-                          isDark
-                            ? "group-bg-[#414244]"
-                            : "group-bg-custom-whiteD-900 group-hover:bg-buttonsLigth group-focus:shadow-[0_4px_4px_rgba(1,42,142,0.3)]"
-                        )}
+                      <button
+                        disabled={blockAll}
+                        onClick={() => handleStepClick(index)}
+                        type="button"
+                        className="group flex items-center justify-center gap-1 font-textFont text-base text-lightText underline dark:text-darkText"
                       >
-                        <ArrowDown
+                        Tratar
+                        <div
                           className={clsx(
-                            "h-4 w-4 sm:h-6 sm:w-6 transition-colors duration-300",
+                            'flex h-5 w-5 items-center justify-center rounded-full border-lightText transition-all duration-300 sm:h-[30px] sm:w-[30px]',
                             isDark
-                              ? "group-text-[#414244]"
-                              : "group-text-[#012a8e] group-hover:text-[#FCFBFA]"
+                              ? 'group-bg-[#414244]'
+                              : 'group-bg-custom-whiteD-900 group-hover:bg-buttonsLigth group-focus:shadow-[0_4px_4px_rgba(1,42,142,0.3)]',
                           )}
-                        />
-                      </div>
-                    </button>
+                        >
+                          <ArrowDown
+                            className={clsx(
+                              'h-4 w-4 transition-colors duration-300 sm:h-6 sm:w-6',
+                              isDark ? 'group-text-[#414244]' : 'group-text-[#012a8e] group-hover:text-[#FCFBFA]',
+                            )}
+                          />
+                        </div>
+                      </button>
                     )}
                   </div>
                 </div>
@@ -373,9 +371,9 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
           </section>
         );
       })}
-      <div className="flex flex-col items-center gap-8 sm:gap-4 sm-phone:flex-row sm-phone:justify-between sm-phone:gap-0 px-3 sm:px-5">
+      <div className="flex flex-col items-center gap-8 px-3 sm:gap-4 sm:px-5 sm-phone:flex-row sm-phone:justify-between sm-phone:gap-0">
         <button
-          className="max-sm:order-2 font-textFont text-sm sm:text-base transition-all hover:text-buttonsLigth dark:hover:text-darkText dark:hover:underline"
+          className="font-textFont text-sm transition-all hover:text-buttonsLigth dark:hover:text-darkText dark:hover:underline max-sm:order-2 sm:text-base"
           onClick={handleCancelRequest}
           disabled={blockAll}
         >
@@ -386,7 +384,7 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
           onClick={onSendClick}
           isDark={isDark}
           loading={loading}
-          disabled={!completedSteps[2] || blockAll || loading}
+          disabled={!completedSteps[2] || blockAll || loading || formData.stepThree?.proof_of_payment?.length === 0}
           className="w-full sm:max-w-[300px]"
         />
       </div>

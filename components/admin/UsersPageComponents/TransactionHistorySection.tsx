@@ -12,10 +12,11 @@ export function TransactionHistorySection({ transactions }: { transactions: Tran
 
   const toggleExpand = () => setIsExpanded(!isExpanded);
 
-  const filteredTransactions = transactions.data.filter((t) =>
-    (t.senderAccount?.firstName ?? '').toLowerCase().includes(searchQuery.toLowerCase()) ||
-    (t.senderAccount?.lastName ?? '').toLowerCase().includes(searchQuery.toLowerCase()) ||
-    (t.finalStatus ?? '').toLowerCase().includes(searchQuery.toLowerCase())
+  const filteredTransactions = transactions.data.filter(
+    (t) =>
+      (t.senderAccount?.firstName ?? '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (t.senderAccount?.lastName ?? '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (t.finalStatus ?? '').toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   const perPage = transactions.meta.perPage; // o fijalo en 10 si querés
@@ -26,18 +27,17 @@ export function TransactionHistorySection({ transactions }: { transactions: Tran
   const paginatedTransactions = filteredTransactions.slice(startIndex, endIndex);
 
   function translateStatus(status: string): string {
-  switch (status.toLowerCase()) {
-    case 'pending':
-      return 'Pendiente';
-    case 'approved':
-      return 'Aprobado';
-    case 'rejected':
-      return 'Rechazado';
-    default:
-      return status;
+    switch (status.toLowerCase()) {
+      case 'pending':
+        return 'Pendiente';
+      case 'approved':
+        return 'Aprobado';
+      case 'rejected':
+        return 'Rechazado';
+      default:
+        return status;
+    }
   }
-}
-
 
   return (
     <div className="rounded-lg border bg-white p-4 shadow-sm transition-all duration-300 hover:shadow-md dark:border-gray-700 dark:bg-gray-800">
@@ -61,7 +61,7 @@ export function TransactionHistorySection({ transactions }: { transactions: Tran
           isExpanded ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
-        <div className="mb-4 relative">
+        <div className="relative mb-4">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 transform text-gray-400" />
           <input
             type="text"
@@ -75,21 +75,17 @@ export function TransactionHistorySection({ transactions }: { transactions: Tran
         <div className="scrollable-list mb-4 max-h-[500px] divide-y overflow-y-auto rounded-lg border scrollbar dark:divide-gray-700 dark:border-gray-700">
           {paginatedTransactions.length > 0 ? (
             paginatedTransactions.map((transaction) => (
-              <div
-                key={transaction.id}
-                className="p-4 transition-colors hover:bg-gray-50 dark:hover:bg-gray-700/50"
-              >
+              <div key={transaction.id} className="p-4 transition-colors hover:bg-gray-50 dark:hover:bg-gray-700/50">
                 <div className="flex flex-row items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <SvgTransactionType
-                      type={transaction.finalStatus === 'pending' ? 'subscription' : 'transfer'}
-                    />
+                    <SvgTransactionType type={transaction.finalStatus === 'pending' ? 'subscription' : 'transfer'} />
                     <div className="flex flex-col items-start gap-1">
                       <p className="font-medium dark:text-white">
                         Estado: {translateStatus(transaction.finalStatus ?? '')}
                       </p>
                       <p className="mt-0.5 text-sm text-gray-600 dark:text-gray-400">
-                        From: {`${transaction.senderAccount?.firstName ?? ''} ${transaction.senderAccount?.lastName ?? ''}`}
+                        From:{' '}
+                        {`${transaction.senderAccount?.firstName ?? ''} ${transaction.senderAccount?.lastName ?? ''}`}
                       </p>
                       <p className="mt-1 text-xs text-gray-500 dark:text-gray-500">
                         {formatDate(transaction.createdAt)}
@@ -109,15 +105,16 @@ export function TransactionHistorySection({ transactions }: { transactions: Tran
           )}
         </div>
 
-        <div className="text-sm text-gray-600 dark:text-gray-400 mb-2 text-center">
-          Página {currentPage} de {totalPages} — {Math.min(endIndex, filteredTransactions.length)} de {filteredTransactions.length} transacciones
+        <div className="mb-2 text-center text-sm text-gray-600 dark:text-gray-400">
+          Página {currentPage} de {totalPages} — {Math.min(endIndex, filteredTransactions.length)} de{' '}
+          {filteredTransactions.length} transacciones
         </div>
 
         <div className="mt-2 flex justify-center gap-2">
           <button
             disabled={currentPage === 1}
             onClick={() => setCurrentPage((p) => p - 1)}
-            className="px-3 py-1 rounded bg-gray-200 disabled:opacity-50 dark:bg-gray-700 dark:text-white"
+            className="rounded bg-gray-200 px-3 py-1 disabled:opacity-50 dark:bg-gray-700 dark:text-white"
           >
             Anterior
           </button>
@@ -126,10 +123,8 @@ export function TransactionHistorySection({ transactions }: { transactions: Tran
             <button
               key={p}
               onClick={() => setCurrentPage(p)}
-              className={`px-3 py-1 rounded ${
-                p === currentPage
-                  ? 'bg-blue-500 text-white'
-                  : 'bg-gray-200 dark:bg-gray-700 dark:text-white'
+              className={`rounded px-3 py-1 ${
+                p === currentPage ? 'bg-blue-500 text-white' : 'bg-gray-200 dark:bg-gray-700 dark:text-white'
               }`}
             >
               {p}
@@ -139,7 +134,7 @@ export function TransactionHistorySection({ transactions }: { transactions: Tran
           <button
             disabled={currentPage === totalPages}
             onClick={() => setCurrentPage((p) => p + 1)}
-            className="px-3 py-1 rounded bg-gray-200 disabled:opacity-50 dark:bg-gray-700 dark:text-white"
+            className="rounded bg-gray-200 px-3 py-1 disabled:opacity-50 dark:bg-gray-700 dark:text-white"
           >
             Siguiente
           </button>

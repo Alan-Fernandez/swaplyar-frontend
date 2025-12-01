@@ -35,25 +35,25 @@ function RewardCard({
   customImageWidth,
   customTextWidth,
 }: RewardCardProps) {
-  const textWidthClasses = customTextWidth 
+  const textWidthClasses = customTextWidth
     ? `w-[${customTextWidth.mobile}px] md:w-[${customTextWidth.tablet}px] lg:w-[${customTextWidth.desktop}px]`
     : '';
   return (
     <div
       className={clsx(
-        'box-border h-full flex transform flex-col items-center rounded md:justify-between lg2:flex-col w-full',
+        'box-border flex h-full w-full transform flex-col items-center rounded md:justify-between lg2:flex-col',
         className,
       )}
     >
       <Image
-        className="object-cover h-[276px] !w-auto drop-shadow-light dark:drop-shadow-darkmode flex-shrink-0 md:mb-0 lg:mb-0"
+        className="h-[276px] !w-auto flex-shrink-0 object-cover drop-shadow-light dark:drop-shadow-darkmode md:mb-0 lg:mb-0"
         src={imageSrc}
         alt={imageAlt}
         width={350}
         height={276}
         style={{ width: customImageWidth ? `${customImageWidth}px` : '303px' }}
       />
-      <div className="flex flex-col gap-3 text-center w-full mt-4 md:mt-0 md:ml-4">
+      <div className="mt-4 flex w-full flex-col gap-3 text-center md:ml-4 md:mt-0">
         <h3 className="text-3xl">{title}</h3>
         <p className={`font-light ${textWidthClasses}`}>
           {description}

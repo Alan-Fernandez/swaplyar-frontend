@@ -35,7 +35,9 @@ const TransactionDetail: React.FC<DetailTransProps> = ({ transaction, isLoading 
           <div className="flex justify-between">
             <span className="text-sm text-gray-600 dark:text-gray-400">Nombre y Apellido:</span>
             <span className="font-medium dark:text-gray-200">
-              {senderAccount?.firstName ? `${senderAccount.firstName} ${senderAccount.lastName || ''}` : 'No disponible'}
+              {senderAccount?.firstName
+                ? `${senderAccount.firstName} ${senderAccount.lastName || ''}`
+                : 'No disponible'}
             </span>
           </div>
           <div className="flex justify-between">

@@ -25,13 +25,13 @@ export interface FileUploadProps {
 /**
  * Componente reutilizable para subir archivos con preview
  * Funciona con react-hook-form usando restRegister
- * 
+ *
  * @example
  * ```tsx
  * const { register } = useForm();
  * const { onChange, ...restRegister } = register('proof_of_payment', { required: true });
  * const [previewImage, setPreviewImage] = useState<string | null>(null);
- * 
+ *
  * const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
  *   const file = event.target.files?.[0];
  *   if (file && file.type.startsWith('image/')) {
@@ -39,7 +39,7 @@ export interface FileUploadProps {
  *   }
  *   onChange(event);
  * };
- * 
+ *
  * <FileUpload
  *   label="Comprobante"
  *   name="proof_of_payment"
@@ -81,14 +81,14 @@ export const FileUpload: React.FC<FileUploadProps> = ({
 
   const validateFile = (file: File): string | null => {
     const maxSizeBytes = maxSizeMB * 1024 * 1024;
-    
+
     if (file.size > maxSizeBytes) {
       return `El archivo es demasiado grande. Tamaño máximo: ${maxSizeMB}MB`;
     }
 
-    const acceptedTypes = accept.split(',').map(type => type.trim());
+    const acceptedTypes = accept.split(',').map((type) => type.trim());
     const fileExtension = '.' + file.name.split('.').pop()?.toLowerCase();
-    
+
     if (!acceptedTypes.includes(fileExtension)) {
       return `Tipo de archivo no permitido. Formatos aceptados: ${accept}`;
     }
@@ -100,15 +100,15 @@ export const FileUpload: React.FC<FileUploadProps> = ({
     if (event.target.files && event.target.files[0]) {
       const selectedFile = event.target.files[0];
       const errorMsg = validateFile(selectedFile);
-      
+
       if (errorMsg) {
         setValidationError(errorMsg);
         event.target.value = ''; // Reset input
         return;
       }
-      
+
       setValidationError(null);
-      
+
       // Llamar al handleChange del padre (react-hook-form)
       if (handleChange) {
         handleChange(event);
@@ -136,18 +136,18 @@ export const FileUpload: React.FC<FileUploadProps> = ({
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       const droppedFile = e.dataTransfer.files[0];
       const errorMsg = validateFile(droppedFile);
-      
+
       if (errorMsg) {
         setValidationError(errorMsg);
         return;
       }
-      
+
       setValidationError(null);
 
       // Crear evento sintético para react-hook-form
       const dataTransfer = new DataTransfer();
       dataTransfer.items.add(droppedFile);
-      
+
       const syntheticEvent = {
         target: { files: dataTransfer.files },
         currentTarget: { files: dataTransfer.files },
@@ -163,29 +163,31 @@ export const FileUpload: React.FC<FileUploadProps> = ({
   const handleFileRemove = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    
+
     if (onRemoveImage) {
       onRemoveImage();
     }
   };
 
   return (
-    <div className={`file-upload flex ${file && showPreview && previewImage ? 'flex-row gap-2' : 'flex-col'} justify-between rounded-2xl ${className}`}>
+    <div
+      className={`file-upload flex ${file && showPreview && previewImage ? 'flex-row gap-2' : 'flex-col'} justify-between rounded-2xl ${className}`}
+    >
       <div
-        className={`relative group flex h-[126px] w-full py-4 px-2 flex-col items-center justify-center rounded-2xl border-[1px] border-dashed dark:bg-custom-grayD-800 ${
-          dragActive 
-            ? 'border-custom-blue dark:border-darkText' 
+        className={`group relative flex h-[126px] w-full flex-col items-center justify-center rounded-2xl border-[1px] border-dashed px-2 py-4 dark:bg-custom-grayD-800 ${
+          dragActive
+            ? 'border-custom-blue dark:border-darkText'
             : error || validationError
-            ? 'border-errorColor'
-            : 'border-inputLightDisabled dark:border-disabledDarkText'
-        } text-center hover:border-inputLight dark:border-transparent dark:text-lightText dark:hover:border-darkText transition-colors`}
+              ? 'border-errorColor'
+              : 'border-inputLightDisabled dark:border-disabledDarkText'
+        } text-center transition-colors hover:border-inputLight dark:border-transparent dark:text-lightText dark:hover:border-darkText`}
         onDragEnter={handleDrag}
         onDragLeave={handleDrag}
         onDragOver={handleDrag}
         onDrop={handleDrop}
       >
-        <label className="absolute w-full h-full cursor-pointer">
-          <div className="mt-4 relative place-self-center size-10 items-center justify-center rounded-md border border-disabledButtonsLigth p-[10px] font-textFont text-lg text-darkText group-hover:border-buttonsLigth dark:border-disabledButtonsDark dark:bg-transparent dark:text-darkText group-hover:dark:border-darkText">
+        <label className="absolute h-full w-full cursor-pointer">
+          <div className="relative mt-4 size-10 items-center justify-center place-self-center rounded-md border border-disabledButtonsLigth p-[10px] font-textFont text-lg text-darkText group-hover:border-buttonsLigth dark:border-disabledButtonsDark dark:bg-transparent dark:text-darkText group-hover:dark:border-darkText">
             <CloudUpload className="size-5 text-custom-blue dark:text-darkText" />
             <input
               type="file"
@@ -204,9 +206,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
           } text-custom-grayD group-hover:text-inputLightDisabled dark:text-disabledDarkText group-hover:dark:text-darkText`}
         >
           {file && previewImage ? (
-            <span className="text-custom-blue dark:text-white">
-              Archivo seleccionado: {file.name}
-            </span>
+            <span className="text-custom-blue dark:text-white">Archivo seleccionado: {file.name}</span>
           ) : (
             <>
               <strong className="text-custom-blue dark:text-white">Haga clic para cargar</strong> o arrastre y suelte{' '}
@@ -214,23 +214,15 @@ export const FileUpload: React.FC<FileUploadProps> = ({
             </>
           )}
         </p>
-        {(error || validationError) && (
-          <p className="text-xs text-errorColor mt-1">
-            {error || validationError}
-          </p>
-        )}
+        {(error || validationError) && <p className="mt-1 text-xs text-errorColor">{error || validationError}</p>}
       </div>
 
       {file && showPreview && previewImage && (
-        <div className="relative flex flex-col items-center rounded-xl overflow-hidden w-28 h-[126px] bg-custom-grayD-200">
+        <div className="relative flex h-[126px] w-28 flex-col items-center overflow-hidden rounded-xl bg-custom-grayD-200">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={previewImage}
-            alt="Vista previa del archivo"
-            className="w-full h-full rounded-xl object-cover"
-          />
+          <img src={previewImage} alt="Vista previa del archivo" className="h-full w-full rounded-xl object-cover" />
           <p
-            className="w-full rounded-b-xl text-xs absolute bottom-0 bg-custom-grayD-200 dark:bg-custom-whiteD-500 dark:text-lightText"
+            className="absolute bottom-0 w-full rounded-b-xl bg-custom-grayD-200 text-xs dark:bg-custom-whiteD-500 dark:text-lightText"
             style={{ overflowWrap: 'anywhere' }}
           >
             {file.name}
@@ -238,7 +230,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
           <button
             type="button"
             onClick={handleFileRemove}
-            className="absolute right-1 top-1 rounded-full p-1 text-darkText bg-errorColor border border-darkText dark:text-lightText hover:dark:bg-errorColorDark transition-colors"
+            className="absolute right-1 top-1 rounded-full border border-darkText bg-errorColor p-1 text-darkText transition-colors dark:text-lightText hover:dark:bg-errorColorDark"
             aria-label="Eliminar archivo"
           >
             <Trash2 className="size-4" />

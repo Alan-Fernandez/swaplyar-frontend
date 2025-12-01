@@ -110,4 +110,3 @@ Este documento describe las rutas principales de la aplicación **SwaplyAr**, or
    - Uso de Skeletons para mejorar la carga de vistas.
 4. **Estado global:**
    - **Zustand** para la gestión del estado global.
-

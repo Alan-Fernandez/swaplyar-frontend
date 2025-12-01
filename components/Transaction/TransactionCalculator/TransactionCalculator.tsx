@@ -60,7 +60,7 @@ export default function TransactionCalculator() {
     sessionStorage.setItem('accesoPermitido', 'true');
     try {
       document.cookie = 'requestPass=1; Max-Age=120; Path=/; SameSite=Lax';
-    } catch { }
+    } catch {}
     setPassTrue();
 
     router.push('/es/inicio/formulario-de-solicitud');
@@ -81,34 +81,31 @@ export default function TransactionCalculator() {
 
   return (
     <div className={`not-design-system flex w-full flex-col items-center`}>
-      <div className="mat-card calculator-container flex w-full h-full flex-col justify-center items-center rounded-2xl bg-custom-whiteD-500 px-1 py-2.5 md:px-5 md:py-8 sm:shadow-md dark:bg-calculatorDark dark:text-white sm:h-[460px] lg-tablet:min-w-[590px]">
+      <div className="mat-card calculator-container flex h-full w-full flex-col items-center justify-center rounded-2xl bg-custom-whiteD-500 px-1 py-2.5 dark:bg-calculatorDark dark:text-white sm:h-[460px] sm:shadow-md md:px-5 md:py-8 lg-tablet:min-w-[590px]">
         <div className="relative flex w-full flex-col items-center text-[#012c8a] dark:text-darkText">
-          <p className="flex w-full items-center gap-[7px] font-textFont text-custom-grayD dark:text-darkText mb-1 sm:mb-3 max-sm:pl-1">
+          <p className="mb-1 flex w-full items-center gap-[7px] font-textFont text-custom-grayD dark:text-darkText max-sm:pl-1 sm:mb-3">
             {selectedSendingSystem?.coin === 'ARS' ? (
               <>
-                <span className="text-[20px] sm:text-[32px] font-light">{rateForOne.toFixed(2)}</span>
-                <span className="text-[16px] sm:text-[21px] font-semibold"> {selectedSendingSystem?.coin}</span>
-                <span className="text-[16px] sm:text-[21px] font-normal"> = </span>
-                <span className="text-[20px] sm:text-[32px] font-light">1</span>
-                <span className="text-[16px] sm:text-[21px] font-semibold"> {selectedReceivingSystem?.coin}</span>
+                <span className="text-[20px] font-light sm:text-[32px]">{rateForOne.toFixed(2)}</span>
+                <span className="text-[16px] font-semibold sm:text-[21px]"> {selectedSendingSystem?.coin}</span>
+                <span className="text-[16px] font-normal sm:text-[21px]"> = </span>
+                <span className="text-[20px] font-light sm:text-[32px]">1</span>
+                <span className="text-[16px] font-semibold sm:text-[21px]"> {selectedReceivingSystem?.coin}</span>
               </>
             ) : (
               <>
-                <span className="text-[20px] sm:text-[32px] font-light">1</span>
-                <span className="text-[16px] sm:text-[21px] font-semibold"> {selectedSendingSystem?.coin}</span>
-                <span className="text-[16px] sm:text-[21px] font-normal"> = </span>
-                <span className="text-[20px] sm:text-[32px] font-light">{rateForOne.toFixed(2)}</span>
-                <span className="text-[16px] sm:text-[21px] font-semibold"> {selectedReceivingSystem?.coin}</span>
+                <span className="text-[20px] font-light sm:text-[32px]">1</span>
+                <span className="text-[16px] font-semibold sm:text-[21px]"> {selectedSendingSystem?.coin}</span>
+                <span className="text-[16px] font-normal sm:text-[21px]"> = </span>
+                <span className="text-[20px] font-light sm:text-[32px]">{rateForOne.toFixed(2)}</span>
+                <span className="text-[16px] font-semibold sm:text-[21px]"> {selectedReceivingSystem?.coin}</span>
               </>
             )}
-
           </p>
 
           {error && (
-            <div className="w-full mb-3 p-3 bg-red-50 dark:bg-red-900/20 border border-red-300 dark:border-red-700 rounded-lg">
-              <p className="text-sm text-red-700 dark:text-red-400 font-medium">
-                ⚠️ {error}
-              </p>
+            <div className="mb-3 w-full rounded-lg border border-red-300 bg-red-50 p-3 dark:border-red-700 dark:bg-red-900/20">
+              <p className="text-sm font-medium text-red-700 dark:text-red-400">⚠️ {error}</p>
             </div>
           )}
 
@@ -122,11 +119,13 @@ export default function TransactionCalculator() {
             onChange={handleSendAmountChange}
             isSending={true}
           />
-          <div className='flex items-center gap-5 my-1 sm:my-3 max-sm:justify-between max-sm:w-full'>
+          <div className="my-1 flex items-center gap-5 max-sm:w-full max-sm:justify-between sm:my-3">
             <SystemInfo pointBorder="border" linePosition="up">
-              <p className="font-textFont font-light text-xs text-lightText dark:text-custom-grayD-500 xs:text-sm">Información del sistema de recepción</p>
+              <p className="font-textFont text-xs font-light text-lightText dark:text-custom-grayD-500 xs:text-sm">
+                Información del sistema de recepción
+              </p>
             </SystemInfo>
-            <div className="flex flex-col h-full items-center justify-center">
+            <div className="flex h-full flex-col items-center justify-center">
               <InvertSystems onInvert={handleInvertSystemsClick} selectedReceivingSystem={selectedReceivingSystem} />
             </div>
           </div>
@@ -142,7 +141,7 @@ export default function TransactionCalculator() {
             onChange={handleReceiveAmountChange}
             isSending={false}
           />
-          <div className="flex min-h-[25px] sm:min-h-[30px] w-full items-end justify-center">
+          <div className="flex min-h-[25px] w-full items-end justify-center sm:min-h-[30px]">
             {sendAmount === '' ? null : (
               <div
                 className={clsx(
@@ -163,7 +162,7 @@ export default function TransactionCalculator() {
                   selectedReceivingSystem?.id ?? '',
                 ) &&
                   selectedReceivingSystem?.id === 'payoneer_usd') ||
-                  selectedReceivingSystem?.id === 'payoneer_eur' ? (
+                selectedReceivingSystem?.id === 'payoneer_eur' ? (
                   <p className={`p-1 text-xs sm:text-sm ${colorError}`}>
                     El monto minimo a recibir en Payoneer es de 50 {selectedReceivingSystem.coin}
                   </p>
@@ -186,9 +185,14 @@ export default function TransactionCalculator() {
               sendAmount === '' ||
               isNaN(sendAmountNum) ||
               isNaN(receiveAmountNum) ||
-              !validSendReceive(sendAmountNum, selectedSendingSystem?.id ?? '', receiveAmountNum, selectedReceivingSystem?.id ?? '')
+              !validSendReceive(
+                sendAmountNum,
+                selectedSendingSystem?.id ?? '',
+                receiveAmountNum,
+                selectedReceivingSystem?.id ?? '',
+              )
             }
-            className='!w-full'
+            className="!w-full"
           />
         </div>
       </div>

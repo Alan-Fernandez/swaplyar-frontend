@@ -65,7 +65,7 @@ export function HistorialContent() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-[1000px] rounded-xl container-spacing md:!px-8">
+    <div className="container-spacing mx-auto w-full max-w-[1000px] rounded-xl md:!px-8">
       <h1 className="mb-8 mt-10 text-start text-3xl font-medium">Historial de Transacciones</h1>
 
       {transactions.length === 0 ? (
@@ -73,7 +73,7 @@ export function HistorialContent() {
       ) : (
         <>
           <div className="space-y-4">
-              {transactions.map((transaction, index) => (
+            {transactions.map((transaction, index) => (
               <TransactionCard key={transaction.id} transaction={transaction} index={index} />
             ))}
           </div>

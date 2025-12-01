@@ -21,9 +21,12 @@ export default function FlyerTrabajo({ title, description, nameButton, imageSrc,
   const { size } = useSize();
 
   return (
-    <div className={`relative h-[140px] md:h-[220px] lg:h-[270px] w-full max-w-[100vw] bg-cover bg-center bg-repeat overflow-hidden`} style={{ backgroundImage }}>
+    <div
+      className={`relative h-[140px] w-full max-w-[100vw] overflow-hidden bg-cover bg-center bg-repeat md:h-[220px] lg:h-[270px]`}
+      style={{ backgroundImage }}
+    >
       <div className={clsx('flex h-full w-full items-center justify-center', title ? 'bg-black bg-opacity-30' : '')}>
-        <div className="flex flex-col items-center gap-4 overflow-hidden py-4 px-4 text-center font-textFont text-[21px] font-extrabold text-darkText max-w-full">
+        <div className="flex max-w-full flex-col items-center gap-4 overflow-hidden px-4 py-4 text-center font-textFont text-[21px] font-extrabold text-darkText">
           {title && <h2>{title}</h2>}
           {description && (
             <>
@@ -37,16 +40,11 @@ export default function FlyerTrabajo({ title, description, nameButton, imageSrc,
                   {description}
                 </motion.p>
               </div>
-              <p className="hidden w-full max-w-full lg:block px-4">{description}</p>
+              <p className="hidden w-full max-w-full px-4 lg:block">{description}</p>
             </>
           )}
           {nameButton && (
-            <ShortButton
-              href={href}
-              text={nameButton}
-              transparent
-              className="!h-[42px] !w-[220px] text-sm"
-            />
+            <ShortButton href={href} text={nameButton} transparent className="!h-[42px] !w-[220px] text-sm" />
           )}
         </div>
       </div>

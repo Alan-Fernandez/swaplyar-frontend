@@ -39,10 +39,7 @@ export function DocumentCarouselModal({ open, images, startIndex = 0, onClose }:
   if (!open) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
-      onClick={onClose}
-    >
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm" onClick={onClose}>
       <div className="relative max-h-[90vh] max-w-[90vw]" onClick={(e) => e.stopPropagation()}>
         <button
           onClick={onClose}
@@ -64,12 +61,7 @@ export function DocumentCarouselModal({ open, images, startIndex = 0, onClose }:
         </button>
 
         <div className="relative h-[80vh] w-[80vw]">
-          <Image
-            src={images[index]}
-            alt={`Documento ${index + 1}`}
-            fill
-            className="object-contain rounded-lg"
-          />
+          <Image src={images[index]} alt={`Documento ${index + 1}`} fill className="rounded-lg object-contain" />
         </div>
       </div>
     </div>

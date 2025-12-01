@@ -100,7 +100,7 @@ const Modal1: React.FC<ModalProps> = ({
 
   /** 🧠 Render según método de pago */
   const PayMethodInfo: React.FC = () => {
-    const method = transactionData?.receiverAccount?.paymentMethod?.method
+    const method = transactionData?.receiverAccount?.paymentMethod?.method;
 
     if (method === 'bank') {
       return (
@@ -169,12 +169,9 @@ const Modal1: React.FC<ModalProps> = ({
 
   /** 🧱 Render principal */
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
-      onClick={onClose}
-    >
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50" onClick={onClose}>
       <div
-        className="relative mt-24 w-full max-w-[350px] xs:max-w-[510px] xl:max-w-[556px] rounded-lg bg-white p-6 shadow-lg dark:bg-[#333231]"
+        className="relative mt-24 w-full max-w-[350px] rounded-lg bg-white p-6 shadow-lg dark:bg-[#333231] xs:max-w-[510px] xl:max-w-[556px]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex h-10">
@@ -190,10 +187,8 @@ const Modal1: React.FC<ModalProps> = ({
           {/* DATOS DEL USUARIO */}
           <section>
             <div className="flex items-center justify-between">
-              <h3 className="text-center font-semibold text-buttonsLigth dark:text-darkText">
-                Mis Datos
-              </h3>
-              <label className="relative flex items-center cursor-pointer">
+              <h3 className="text-center font-semibold text-buttonsLigth dark:text-darkText">Mis Datos</h3>
+              <label className="relative flex cursor-pointer items-center">
                 <input
                   type="radio"
                   name="section"
@@ -204,18 +199,14 @@ const Modal1: React.FC<ModalProps> = ({
                 />
                 <div
                   className={clsx(
-                    'w-4 h-4 rounded-full border transition-all duration-200',
-                    selectedSection === 'datos_envio'
-                      ? 'border-custom-blue'
-                      : 'border-gray-400 dark:border-gray-500'
+                    'h-4 w-4 rounded-full border transition-all duration-200',
+                    selectedSection === 'datos_envio' ? 'border-custom-blue' : 'border-gray-400 dark:border-gray-500',
                   )}
                 >
                   <div
                     className={clsx(
-                      'absolute inset-0 m-auto w-2 h-2 rounded-full transition-opacity duration-200',
-                      selectedSection === 'datos_envio'
-                        ? 'bg-custom-blue opacity-100'
-                        : 'opacity-0'
+                      'absolute inset-0 m-auto h-2 w-2 rounded-full transition-opacity duration-200',
+                      selectedSection === 'datos_envio' ? 'bg-custom-blue opacity-100' : 'opacity-0',
                     )}
                   ></div>
                 </div>
@@ -233,7 +224,7 @@ const Modal1: React.FC<ModalProps> = ({
                 <p>{transactionData?.senderAccount?.phoneNumber}</p>
               </div>
             </div>
-            <div className="w-2/3 h-[1px] bg-custom-blue self-center" />
+            <div className="h-[1px] w-2/3 self-center bg-custom-blue" />
           </section>
 
           {/* DATOS DEL DESTINATARIO */}
@@ -242,7 +233,7 @@ const Modal1: React.FC<ModalProps> = ({
               <h3 className="text-center font-semibold text-buttonsLigth dark:text-darkText">
                 Información del Destinatario
               </h3>
-              <label className="relative flex items-center cursor-pointer">
+              <label className="relative flex cursor-pointer items-center">
                 <input
                   type="radio"
                   name="section"
@@ -253,34 +244,30 @@ const Modal1: React.FC<ModalProps> = ({
                 />
                 <div
                   className={clsx(
-                    'w-4 h-4 rounded-full border transition-all duration-200',
+                    'h-4 w-4 rounded-full border transition-all duration-200',
                     selectedSection === 'datos_recepcion'
                       ? 'border-custom-blue'
-                      : 'border-gray-400 dark:border-gray-500'
+                      : 'border-gray-400 dark:border-gray-500',
                   )}
                 >
                   <div
                     className={clsx(
-                      'absolute inset-0 m-auto w-2 h-2 rounded-full transition-opacity duration-200',
-                      selectedSection === 'datos_recepcion'
-                        ? 'bg-custom-blue opacity-100'
-                        : 'opacity-0'
+                      'absolute inset-0 m-auto h-2 w-2 rounded-full transition-opacity duration-200',
+                      selectedSection === 'datos_recepcion' ? 'bg-custom-blue opacity-100' : 'opacity-0',
                     )}
                   ></div>
                 </div>
               </label>
             </div>
             <PayMethodInfo />
-            <div className="w-2/3 h-[1px] bg-custom-blue self-center" />
+            <div className="h-[1px] w-2/3 self-center bg-custom-blue" />
           </section>
 
           {/* DATOS DEL PAGO */}
           <section>
             <div className="flex items-center justify-between">
-              <h3 className="text-center font-semibold text-buttonsLigth dark:text-darkText">
-                Pago
-              </h3>
-              <label className="relative flex items-center cursor-pointer">
+              <h3 className="text-center font-semibold text-buttonsLigth dark:text-darkText">Pago</h3>
+              <label className="relative flex cursor-pointer items-center">
                 <input
                   type="radio"
                   name="section"
@@ -291,18 +278,14 @@ const Modal1: React.FC<ModalProps> = ({
                 />
                 <div
                   className={clsx(
-                    'w-4 h-4 rounded-full border transition-all duration-200',
-                    selectedSection === 'monto'
-                      ? 'border-custom-blue'
-                      : 'border-gray-400 dark:border-gray-500'
+                    'h-4 w-4 rounded-full border transition-all duration-200',
+                    selectedSection === 'monto' ? 'border-custom-blue' : 'border-gray-400 dark:border-gray-500',
                   )}
                 >
                   <div
                     className={clsx(
-                      'absolute inset-0 m-auto w-2 h-2 rounded-full transition-opacity duration-200',
-                      selectedSection === 'monto'
-                        ? 'bg-custom-blue opacity-100'
-                        : 'opacity-0'
+                      'absolute inset-0 m-auto h-2 w-2 rounded-full transition-opacity duration-200',
+                      selectedSection === 'monto' ? 'bg-custom-blue opacity-100' : 'opacity-0',
                     )}
                   ></div>
                 </div>
@@ -322,7 +305,7 @@ const Modal1: React.FC<ModalProps> = ({
                 </p>
               </div>
             </div>
-            <div className="w-2/3 h-[1px] bg-custom-blue self-center" />
+            <div className="h-[1px] w-2/3 self-center bg-custom-blue" />
           </section>
 
           {/* NOTA Y ARCHIVOS */}
@@ -349,8 +332,8 @@ const Modal1: React.FC<ModalProps> = ({
               rows={2}
               id="note"
               className={clsx(
-                'w-full mt-3 rounded-2xl border border-inputLightDisabled px-3 py-2 text-sm',
-                'text-lightText dark:text-lightText'
+                'mt-3 w-full rounded-2xl border border-inputLightDisabled px-3 py-2 text-sm',
+                'text-lightText dark:text-lightText',
               )}
               placeholder="Necesito modificar..."
               value={note}
@@ -362,16 +345,8 @@ const Modal1: React.FC<ModalProps> = ({
 
           {/* BOTONES */}
           <div className="mt-4 flex flex-col-reverse justify-between xs:flex-row">
-            <button
-              onClick={onClose}
-              className="flex items-center h-[38px] rounded-full dark:text-darkText"
-            >
-              <ChevronLeft
-                color={isDark ? '#ebe7e0' : '#012c8a'}
-                width={32}
-                height={32}
-                strokeWidth={2}
-              />
+            <button onClick={onClose} className="flex h-[38px] items-center rounded-full dark:text-darkText">
+              <ChevronLeft color={isDark ? '#ebe7e0' : '#012c8a'} width={32} height={32} strokeWidth={2} />
             </button>
 
             <ButtonAuth
@@ -379,7 +354,7 @@ const Modal1: React.FC<ModalProps> = ({
               label={loading ? 'Enviando...' : 'Solicitar Modificación'}
               isDark={isDark}
               onClick={handleFormSubmit}
-              className="px-6 sm:px-14 max-h-8 sm:max-h-10"
+              className="max-h-8 px-6 sm:max-h-10 sm:px-14"
             />
           </div>
         </div>

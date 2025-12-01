@@ -9,7 +9,7 @@ export function VerifyButton() {
 
   return (
     <button
-    //boton de redireccion a es/auth/plus-rewards
+      //boton de redireccion a es/auth/plus-rewards
       onClick={() => {
         router.push('/es/auth/plus-rewards');
       }}
