@@ -1,17 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import {
-  CheckCircle,
-  XCircle,
-  Upload,
-  LinkIcon,
-  Trash2,
-  Edit,
-  Loader2,
-  Check,
-  FileText,
-} from 'lucide-react';
+import { CheckCircle, XCircle, Upload, LinkIcon, Trash2, Edit, Loader2, Check, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
@@ -98,11 +88,11 @@ const TransferClient = ({ onTransferStatusChange, transactionFlow }: TransferCli
 
   // Efecto para comunicar el estado "No" al componente padre
   useEffect(() => {
-  if (hasClickedNo) {
-    onTransferStatusChange?.(false);
-    // Forzar una actualización del estado para asegurar que el padre reciba el cambio
-  }
-}, [hasClickedNo, onTransferStatusChange]);
+    if (hasClickedNo) {
+      onTransferStatusChange?.(false);
+      // Forzar una actualización del estado para asegurar que el padre reciba el cambio
+    }
+  }, [hasClickedNo, onTransferStatusChange]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -134,7 +124,7 @@ const TransferClient = ({ onTransferStatusChange, transactionFlow }: TransferCli
       const file = files[0];
       const isValidType = ['image/jpeg', 'image/png', 'application/pdf'].includes(file.type);
       const isValidSize = file.size <= 5 * 1024 * 1024;
-      
+
       if (!isValidType) {
         alert('Formato no permitido. Solo se aceptan JPG, PNG y PDF.');
         return;
@@ -175,9 +165,9 @@ const TransferClient = ({ onTransferStatusChange, transactionFlow }: TransferCli
   };
 
   const handleNoClick = () => {
-  if (!shouldEnableNoButton || isTransferCompleted) return;
-  setHasClickedNo(true);
-};
+    if (!shouldEnableNoButton || isTransferCompleted) return;
+    setHasClickedNo(true);
+  };
 
   const handleEditClick = () => setOpen(true);
 
@@ -280,7 +270,8 @@ const TransferClient = ({ onTransferStatusChange, transactionFlow }: TransferCli
 
   const shouldDisableYesButton = !shouldEnableYesButton || isUpdatingStatus || isTransferCompleted || hasClickedNo;
   const shouldDisableNoButton = !shouldEnableNoButton || isTransferCompleted;
-  const shouldDisableEditButton = (!shouldEnableEditButton && !hasClickedNo) || isTransferCompleted || isTransferRefunded;
+  const shouldDisableEditButton =
+    (!shouldEnableEditButton && !hasClickedNo) || isTransferCompleted || isTransferRefunded;
 
   const { rates, startUpdatingRates, stopUpdatingRates } = getExchangeRateStore();
 
@@ -295,7 +286,7 @@ const TransferClient = ({ onTransferStatusChange, transactionFlow }: TransferCli
     if (!trans?.amount) return;
 
     const rawAmount = Number(trans.amount?.amountSent ?? 0);
-    const rawCurrency = String(trans.amount?.currencySent ?? "USD");
+    const rawCurrency = String(trans.amount?.currencySent ?? 'USD');
 
     const usdValue = convertTransactionToUSD({
       amount: rawAmount,
@@ -306,10 +297,7 @@ const TransferClient = ({ onTransferStatusChange, transactionFlow }: TransferCli
     const usdRounded = usdValue ? Math.floor(usdValue) : 0;
 
     setForm((prev) => (prev.amount === usdRounded.toString() ? prev : { ...prev, amount: usdRounded.toString() }));
-
   }, [trans, rates]);
-
-
 
   return (
     <div className="!mt-4">
@@ -329,28 +317,29 @@ const TransferClient = ({ onTransferStatusChange, transactionFlow }: TransferCli
                     isTransferInTransit || isTransferCompleted
                       ? 'bg-green-600 text-white'
                       : shouldDisableYesButton
-                      ? 'cursor-not-allowed bg-gray-200 text-gray-400'
-                      : 'border border-gray-300 bg-white text-gray-700 hover:border-green-500 hover:text-green-600'
+                        ? 'cursor-not-allowed bg-gray-200 text-gray-400'
+                        : 'border border-gray-300 bg-white text-gray-700 hover:border-green-500 hover:text-green-600'
                   }`}
                 >
                   {isUpdatingStatus ? (
                     <Loader2 className="mr-2 h-5 w-5 animate-spin text-gray-400" />
                   ) : (
-                    <CheckCircle className={`mr-2 h-5 w-5 ${isTransferInTransit || isTransferCompleted ? 'text-white' : hasClickedNo ? 'text-gray-400' : 'text-green-500'}`} />
+                    <CheckCircle
+                      className={`mr-2 h-5 w-5 ${isTransferInTransit || isTransferCompleted ? 'text-white' : hasClickedNo ? 'text-gray-400' : 'text-green-500'}`}
+                    />
                   )}
                   <span>{isUpdatingStatus ? 'Procesando...' : 'Sí'}</span>
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="top" className="border-green-600 bg-green-600 text-white">
                 <p>
-                  {isTransferCompleted 
-                    ? 'Transacción finalizada' 
-                    : isTransferInTransit 
-                    ? 'Transferencia confirmada' 
-                    : hasClickedNo
-                    ? 'Deshabilitado - Se seleccionó "No"'
-                    : 'La transferencia fue realizada al cliente'
-                  }
+                  {isTransferCompleted
+                    ? 'Transacción finalizada'
+                    : isTransferInTransit
+                      ? 'Transferencia confirmada'
+                      : hasClickedNo
+                        ? 'Deshabilitado - Se seleccionó "No"'
+                        : 'La transferencia fue realizada al cliente'}
                 </p>
               </TooltipContent>
             </Tooltip>
@@ -365,11 +354,13 @@ const TransferClient = ({ onTransferStatusChange, transactionFlow }: TransferCli
                     isRejected || isTransferRefunded || hasClickedNo
                       ? 'bg-red-600 text-white'
                       : shouldDisableNoButton
-                      ? 'cursor-not-allowed bg-gray-200 text-gray-400'
-                      : 'border border-gray-300 bg-white text-gray-700 hover:border-red-500 hover:text-red-600'
+                        ? 'cursor-not-allowed bg-gray-200 text-gray-400'
+                        : 'border border-gray-300 bg-white text-gray-700 hover:border-red-500 hover:text-red-600'
                   }`}
                 >
-                  <XCircle className={`mr-2 h-5 w-5 ${isRejected || isTransferRefunded || hasClickedNo ? 'text-white' : 'text-red-500'}`} />
+                  <XCircle
+                    className={`mr-2 h-5 w-5 ${isRejected || isTransferRefunded || hasClickedNo ? 'text-white' : 'text-red-500'}`}
+                  />
                   <span>No</span>
                 </Button>
               </TooltipTrigger>
@@ -378,9 +369,8 @@ const TransferClient = ({ onTransferStatusChange, transactionFlow }: TransferCli
                   {isTransferRefunded
                     ? 'Reembolso completado'
                     : isRejected || hasClickedNo
-                    ? 'Transferencia rechazada'
-                    : 'La transferencia no fue realizada al cliente'
-                  }
+                      ? 'Transferencia rechazada'
+                      : 'La transferencia no fue realizada al cliente'}
                 </p>
               </TooltipContent>
             </Tooltip>
@@ -391,9 +381,7 @@ const TransferClient = ({ onTransferStatusChange, transactionFlow }: TransferCli
             disabled={shouldDisableEditButton}
             variant="default"
             className={`rounded-3xl px-4 py-2 ${
-              shouldDisableEditButton
-                ? 'cursor-not-allowed bg-gray-200 text-gray-400'
-                : 'bg-amber-600 text-white'
+              shouldDisableEditButton ? 'cursor-not-allowed bg-gray-200 text-gray-400' : 'bg-amber-600 text-white'
             }`}
           >
             <Edit className="mr-2 h-4 w-4" />
@@ -405,32 +393,28 @@ const TransferClient = ({ onTransferStatusChange, transactionFlow }: TransferCli
       </div>
 
       {isTransferCompleted ? (
-        <div className="animate-in fade-in duration-500 mt-6">
+        <div className="animate-in fade-in mt-6 duration-500">
           <div className="relative overflow-hidden rounded-2xl border border-green-200 bg-gradient-to-r from-green-50 to-emerald-50 p-6 shadow-lg">
-          <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-green-100/30"></div>
+            <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-green-100/30"></div>
             <div className="absolute -bottom-2 -left-2 h-16 w-16 rounded-full bg-emerald-100/20"></div>
-            
+
             <div className="relative flex items-center justify-center gap-4">
               <div className="flex h-16 w-16 items-center justify-center rounded-full bg-green-100 shadow-md">
                 <CheckCircle className="h-8 w-8 text-green-600" />
               </div>
-              
+
               <div className="text-center">
-                <h3 className="text-xl font-bold text-green-800 mb-1">
-                  ¡Transacción Completada!
-                </h3>
-                <p className="text-sm text-green-600 font-medium">
-                  Dinero enviado exitosamente
-                </p>
+                <h3 className="mb-1 text-xl font-bold text-green-800">¡Transacción Completada!</h3>
+                <p className="text-sm font-medium text-green-600">Dinero enviado exitosamente</p>
               </div>
             </div>
             <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-green-200">
-              <div className="h-full w-full animate-pulse bg-gradient-to-r from-green-400 to-emerald-500 rounded-full"></div>
+              <div className="h-full w-full animate-pulse rounded-full bg-gradient-to-r from-green-400 to-emerald-500"></div>
             </div>
           </div>
         </div>
       ) : isTransferInTransit ? (
-        <div className="animate-in fade-in grid grid-cols-1 gap-4 duration-300 mt-4">
+        <div className="animate-in fade-in mt-4 grid grid-cols-1 gap-4 duration-300">
           <Alert className="bg-blue-50 text-blue-800">
             <AlertDescription>Transferencia en camino - Ya se comunicó al solicitante.</AlertDescription>
           </Alert>
@@ -449,7 +433,7 @@ const TransferClient = ({ onTransferStatusChange, transactionFlow }: TransferCli
                   'flex h-32 w-full max-w-md flex-col items-center justify-center gap-2 rounded-lg border-2 transition-all duration-300',
                   isDragging
                     ? 'bg-primary/10 border-[#90B0FE]'
-                    : 'hover:border-primary/70 hover:bg-primary/5 border-[#90B0FE] bg-[#FFFFF8]'
+                    : 'hover:border-primary/70 hover:bg-primary/5 border-[#90B0FE] bg-[#FFFFF8]',
                 )}
                 onDragOver={handleDragOver}
                 onDragLeave={handleDragLeave}
@@ -506,11 +490,9 @@ const TransferClient = ({ onTransferStatusChange, transactionFlow }: TransferCli
             <span>Enviar</span>
           </Button>
         </div>
-      ) : isRejected && !isTransferRefunded || hasClickedNo ? (
-        <div className="animate-in fade-in duration-300 mt-4">
-
+      ) : (isRejected && !isTransferRefunded) || hasClickedNo ? (
+        <div className="animate-in fade-in mt-4 duration-300">
           <div className="mt-5">
-
             <div className="mt-5">
               <Label htmlFor="rejection-reason" className="text-sm font-medium text-gray-700">
                 Motivo del Rechazo <span className="text-red-500">*</span>
@@ -570,7 +552,7 @@ const TransferClient = ({ onTransferStatusChange, transactionFlow }: TransferCli
                     'flex h-32 w-full max-w-md flex-col items-center justify-center gap-2 rounded-lg border-2 transition-all duration-300',
                     isDragging
                       ? 'bg-primary/10 border-[#90B0FE]'
-                      : 'hover:border-primary/70 hover:bg-primary/5 border-[#90B0FE] bg-[#FFFFF8]'
+                      : 'hover:border-primary/70 hover:bg-primary/5 border-[#90B0FE] bg-[#FFFFF8]',
                   )}
                   onDragOver={handleDragOver}
                   onDragLeave={handleDragLeave}
@@ -637,40 +619,26 @@ const TransferClient = ({ onTransferStatusChange, transactionFlow }: TransferCli
           </AlertDescription>
         </div>
       ) : isTransferRefunded ? (
-        <div className="animate-in fade-in duration-300 mt-4">
-          <Alert className="bg-blue-50 text-blue-800 border-blue-200">
+        <div className="animate-in fade-in mt-4 duration-300">
+          <Alert className="border-blue-200 bg-blue-50 text-blue-800">
             <CheckCircle className="h-5 w-5 text-blue-600" />
-            <AlertDescription className="font-medium">
-              Reembolso completado exitosamente
-            </AlertDescription>
+            <AlertDescription className="font-medium">Reembolso completado exitosamente</AlertDescription>
           </Alert>
 
           <div className="mt-4 grid grid-cols-1 gap-4 rounded-lg bg-gray-50 p-4">
             <div className="space-y-2">
               <Label className="text-sm font-medium text-gray-600">Motivo del Rechazo</Label>
-              <Input
-                value={formRefund.description}
-                disabled
-                className="bg-gray-100 text-gray-700"
-              />
+              <Input value={formRefund.description} disabled className="bg-gray-100 text-gray-700" />
             </div>
 
             <div className="space-y-2">
               <Label className="text-sm font-medium text-gray-600">ID de Reembolso</Label>
-              <Input
-                value={formRefund.transfer_id}
-                disabled
-                className="bg-gray-100 text-gray-700"
-              />
+              <Input value={formRefund.transfer_id} disabled className="bg-gray-100 text-gray-700" />
             </div>
 
             <div className="space-y-2">
               <Label className="text-sm font-medium text-gray-600">Monto Reembolsado</Label>
-              <Input
-                value={formRefund.amount}
-                disabled
-                className="bg-gray-100 text-gray-700"
-              />
+              <Input value={formRefund.amount} disabled className="bg-gray-100 text-gray-700" />
             </div>
 
             {formRefund.file && (
@@ -691,9 +659,7 @@ const TransferClient = ({ onTransferStatusChange, transactionFlow }: TransferCli
         <DialogContent className="border border-gray-200 bg-white transition-all duration-300">
           <DialogHeader>
             <DialogTitle>Confirmar rechazo</DialogTitle>
-            <DialogDescription>
-              ¿Estás seguro que deseas rechazar esta solicitud?
-            </DialogDescription>
+            <DialogDescription>¿Estás seguro que deseas rechazar esta solicitud?</DialogDescription>
           </DialogHeader>
 
           <div className="w-full rounded-lg bg-gray-100 p-3 text-left">
@@ -702,18 +668,10 @@ const TransferClient = ({ onTransferStatusChange, transactionFlow }: TransferCli
           </div>
 
           <DialogFooter className="flex gap-2 sm:justify-end">
-            <Button
-              variant="outline"
-              onClick={() => setShowConfirmDialog(false)}
-              disabled={isLoading}
-            >
+            <Button variant="outline" onClick={() => setShowConfirmDialog(false)} disabled={isLoading}>
               Cancelar
             </Button>
-            <Button
-              variant="destructive"
-              onClick={confirmRejection}
-              disabled={isLoading}
-            >
+            <Button variant="destructive" onClick={confirmRejection} disabled={isLoading}>
               {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Confirmar rechazo'}
             </Button>
           </DialogFooter>
@@ -724,24 +682,14 @@ const TransferClient = ({ onTransferStatusChange, transactionFlow }: TransferCli
         <DialogContent className="border border-gray-200 bg-white transition-all duration-300">
           <DialogHeader className="flex flex-col items-center text-center">
             <DialogTitle>Confirmar solicitud</DialogTitle>
-            <DialogDescription>
-              ¿Estás seguro que deseas confirmar esta solicitud?
-            </DialogDescription>
+            <DialogDescription>¿Estás seguro que deseas confirmar esta solicitud?</DialogDescription>
           </DialogHeader>
 
           <DialogFooter className="flex justify-center gap-2 sm:justify-center">
-            <Button
-              onClick={handleAprove}
-              disabled={isLoading}
-              className="bg-red-600 text-white hover:bg-red-700"
-            >
+            <Button onClick={handleAprove} disabled={isLoading} className="bg-red-600 text-white hover:bg-red-700">
               {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Confirmar solicitud'}
             </Button>
-            <Button
-              variant="outline"
-              onClick={() => setShowAlert(false)}
-              disabled={isLoading}
-            >
+            <Button variant="outline" onClick={() => setShowAlert(false)} disabled={isLoading}>
               Cancelar
             </Button>
           </DialogFooter>
@@ -763,18 +711,10 @@ const TransferClient = ({ onTransferStatusChange, transactionFlow }: TransferCli
           </div>
 
           <DialogFooter className="flex justify-center gap-2 sm:justify-center">
-            <Button
-              onClick={handleSendRefound}
-              disabled={isLoading}
-              className="bg-red-600 text-white hover:bg-red-700"
-            >
+            <Button onClick={handleSendRefound} disabled={isLoading} className="bg-red-600 text-white hover:bg-red-700">
               {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Confirmar reembolso'}
             </Button>
-            <Button
-              variant="outline"
-              onClick={() => setShowConfirmRefund(false)}
-              disabled={isLoading}
-            >
+            <Button variant="outline" onClick={() => setShowConfirmRefund(false)} disabled={isLoading}>
               Cancelar
             </Button>
           </DialogFooter>

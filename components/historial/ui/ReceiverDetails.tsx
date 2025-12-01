@@ -1,5 +1,5 @@
-import { TransactionData } from "@/types/transaction";
-import LabelValueRow from "./LabelValueRow";
+import { TransactionData } from '@/types/transaction';
+import LabelValueRow from './LabelValueRow';
 
 const ReceiverDetails = ({ transaction }: { transaction: TransactionData }) => {
   const pm = transaction.receiverAccount.paymentMethod;

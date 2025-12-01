@@ -37,10 +37,10 @@ export function Pagination({ currentPage, totalPages, totalItems, itemsCount, on
     <>
       <div className="mt-6 flex items-center justify-evenly gap-2">
         <button
-          type='button'
+          type="button"
           onClick={() => goToPage(currentPage + 1)}
           disabled={currentPage === totalPages || totalPages === 0}
-          className="size-8 md:size-10 rounded-full border border-gray-300 bg-custom-whiteD-500 dark:bg-custom-grayD-300 dark:text-black justify-items-center cursor-pointer"
+          className="size-8 cursor-pointer justify-items-center rounded-full border border-gray-300 bg-custom-whiteD-500 dark:bg-custom-grayD-300 dark:text-black md:size-10"
         >
           <ArrowLeft className="h-4 w-4" />
         </button>
@@ -48,24 +48,22 @@ export function Pagination({ currentPage, totalPages, totalItems, itemsCount, on
         {getVisiblePages().map((page) => (
           <button
             key={page}
-            type='button'
+            type="button"
             onClick={() => goToPage(page)}
-            className={`size-8 md:size-10 rounded-full bg-custom-whiteD-500 dark:bg-custom-grayD-300 justify-items-center cursor-pointer ${currentPage === page ? 'bg-blue-light-50 text-blue-light-700 dark:text-black' : ''}`}
+            className={`size-8 cursor-pointer justify-items-center rounded-full bg-custom-whiteD-500 dark:bg-custom-grayD-300 md:size-10 ${currentPage === page ? 'bg-blue-light-50 text-blue-light-700 dark:text-black' : ''}`}
           >
             {page}
           </button>
         ))}
 
-
         <button
-          type='button'
+          type="button"
           onClick={() => goToPage(currentPage + 1)}
           disabled={currentPage === totalPages || totalPages === 0}
-          className="size-8 md:size-10 rounded-full border border-gray-300 bg-custom-whiteD-500 dark:bg-custom-grayD-300 dark:text-black justify-items-center cursor-pointer"
+          className="size-8 cursor-pointer justify-items-center rounded-full border border-gray-300 bg-custom-whiteD-500 dark:bg-custom-grayD-300 dark:text-black md:size-10"
         >
           <ArrowRight className="h-4 w-4" />
         </button>
-
       </div>
 
       <p className="mt-4 text-center text-sm text-gray-500 dark:text-gray-400">

@@ -82,13 +82,13 @@ const VerifycodeEditRequest: React.FC<VerifycodeEditRequestProps> = ({ toggle, i
         setIsModalOpen(true);
         setCode(code);
         /* SUGIERO PASAR ESTE TRANSACTION DIRECTAMENTE A MODAL1 PARA QUE NO SE HAGA UN DOBLE LLAMADO Y ESTE LA DATA MAS RAPIDO */
-        setTransaction(result.data.transaction)
+        setTransaction(result.data.transaction);
         setAccessToken(result.noteAccessToken);
         return;
       } else {
         setIsCodeCorrect(false);
         setValue('verificationCode', ['', '', '', '', '', '']);
-        console.log('result no success', result)
+        console.log('result no success', result);
       }
     } catch (error) {
       console.error('Error durante la verificación del código:', error);
@@ -134,7 +134,7 @@ const VerifycodeEditRequest: React.FC<VerifycodeEditRequestProps> = ({ toggle, i
 
   return (
     <>
-      <div className="w-full my-4">
+      <div className="my-4 w-full">
         <form onSubmit={handleSubmit(verifyCode)} className="flex w-auto flex-col items-center gap-2">
           <label htmlFor="verificationCode" className="text-center text-xl text-lightText dark:text-darkText">
             Ingrese el código de 6 dígitos que recibiste por email
@@ -158,15 +158,13 @@ const VerifycodeEditRequest: React.FC<VerifycodeEditRequestProps> = ({ toggle, i
               error={isCodeCorrect === false}
               isDark={isDark}
               showSeparators={true}
-              className="h-[46px] xs:h-[57px] sm:h-[65.33px] gap-2 xs:gap-1"
+              className="h-[46px] gap-2 xs:h-[57px] xs:gap-1 sm:h-[65.33px]"
             />
           </div>
 
           {errors.verificationCode && <p className="mb-5 text-sm text-errorColor">{errors.verificationCode.message}</p>}
 
-          {isCodeCorrect === false && (
-            <p className="text-sm text-errorColor">Código incorrecto. Intenta de nuevo.</p>
-          )}
+          {isCodeCorrect === false && <p className="text-sm text-errorColor">Código incorrecto. Intenta de nuevo.</p>}
 
           {loading && (
             <div id="loading" className="flex w-9/12 items-center justify-center gap-2">
@@ -194,7 +192,7 @@ const VerifycodeEditRequest: React.FC<VerifycodeEditRequestProps> = ({ toggle, i
         isOpen={isModalOpen}
         code={code}
         transactionData={transaction} // ahora es solo el objeto transaction
-        noteAccessToken={accessToken} 
+        noteAccessToken={accessToken}
         onClose={() => {
           setIsModalOpen(false);
           toggle();

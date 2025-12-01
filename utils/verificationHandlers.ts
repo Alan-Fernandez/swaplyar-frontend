@@ -17,7 +17,7 @@ interface HandleStatusParams {
   setShowApprovedMessage: (val: boolean) => void;
   update: UpdateSession;
   session?: Session;
-  router?:ReturnType<typeof useRouter>
+  router?: ReturnType<typeof useRouter>;
 }
 
 export async function fetchAndHandleVerificationStatus({
@@ -42,7 +42,7 @@ export async function fetchAndHandleVerificationStatus({
         const updated = await update();
         const newToken = (updated as any)?.accessToken || workingToken;
         workingToken = newToken;
-        console.log('✅ Token actualizado tras refresh:', workingToken)
+        console.log('✅ Token actualizado tras refresh:', workingToken);
         statusResp = await getPlusRewards(workingToken);
       } else {
         throw err;
@@ -61,7 +61,7 @@ export async function fetchAndHandleVerificationStatus({
         break;
       case 'APROBADO':
         await handleApprovedStatus(workingToken, setShowApprovedMessage, update);
-               
+
         break;
       default:
         clearStatusFlags();
@@ -114,7 +114,7 @@ async function handleRejectedStatus(
 async function handleApprovedStatus(
   token: string,
   setShowApprovedMessage: (val: boolean) => void,
-  update: UpdateSession
+  update: UpdateSession,
 ) {
   const alreadyShown = localStorage.getItem('verificationApprovedShown');
   if (alreadyShown) return;
@@ -142,7 +142,6 @@ async function handleApprovedStatus(
 
     // Cambio: actualizar la session para reflejar el nuevo estado en tiempo real
     await update({ verification_status: 'APROBADO' });
-    
   } catch (err) {
     console.error('Error al actualizar token:', err);
   }

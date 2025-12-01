@@ -14,7 +14,7 @@ const GuaranteeSection: React.FC<GuaranteeSectionProps> = ({ title, text, imageS
   return (
     <>
       <div className="rs-wrapper-v4 hidden w-full max-w-screen-lg flex-row items-center justify-center space-y-6 text-lightText dark:text-darkText md:flex">
-        <div className="container-text mr-8 w-[65%] h-[338px] flex flex-col justify-center">
+        <div className="container-text mr-8 flex h-[338px] w-[65%] flex-col justify-center">
           <h1 className="mb-2 text-pretty text-left font-titleFont text-3xl font-semibold lg:text-5xl">{title}</h1>
           {contentNode ? contentNode : <p className="text-pretty text-xl">{text}</p>}
         </div>

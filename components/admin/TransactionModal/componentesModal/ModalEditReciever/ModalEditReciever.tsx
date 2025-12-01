@@ -67,26 +67,26 @@ const ModalEditReciever: React.FC<ModalEditRecieverProps> = ({ modal, setModal, 
 
   const mapLabelsToDTO = (modifiedValues: { [key: string]: string }) => {
     const mapping: { [key: string]: string } = {
-      'Banco': 'bankName',
-      'CBU': 'sendMethodValue',
-      'CUIL': 'sendMethodValue',
-      'Cuenta': 'sendMethodValue',
-      'DNI': 'documentValue',
-      'CUIT': 'documentValue',
-      'Moneda': 'currency',
+      Banco: 'bankName',
+      CBU: 'sendMethodValue',
+      CUIL: 'sendMethodValue',
+      Cuenta: 'sendMethodValue',
+      DNI: 'documentValue',
+      CUIT: 'documentValue',
+      Moneda: 'currency',
       'Método de Pago': 'sendMethodKey',
       'Tipo de Documento': 'documentType',
       'Valor del Documento': 'documentValue',
     };
 
     const dto: any = {};
-    
+
     Object.entries(modifiedValues).forEach(([label, value]) => {
       const dtoKey = mapping[label];
       if (dtoKey && value) {
         dto[dtoKey] = value;
         if (dtoKey === 'documentValue') {
-          dto.documentType = label; 
+          dto.documentType = label;
         }
 
         if (dtoKey === 'sendMethodValue') {
@@ -100,8 +100,16 @@ const ModalEditReciever: React.FC<ModalEditRecieverProps> = ({ modal, setModal, 
 
   const isFieldEditable = (label: string): boolean => {
     const editableFields = [
-      'Banco', 'CBU', 'CUIL', 'Cuenta', 'DNI', 'CUIT', 'Moneda', 
-      'Método de Pago', 'Tipo de Documento', 'Valor del Documento'
+      'Banco',
+      'CBU',
+      'CUIL',
+      'Cuenta',
+      'DNI',
+      'CUIT',
+      'Moneda',
+      'Método de Pago',
+      'Tipo de Documento',
+      'Valor del Documento',
     ];
     return editableFields.includes(label);
   };
@@ -230,9 +238,7 @@ const ModalEditReciever: React.FC<ModalEditRecieverProps> = ({ modal, setModal, 
                   .filter(({ label }) => isFieldEditable(label))
                   .map(({ label }, index) => (
                     <div key={index} className="space-y-1.5">
-                      <Label className="text-xs font-medium text-blue-600 dark:text-blue-400">
-                        {label}
-                      </Label>
+                      <Label className="text-xs font-medium text-blue-600 dark:text-blue-400">{label}</Label>
                       <Input
                         value={modifiedValues[label] || ''}
                         onChange={(e) => handleInputChange(label, e.target.value)}
@@ -248,8 +254,8 @@ const ModalEditReciever: React.FC<ModalEditRecieverProps> = ({ modal, setModal, 
 
           {hasChanges() && (
             <div className="rounded-md border border-amber-200 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-900/20">
-              <h5 className="text-sm font-medium text-amber-800 dark:text-amber-300 mb-2">Cambios pendientes:</h5>
-              <ul className="text-xs text-amber-700 dark:text-amber-400 space-y-1">
+              <h5 className="mb-2 text-sm font-medium text-amber-800 dark:text-amber-300">Cambios pendientes:</h5>
+              <ul className="space-y-1 text-xs text-amber-700 dark:text-amber-400">
                 {receiverLabels
                   .filter(({ label, value }) => isFieldEditable(label) && modifiedValues[label] !== value)
                   .map(({ label, value }) => (
@@ -264,18 +270,13 @@ const ModalEditReciever: React.FC<ModalEditRecieverProps> = ({ modal, setModal, 
 
         <div className="flex-shrink-0 border-t border-gray-200 p-6 pt-4 dark:border-gray-700">
           <div className="flex justify-center gap-4">
-            <Button
-              variant="outline"
-              onClick={handleCancel}
-              disabled={isLoading}
-              className="px-6 py-2"
-            >
+            <Button variant="outline" onClick={handleCancel} disabled={isLoading} className="px-6 py-2">
               Cancelar
             </Button>
             <Button
               onClick={handleSubmit}
               disabled={isLoading || !hasChanges()}
-              className="bg-green-600 px-8 py-2 text-white hover:bg-green-700 dark:bg-green-700 dark:hover:bg-green-800 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="bg-green-600 px-8 py-2 text-white hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-green-700 dark:hover:bg-green-800"
             >
               {isLoading ? 'Actualizando...' : 'Confirmar Modificación'}
             </Button>

@@ -23,21 +23,15 @@ const TransactionSection: React.FC<TransactionSectionProps> = ({
   toggleSelect,
   value,
   onChange,
-  isSending
+  isSending,
 }) => {
   const { isDark } = useDarkTheme();
-  
-  return (
-      <div
-        className={`
-          relative border-[1px] sm:border-1  flex w-full 
-          max-sm:max-h-[70px] md:min-h-[100px] flex-row-reverse items-end 
-          text-custom-blue-800 dark:text-darkText sm:flex-row-reverse rounded-2xl
-          ${isDark ? 'bg-darkBackground border-whiteD text-whiteD' : 'border-custom-blue-800'}
-        `}
-      >
 
-      <div className='max-sm:order-2 w-full h-full'>
+  return (
+    <div
+      className={`sm:border-1 relative flex w-full flex-row-reverse items-end rounded-2xl border-[1px] text-custom-blue-800 dark:text-darkText max-sm:max-h-[70px] sm:flex-row-reverse md:min-h-[100px] ${isDark ? 'bg-darkBackground border-whiteD text-whiteD' : 'border-custom-blue-800'} `}
+    >
+      <div className="h-full w-full max-sm:order-2">
         <SystemSelect
           systems={systems}
           selectedSystem={selectedSystem}
@@ -48,7 +42,7 @@ const TransactionSection: React.FC<TransactionSectionProps> = ({
           toggleSelect={toggleSelect}
         />
       </div>
-      <div className='max-sm:order-1 w-full h-full'>
+      <div className="h-full w-full max-sm:order-1">
         <InputTransactionCalculator
           id={`${isSending ? 'send' : 'receive'}InputUniqueID`}
           value={value}
@@ -56,7 +50,7 @@ const TransactionSection: React.FC<TransactionSectionProps> = ({
           placeholder="0"
         />
       </div>
-      <div className="absolute max-sm:hidden sm:top-[50%] md:top-[55%] lg:top-1/2 left-5 right-5 -translate-y-1/2 h-[2px] sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 md:-translate-y-10 sm:w-[1px] sm:h-[calc(100%-30px)] md:h-[calc(100%-27px)] lg:h-[calc(100%-20px)] sm:right-auto bg-custom-blue-800 dark:bg-custom-whiteD"></div>
+      <div className="absolute left-5 right-5 h-[2px] -translate-y-1/2 bg-custom-blue-800 dark:bg-custom-whiteD max-sm:hidden sm:left-1/2 sm:right-auto sm:top-[50%] sm:h-[calc(100%-30px)] sm:w-[1px] sm:-translate-x-1/2 sm:-translate-y-1/2 md:top-[55%] md:h-[calc(100%-27px)] md:-translate-y-10 lg:top-1/2 lg:h-[calc(100%-20px)]"></div>
     </div>
   );
 };

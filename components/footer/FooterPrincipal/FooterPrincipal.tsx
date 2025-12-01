@@ -5,11 +5,11 @@ import { AccordionSection } from '../AccordionSectionFooter/AccordionSectionFoot
 import Link from 'next/link';
 import Image from 'next/image';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import LogoSwaplySVG from '@/public/LogoSwaplySVG.svg'
+import LogoSwaplySVG from '@/public/LogoSwaplySVG.svg';
 
 const FooterPrincipal = () => {
   return (
-    <section className='relative pb-4'>
+    <section className="relative pb-4">
       <div className="one-info-footer hidden w-full flex-col items-center gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-0 navbar-desktop:flex">
         <Section title="Regístrate y Disfruta de Beneficios" links={footerLinks.registro} align="start" />
         <Section title="Normativa" links={footerLinks.normativa} align="center" />
@@ -22,8 +22,8 @@ const FooterPrincipal = () => {
         <AccordionSection title="Atención al Cliente" links={footerLinks.atencion} />
       </div>
 
-      <div className="flex flex-col gap-2 justify-center items-center mt-8 navbar-desktop:flex-row navbar-desktop:justify-between">
-        <section className="hidden navbar-desktop:flex justify-center gap-5 items-center ">
+      <div className="mt-8 flex flex-col items-center justify-center gap-2 navbar-desktop:flex-row navbar-desktop:justify-between">
+        <section className="hidden items-center justify-center gap-5 navbar-desktop:flex">
           {footerLinks.social.map(({ href, icon, label }) => (
             <Link
               key={href}
@@ -38,12 +38,18 @@ const FooterPrincipal = () => {
             </Link>
           ))}
         </section>
-        <section className="w-full navbar-desktop:hidden mb-1 navbar-desktop:mb-4 flex flex-grow justify-center filter dark:brightness-[0%] dark:invert sm:mb-0 sm:w-1/3 sm:justify-center">
+        <section className="mb-1 flex w-full flex-grow justify-center filter dark:brightness-[0%] dark:invert sm:mb-0 sm:w-1/3 sm:justify-center navbar-desktop:mb-4 navbar-desktop:hidden">
           <Link href="/">
-            <Image src={LogoSwaplySVG} alt="Cambiar saldo online" className='w-[50px] navbar-desktop:w-auto' width={50} height={50} />
+            <Image
+              src={LogoSwaplySVG}
+              alt="Cambiar saldo online"
+              className="w-[50px] navbar-desktop:w-auto"
+              width={50}
+              height={50}
+            />
           </Link>
         </section>
-        <section className="navbar-desktop:hidden flex  justify-center gap-5 items-center ">
+        <section className="flex items-center justify-center gap-5 navbar-desktop:hidden">
           {footerLinks.social.map(({ href, icon, label }) => (
             <Link
               key={href}
@@ -54,7 +60,10 @@ const FooterPrincipal = () => {
               title={`SwaplyAr en ${label}`}
               className="transition-opacity duration-200 hover:opacity-75"
             >
-              <FontAwesomeIcon icon={icon} className="text-[20px] navbar-desktop:text-[28px] text-[#012D8A] dark:text-[#FFFFFF]" />
+              <FontAwesomeIcon
+                icon={icon}
+                className="text-[20px] text-[#012D8A] dark:text-[#FFFFFF] navbar-desktop:text-[28px]"
+              />
             </Link>
           ))}
         </section>

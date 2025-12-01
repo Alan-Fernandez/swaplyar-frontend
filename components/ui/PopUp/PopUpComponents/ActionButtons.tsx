@@ -15,9 +15,9 @@ const BackArrowButton: React.FC<{ isDark?: boolean }> = ({ isDark }) => (
   <button
     type="button"
     onClick={() => Swal.close()}
-    className="btn-back items-center relative flex h-[38px] sm-phone:h-12 rounded-full hover:bg-transparent dark:text-darkText dark:bg-none"
+    className="btn-back relative flex h-[38px] items-center rounded-full hover:bg-transparent dark:bg-none dark:text-darkText sm-phone:h-12"
   >
-    <div className="relative size-8 sm-phone:size-12 overflow-hidden content-center">
+    <div className="relative size-8 content-center overflow-hidden sm-phone:size-12">
       <ChevronLeft
         color={isDark ? '#ebe7e0' : '#252526'}
         width={32}
@@ -45,12 +45,12 @@ export const ActionButtons: React.FC<ActionButtonsProps> = ({ isDark, actionButt
 
   // Si hay botón de acción, mostrar ambos con justify-between
   return (
-    <div className="w-full flex items-center justify-between gap-4">
+    <div className="flex w-full items-center justify-between gap-4">
       {/* Botón de volver */}
       <BackArrowButton isDark={isDark} />
 
       {/* Botón de acción */}
-      <div className="flex-1 flex justify-end">
+      <div className="flex flex-1 justify-end">
         <PopUpButton
           text={actionButton.text}
           onClick={actionButton.onClick}
@@ -60,4 +60,4 @@ export const ActionButtons: React.FC<ActionButtonsProps> = ({ isDark, actionButt
       </div>
     </div>
   );
-};;
+};

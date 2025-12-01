@@ -21,18 +21,13 @@ export default function InvertSystems({ onInvert, selectedReceivingSystem }: Inv
           : isDark
             ? 'buttonSecondDark dark:text-lightText'
             : 'buttonSecond',
-        'relative max-w-[48px] max-h-[28px] sm:max-h-[34px] sm:max-w-[60px] m-1 items-center justify-center rounded-3xl border border-buttonsLigth bg-buttonsLigth font-titleFont font-semibold text-darkText dark:border-darkText dark:bg-darkText',
+        'relative m-1 max-h-[28px] max-w-[48px] items-center justify-center rounded-3xl border border-buttonsLigth bg-buttonsLigth font-titleFont font-semibold text-darkText dark:border-darkText dark:bg-darkText sm:max-h-[34px] sm:max-w-[60px]',
       )}
       disabled={selectedReceivingSystem?.id === 'pix'}
       onClick={onInvert}
       aria-label="Invertir sistemas"
     >
-      <SwapVertIcon
-        className={clsx(
-          'mx-3 my-0.5 sm:mx-4 sm:my-1',
-          isDark ? 'text-lightText' : 'text-darkText'
-        )}
-      />
+      <SwapVertIcon className={clsx('mx-3 my-0.5 sm:mx-4 sm:my-1', isDark ? 'text-lightText' : 'text-darkText')} />
     </button>
   );
 }

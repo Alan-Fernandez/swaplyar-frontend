@@ -6,10 +6,9 @@ export default function EmailVerificationPage() {
     <>
       <VerifyCodePage />
       <div className="mt-[120px]">
-        <FlyerTrabajo 
-          href="/es/como-usar-swaplyar" 
+        <FlyerTrabajo
+          href="/es/como-usar-swaplyar"
           imageSrc="https://res.cloudinary.com/dwrhturiy/image/upload/v1752679095/Frame_15_cup0cq.png"
-        
         />
       </div>
     </>

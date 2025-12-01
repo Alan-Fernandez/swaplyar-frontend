@@ -23,9 +23,7 @@ interface Props {
 const valueClass = 'text-right text-sm md:text-base text-custom-grayD-800 dark:text-white';
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
-  <div className="col-span-2 text-base font-semibold text-gray-800 dark:text-white">
-    {children}
-  </div>
+  <div className="col-span-2 text-base font-semibold text-gray-800 dark:text-white">{children}</div>
 );
 
 export function ExpandedTransactionDetails({
@@ -42,7 +40,7 @@ export function ExpandedTransactionDetails({
 
   const hasProofs = transaction.proofsOfPayment && transaction.proofsOfPayment.length > 0;
   return (
-    <div className="space-y-4 pt-7 pb-3 px-4 text-sm cursor-auto" onClick={(e) => e.stopPropagation}>
+    <div className="cursor-auto space-y-4 px-4 pb-3 pt-7 text-sm" onClick={(e) => e.stopPropagation}>
       <div className="grid grid-cols-2 border-b-2 border-[#012d8a] pb-4 dark:border-[#EBE7E0]">
         <LabelValueRow
           label="Estado de la Solicitud"
@@ -98,4 +96,3 @@ export function ExpandedTransactionDetails({
 }
 
 export default ExpandedTransactionDetails;
-

@@ -56,10 +56,7 @@ const SeachRequest: React.FC = () => {
   return (
     <>
       {!isToggled ? (
-        <form
-          className="flex h-full w-full flex-col gap-4 mt-3"
-          onSubmit={handleSubmit(handleSeachRequestSubmit)}
-        >
+        <form className="mt-3 flex h-full w-full flex-col gap-4" onSubmit={handleSubmit(handleSeachRequestSubmit)}>
           <BottomBorderInput
             label="Número de Solicitud"
             name="transaccionId"
@@ -76,7 +73,7 @@ const SeachRequest: React.FC = () => {
           />
 
           <div className="mb-10 mt-4 flex w-full flex-col items-center justify-center gap-1 text-center lg:mb-0 lg:justify-end">
-            <div className="w-full flex flex-row items-center justify-between gap-4 md:mt-4">
+            <div className="flex w-full flex-row items-center justify-between gap-4 md:mt-4">
               <ButtonBack route="/es/centro-de-ayuda" isDark={isDark} className="!mx-0" />
               <ButtonAuth
                 label="Modificar solicitud"
@@ -84,7 +81,7 @@ const SeachRequest: React.FC = () => {
                 isDark={isDark}
                 loading={isLoading}
                 disabled={!watch('transaccionId') || isLoading}
-                className='w-[272px] md:w-[394px]'
+                className="w-[272px] md:w-[394px]"
                 variant="primary"
               />
             </div>

@@ -8,11 +8,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 /**
  * Obtiene todas las transacciones para administradores
  */
-export async function getAllAdminTransactions(
-  page = 1,
-  perPage = 12,
-  filters?: Record<string, string>
-) {
+export async function getAllAdminTransactions(page = 1, perPage = 12, filters?: Record<string, string>) {
   try {
     const session = await auth();
     const token = session?.accessToken;
@@ -67,13 +63,10 @@ export const getAdminTransactionsFiltered = async (filters: any = {}, page = 1) 
     params.append('page', String(page));
     params.append('perPage', '12');
 
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/admin/transactions?${params.toString()}`,
-      {
-        headers: { Authorization: `Bearer ${token}` },
-        cache: 'no-store',
-      }
-    );
+    const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/admin/transactions?${params.toString()}`, {
+      headers: { Authorization: `Bearer ${token}` },
+      cache: 'no-store',
+    });
 
     if (!res.ok) throw new Error('Error al obtener transacciones');
     return await res.json();
@@ -331,7 +324,7 @@ export async function getReceiveTransaction(account_id: string): Promise<Transac
 export async function getAdminTransactionsByEmail(
   userEmail: string,
   page = 1,
-  perPage = 10
+  perPage = 10,
 ): Promise<TransactionByUserId> {
   try {
     const session = await auth();
@@ -340,13 +333,13 @@ export async function getAdminTransactionsByEmail(
     const res = await fetch(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/admin/transactions/sender/${userEmail}?page=${page}&perPage=${perPage}`,
       {
-        method: "GET",
+        method: 'GET',
         headers: { Authorization: `Bearer ${token}` },
-        cache: "no-store",
-      }
+        cache: 'no-store',
+      },
     );
 
-    if (!res.ok) throw new Error("Error al obtener transacciones");
+    if (!res.ok) throw new Error('Error al obtener transacciones');
 
     const raw = await res.json();
 
@@ -360,7 +353,7 @@ export async function getAdminTransactionsByEmail(
       },
     };
   } catch (err) {
-    console.error("❌ Error fetching admin transactions:", err);
+    console.error('❌ Error fetching admin transactions:', err);
     return {
       data: [],
       meta: { totalPages: 0, totalItems: 0, page: 1, perPage },
@@ -373,13 +366,13 @@ export async function updateStars(transactionId: string, quantityUSD: number) {
     const session = await auth();
     const token = session?.accessToken;
 
-    if (!token) throw new Error("No se encontró token de sesión");
+    if (!token) throw new Error('No se encontró token de sesión');
 
     const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/discounts/update-star`, {
-      method: "PUT",
+      method: 'PUT',
       headers: {
         Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
+        'Content-Type': 'application/json',
       },
       body: JSON.stringify({
         quantity: quantityUSD,
@@ -391,17 +384,16 @@ export async function updateStars(transactionId: string, quantityUSD: number) {
     try {
       data = await res.json();
     } catch {
-      throw new Error("Error parseando la respuesta del backend");
+      throw new Error('Error parseando la respuesta del backend');
     }
 
     if (!res.ok) {
-      throw new Error(data?.message || "Error al actualizar estrellas");
+      throw new Error(data?.message || 'Error al actualizar estrellas');
     }
 
     return data;
   } catch (error) {
-    console.error("❌ updateStars error:", error);
-    throw error; 
+    console.error('❌ updateStars error:', error);
+    throw error;
   }
 }
-

@@ -37,7 +37,7 @@ const ButtonAuth: React.FC<ButtonAuthProps> = ({
   const commonClass = clsx(
     'relative h-10.5 p-0 items-center justify-center rounded-3xl font-titleFont font-semibold text-base',
     heightClass,
-    textClass
+    textClass,
   );
 
   if (variant === 'primary') {
@@ -71,29 +71,20 @@ const ButtonAuth: React.FC<ButtonAuthProps> = ({
     return (
       <div
         className={clsx(
-          'relative h-10.5 rounded-3xl flex items-center justify-center',
+          'relative flex h-10.5 items-center justify-center rounded-3xl',
           heightClass,
           textClass,
-          className
+          className,
         )}
       >
-        <LoadingGif
-          color={isDark ? '#ebe7e0' : '#012c8a'}
-          size="24px"
-          className="sm:size-[42px] lg:size-[45px]"
-        />
+        <LoadingGif color={isDark ? '#ebe7e0' : '#012c8a'} size="24px" className="sm:size-[42px] lg:size-[45px]" />
       </div>
     );
   }
 
   // sino mostramos el boton normal con las clases combinadas.
   return (
-    <button
-      type={type}
-      onClick={onClick}
-      disabled={disabled || loading}
-      className={buttonClass}
-    >
+    <button type={type} onClick={onClick} disabled={disabled || loading} className={buttonClass}>
       {label}
     </button>
   );

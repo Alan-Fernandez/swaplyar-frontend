@@ -28,10 +28,13 @@ const WhyChooseSwaplyar: React.FC = () => {
   const { isDark } = useDarkTheme();
 
   return (
-    <div className="relative w-full flex flex-col gap-12 md:gap-16 lg:gap-20 py-8 md:py-10 lg:py-12 px-4 md:px-8 lg:px-4">
+    <div className="relative flex w-full flex-col gap-12 px-4 py-8 md:gap-16 md:px-8 md:py-10 lg:gap-20 lg:px-4 lg:py-12">
       <AnimatedBlurredCircles tope="top-[-650px]" />
-      
-      <div className="mx-auto w-full max-w-screen-phone xs-mini-phone2:max-w-screen-tablet md:max-w-screen-desktop" style={{ padding: currentMargin }}>
+
+      <div
+        className="mx-auto w-full max-w-screen-phone xs-mini-phone2:max-w-screen-tablet md:max-w-screen-desktop"
+        style={{ padding: currentMargin }}
+      >
         <section className="pt-4 md:pt-0">
           <GuaranteeSection
             title="¿Por Qué Elegir SwaplyAr para Tu Cambio de Divisas?"
@@ -39,7 +42,7 @@ const WhyChooseSwaplyar: React.FC = () => {
             imageAlt="¿Por Qué Elegir SwaplyAr para Tu Cambio de Divisas?"
             contentNode={
               <>
-                <p className="text-pretty text-left text-base md:text-lg lg:text-xl leading-relaxed">
+                <p className="text-pretty text-left text-base leading-relaxed md:text-lg lg:text-xl">
                   Si estás buscando seguridad y confiabilidad en el intercambio de tu dinero digital, SwaplyAr es tu
                   mejor opción. Descubre por qué somos la elección preferida para cambiar divisas de PayPal, con las
                   mejores tasas del mercado y una plataforma fácil de usar.
@@ -49,7 +52,7 @@ const WhyChooseSwaplyar: React.FC = () => {
           />
         </section>
 
-        <section className="space-y-16 md:space-y-24 lg:space-y-32 mt-12 md:mt-16 lg:mt-20">
+        <section className="mt-12 space-y-16 md:mt-16 md:space-y-24 lg:mt-20 lg:space-y-32">
           <InfoBlock
             title="¿Por qué elegirnos?"
             imageSrc={Porqueelegirnos}
@@ -58,10 +61,10 @@ const WhyChooseSwaplyar: React.FC = () => {
             customGap={40}
             customContentWidth={742}
             contentNode={
-              <div className="h-[338px] md:h-auto flex flex-col justify-center">
-                <p className="text-sm md:text-base lg:text-lg mb-3 md:mb-4">Las razones para elegirnos incluyen:</p>
+              <div className="flex h-[338px] flex-col justify-center md:h-auto">
+                <p className="mb-3 text-sm md:mb-4 md:text-base lg:text-lg">Las razones para elegirnos incluyen:</p>
                 <span className="mx-auto flex justify-center p-2 md:p-3 lg:p-4">
-                  <ol className="mt-3 md:mt-4 w-full max-w-[90%] lg:max-w-[100%] list-decimal space-y-1  text-pretty text-left text-sm md:text-base">
+                  <ol className="mt-3 w-full max-w-[90%] list-decimal space-y-1 text-pretty text-left text-sm md:mt-4 md:text-base lg:max-w-[100%]">
                     <li>Más rápido, más fácil y la mejor tasa del mercado.</li>
                     <li>Los Pedidos son completados en menos de 1 hora.</li>
                     <li>Soporte mediante Chat en WhatsApp.</li>

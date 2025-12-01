@@ -39,7 +39,10 @@ export default function BtnProccessPayment({
   if (isProccessing) {
     return (
       <div>
-        <LoadingGif color={isDark ? '#ebe7e0' : '#012c8a'} size={window.innerWidth < 698 ? '40px' : window.innerWidth < 1024 ? '42px' : '44px'} />
+        <LoadingGif
+          color={isDark ? '#ebe7e0' : '#012c8a'}
+          size={window.innerWidth < 698 ? '40px' : window.innerWidth < 1024 ? '42px' : '44px'}
+        />
       </div>
     );
   } else {
@@ -47,7 +50,7 @@ export default function BtnProccessPayment({
       <button
         className={clsx(
           isDark ? 'buttonSecondDark' : 'buttonSecond',
-          'w-full rounded-full bg-custom-blue-800 py-2.5 font-titleFont text-base flex items-center justify-center font-semibold text-custom-whiteD disabled:bg-custom-blue-300 dark:bg-custom-whiteD dark:text-custom-grayD dark:disabled:bg-custom-grayD-500 dark:disabled:text-custom-whiteD max-h-[38px] sm:max-h-[42px]',
+          'flex max-h-[38px] w-full items-center justify-center rounded-full bg-custom-blue-800 py-2.5 font-titleFont text-base font-semibold text-custom-whiteD disabled:bg-custom-blue-300 dark:bg-custom-whiteD dark:text-custom-grayD dark:disabled:bg-custom-grayD-500 dark:disabled:text-custom-whiteD sm:max-h-[42px]',
         )}
         onClick={handleSubmit}
         disabled={

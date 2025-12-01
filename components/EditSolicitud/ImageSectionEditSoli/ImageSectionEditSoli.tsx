@@ -8,7 +8,7 @@ const ImageSectionEditSoli = () => {
 
   return (
     <>
-      <div className="hidden lg2:flex lg2:justify-center lg2:items-center">
+      <div className="hidden lg2:flex lg2:items-center lg2:justify-center">
         <Image
           src={EditorPC}
           alt="Imagen de Editor de solicitud de pc"

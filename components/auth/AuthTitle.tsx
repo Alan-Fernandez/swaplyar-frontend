@@ -6,7 +6,9 @@ interface AuthTitleProps {
 }
 
 const AuthTitle: React.FC<AuthTitleProps> = ({ children, className }) => (
-  <h1 className={`font-textFont text-center text-[28px] leading-normal md:text-[30px] lg:text-3.5xl font-medium text-lightText dark:text-darkText ${className}`}>
+  <h1
+    className={`text-center font-textFont text-[28px] font-medium leading-normal text-lightText dark:text-darkText md:text-[30px] lg:text-3.5xl ${className}`}
+  >
     {children}
   </h1>
 );

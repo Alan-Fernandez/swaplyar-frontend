@@ -13,13 +13,7 @@ import DniUpload from '../SwaplyPlusRewardsComponents/DniUpload';
 import SelfieUpload from '../SwaplyPlusRewardsComponents/SelfieUpload';
 
 // 🔹 lucide-react
-import {
-  AlertTriangle,
-  ArrowLeft,
-  Info,
-  ShieldCheck,
-  X as CloseIcon,
-} from 'lucide-react';
+import { AlertTriangle, ArrowLeft, Info, ShieldCheck, X as CloseIcon } from 'lucide-react';
 import ButtonBack from '@/components/ui/ButtonBack/ButtonBack';
 import ButtonAuth from '@/components/auth/AuthButton';
 
@@ -31,7 +25,7 @@ export type ModalProps = {
   showVerify: boolean;
   setShowVerify: React.Dispatch<React.SetStateAction<boolean>>;
   verifiedStatus: string;
-  memberCode?: string;   
+  memberCode?: string;
 };
 
 type UploadItemProps = {
@@ -46,45 +40,21 @@ type UploadItemProps = {
 /*                              UPLOAD ITEM UI                                */
 /* -------------------------------------------------------------------------- */
 
-const UploadItem = ({
-  title,
-  description,
-  imageSrc,
-  onUpload,
-  hasFile,
-}: UploadItemProps) => {
+const UploadItem = ({ title, description, imageSrc, onUpload, hasFile }: UploadItemProps) => {
   return (
-    <div
-      className="
-        flex flex-col sm:flex-row
-        items-start sm:items-center
-        justify-between
-        gap-4
-        rounded-2xl
-        bg-[#E5E6E8] dark:bg-custom-grayD-900
-        px-4 py-4
-      "
-    >
-      <div className="flex flex-col sm:flex-row items-center sm:items-center gap-4 w-full">
-
-        <div className="flex h-[80px] w-[80px] items-center justify-center rounded-full bg-[#F2F2F2] dark:bg-custom-grayD-800 shrink-0">
-          <img
-            src={imageSrc}
-            alt={title}
-            className="h-[48px] w-[48px] object-contain"
-            draggable={false}
-          />
+    <div className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-[#E5E6E8] px-4 py-4 dark:bg-custom-grayD-900 sm:flex-row sm:items-center">
+      <div className="flex w-full flex-col items-center gap-4 sm:flex-row sm:items-center">
+        <div className="flex h-[80px] w-[80px] shrink-0 items-center justify-center rounded-full bg-[#F2F2F2] dark:bg-custom-grayD-800">
+          <img src={imageSrc} alt={title} className="h-[48px] w-[48px] object-contain" draggable={false} />
         </div>
 
-        <div className="text-center sm:text-left w-full">
+        <div className="w-full text-center sm:text-left">
           <p className="text-sm font-bold text-[#1A1A1A] dark:text-custom-whiteD">{title}</p>
 
-          <p className="text-sm text-gray-600 dark:text-custom-whiteD-800 leading-snug">
-            {description}
-          </p>
+          <p className="text-sm leading-snug text-gray-600 dark:text-custom-whiteD-800">{description}</p>
 
           {hasFile && (
-            <div className="mt-1 flex sm:justify-start justify-center items-center gap-1 text-xs font-medium text-green-600 dark:text-custom-green">
+            <div className="mt-1 flex items-center justify-center gap-1 text-xs font-medium text-green-600 dark:text-custom-green sm:justify-start">
               <CheckCircle className="h-4 w-4" />
               Imagen subida correctamente
             </div>
@@ -92,29 +62,15 @@ const UploadItem = ({
         </div>
       </div>
 
-      <label className="cursor-pointer w-full sm:w-auto flex justify-center sm:justify-end">
+      <label className="flex w-full cursor-pointer justify-center sm:w-auto sm:justify-end">
         <input
           type="file"
           hidden
           accept="image/*"
-          onChange={(e) =>
-            e.target.files?.[0] && onUpload(e.target.files[0])
-          }
+          onChange={(e) => e.target.files?.[0] && onUpload(e.target.files[0])}
         />
 
-        <div
-          className="
-            flex items-center justify-center
-            h-[34px] min-w-[141px]
-            rounded-full
-            px-[14px] py-[12px]
-            text-[14px] font-semibold leading-none
-            transition-colors
-            bg-[#012A8E] hover:bg-[#0239B0]
-            dark:bg-buttonsLigthDark dark:hover:bg-custom-blue-400
-            text-white dark:text-gray-700
-          "
-        >
+        <div className="flex h-[34px] min-w-[141px] items-center justify-center rounded-full bg-[#012A8E] px-[14px] py-[12px] text-[14px] font-semibold leading-none text-white transition-colors hover:bg-[#0239B0] dark:bg-buttonsLigthDark dark:text-gray-700 dark:hover:bg-custom-blue-400">
           {hasFile ? 'Reemplazar' : 'Subir'}
         </div>
       </label>
@@ -160,10 +116,7 @@ const ModalVerify: React.FC<ModalProps> = ({ showVerify, setShowVerify }) => {
     formData.append('selfie_image', selfieFile);
 
     try {
-      const result = await plusRewardsActions(
-        formData,
-        session?.accessToken || ''
-      );
+      const result = await plusRewardsActions(formData, session?.accessToken || '');
 
       if (result.success) {
         setTimeout(() => {
@@ -182,80 +135,64 @@ const ModalVerify: React.FC<ModalProps> = ({ showVerify, setShowVerify }) => {
     >
       {!!ShowModalDni && (
         <div className="absolute z-20 h-full w-full">
-          <ModalDni
-            ShowModalDni={ShowModalDni}
-            setShowModalDni={setShowModalDni}
-          />
+          <ModalDni ShowModalDni={ShowModalDni} setShowModalDni={setShowModalDni} />
         </div>
       )}
 
       <div
-        className="
-          relative m-3 w-full max-w-[700px] max-h-[90vh]
-          rounded-2xl bg-[#FFFFFB] dark:bg-custom-grayD-900
-          shadow-lg flex flex-col
-        "
+        className="relative m-3 flex max-h-[90vh] w-full max-w-[700px] flex-col rounded-2xl bg-[#FFFFFB] shadow-lg dark:bg-custom-grayD-900"
         onClick={(e) => e.stopPropagation()}
       >
-
-        <header className="relative flex flex-col gap-3 px-6 pt-6 pb-4">
+        <header className="relative flex flex-col gap-3 px-6 pb-4 pt-6">
           <div className="flex items-start justify-between">
             <div className="flex flex-col gap-2">
-              <ButtonBack
-                onClick={() => setShowVerify(false)}
-                className='p-0 m-0'
-              />
+              <ButtonBack onClick={() => setShowVerify(false)} className="m-0 p-0" />
 
-              <div className="inline-flex items-center gap-2 rounded-full bg-red-50 dark:bg-custom-grayD-800 px-3 py-1 text-xs font-medium text-red-600 dark:text-errorTextColorDark w-fit">
+              <div className="inline-flex w-fit items-center gap-2 rounded-full bg-red-50 px-3 py-1 text-xs font-medium text-red-600 dark:bg-custom-grayD-800 dark:text-errorTextColorDark">
                 <span className="h-2 w-2 rounded-full bg-red-500" />
                 No verificado
               </div>
             </div>
 
-            <h1 className="text-[20px] sm:text-[24px] font-semibold text-[#012A8E] dark:text-custom-whiteD text-right">
+            <h1 className="text-right text-[20px] font-semibold text-[#012A8E] dark:text-custom-whiteD sm:text-[24px]">
               Verificación de identidad
             </h1>
           </div>
         </header>
 
-        <div className="flex-1 overflow-y-auto px-6 pb-6 pt-4 space-y-6">
+        <div className="flex-1 space-y-6 overflow-y-auto px-6 pb-6 pt-4">
+          <section className="flex gap-3 rounded-2xl border border-b border-[#FFD89A] bg-[#FFF6E5] px-4 py-3 dark:border-[rgba(147,55,13,1)] dark:bg-[rgba(147,55,13,0.9)]">
+            <AlertTriangle className="h-5 w-5 text-[#F59E0B] dark:text-custom-yellow" />
 
-        <section className="flex gap-3 rounded-2xl border border-[#FFD89A] bg-[#FFF6E5] px-4 py-3 border-b
-  dark:border-[rgba(147,55,13,1)]
-  dark:bg-[rgba(147,55,13,0.9)]">
+            <div>
+              <p className="text-sm font-semibold text-[#B45309] dark:text-custom-whiteD">
+                TU CUENTA NO ESTA VERIFICADA
+              </p>
 
-  <AlertTriangle className="h-5 w-5 text-[#F59E0B] dark:text-custom-yellow" />
+              <p className="text-xs text-[#92400E] dark:text-custom-whiteD-800">
+                Sube tus documentos para completar la verificación.
+              </p>
+            </div>
+          </section>
 
-  <div>
-    <p className="text-sm font-semibold text-[#B45309] dark:text-custom-whiteD">
-      TU CUENTA NO ESTA VERIFICADA
-    </p>
-
-    <p className="text-xs text-[#92400E] dark:text-custom-whiteD-800">
-      Sube tus documentos para completar la verificación.
-    </p>
-  </div>
-</section>
-
-
-          <section className="flex items-center gap-2 rounded-md px-3 py-2 pt-4 text-xs sm:text-sm text-gray-600 dark:text-custom-whiteD-800 border-t border-gray-200 dark:border-custom-grayD-700  dark:text-custom-whiteD cursor-pointer hover:underline"
-          onClick={(e) => {
-                  e.stopPropagation();
-                  setShowModalDni(1);
-                }}>
+          <section
+            className="flex cursor-pointer items-center gap-2 rounded-md border-t border-gray-200 px-3 py-2 pt-4 text-xs text-gray-600 hover:underline dark:border-custom-grayD-700 dark:text-custom-whiteD dark:text-custom-whiteD-800 sm:text-sm"
+            onClick={(e) => {
+              e.stopPropagation();
+              setShowModalDni(1);
+            }}
+          >
             <Info className="h-[30px] w-[30px] text-[#012A8E] dark:text-custom-whiteD" />
             <p>
               Si tienes dudas, consulta los{' '}
-              <span
-                className="font-semibold text-[#012A8E] dark:text-custom-whiteD cursor-pointer hover:underline"
-                
-              >
+              <span className="cursor-pointer font-semibold text-[#012A8E] hover:underline dark:text-custom-whiteD">
                 ejemplos de cómo subir la documentación
-              </span>.
+              </span>
+              .
             </p>
           </section>
 
-          <section className="rounded-2xl border border-gray-200 dark:border-custom-grayD-700 bg-gray-50 dark:bg-custom-grayD-800 px-4 sm:px-6 py-5 space-y-4">
+          <section className="space-y-4 rounded-2xl border border-gray-200 bg-gray-50 px-4 py-5 dark:border-custom-grayD-700 dark:bg-custom-grayD-800 sm:px-6">
             <UploadItem
               title="FRENTE:"
               description="Sube una foto de tu documento."
@@ -284,11 +221,9 @@ const ModalVerify: React.FC<ModalProps> = ({ showVerify, setShowVerify }) => {
           <hr className="border-gray-200 dark:border-custom-grayD-700" />
 
           <section className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-start gap-2 text-xs text-gray-500 dark:text-custom-whiteD-800 max-w-[320px]">
+            <div className="flex max-w-[320px] items-start gap-2 text-xs text-gray-500 dark:text-custom-whiteD-800">
               <ShieldCheck className="mt-[2px] h-4 w-4 text-[#012A8E] dark:text-custom-whiteD" />
-              <p>
-                Tus datos están protegidos y se usan solo para verificar tu identidad.
-              </p>
+              <p>Tus datos están protegidos y se usan solo para verificar tu identidad.</p>
             </div>
 
             <ButtonAuth

@@ -6,7 +6,7 @@ export const Recommendations: React.FC = () => {
   return (
     <section className="flex w-full flex-col items-center gap-10">
       {/* Encabezado con texto dinámico según el tema */}
-      <h2 className="font-textFont text-center text-4xl text-lightText dark:text-darkText">
+      <h2 className="text-center font-textFont text-4xl text-lightText dark:text-darkText">
         Que dicen nuestros clientes de SwaplyAr
       </h2>
       {/* Contenedor de tarjetas con desplazamiento horizontal */}

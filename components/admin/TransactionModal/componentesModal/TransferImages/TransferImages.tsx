@@ -19,10 +19,7 @@ const TransferImages: React.FC<TransactionProps> = ({ trans }) => {
       platformId?: string;
     };
   }) {
-    return (
-      account?.paymentMethod?.type ||
-      account?.paymentMethod?.platformId
-    );
+    return account?.paymentMethod?.type || account?.paymentMethod?.platformId;
   }
 
   const senderPaymentMethodName = getPaymentMethodName(trans.senderAccount);
@@ -31,12 +28,12 @@ const TransferImages: React.FC<TransactionProps> = ({ trans }) => {
   const { isDark } = useDarkTheme();
 
   const senderImg = isDark
-  ? MockImagesTransDark.find(img => img.name === senderPaymentMethodName)?.image
-  : MockImagesTransLight.find(img => img.name === senderPaymentMethodName)?.image;
+    ? MockImagesTransDark.find((img) => img.name === senderPaymentMethodName)?.image
+    : MockImagesTransLight.find((img) => img.name === senderPaymentMethodName)?.image;
 
   const receiverImg = isDark
-  ? MockImagesTransDark.find(img => img.name === receiverPaymentMethodName)?.image
-  : MockImagesTransLight.find(img => img.name === receiverPaymentMethodName)?.image;
+    ? MockImagesTransDark.find((img) => img.name === receiverPaymentMethodName)?.image
+    : MockImagesTransLight.find((img) => img.name === receiverPaymentMethodName)?.image;
 
   const hasAlert = false;
   const alertType = false;

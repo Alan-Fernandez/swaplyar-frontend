@@ -16,8 +16,7 @@ export const createRouteMatchers = (routes: ConfigRoutes, req: NextRequest) => {
   const { publicRoutes, protectedRoutes, authRoutes, apiRoutes } = routes;
   const pathName = req.nextUrl.pathname;
 
-  const match = (routeList: string[]) =>
-    routeList.some((route) => pathName.startsWith(route));
+  const match = (routeList: string[]) => routeList.some((route) => pathName.startsWith(route));
 
   return {
     isPublicRoute: match(publicRoutes),

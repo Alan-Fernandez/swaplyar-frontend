@@ -26,13 +26,13 @@ const StepTwoTether: React.FC<StepTwoTetherProps> = ({
   completedSteps,
 }) => {
   const { isDark } = useDarkTheme();
-  
+
   return (
     <>
       <div className="flex flex-col gap-2 sm:mx-0 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-2">
-        <p className='pb-2 text-sm sm:text-base font-textFont leading-5 sm:leading-6 dark:text-custom-grayD-200 text-custom-grayD-600'>
-          Para un depósito correcto, asegúrese de que la dirección del monedero es exacta. 
-          De lo contrario, los fondos que enviamos a la dirección indicada no se añadirán ni se reembolsarán.
+        <p className="pb-2 font-textFont text-sm leading-5 text-custom-grayD-600 dark:text-custom-grayD-200 sm:text-base sm:leading-6">
+          Para un depósito correcto, asegúrese de que la dirección del monedero es exacta. De lo contrario, los fondos
+          que enviamos a la dirección indicada no se añadirán ni se reembolsarán.
         </p>
         <div className="relative flex w-full flex-col">
           <Controller
@@ -79,9 +79,7 @@ const StepTwoTether: React.FC<StepTwoTetherProps> = ({
             required: 'La dirección de USDT es obligatoria',
             validate: (value: string) => {
               const originalValue = getValues('usdt_direction');
-              return (
-                value === originalValue || 'Debe coincidir con la Dirección USDT'
-              );
+              return value === originalValue || 'Debe coincidir con la Dirección USDT';
             },
           }}
           error={errors.re_enter_usdt_direction?.message as string}

@@ -23,7 +23,7 @@ export interface VerificationItem {
   submitted_at: string;
   updated_at: string;
   user_profile: UserInfo;
-  verified_at?: string; 
+  verified_at?: string;
   rejection_note?: string;
   documents: Documents;
 }
@@ -68,19 +68,19 @@ export interface SingleVerificationResponse {
   data: DetailedVerificationItem;
 }
 
-export interface VerifyForm{
+export interface VerifyForm {
   status: VerificationStatus;
   note_rejection: string;
 }
 
 export interface VerificationResponse {
-    success: boolean;
-    message: string;
-    data?: VerificationResponseData
+  success: boolean;
+  message: string;
+  data?: VerificationResponseData;
 }
 
 export interface VerificationResponseData {
-    verification_id: string;
-    status: VerificationStatus;
-    note_rejection: string | null;
+  verification_id: string;
+  status: VerificationStatus;
+  note_rejection: string | null;
 }

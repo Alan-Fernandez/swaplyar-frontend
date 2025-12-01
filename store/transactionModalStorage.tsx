@@ -1,9 +1,13 @@
 import { getRegretById } from '@/actions/repentance/repentanceForm.action';
 import { getNoteById } from '@/actions/transactions/notes.action';
-import {getStatusTransactionAdmin, getTransactionById, postStatusInAdmin } from '@/actions/transactions/transactions.action';
+import {
+  getStatusTransactionAdmin,
+  getTransactionById,
+  postStatusInAdmin,
+} from '@/actions/transactions/transactions.action';
 import auth from '@/auth';
 import { RegretTypeSingle, emptyRegret } from '@/types/transactions/regretsType';
-import { Note, TransactionV2, emptyTransactionV2, emptyNote} from '@/types/transactions/transactionsType';
+import { Note, TransactionV2, emptyTransactionV2, emptyNote } from '@/types/transactions/transactionsType';
 import { convertTransactionState, getComponentStatesFromStatus } from '@/utils/transactionStatesConverser';
 import { create } from 'zustand';
 
@@ -83,7 +87,7 @@ export const useTransactionStore = create<TransactionState>((set, get) => ({
   updateTransactionStatusFromStore: async (transId, trans) => {
     const { status } = get();
 
-     if (!status || !trans) {
+    if (!status || !trans) {
       console.warn('⚠️ Estado no definido, cancelando actualización.');
       return;
     }
@@ -144,7 +148,7 @@ export const useTransactionStore = create<TransactionState>((set, get) => ({
     if (componentStates.aprooveReject === 'canceled') {
       newStatus = 'canceled';
     }
-    
+
     if (componentStates.aprooveReject === 'stop' && componentStates.discrepancySection) {
       newStatus = 'discrepancy';
     } else if (componentStates.aprooveReject === 'stop' && !componentStates.discrepancySection) {
@@ -169,6 +173,6 @@ export const useTransactionStore = create<TransactionState>((set, get) => ({
   setStatus: (status) => {
     set({ status });
   },
-  
+
   setSelected: (selected) => set({ selected }),
 }));

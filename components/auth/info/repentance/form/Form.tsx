@@ -49,13 +49,13 @@ const FormAuth = () => {
     setIsLoading(true);
 
     try {
-      await AlertProcess({ 
-        isDark, 
-        toggleTooltip, 
-        setIsTooltipVisible, 
-        transaction_id, 
-        dataToSend, 
-        setIsLoading 
+      await AlertProcess({
+        isDark,
+        toggleTooltip,
+        setIsTooltipVisible,
+        transaction_id,
+        dataToSend,
+        setIsLoading,
       });
     } catch (error) {
       console.error('Error in handleFormSubmission:', error);
@@ -69,7 +69,6 @@ const FormAuth = () => {
       className="flex h-full w-full max-w-[490px] flex-col gap-4 md:mt-3"
     >
       <div className="h-[50px]">
-       
         <input
           className={clsx(
             'inputChangeAutofill h-[50px] w-full border-0 border-b-[1px] ps-0 text-xs placeholder:font-light focus:border-0 focus:border-b-[1px] focus:placeholder-transparent focus:outline-none focus:ring-0 xs:text-lg',

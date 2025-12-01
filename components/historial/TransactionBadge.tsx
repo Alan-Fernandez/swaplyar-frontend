@@ -1,14 +1,26 @@
-import { getEstadoEspanol } from "@/utils/transactionHelpers";
+import { getEstadoEspanol } from '@/utils/transactionHelpers';
 
-interface TransactionBadgeProps  {
-  status: "completed" | "approved" | "in_transit" | "refund_in_transit" | "pending" | "review_payment" | "modified" | "discrepancy" | "rejected" | "cancelled" | "canceled" | "refunded";
+interface TransactionBadgeProps {
+  status:
+    | 'completed'
+    | 'approved'
+    | 'in_transit'
+    | 'refund_in_transit'
+    | 'pending'
+    | 'review_payment'
+    | 'modified'
+    | 'discrepancy'
+    | 'rejected'
+    | 'cancelled'
+    | 'canceled'
+    | 'refunded';
 }
 
 const TransactionBadge = ({ status }: TransactionBadgeProps) => {
   const name = getEstadoEspanol(status);
-  
+
   let colorClass = '';
-  
+
   switch (status) {
     case 'completed':
     case 'approved':
@@ -45,8 +57,8 @@ const TransactionBadge = ({ status }: TransactionBadgeProps) => {
     default:
       colorClass = 'bg-gray-100 text-gray-900 dark:bg-gray-700 dark:text-gray-300';
   }
-  
-  return <div className={`${colorClass} px-2.5 py-0.5 rounded-2xl text-sm font-medium bg-blu`}>{name}</div>;
-}
+
+  return <div className={`${colorClass} bg-blu rounded-2xl px-2.5 py-0.5 text-sm font-medium`}>{name}</div>;
+};
 
 export default TransactionBadge;

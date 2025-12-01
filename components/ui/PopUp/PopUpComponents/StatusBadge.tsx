@@ -14,34 +14,32 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status }) => {
   return (
     <div className="flex flex-col gap-0">
       {statuses.map((statusText, index) => (
-        <div 
-          key={index} 
-          className="flex items-center gap-4 animate-fade-in h-8"
+        <div
+          key={index}
+          className="animate-fade-in flex h-8 items-center gap-4"
           style={{ animationDelay: `${index * 0.5}s` }}
         >
           {/* Contenedor del icono y línea */}
           <div className="relative flex flex-col items-center">
             {/* Check blanco con fondo negro */}
-            <div className="flex items-center justify-center size-5 bg-black dark:bg-darkText rounded-full flex-shrink-0 z-10">
+            <div className="z-10 flex size-5 flex-shrink-0 items-center justify-center rounded-full bg-black dark:bg-darkText">
               <Check className="size-3 text-white dark:text-custom-grayD-800" strokeWidth={3} />
             </div>
-            
+
             {/* Línea conectora (solo si no es el último elemento) */}
             {index < statuses.length - 1 && (
-              <div 
-                className="w-[2px] h-[16px] bg-custom-grayD-800 dark:bg-darkText absolute top-[20px]"
-                style={{ 
+              <div
+                className="absolute top-[20px] h-[16px] w-[2px] bg-custom-grayD-800 dark:bg-darkText"
+                style={{
                   animation: 'lineGrowDown 0.5s ease-out forwards',
-                  animationDelay: `${index * 0.5}s`
+                  animationDelay: `${index * 0.5}s`,
                 }}
               />
             )}
           </div>
-          
+
           {/* Texto del estado */}
-          <span className="font-textFont text-base dark:text-darkText">
-            {statusText}
-          </span>
+          <span className="font-textFont text-base dark:text-darkText">{statusText}</span>
         </div>
       ))}
     </div>

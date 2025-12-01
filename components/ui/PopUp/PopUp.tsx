@@ -14,11 +14,11 @@ import NETWORKS_DATA from './networksData';
 
 /**
  * PopUp Component - Sistema de alertas con variantes predefinidas
- * 
+ *
  * @description
  * Componente que muestra alertas/notificaciones usando SweetAlert2 con un sistema
  * de variantes predefinidas que determinan el diseño y comportamiento del popup.
- * 
+ *
  * @example
  * // Success completo con avión
  * PopUp({
@@ -27,7 +27,7 @@ import NETWORKS_DATA from './networksData';
  *   text: 'Tu solicitud ha sido procesada correctamente',
  *   isDark: false
  * });
- * 
+ *
  * @example
  * // Info detallado con nota y botón de acción
  * PopUp({
@@ -58,7 +58,7 @@ export const PopUp = ({
   networkName,
   walletAddress,
   qrImage,
-  networks
+  networks,
 }: IPopUpProps) => {
   // Obtener configuración de la variante
   const variantConfig = POPUP_VARIANTS[variant];
@@ -68,7 +68,12 @@ export const PopUp = ({
     return;
   }
 
-  const { iconComponent: IconComponent, contentComponent: ContentComponent, iconProps = {}, contentProps = {} } = variantConfig;
+  const {
+    iconComponent: IconComponent,
+    contentComponent: ContentComponent,
+    iconProps = {},
+    contentProps = {},
+  } = variantConfig;
 
   // Combinar props del usuario con props de configuración
   // El iconSize del usuario tiene prioridad sobre el default de la variante
@@ -85,7 +90,7 @@ export const PopUp = ({
     networkName,
     walletAddress,
     qrImage,
-    networks
+    networks,
   };
 
   console.log('ActionButton recibido:', actionButton);
@@ -93,12 +98,11 @@ export const PopUp = ({
 
   Swal.fire({
     icon: undefined,
-    iconHtml: ReactDOMServer.renderToString(
-      <IconComponent {...mergedIconProps} />
-    ),
+    iconHtml: ReactDOMServer.renderToString(<IconComponent {...mergedIconProps} />),
     customClass: {
       icon: 'border-none',
-      popup: 'w-full !max-w-[350px] !px-4 !py-6 sm-phone:!max-w-[510px] sm-phone:!px-6 navbar-desktop:!max-w-[556px] bg-custom-whiteD-500 dark:bg-custom-grayD-800',
+      popup:
+        'w-full !max-w-[350px] !px-4 !py-6 sm-phone:!max-w-[510px] sm-phone:!px-6 navbar-desktop:!max-w-[556px] bg-custom-whiteD-500 dark:bg-custom-grayD-800',
       htmlContainer: '!m-0 !p-0',
     },
     html: ReactDOMServer.renderToString(
@@ -110,7 +114,7 @@ export const PopUp = ({
         status={status}
         images={images}
         {...mergedContentProps}
-      />
+      />,
     ),
     showConfirmButton: false,
     background: isDark ? '#4B4B4B' : '#FFFFFB',
@@ -156,7 +160,7 @@ export const PopUp = ({
         const qrImageElement = document.getElementById('qr-image-container');
 
         const renderAll = () => {
-          const currentData = networksList.find(n => n.value === selectedRed)!;
+          const currentData = networksList.find((n) => n.value === selectedRed)!;
 
           // SelectRed
           if (selectRedElement) {
@@ -177,7 +181,7 @@ export const PopUp = ({
                   isDarkOverride={isDark}
                   errors={{}}
                 />
-              </ThemeProvider>
+              </ThemeProvider>,
             );
           }
 
@@ -185,19 +189,13 @@ export const PopUp = ({
           if (qrImageElement) {
             const qrRoot = createRoot(qrImageElement);
 
-            const qrSrc =
-              (isDark ? currentData.qrDark : currentData.qrLight)
+            const qrSrc = isDark ? currentData.qrDark : currentData.qrLight;
 
             qrRoot.render(
               // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={qrSrc}
-                alt={`${currentData.label} QR`}
-                className="w-40 h-44 transition-all duration-300"
-              />
+              <img src={qrSrc} alt={`${currentData.label} QR`} className="h-44 w-40 transition-all duration-300" />,
             );
           }
-
 
           // Wallet input
           if (walletInputElement) {
@@ -218,13 +216,14 @@ export const PopUp = ({
                 </ThemeProvider>
                 <button
                   type="button"
-                  className={`flex absolute right-4 top-2 sm-phone:top-3 sm-phone:right-5 rounded border-none bg-transparent transition-all duration-300 bg-white h-auto ${isDark ? 'bg-custom-grayD-900' : 'bg-custom-whiteD-200'
-                    }`}
+                  className={`absolute right-4 top-2 flex h-auto rounded border-none bg-transparent bg-white transition-all duration-300 sm-phone:right-5 sm-phone:top-3 ${
+                    isDark ? 'bg-custom-grayD-900' : 'bg-custom-whiteD-200'
+                  }`}
                   onClick={handleCopy}
                 >
                   <Copy />
                 </button>
-              </div>
+              </div>,
             );
           }
         };

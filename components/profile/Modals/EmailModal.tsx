@@ -25,7 +25,7 @@ const EmailModal = ({ show, setShow }: EmailModalProps) => {
     handleSubmit,
     formState: { errors },
     setValue,
-    watch
+    watch,
   } = useForm<FormData>();
 
   const [loading, setLoading] = useState(false);
@@ -43,7 +43,7 @@ const EmailModal = ({ show, setShow }: EmailModalProps) => {
 
     try {
       const res = (await updateEmail(session.accessToken, data.email)) as { email: string };
-      console.log("respuesta update email", res);
+      console.log('respuesta update email', res);
 
       if (session.user) {
         await update({
@@ -56,7 +56,7 @@ const EmailModal = ({ show, setShow }: EmailModalProps) => {
 
       setShow(false);
     } catch (err) {
-      console.error("❌ Error al actualizar email:", err);
+      console.error('❌ Error al actualizar email:', err);
     } finally {
       setLoading(false);
     }
@@ -72,18 +72,14 @@ const EmailModal = ({ show, setShow }: EmailModalProps) => {
           backgroundColor: isDark ? '#27272a' : '#fff',
           color: isDark ? '#fff' : '#000',
           width: 1500,
-          maxWidth: 600
+          maxWidth: 600,
         },
       }}
     >
       <DialogContent>
         <div className="flex h-full flex-col items-center gap-0 text-center">
-          <h2 className="mb-4 w-full text-start text-lg sm:text-xl font-semibold">
-            Correo Electrónico
-          </h2>
-          <span className="mb-4 text-xs md:text-base">
-            ¿Cuál es tu correo electrónico?
-          </span>
+          <h2 className="mb-4 w-full text-start text-lg font-semibold sm:text-xl">Correo Electrónico</h2>
+          <span className="mb-4 text-xs md:text-base">¿Cuál es tu correo electrónico?</span>
           <form onSubmit={handleSubmit(onSubmit)} className="flex w-full flex-col gap-4">
             <InputSteps
               label=""
@@ -101,7 +97,7 @@ const EmailModal = ({ show, setShow }: EmailModalProps) => {
                 },
               }}
               error={errors.email}
-              className=" w-full flex justify-start"
+              className="flex w-full justify-start"
             />
 
             <div className="flex justify-between gap-4 pt-2">
@@ -109,10 +105,10 @@ const EmailModal = ({ show, setShow }: EmailModalProps) => {
                 type="button"
                 onClick={() => setShow(false)}
                 className={clsx(
-                  'rounded-full px-4 py-2 border',
+                  'rounded-full border px-4 py-2',
                   isDark
                     ? 'border-white text-white hover:bg-white hover:text-[#4B4B4B]'
-                    : 'border-blue-400 bg-white text-blue-400 hover:bg-blue-50'
+                    : 'border-blue-400 bg-white text-blue-400 hover:bg-blue-50',
                 )}
               >
                 Volver
@@ -122,10 +118,8 @@ const EmailModal = ({ show, setShow }: EmailModalProps) => {
                 disabled={loading}
                 className={clsx(
                   'h-10 rounded-full px-4 py-2 transition-colors',
-                  isDark
-                    ? 'bg-white text-[#4B4B4B] hover:bg-gray-200'
-                    : 'bg-blue-400 text-white hover:bg-blue-700',
-                  loading && 'opacity-50 cursor-not-allowed'
+                  isDark ? 'bg-white text-[#4B4B4B] hover:bg-gray-200' : 'bg-blue-400 text-white hover:bg-blue-700',
+                  loading && 'cursor-not-allowed opacity-50',
                 )}
               >
                 {loading ? 'Guardando...' : 'Guardar'}

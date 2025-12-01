@@ -14,21 +14,16 @@ export const getReceiverLabels = (transaction: TransactionV2) => {
 
   switch (walletType) {
     case 'wise':
-      return [
-        
-        { label: 'Email a realizar el pago', value: paymentMethod.sendMethodValue ?? 'No disponible' },
-      ];
+      return [{ label: 'Email a realizar el pago', value: paymentMethod.sendMethodValue ?? 'No disponible' }];
 
     case 'receiver_crypto':
       return [
-       
         { label: 'Dirección USDT', value: paymentMethod.wallet ?? 'No disponible' },
         { label: 'RED', value: paymentMethod.network },
       ];
 
     case 'bank':
       return [
-      
         { label: 'CBU', value: paymentMethod.sendMethodValue ?? 'No disponible' },
         { label: 'Banco', value: paymentMethod.bankName ?? 'No disponible' },
         { label: 'DNI', value: paymentMethod.documentValue ?? 'No disponible' },
@@ -36,7 +31,6 @@ export const getReceiverLabels = (transaction: TransactionV2) => {
 
     case 'pix':
       return [
-        
         { label: 'Telefono/Email de Pix', value: paymentMethod.pixValue ?? 'No disponible' },
         { label: 'CPF', value: paymentMethod.cpf ?? 'No disponible' },
       ];

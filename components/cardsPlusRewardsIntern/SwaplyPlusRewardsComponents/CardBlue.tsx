@@ -4,15 +4,7 @@ import { plusRewardsCard } from '@/utils/assets/imgDatabaseCloudinary';
 
 const CardBlue = ({ memberCode }: { memberCode: string }) => {
   return (
-    <div
-      className="
-        relative 
-        w-[340px] h-[200px]
-        rounded-[11px]
-        overflow-hidden
-        font-textFont text-white
-      "
-    >
+    <div className="relative h-[200px] w-[340px] overflow-hidden rounded-[11px] font-textFont text-white">
       {/* FONDOS DECORATIVOS */}
       <div
         className="absolute -top-[225px] -z-10 h-[700px] w-[540px] rotate-[80deg] rounded-[240px]"
@@ -45,7 +37,7 @@ const CardBlue = ({ memberCode }: { memberCode: string }) => {
           alt="Plus Rewards Card Logo"
           width={173}
           height={83}
-          className="w-[173px] h-[83px] object-contain"
+          className="h-[83px] w-[173px] object-contain"
         />
       </div>
 

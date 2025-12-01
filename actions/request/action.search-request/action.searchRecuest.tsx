@@ -20,9 +20,7 @@ interface TransactionStatusError {
 export const searchRequest = async (transactionId: string, lastName: string) => {
   try {
     // Construir URL con el ID en path y lastName en query
-    const url = new URL(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/transactions/status/${transactionId}`
-    );
+    const url = new URL(`${process.env.NEXT_PUBLIC_BACKEND_URL}/transactions/status/${transactionId}`);
     url.searchParams.append('lastName', lastName);
 
     console.log('url', url.toString());

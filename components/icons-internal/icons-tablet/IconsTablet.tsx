@@ -11,10 +11,10 @@ const IconsTablet: React.FC<IconsTabletProps> = ({ children, text, classname }) 
 
   return (
     <div
-      className={`${classname} items-center rounded-full bg-nav-blue lg:border-transparent dark:bg-[#EBE7E0] xs:flex xs:border-6 lg:w-[192px] h-[50px] bg-clip-padding`}
+      className={`${classname} h-[50px] items-center rounded-full bg-nav-blue bg-clip-padding dark:bg-[#EBE7E0] xs:flex xs:border-6 lg:w-[192px] lg:border-transparent`}
     >
       {children}
-      <p className="lg:-ml-1 text-l hidden text-nowrap font-semibold leading-5 text-white dark:text-black xs:block">
+      <p className="text-l hidden text-nowrap font-semibold leading-5 text-white dark:text-black xs:block lg:-ml-1">
         {text}
       </p>
     </div>

@@ -31,12 +31,14 @@ export async function POST(request: NextRequest) {
     }
 
     return NextResponse.json({ success: true, message: 'Code verified successfully' });
-
   } catch (error) {
     console.error('Error verifying code:', error);
-    return NextResponse.json({
-      success: false,
-      message: 'Failed to verify code'
-    }, { status: 500 });
+    return NextResponse.json(
+      {
+        success: false,
+        message: 'Failed to verify code',
+      },
+      { status: 500 },
+    );
   }
 }

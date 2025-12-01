@@ -199,7 +199,7 @@ export const useStepperStore = create<StepperState>((set, get) => ({
     } else {
       console.log('No hay archivos disponibles');
     }
-    
+
     const createTransactionDto: any = {
       countryTransaction: payload.transaction.country_transaction,
       message: payload.transaction.message,
@@ -256,14 +256,16 @@ export const useStepperStore = create<StepperState>((set, get) => ({
         } catch (_) {
           try {
             serverMessage = await response.text();
-          } catch { }
+          } catch {}
         }
-
 
         // Manejo específico para errores de validación de teléfono
         if (response.status === 400 && errorDetails?.errors) {
-          const phoneErrors = errorDetails.errors.filter((error: string) =>
-            error.toLowerCase().includes('número') || error.toLowerCase().includes('teléfono') || error.toLowerCase().includes('phone')
+          const phoneErrors = errorDetails.errors.filter(
+            (error: string) =>
+              error.toLowerCase().includes('número') ||
+              error.toLowerCase().includes('teléfono') ||
+              error.toLowerCase().includes('phone'),
           );
 
           if (phoneErrors.length > 0) {
