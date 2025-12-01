@@ -4,6 +4,7 @@ import { Dialog, DialogContent } from '@mui/material';
 import { ChevronLeft } from 'lucide-react';
 import { ReactNode } from 'react';
 import ButtonAuth from '@/components/auth/AuthButton';
+import ButtonBack from '@/components/ui/ButtonBack/ButtonBack';
 
 type ProfileModalLayoutProps = {
   show: boolean;
@@ -51,21 +52,11 @@ const ProfileModalLayout = ({
           {/* Header */}
           <div className="relative w-full flex gap-3 items-center h-9 xs-phone:h-12">
             {showBackButton && (
-              <button
-                type="button"
+              <ButtonBack
                 onClick={() => setShow(false)}
-                className="btn-back items-center !absolute top-0 left-0 flex h-[38px] rounded-full hover:bg-transparent dark:text-darkText dark:bg-none"
-              >
-                <div className="relative size-8 overflow-hidden content-center">
-                  <ChevronLeft
-                    color={isDark ? '#ebe7e0' : '#252526'}
-                    width={32}
-                    height={32}
-                    strokeWidth={2}
-                    className="inline-block"
-                  />
-                </div>
-              </button>
+                isDark={isDark}
+                className='!absolute top-0 left-0 flex h-[38px]'
+              />
             )}
             <h2 className="w-full text-center font-textFont text-custom-blue dark:text-custom-whiteD text-2xl xs-phone:text-4xl font-semibold">
               {title}
@@ -73,22 +64,22 @@ const ProfileModalLayout = ({
           </div>
 
           <div className='w-full'>
-          {/* Content */}
-          {children}
+            {/* Content */}
+            {children}
 
-          {/* Footer - Save Button */}
-          {onSave && (
-            <div className="flex justify-center gap-4 pt-5 w-full">
-              <ButtonAuth
-                label={saveButtonLabel}
-                isDark={isDark}
-                onClick={onSave}
-                disabled={buttonDisabled || loading}
-                loading={loading}
-                className="min-w-[194px]"
-              />
-            </div>
-          )}
+            {/* Footer - Save Button */}
+            {onSave && (
+              <div className="flex justify-center gap-4 pt-5 w-full">
+                <ButtonAuth
+                  label={saveButtonLabel}
+                  isDark={isDark}
+                  onClick={onSave}
+                  disabled={buttonDisabled || loading}
+                  loading={loading}
+                  className="min-w-[194px]"
+                />
+              </div>
+            )}
           </div>
         </div>
       </DialogContent>

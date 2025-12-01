@@ -10,6 +10,7 @@ import ButtonAuth from '@/components/auth/AuthButton';
 import ShortButton from '@/components/ui/NewButtons/ShortButton';
 import { deleteAccountImg } from "@/utils/assets/imgDatabaseCloudinary";
 import NextImage from "next/image";
+import ButtonBack from '@/components/ui/ButtonBack/ButtonBack';
 
 type CloseAccountModalProps = {
   show: boolean;
@@ -90,21 +91,11 @@ const CloseAccountModal = ({ show, setShow }: CloseAccountModalProps) => {
         <div className={`flex flex-col items-center text-center p-3 xs-phone:p-6 gap-6`}>
           {/* Header */}
           <div className="relative w-full flex gap-3 items-center">
-            <button
-              type="button"
+            <ButtonBack
               onClick={() => setShow(false)}
-              className="btn-back items-center !absolute top-0 left-0 flex h-[38px] rounded-full hover:bg-transparent dark:text-darkText dark:bg-none"
-            >
-              <div className="relative size-8 overflow-hidden content-center">
-                <ChevronLeft
-                  color={isDark ? '#ebe7e0' : '#252526'}
-                  width={32}
-                  height={32}
-                  strokeWidth={2}
-                  className="inline-block"
-                />
-              </div>
-            </button>
+              isDark={isDark}
+              className='!absolute top-0 left-0 flex h-[38px]'
+            />
           <div className='flex flex-col items-center w-full h-full gap-6 pt-8'>
             <NextImage
               src={deleteAccountImg}
