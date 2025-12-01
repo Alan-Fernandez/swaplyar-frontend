@@ -12,7 +12,7 @@ interface PaymentFieldsProps {
 
 const PaymentFields: React.FC<PaymentFieldsProps> = ({ register, errors, currency, type }) => {
   return (
-    <div className="flex flex-col gap-4">
+    <>
       <CustomInput
         label="Nombre de la cuenta"
         name="accountName"
@@ -68,7 +68,7 @@ const PaymentFields: React.FC<PaymentFieldsProps> = ({ register, errors, currenc
       <input type="hidden" {...register('currency')} value={currency} />
       <input type="hidden" {...register('accountType')} value="virtual_bank" />
       <input type="hidden" {...register('type')} value={type} />
-    </div>
+    </>
   );
 };
 

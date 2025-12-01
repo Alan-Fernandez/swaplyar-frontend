@@ -181,16 +181,16 @@ export async function getUserWalletAccountById(userId: string, accountId: string
   }
 }
 
-export async function deleteWalletAccount(accountId: string, token: string) {
+export async function deleteWalletAccount(userAccountId: string, token: string) {
 
-  const response = await fetch(`${NEXT_PUBLIC_BACKEND_URL}/users/accounts/admin`, {
+  const response = await fetch(`${NEXT_PUBLIC_BACKEND_URL}/users/accounts`, {
     method: 'DELETE',
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify({
-      bankAccountId: accountId,
+      userAccountId: userAccountId,
     }),
   });
   if (!response.ok) {

@@ -1,41 +1,28 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
-import { Button } from '@/components/ui/Button';
+import { useState, useEffect } from 'react';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/Dialog';
 import AddAccountForm from '@/components/wallets/addAccountForm';
 import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
-import WalletIcon from '@/components/wallets/walletIcon';
-import { deleteWalletAccount, getMyWalletAccounts } from '@/actions/virtualWalletAccount/virtualWallets.action';
 import { signOut, useSession } from 'next-auth/react';
 import Link from 'next/link';
-import { mapWalletFromApi } from '@/utils/wallet/mapWalletFromApi';
-import { createHandleAccountAdd } from '@/utils/wallet/handleAccountAdded';
-import ReusableWalletCard from '@/components/wallets/walletCard';
-import { mapWalletDetails } from '@/utils/wallet/mapWalletDetails';
 import clsx from 'clsx';
 import { normalizeType } from '@/components/admin/utils/normalizeType';
 import ShortButton from '@/components/ui/NewButtons/ShortButton';
-
-interface Wallet {
-  id: string;
-  type: string;
-  name: string;
-  identifier?: string;
-  details: any[];
-  currency?: string;
-  accountName?: string;
-}
+import WalletGroupCard from '@/components/wallets/WalletGroupCard';
+import useWalletStore from '@/store/useWalletStore';
+import { MappedWallet } from '@/types/wallets';
 
 export default function VirtualWallets() {
   const { data: session } = useSession();
   const { isDark } = useDarkTheme();
-  const [walletType, setWalletType] = useState('');
+  const [walletType, setWalletType] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
-  const [wallets, setWallets] = useState<Wallet[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const hasFetched = useRef(false);
+  const [editingWallet, setEditingWallet] = useState<MappedWallet | null>(null);
+  const [editModalOpen, setEditModalOpen] = useState(false);
+  
+  // Usar el store en lugar de estado local
+  const { wallets, isLoading, error, fetchAndSetWallets, createWallet, removeWallet, setError } = useWalletStore();
 
   useEffect(() => {
     const token = session?.accessToken;
@@ -43,45 +30,34 @@ export default function VirtualWallets() {
       signOut({ callbackUrl: '/es/iniciar-sesion' });
       return;
     }
-    if (!token || hasFetched.current) return;
-    const fetchWallets = async () => {
-      try {
-        setLoading(true);
-        const response = await getMyWalletAccounts(token);
-        console.log('🔍 Datos crudos del backend:', JSON.stringify(response, null, 2));
+    if (!token) return;
 
-        if (!Array.isArray(response)) {
-          console.warn('La API no devolvió un array');
-          setWallets([]);
-          return;
-        }
-
-        const mapped = response.map(mapWalletFromApi).filter(Boolean) as Wallet[]; // Filtra los nulos y confirmamos el tipado
-        setWallets(mapped);
-        hasFetched.current = true;
-      } catch (err: any) {
-        console.error('Error fetching wallets:', err);
+    // Solo fetch si no hay wallets cargadas
+    if (wallets.length === 0 && !isLoading) {
+      fetchAndSetWallets(token).catch((err) => {
         if (err?.message === 'Unauthorized') {
           setError('Tu sesión expiró. Por favor, inicia sesión nuevamente.');
-          await signOut({ callbackUrl: '/es/iniciar-sesion' });
-          return;
+          signOut({ callbackUrl: '/es/iniciar-sesion' });
         }
-        setError('Error al cargar billeteras. Intenta más tarde.');
-      } finally {
-        setLoading(false);
-      }
-    };
+      });
+    }
+  }, [session, wallets.length, isLoading, fetchAndSetWallets, setError]);
 
-    fetchWallets();
-  }, [session]);
+  const handleAccountAdded = async (formData: any) => {
+    const token = session?.accessToken;
+    if (!token) {
+      setError('No estás autenticado. Por favor, inicia sesión de nuevo.');
+      return;
+    }
 
-  const handleAccountAdded = createHandleAccountAdd({
-    walletType,
-    token: session?.accessToken!,
-    setWallets,
-    setOpen,
-    session,
-  });
+    try {
+      await createWallet(formData, walletType, token);
+      setOpen(false);
+    } catch (error) {
+      console.error('Error al agregar la cuenta:', error);
+      setError('No se pudo agregar la cuenta. Inténtalo de nuevo.');
+    }
+  };
 
   const orderedWallets = [...wallets].sort((a, b) => {
     const typeA = a?.type ?? '';
@@ -104,7 +80,7 @@ export default function VirtualWallets() {
       acc[normalized].push(wallet);
       return acc;
     },
-    {} as { [key: string]: Wallet[] },
+    {} as { [key: string]: MappedWallet[] },
   );
 
   const handleDelete = async (accountId: string) => {
@@ -115,20 +91,24 @@ export default function VirtualWallets() {
       return;
     }
 
-    const originalWallets = [...wallets];
-
-    setWallets((currentWallets) => currentWallets.filter((wallet) => wallet.id !== accountId));
-
     try {
-      await deleteWalletAccount(accountId, token);
+      await removeWallet(accountId, token);
     } catch (error) {
       console.error('Error eliminando cuenta:', error);
       setError('No se pudo eliminar la cuenta. Inténtalo de nuevo.');
-      setWallets(originalWallets);
     }
   };
 
-  if (loading) {
+  const handleEdit = (accountId: string) => {
+    console.log('FRONTEND: Editando cuenta:', accountId);
+    const wallet = wallets.find(w => w.id === accountId);
+    if (wallet) {
+      setEditingWallet(wallet);
+      setEditModalOpen(true);
+    }
+  };
+
+  if (isLoading) {
     return (
       <div className="flex min-h-[50vh] w-full items-center justify-center">
         <div className="h-10 w-10 animate-spin rounded-full border-b-2 border-[#012A8E] dark:border-[#EBE7E0]"></div>
@@ -156,8 +136,8 @@ export default function VirtualWallets() {
           </div>
           <DialogContent
             className={clsx(
-              'mx-auto flex h-[580px] w-[90%] max-w-md flex-col rounded-2xl p-0',
-              isDark ? 'dark:border-[#373737] dark:bg-[#4B4B4B]' : 'bg-white',
+              'bg-[#4B4B4B] mx-auto flex w-full max-w-md flex-col rounded-2xl p-6 top-[55%]',
+              isDark ? 'dark:!border-[#373737] dark:!bg-[#4B4B4B]' : '!bg-custom-whiteD-500',
             )}
           >
             <AddAccountForm
@@ -193,35 +173,43 @@ export default function VirtualWallets() {
           </div>
         ) : (
           Object.entries(groupedWallets).map(([type, group]) => (
-            <div
+            <WalletGroupCard
               key={type}
-              className="mx-auto w-full items-center rounded-3xl border bg-[#FFFFFB] py-4 shadow-lg dark:border-gray-700 dark:bg-[#4B4B4B]"
-            >
-              <div className="flex items-center justify-between sm:mb-6">
-                <WalletIcon
-                  accountType={type}
-                  provider={group[0].name}
-                  currency={group[0].details?.[0]?.currency}
-                  accountName={group[0].accountName}
-                />
-              </div>
-              <div className="space-y-4 bg-[#FFFFFB] dark:bg-[#4B4B4B]">
-                {group.map((wallet) => (
-                  <div key={wallet.id}>
-                    <ReusableWalletCard
-                      accountId={wallet.id}
-                      details={mapWalletDetails(wallet)}
-                      type={wallet.type}
-                      onDelete={(accountId) => handleDelete(accountId)}
-                    />
-                    <hr className="mx-auto mt-2 h-0 w-full max-w-[80%] border-t-2 border-[#012ABE] dark:border-[#EBE7E0]" />
-                  </div>
-                ))}
-              </div>
-            </div>
+              type={type}
+              wallets={group}
+              onDelete={handleDelete}
+              onEdit={handleEdit}
+            />
           ))
         )}
       </div>
+
+      {/* Modal de Edición */}
+      <Dialog open={editModalOpen} onOpenChange={setEditModalOpen}>
+        <DialogContent
+          className={clsx(
+            'bg-[#4B4B4B] mx-auto flex w-full max-w-md flex-col rounded-2xl p-6 top-[55%]',
+            isDark ? 'dark:!border-[#373737] dark:!bg-[#4B4B4B]' : '!bg-custom-whiteD-500',
+          )}
+        >
+          {editingWallet && (
+            <AddAccountForm
+              onSubmitData={async (formData) => {
+                // TODO: Implementar lógica de actualización
+                console.log('Actualizar wallet:', editingWallet.id, formData);
+                setEditModalOpen(false);
+                setEditingWallet(null);
+              }}
+              walletType={walletType}
+              setWalletType={setWalletType}
+              isOpen={editModalOpen}
+              setOpen={setEditModalOpen}
+              editMode={true}
+              initialData={editingWallet}
+            />
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }

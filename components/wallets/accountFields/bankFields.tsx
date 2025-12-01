@@ -25,7 +25,7 @@ interface BankFieldsProps {
 }
 
 const BankFields = ({ register, errors, defaultValues }: BankFieldsProps) => (
-  <div className="flex flex-col gap-4">
+  <>
     <input type="hidden" {...register('userAccValues.accountType')} defaultValue="bank" />
     <input type="hidden" {...register('userAccValues.currency')} defaultValue={defaultValues?.currency || 'USD'} />
 
@@ -98,7 +98,7 @@ const BankFields = ({ register, errors, defaultValues }: BankFieldsProps) => (
       error={errors.send_method_value?.message}
       defaultValue={defaultValues?.send_method_value || ''}
     />
-  </div>
+  </>
 );
 
 export default BankFields;

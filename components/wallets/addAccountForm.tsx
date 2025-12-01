@@ -1,37 +1,18 @@
 'use client';
 
-import Image from 'next/image';
-import { Controller, useForm } from 'react-hook-form';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/Select';
+import { useForm } from 'react-hook-form';
 import { useDarkTheme } from '../ui/theme-Provider/themeProvider';
-import { Button } from '../ui/Button';
-import {
-  PaypalDarkImg,
-  PayoneerUsdImg,
-  PayoneerUsdDarkImg,
-  WiseUsdImg,
-  WiseUsdDarkImg,
-  TetherImg,
-  TetherDarkImg,
-  PixImg,
-  BankDarkImg,
-  BankImg,
-  PaypalImg,
-  PayoneerEurImg,
-  PayoneerEurDarkImg,
-  WiseEurDarkImg,
-  WiseEurImg,
-} from '@/utils/assets/imgDatabaseCloudinary';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { DialogContent } from '@mui/material';
 import clsx from 'clsx';
-import Arrow from '../ui/Arrow/Arrow';
-import { useRouter } from 'next/navigation';
-import LoadingGif from '../ui/LoadingGif/LoadingGif';
 import PixFields from './accountFields/pixFields';
 import CryptoFields from './accountFields/cryptoFields';
 import BankFields from './accountFields/bankFields';
 import PaymentFields from './accountFields/PaymentFields';
+import ButtonAuth from '../auth/AuthButton';
+import ButtonBack from '../ui/ButtonBack/ButtonBack';
+import WalletTypeSelector from './WalletTypeSelector';
+import { MappedWallet } from '@/types/wallets';
 
 interface AccountFormData {
   nombre?: string;
@@ -56,12 +37,16 @@ export default function AddAccountForm({
   onSubmitData,
   isOpen,
   setOpen,
+  editMode = false,
+  initialData,
 }: {
-  walletType: string;
-  setWalletType: React.Dispatch<React.SetStateAction<string>>;
+  walletType: string | null;
+  setWalletType: React.Dispatch<React.SetStateAction<string | null>>;
   onSubmitData: (data: AccountFormData) => void;
   isOpen: boolean;
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  editMode?: boolean;
+  initialData?: MappedWallet;
 }) {
   const { isDark } = useDarkTheme();
   const {
@@ -72,6 +57,7 @@ export default function AddAccountForm({
     reset,
   } = useForm<AccountFormData>({ mode: 'onChange' });
   const [loading, setLoading] = useState(false);
+  const [isSelectOpen, setIsSelectOpen] = useState(false);
 
   const onSubmit = async (data: AccountFormData) => {
     setLoading(true);
@@ -84,7 +70,25 @@ export default function AddAccountForm({
     }
   };
 
-  const router = useRouter();
+  // Crear wallets mock para el selector
+  const availableWallets: MappedWallet[] = useMemo(() => [
+    { id: 'bank', type: 'bank', accountName: 'Banco', currency: 'ARS', status: true, details: [{ type: 'bank' } as any] },
+    { id: 'crypto', type: 'receiver_crypto', accountName: 'Crypto (USDT)', currency: 'USDT', status: true, details: [{ type: 'receiver_crypto' } as any] },
+    { id: 'paypal', type: 'paypal', accountName: 'PayPal', currency: 'USD', status: true, details: [{ type: 'virtual_bank' } as any] },
+    { id: 'pix', type: 'pix', accountName: 'PIX', currency: 'BRL', status: true, details: [{ type: 'pix' } as any] },
+    { id: 'payoneerUSD', type: 'payoneer_usd', accountName: 'Payoneer USD', currency: 'USD', status: true, details: [{ type: 'virtual_bank' } as any] },
+    { id: 'payoneerEUR', type: 'payoneer_eur', accountName: 'Payoneer EUR', currency: 'EUR', status: true, details: [{ type: 'virtual_bank' } as any] },
+    { id: 'wiseUSD', type: 'wise_usd', accountName: 'Wise USD', currency: 'USD', status: true, details: [{ type: 'virtual_bank' } as any] },
+    { id: 'wiseEUR', type: 'wise_eur', accountName: 'Wise EUR', currency: 'EUR', status: true, details: [{ type: 'virtual_bank' } as any] },
+  ], []);
+
+  const handleWalletChange = (walletId: string) => {
+    if (walletId === 'none') {
+      setWalletType('');
+      return;
+    }
+    setWalletType(walletId);
+  };
 
   const renderFields = () => {
     if (!walletType) return null;
@@ -111,126 +115,83 @@ export default function AddAccountForm({
     }
   };
 
+  // Pre-llenar formulario en modo edición
   useEffect(() => {
-    if (!isOpen) {
+    if (editMode && initialData && isOpen) {
+      const detail = initialData.details[0];
+      if (detail) {
+        reset({
+          // Campos comunes
+          nombre: detail.firstName,
+          apellido: detail.lastName,
+          // Bank fields
+          nombreBanco: detail.bankName,
+          dni: detail.documentValue,
+          cvu: detail.sendMethodValue,
+          // Virtual bank fields
+          correo: detail.emailAccount || detail.email,
+          // Crypto fields
+          wallet: detail.wallet,
+          currency: detail.currency,
+          red: detail.network,
+          // PIX fields
+          pix_key: detail.pixValue,
+          cpf: detail.cpf?.toString(),
+        });
+        setWalletType(initialData.type);
+      }
+    }
+  }, [editMode, initialData, isOpen, reset, setWalletType]);
+
+  useEffect(() => {
+    if (!isOpen && !editMode) {
       reset();
       setWalletType('');
     }
-  }, [isOpen, reset, setWalletType]);
+  }, [isOpen, reset, setWalletType, editMode]);
 
   return (
     <DialogContent
       className={clsx(
-        'mx-auto flex h-[700px] w-[95%] max-w-md flex-col rounded-2xl p-0 scrollbar-hide',
-        isDark ? 'dark:border-[#373737] dark:bg-[#4B4B4B]' : 'bg-white',
-      )}
+        'mx-auto flex w-full h-min max-w-md flex-col rounded-2xl !p-0 scrollbar-hide')}
     >
-      <form onSubmit={handleSubmit(onSubmit)} className="flex h-full flex-col">
-        <div className="pt-6 text-center text-3xl font-light text-gray-800 dark:text-darkText">Datos de la Cuenta</div>
+      <form onSubmit={handleSubmit(onSubmit)} className="flex h-full flex-col gap-6 z-50">
+        <h2 className="w-full text-center font-textFont text-custom-blue dark:text-custom-whiteD text-2xl xs-phone:text-4xl font-semibold">
+          {editMode ? 'Editar cuentas' : 'Añadir cuentas'}
+        </h2>
 
-        <div className="flex-1 space-y-5 overflow-y-auto px-6 pb-4 pt-6 sm:px-10">
-          <div className="flex flex-col gap-4">
-            <Controller
-              name="tipoCuenta"
-              control={control}
-              rules={{ required: 'Falta seleccionar el tipo de cuenta' }}
-              render={({ field }) => (
-                <Select
-                  onValueChange={(value) => {
-                    field.onChange(value);
-                    setWalletType(value);
-                  }}
-                  value={field.value || ''}
-                >
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Seleccione una Billetera" />
-                  </SelectTrigger>
-                  <SelectContent
-                    className={clsx(
-                      'max-h-[180px] overflow-y-auto scrollbar-thin sm:max-h-[300px]',
-                      isDark
-                        ? 'scrollbar-track-[#4B4B4B] scrollbar-thumb-white dark:bg-[#4B4B4B]'
-                        : 'bg-[#FFFFFB] scrollbar-track-[#FFFFFB] scrollbar-thumb-[#012ABE]',
-                    )}
-                  >
-                    <SelectItem value="bank" className="cursor-pointer">
-                      <Image src={isDark ? BankDarkImg : BankImg} alt="Bank" width={120} height={120} />
-                    </SelectItem>
-
-                    <SelectItem value="crypto" className="cursor-pointer">
-                      <Image src={isDark ? TetherDarkImg : TetherImg} alt="Crypto" width={120} height={120} />
-                    </SelectItem>
-                    <SelectItem value="paypal" className="cursor-pointer">
-                      <Image src={isDark ? PaypalDarkImg : PaypalImg} alt="PayPal" width={120} height={120} />
-                    </SelectItem>
-                    <SelectItem value="pix" className="cursor-pointer">
-                      <Image src={PixImg} alt="PIX" width={120} height={120} />
-                    </SelectItem>
-                    <SelectItem value="payoneerUSD" className="cursor-pointer">
-                      <Image
-                        src={isDark ? PayoneerUsdDarkImg : PayoneerUsdImg}
-                        alt="Payoneer"
-                        width={120}
-                        height={120}
-                      />
-                    </SelectItem>
-                    <SelectItem value="payoneerEUR" className="cursor-pointer">
-                      <Image
-                        src={isDark ? PayoneerEurDarkImg : PayoneerEurImg}
-                        alt="Payoneer"
-                        width={120}
-                        height={120}
-                      />
-                    </SelectItem>
-                    <SelectItem value="wiseUSD" className="cursor-pointer">
-                      <Image src={isDark ? WiseUsdDarkImg : WiseUsdImg} alt="Wise" width={120} height={120} />
-                    </SelectItem>
-                    <SelectItem value="wiseEUR" className="cursor-pointer">
-                      <Image src={isDark ? WiseEurDarkImg : WiseEurImg} alt="Wise" width={120} height={120} />
-                    </SelectItem>
-                  </SelectContent>
-                </Select>
-              )}
-            />
-            {renderFields()}
-          </div>
-        </div>
-        <div className="flex w-full flex-col items-center space-y-3 pt-4 sm:flex-row sm:justify-between sm:space-x-2 sm:space-y-0 sm:p-6">
-          <div className="sm:order-2">
-            <div className="h-[42px] w-[140px] sm:mb-2 sm:h-[40px] sm:w-[160px]">
-              {loading ? (
-                <div className="flex h-full w-full items-center justify-center">
-                  <LoadingGif color={isDark ? '#EBE7E0' : '#012ABE'} size="36px" />
-                </div>
-              ) : (
-                <Button
-                  type="submit"
-                  disabled={!isDirty || !isValid}
-                  className={`${
-                    isDark
-                      ? 'bg-[#EBE7E0] text-black ring-offset-[#4B4B4B] hover:dark:ring-[#EBE7E0]'
-                      : 'bg-[#012A8E] text-white hover:ring-[#012A8E]'
-                  } flex h-full w-full items-center justify-center rounded-full text-lg font-semibold hover:ring-2 hover:ring-offset-2`}
-                >
-                  Agregar
-                </Button>
-              )}
+        <div className="flex flex-col gap-4">
+          <WalletTypeSelector
+            filteredWallets={availableWallets}
+            selectedWalletId={walletType}
+            onChange={handleWalletChange}
+            isOpen={isSelectOpen}
+            setIsOpen={setIsSelectOpen}
+          />
+          <span className='text-xs text-gray-500'>Agrega los datos de la cuenta para que sea mas facil en el momento de envio de dinero </span>
+          {!isSelectOpen && walletType &&
+            <div className='flex flex-col p-6 gap-2'>
+              {renderFields()}
             </div>
-          </div>
-          <div className="pb-2 sm:order-1">
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              className={`group relative m-1 flex h-[40px] min-w-[40px] max-w-[90px] items-center justify-center gap-1 rounded-3xl border border-buttonsLigth px-3 py-1 text-sm font-light text-buttonsLigth hover:bg-transparent dark:border-darkText dark:text-darkText dark:hover:bg-transparent`}
-            >
-              <div className="relative h-4 w-4 overflow-hidden">
-                <div className="absolute left-0 transition-all ease-in-out group-hover:left-1">
-                  <Arrow color={isDark ? '#ebe7e0' : '#012c8a'} />
-                </div>
-              </div>
-              Volver
-            </button>
-          </div>
+          }
+        </div>
+
+        <div className={`flex w-full ${walletType ? 'justify-between' : 'justify-center'}`}>
+          <ButtonBack
+            onClick={() => setOpen(false)}
+            isDark={isDark}
+            className='!m-0'
+          />
+          {walletType &&
+            <ButtonAuth
+              disabled={!isDirty || !isValid}
+              loading={loading}
+              variant="primary"
+              label={editMode ? 'Actualizar' : 'Agregar'}
+              isDark={isDark}
+              className='w-full max-w-[270px]'
+            />
+          }
         </div>
       </form>
     </DialogContent>
