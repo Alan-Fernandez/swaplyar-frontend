@@ -81,7 +81,7 @@ export default function WalletGroupCard({ type, wallets, onDelete, onEdit, onTog
         <div className="relative">
           {/* Header con logo y botón de expandir (solo en móvil) */}
           <div className="flex justify-between items-center mb-2">
-            <div className="pt-2 flex w-full justify-center items-center gap-3">
+            <div className="pt-2 flex w-full md-phone:justify-center items-center gap-3">
               <Image
                 src={isDark ? logoDark : logo}
                 alt={type}
@@ -104,13 +104,13 @@ export default function WalletGroupCard({ type, wallets, onDelete, onEdit, onTog
 
           {/* Vista contraída - solo visible en móvil cuando NO está expandido */}
           <div className={`pt-3 pb-3 md-phone:hidden ${expanded ? 'hidden' : 'block'}`}>
-            <div className="flex items-start gap-2 px-2">
+            <div className="flex items-start gap-2">
               <Star className="size-6 mt-1 flex-shrink-0" strokeWidth={1} />
               <div className="flex flex-col">
-                <span className="text-xs text-custom-grayD-800 dark:text-custom-grayD-100">
+                <span className="text-xs text-[#535862] dark:text-custom-grayD-100">
                   Cuenta
                 </span>
-                <span className="text-sm font-medium text-custom-grayD-800 dark:text-white">
+                <span className="text-sm italic font-light text-custom-grayD-800 dark:text-white">
                   {accountDisplayName}
                 </span>
               </div>

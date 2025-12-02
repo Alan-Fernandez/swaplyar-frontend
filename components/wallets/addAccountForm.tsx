@@ -50,11 +50,11 @@ export default function AddAccountForm({
   initialData?: MappedWallet;
 }) {
   const { isDark } = useDarkTheme();
-  
+
   // Preparar defaultValues desde initialData para useForm
   const formDefaultValues = useMemo(() => {
     if (!editMode || !initialData) return {};
-    
+
     const detail = initialData.details[0];
     if (!detail) return {};
 
@@ -84,9 +84,9 @@ export default function AddAccountForm({
     formState: { errors, isDirty, isValid },
     control,
     reset,
-  } = useForm<AccountFormData>({ 
+  } = useForm<AccountFormData>({
     mode: 'onChange',
-    defaultValues: formDefaultValues 
+    defaultValues: formDefaultValues
   });
   const [loading, setLoading] = useState(false);
   const [isSelectOpen, setIsSelectOpen] = useState(false);
@@ -125,7 +125,7 @@ export default function AddAccountForm({
   // Preparar defaultValues desde initialData
   const getDefaultValues = () => {
     if (!editMode || !initialData) return undefined;
-    
+
     const detail = initialData.details[0];
     if (!detail) return undefined;
 
@@ -152,8 +152,7 @@ export default function AddAccountForm({
   const renderFields = () => {
     if (!walletType) return null;
     const defaultValues = getDefaultValues();
-    console.log("default values", defaultValues)
-    
+
     switch (walletType) {
       case 'paypal':
         return <PaymentFields register={register} errors={errors} currency="USD" type="paypal" defaultValues={defaultValues} />;
@@ -183,7 +182,7 @@ export default function AddAccountForm({
       const detail = initialData.details[0];
       const provider = detail?.virtualBankType || detail?.type;
       const normalizedType = normalizeType(initialData.type, provider, initialData.currency);
-      
+
       // Mapear el tipo normalizado a los IDs de availableWallets
       const typeMapping: Record<string, string> = {
         'wise_usd': 'wiseUSD',
@@ -196,7 +195,7 @@ export default function AddAccountForm({
         'pix': 'pix',
         'bank': 'bank',
       };
-      
+
       const mappedType = typeMapping[normalizedType] || normalizedType;
       setWalletType(mappedType);
     }
@@ -228,13 +227,15 @@ export default function AddAccountForm({
         </h2>
 
         <div className="flex flex-col gap-4">
-          <WalletTypeSelector
-            filteredWallets={availableWallets}
-            selectedWalletId={walletType}
-            onChange={handleWalletChange}
-            isOpen={isSelectOpen}
-            setIsOpen={setIsSelectOpen}
-          />
+          {!editMode && (
+            <WalletTypeSelector
+              filteredWallets={availableWallets}
+              selectedWalletId={walletType}
+              onChange={handleWalletChange}
+              isOpen={isSelectOpen}
+              setIsOpen={setIsSelectOpen}
+            />
+          )}
           <span className='text-xs text-gray-500'>Agrega los datos de la cuenta para que sea mas facil en el momento de envio de dinero </span>
           {!isSelectOpen && walletType &&
             <div className='flex flex-col p-6 gap-2'>

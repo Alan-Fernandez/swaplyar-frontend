@@ -126,15 +126,15 @@ export default function VirtualWallets() {
   };
 
   return (
-    <section className="mx-auto mb-24 mt-20 w-full max-w-[1366px] px-4 sm:px-6 md:px-10 lg:px-14 xl:px-16">
+    <section className="mx-auto mb-24 mt-20 w-full max-w-[1000px] px-4 md-phone:px-8 lg-tablet::px-0">
       <div className="mb-8 flex flex-col gap-4">
         <div className="mb-4">
-          <h1 className="text-start text-4xl font-bold text-gray-800 dark:text-darkText">
+          <h1 className="text-start text-4xl font-semibold text-gray-800 dark:text-darkText">
             Cuentas de Billeteras Virtuales
           </h1>
         </div>
         <Dialog open={open} onOpenChange={setOpen}>
-          <div className="mb-6 flex w-full justify-end px-2 sm:justify-end sm:px-0">
+          <div className="flex w-full justify-end px-2 sm:justify-end sm:px-0">
             <DialogTrigger asChild>
               <>
                 <ShortButton
@@ -145,9 +145,9 @@ export default function VirtualWallets() {
                 />
                 <button
                   onClick={() => setOpen(true)}
-                  className="md-phone:hidden flex items-center justify-center rounded-full bg-custom-blue p-3 text-white shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                  className="md-phone:hidden flex items-center justify-center rounded-full bg-custom-blue dark:bg-custom-whiteD-500 p-3 text-white shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
                 >
-                  <Plus className='text-custom-whiteD-500 size-4' />
+                  <Plus className='text-custom-whiteD-500 dark:text-black size-4' />
                 </button>
               </>
             </DialogTrigger>
