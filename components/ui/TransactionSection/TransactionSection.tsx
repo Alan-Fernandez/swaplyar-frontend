@@ -3,6 +3,8 @@ import SystemSelect from '@/components/Transaction/SystemSelect/SystemSelect';
 import { System } from '@/types/data';
 import { InputTransactionCalculator } from '../InputTransactionCalculator/InputTransactionCalculator';
 import { useDarkTheme } from '../theme-Provider/themeProvider';
+import { useDebounce } from '@/hooks/useDebounce';
+import { useEffect, useState } from 'react';
 
 interface TransactionSectionProps {
   systems: System[];
@@ -26,6 +28,19 @@ const TransactionSection: React.FC<TransactionSectionProps> = ({
   isSending,
 }) => {
   const { isDark } = useDarkTheme();
+  const [localValue, setLocalValue] = useState(value);
+
+  const debouncedValue = useDebounce(localValue, 2000);
+
+  // Cuando el debounce termina, llama onChange
+  useEffect(() => {
+    onChange(debouncedValue);
+  }, [debouncedValue]);
+
+  // Sync external value changes (ej: cuando se invierte el sistema)
+  useEffect(() => {
+    setLocalValue(value);
+  }, [value]);
 
   return (
     <div
@@ -45,8 +60,8 @@ const TransactionSection: React.FC<TransactionSectionProps> = ({
       <div className="h-full w-full max-sm:order-1">
         <InputTransactionCalculator
           id={`${isSending ? 'send' : 'receive'}InputUniqueID`}
-          value={value}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) => onChange(e.target.value)}
+          value={localValue}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) => setLocalValue(e.target.value)}
           placeholder="0"
         />
       </div>
