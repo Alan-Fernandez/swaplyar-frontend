@@ -24,7 +24,12 @@ export default function VirtualWallets() {
   const [editModalOpen, setEditModalOpen] = useState(false);
 
   // Usar el store en lugar de estado local
-  const { wallets, isLoading, error, fetchAndSetWallets, createWallet, removeWallet, setError, currentPage, setCurrentPage, perPage } = useWalletStore();
+  const { wallets, isLoading, error, fetchAndSetWallets, createWallet, removeWallet, setError, currentPage, setCurrentPage, perPage, loadFavoritesFromStorage, toggleFavorite, isFavorite } = useWalletStore();
+
+  // Cargar favoritos desde localStorage al montar
+  useEffect(() => {
+    loadFavoritesFromStorage();
+  }, [loadFavoritesFromStorage]);
 
   useEffect(() => {
     const token = session?.accessToken;
@@ -202,6 +207,8 @@ export default function VirtualWallets() {
                 wallets={group}
                 onDelete={handleDelete}
                 onEdit={handleEdit}
+                onToggleFavorite={toggleFavorite}
+                isFavorite={isFavorite}
               />
             ))}
 

@@ -32,6 +32,8 @@ interface WalletGroupCardProps {
   wallets: MappedWallet[];
   onDelete: (accountId: string) => void;
   onEdit?: (accountId: string) => void;
+  onToggleFavorite?: (walletId: string) => void;
+  isFavorite?: (walletId: string) => boolean;
 }
 
 const getWalletLogos = (type: string) => {
@@ -59,7 +61,7 @@ const getWalletLogos = (type: string) => {
   }
 };
 
-export default function WalletGroupCard({ type, wallets, onDelete, onEdit }: WalletGroupCardProps) {
+export default function WalletGroupCard({ type, wallets, onDelete, onEdit, onToggleFavorite, isFavorite }: WalletGroupCardProps) {
   const { isDark } = useDarkTheme();
   const [expanded, setExpanded] = useState(false);
   const toggleExpand = () => setExpanded(!expanded);
@@ -85,7 +87,7 @@ export default function WalletGroupCard({ type, wallets, onDelete, onEdit }: Wal
                 alt={type}
                 width={120}
                 height={40}
-                className="h-auto w-[120px] object-contain"
+                className="h-10 w-[120px] object-contain"
               />
             </div>
             {/* Botón de expandir solo en móvil */}
@@ -131,6 +133,8 @@ export default function WalletGroupCard({ type, wallets, onDelete, onEdit }: Wal
                     type={wallet.type}
                     onDelete={onDelete}
                     onEdit={onEdit}
+                    onToggleFavorite={onToggleFavorite}
+                    isFavorite={isFavorite}
                   />
                 </div>
               ))}

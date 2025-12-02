@@ -16,6 +16,8 @@ interface WalletStoreState {
   // Pagination state (visual only, used by components)
   currentPage: number;
   perPage: number;
+  // Favorites state (stored in localStorage)
+  favoriteWallets: Set<string>;
   // Actions
   setSelectedWallet: (wallet: MappedWallet | null) => void;
   clearSelectedWallet: () => void;
@@ -29,7 +31,32 @@ interface WalletStoreState {
   // Pagination actions
   setCurrentPage: (page: number) => void;
   setPerPage: (perPage: number) => void;
+  // Favorites actions
+  toggleFavorite: (walletId: string) => void;
+  isFavorite: (walletId: string) => boolean;
+  loadFavoritesFromStorage: () => void;
 }
+
+const FAVORITES_STORAGE_KEY = 'wallet_favorites';
+
+const loadFavoritesFromLocalStorage = (): Set<string> => {
+  if (typeof window === 'undefined') return new Set();
+  try {
+    const stored = localStorage.getItem(FAVORITES_STORAGE_KEY);
+    return stored ? new Set(JSON.parse(stored)) : new Set();
+  } catch {
+    return new Set();
+  }
+};
+
+const saveFavoritesToLocalStorage = (favorites: Set<string>) => {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(Array.from(favorites)));
+  } catch (error) {
+    console.error('Error saving favorites to localStorage:', error);
+  }
+};
 
 const useWalletStore = create<WalletStoreState>((set, get) => ({
   wallets: [],
@@ -38,6 +65,7 @@ const useWalletStore = create<WalletStoreState>((set, get) => ({
   error: null,
   currentPage: 1,
   perPage: 5,
+  favoriteWallets: new Set(),
 
   setSelectedWallet: (wallet) => set({ selectedWallet: wallet }),
   clearSelectedWallet: () => set({ selectedWallet: null }),
@@ -45,6 +73,29 @@ const useWalletStore = create<WalletStoreState>((set, get) => ({
 
   setCurrentPage: (page) => set({ currentPage: page }),
   setPerPage: (perPage) => set({ perPage, currentPage: 1 }),
+
+  loadFavoritesFromStorage: () => {
+    const favorites = loadFavoritesFromLocalStorage();
+    set({ favoriteWallets: favorites });
+  },
+
+  toggleFavorite: (walletId: string) => {
+    const { favoriteWallets } = get();
+    const newFavorites = new Set(favoriteWallets);
+    
+    if (newFavorites.has(walletId)) {
+      newFavorites.delete(walletId);
+    } else {
+      newFavorites.add(walletId);
+    }
+    
+    saveFavoritesToLocalStorage(newFavorites);
+    set({ favoriteWallets: newFavorites });
+  },
+
+  isFavorite: (walletId: string) => {
+    return get().favoriteWallets.has(walletId);
+  },
 
   addWallet: (wallet) => set((state) => ({ 
     wallets: [...state.wallets, wallet],
