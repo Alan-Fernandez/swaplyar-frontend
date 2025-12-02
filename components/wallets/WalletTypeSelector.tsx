@@ -105,16 +105,16 @@ export default function WalletTypeSelector({ filteredWallets, selectedWalletId, 
                   src={
                     isDark
                       ? getWalletLogos(
-                          normalizeType(selectedWallet.type, selectedWallet.details?.[0]?.type, selectedWallet.currency),
+                          normalizeType(selectedWallet.type, selectedWallet.details?.[0]?.virtualBankType || selectedWallet.details?.[0]?.type, selectedWallet.currency),
                         ).logoDark
                       : getWalletLogos(
-                          normalizeType(selectedWallet.type, selectedWallet.details?.[0]?.type, selectedWallet.currency),
+                          normalizeType(selectedWallet.type, selectedWallet.details?.[0]?.virtualBankType || selectedWallet.details?.[0]?.type, selectedWallet.currency),
                         ).logo
                   }
                   alt={selectedWallet.accountName}
                   width={120}
                   height={50}
-                  className="h-auto w-[80px] object-contain"
+                  className="h-auto w-[70px] md:w-[80px] object-contain"
                 />
               </div>
             )}
@@ -134,7 +134,7 @@ export default function WalletTypeSelector({ filteredWallets, selectedWalletId, 
           className={`scrollable-list relative top-full mt-1 z-10 w-full max-h-64 overflow-y-auto rounded-[32px] pl-2 ${isDark ? 'bg-custom-grayD-800' : 'bg-custom-whiteD'}`}
         >
           {filteredWallets.map((wallet) => {
-            const normalizedWalletType = normalizeType(wallet.type, wallet.details?.[0]?.type, wallet.currency);
+            const normalizedWalletType = normalizeType(wallet.type, wallet.details?.[0]?.virtualBankType || wallet.details?.[0]?.type, wallet.currency);
             const { logo, logoDark } = getWalletLogos(normalizedWalletType);
 
             return (

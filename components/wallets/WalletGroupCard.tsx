@@ -72,14 +72,14 @@ export default function WalletGroupCard({ type, wallets, onDelete, onEdit }: Wal
 
   return (
     <Card
-      className="relative w-full max-w-[1000px] overflow-hidden rounded-xl bg-custom-whiteD-500 dark:bg-custom-grayD-800 shadow-md border-0 transition-shadow cursor-pointer"
+      className="relative w-full max-w-[800px] overflow-hidden rounded-xl bg-custom-whiteD-100 dark:bg-custom-grayD-800 shadow-infoCard border-0 transition-shadow md-phone:cursor-default cursor-pointer"
       onClick={toggleExpand}
     >
       <CardContent className="p-2.5">
         <div className="relative">
-          {/* Header con logo y botón de expandir */}
+          {/* Header con logo y botón de expandir (solo en móvil) */}
           <div className="flex justify-between items-center mb-2">
-            <div className="flex items-center gap-3">
+            <div className="pt-2 flex w-full justify-center items-center gap-3">
               <Image
                 src={isDark ? logoDark : logo}
                 alt={type}
@@ -88,7 +88,8 @@ export default function WalletGroupCard({ type, wallets, onDelete, onEdit }: Wal
                 className="h-auto w-[120px] object-contain"
               />
             </div>
-            <div className="flex justify-end">
+            {/* Botón de expandir solo en móvil */}
+            <div className="flex justify-end md-phone:hidden">
               <button className="text-custom-blue transition-all dark:text-[#EBE7E0]">
                 {expanded ? (
                   <ChevronUp className="size-5 hover:text-[#2a68fe] dark:hover:text-[#323232]" />
@@ -99,53 +100,41 @@ export default function WalletGroupCard({ type, wallets, onDelete, onEdit }: Wal
             </div>
           </div>
 
-          {/* Vista contraída - móvil: estrella + nombre, desktop: más info */}
-          <div className={`pt-3 pb-3 ${expanded ? 'hidden' : 'block'}`}>
-            {/* Vista móvil */}
-            <div className="block md:hidden">
-              <div className="flex items-start gap-2 px-2">
-                <Star className="size-4 mt-1 flex-shrink-0 text-yellow-500 fill-yellow-500" />
-                <div className="flex flex-col">
-                  <span className="text-xs text-custom-grayD-800 dark:text-custom-grayD-100">
-                    Nombre de Cuenta
-                  </span>
-                  <span className="text-sm font-medium text-custom-grayD-800 dark:text-white">
-                    {accountDisplayName}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Vista desktop */}
-            <div className="hidden md:grid grid-cols-2 gap-y-1 px-4 text-sm md:text-base">
-              <div className="text-custom-grayD-800 dark:text-white">Nombre de Cuenta</div>
-              <div className="text-right text-custom-grayD-800 dark:text-white">
-                {accountDisplayName}
-              </div>
-              <div className="text-custom-grayD-800 dark:text-white">Total de Cuentas</div>
-              <div className="text-right text-custom-grayD-800 dark:text-white">
-                {wallets.length} {wallets.length === 1 ? 'cuenta' : 'cuentas'}
+          {/* Vista contraída - solo visible en móvil cuando NO está expandido */}
+          <div className={`pt-3 pb-3 md-phone:hidden ${expanded ? 'hidden' : 'block'}`}>
+            <div className="flex items-start gap-2 px-2">
+              <Star className="size-6 mt-1 flex-shrink-0" strokeWidth={1} />
+              <div className="flex flex-col">
+                <span className="text-xs text-custom-grayD-800 dark:text-custom-grayD-100">
+                  Cuenta
+                </span>
+                <span className="text-sm font-medium text-custom-grayD-800 dark:text-white">
+                  {accountDisplayName}
+                </span>
               </div>
             </div>
           </div>
 
           {/* Vista expandida con todas las cuentas */}
+          {/* En móvil: solo se muestra si expanded=true */}
+          {/* En md-phone y mayor: siempre se muestra */}
           <div onClick={(e) => e.stopPropagation()}>
-            {expanded && (
-              <div className="pt-2 space-y-4">
-                {wallets.map((wallet) => (
-                  <div key={wallet.id}>
-                    <ReusableWalletCard
-                      accountId={wallet.id}
-                      details={mapWalletDetails(wallet)}
-                      type={wallet.type}
-                      onDelete={onDelete}
-                      onEdit={onEdit}
-                    />
-                  </div>
-                ))}
-              </div>
-            )}
+            <div className={`md-phone:block ${expanded ? 'block' : 'hidden'}`}>
+              {wallets.map((wallet, index) => (
+                <div 
+                  key={wallet.id}
+                  className={wallets.length > 1 && index < wallets.length - 1 ? 'border-b border-gray-200 dark:border-gray-700' : ''}
+                >
+                  <ReusableWalletCard
+                    accountId={wallet.id}
+                    details={mapWalletDetails(wallet)}
+                    type={wallet.type}
+                    onDelete={onDelete}
+                    onEdit={onEdit}
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </CardContent>

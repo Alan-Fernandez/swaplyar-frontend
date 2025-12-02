@@ -13,6 +13,10 @@ interface WalletStoreState {
   selectedWallet: MappedWallet | null;
   isLoading: boolean;
   error?: string | null;
+  // Pagination state (visual only, used by components)
+  currentPage: number;
+  perPage: number;
+  // Actions
   setSelectedWallet: (wallet: MappedWallet | null) => void;
   clearSelectedWallet: () => void;
   fetchAndSetWallets: (token: string) => Promise<void>;
@@ -22,6 +26,9 @@ interface WalletStoreState {
   setError: (error: string | null) => void;
   createWallet: (formData: any, walletType: string | null, token: string) => Promise<void>;
   removeWallet: (walletId: string, token: string) => Promise<void>;
+  // Pagination actions
+  setCurrentPage: (page: number) => void;
+  setPerPage: (perPage: number) => void;
 }
 
 const useWalletStore = create<WalletStoreState>((set, get) => ({
@@ -29,17 +36,22 @@ const useWalletStore = create<WalletStoreState>((set, get) => ({
   selectedWallet: null,
   isLoading: false,
   error: null,
+  currentPage: 1,
+  perPage: 5,
 
   setSelectedWallet: (wallet) => set({ selectedWallet: wallet }),
   clearSelectedWallet: () => set({ selectedWallet: null }),
   setError: (error) => set({ error }),
 
+  setCurrentPage: (page) => set({ currentPage: page }),
+  setPerPage: (perPage) => set({ perPage, currentPage: 1 }),
+
   addWallet: (wallet) => set((state) => ({ 
-    wallets: [...state.wallets, wallet] 
+    wallets: [...state.wallets, wallet],
   })),
 
-  deleteWallet: (walletId) => set((state) => ({ 
-    wallets: state.wallets.filter((w) => w.id !== walletId) 
+  deleteWallet: (walletId) => set((state) => ({
+    wallets: state.wallets.filter((w) => w.id !== walletId),
   })),
 
   updateWallet: (walletId, updatedWallet) => set((state) => ({ 
@@ -55,7 +67,7 @@ const useWalletStore = create<WalletStoreState>((set, get) => ({
 
       if (!Array.isArray(rawResponse)) {
         console.error('La respuesta de la API no es un array:', rawResponse);
-        set({ wallets: [], isLoading: false });
+        set({ wallets: [], isLoading: false, currentPage: 1 });
         return;
       }
 
@@ -64,6 +76,7 @@ const useWalletStore = create<WalletStoreState>((set, get) => ({
       set({
         wallets: mapped,
         isLoading: false,
+        currentPage: 1,
       });
     } catch (error) {
       console.error('ERROR en fetchAndSetWallets:', error);
@@ -174,7 +187,11 @@ const useWalletStore = create<WalletStoreState>((set, get) => ({
     const previousWallets = get().wallets;
     
     // Optimistic update
-    get().deleteWallet(userAccountId);
+    const filtered = get().wallets.filter((w) => w.id !== userAccountId);
+
+    set({ 
+      wallets: filtered,
+    });
 
     try {
       await deleteWalletAccount(userAccountId, token);
@@ -182,7 +199,11 @@ const useWalletStore = create<WalletStoreState>((set, get) => ({
     } catch (error) {
       console.error('Error al eliminar wallet:', error);
       // Rollback en caso de error
-      set({ wallets: previousWallets, isLoading: false, error: 'Error al eliminar la wallet' });
+      set({ 
+        wallets: previousWallets, 
+        isLoading: false, 
+        error: 'Error al eliminar la wallet' 
+      });
       throw error;
     }
   },

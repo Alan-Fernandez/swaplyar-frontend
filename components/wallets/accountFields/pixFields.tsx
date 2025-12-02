@@ -27,7 +27,6 @@ const PixFields = ({ register, errors, defaultValues }: any) => (
       }}
       error={errors.firstName?.message}
       placeholder="Nombre"
-      defaultValue={defaultValues?.firstName || ''}
     />
 
     <CustomInput
@@ -40,7 +39,6 @@ const PixFields = ({ register, errors, defaultValues }: any) => (
       }}
       error={errors.lastName?.message}
       placeholder="Apellido"
-      defaultValue={defaultValues?.lastName || ''}
     />
 
     <CustomInput

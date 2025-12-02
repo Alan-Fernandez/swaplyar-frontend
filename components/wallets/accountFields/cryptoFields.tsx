@@ -49,7 +49,6 @@ const CryptoFields = ({ register, errors, control, defaultValues }: CryptoFields
         validation={{ required: 'El nombre de la cuenta es obligatorio' }}
         error={errors.accountName?.message}
         placeholder="Nombre de la cuenta"
-        defaultValue={defaultValues?.accountName || ''}
       />
 
       <CustomInput
@@ -60,7 +59,6 @@ const CryptoFields = ({ register, errors, control, defaultValues }: CryptoFields
         validation={{ required: 'La dirección de billetera es obligatoria' }}
         error={errors.wallet?.message}
         placeholder="Dirección de billetera"
-        defaultValue={defaultValues?.wallet || ''}
       />
 
       <div className="pb-10">

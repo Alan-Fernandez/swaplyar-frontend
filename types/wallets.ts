@@ -122,6 +122,7 @@ export interface AccountDetails {
   wallet?: string;
   userAccount?: UserAccount;
   type?: PaymentType;
+  virtualBankType?: string | null; // 'wise', 'paypal', 'payoneer', etc.
   bankName?: string;
   sendMethodKey?: string;
   sendMethodValue?: string;

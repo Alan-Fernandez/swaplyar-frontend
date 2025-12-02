@@ -204,7 +204,7 @@ export default function InternalTransactionCalculator({
 
     const walletsToShow = userWallets.filter((wallet) => {
       const detail = wallet.details?.[0] || {};
-      const provider = detail.type;
+      const provider = detail.virtualBankType || detail.type;
       const currency = wallet.currency;
       const normalizedWalletType = normalizeType(wallet.type, provider, currency);
       const isMatch = normalizedWalletType === selectedReceivingSystem.id;

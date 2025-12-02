@@ -101,10 +101,10 @@ export default function WalletSelect({ filteredWallets, selectedWalletId, onChan
                 src={
                   isDark
                     ? getWalletLogos(
-                        normalizeType(selectedWallet.type, selectedWallet.details?.[0]?.type, selectedWallet.currency),
+                        normalizeType(selectedWallet.type, selectedWallet.details?.[0]?.virtualBankType || selectedWallet.details?.[0]?.type, selectedWallet.currency),
                       ).logoDark
                     : getWalletLogos(
-                        normalizeType(selectedWallet.type, selectedWallet.details?.[0]?.type, selectedWallet.currency),
+                        normalizeType(selectedWallet.type, selectedWallet.details?.[0]?.virtualBankType || selectedWallet.details?.[0]?.type, selectedWallet.currency),
                       ).logo
                 }
                 alt={selectedWallet.name || 'logo'}
@@ -123,7 +123,7 @@ export default function WalletSelect({ filteredWallets, selectedWalletId, onChan
         <SelectContent className="bg-[#FFFFFB] dark:bg-[#4B4B4B] cursor-pointer">
           {filteredWallets.map((wallet) => {
             const detail = wallet.details?.[0] || {};
-            const normalizedWalletType = normalizeType(wallet.type, detail.type, wallet.currency);
+            const normalizedWalletType = normalizeType(wallet.type, detail.virtualBankType || detail.type, wallet.currency);
             const { logo, logoDark } = getWalletLogos(normalizedWalletType);
             const primaryText = getPrimaryText(wallet, detail);
             const secondaryText = `${detail.firstName || ''} ${detail.lastName || ''}`.trim();

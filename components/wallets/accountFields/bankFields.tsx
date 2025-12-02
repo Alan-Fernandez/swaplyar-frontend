@@ -17,7 +17,7 @@ interface BankFieldsProps {
     send_method_key?: string;
     send_method_value?: string;
     document_type?: string;
-    document_value?: number;
+    document_value?: string;
     currency?: string;
     firstName?: string;
     lastName?: string;
@@ -36,7 +36,6 @@ const BankFields = ({ register, errors, defaultValues }: BankFieldsProps) => (
       register={register}
       validation={{ required: 'El nombre de la cuenta es obligatorio' }}
       error={errors.accountName?.message}
-      defaultValue={defaultValues?.accountName || ''}
     />
 
     <CustomInput
@@ -46,7 +45,6 @@ const BankFields = ({ register, errors, defaultValues }: BankFieldsProps) => (
       register={register}
       validation={{ required: 'El nombre es obligatorio' }}
       error={errors.firstName?.message}
-      defaultValue={defaultValues?.firstName || ''}
     />
 
     <CustomInput
@@ -56,7 +54,6 @@ const BankFields = ({ register, errors, defaultValues }: BankFieldsProps) => (
       register={register}
       validation={{ required: 'El apellido es obligatorio' }}
       error={errors.lastName?.message}
-      defaultValue={defaultValues?.lastName || ''}
     />
 
     <CustomInput
@@ -66,7 +63,6 @@ const BankFields = ({ register, errors, defaultValues }: BankFieldsProps) => (
       register={register}
       validation={{ required: 'El nombre del banco es obligatorio' }}
       error={errors.bankName?.message}
-      defaultValue={defaultValues?.bankName || ''}
     />
 
     <CustomInput
@@ -79,7 +75,6 @@ const BankFields = ({ register, errors, defaultValues }: BankFieldsProps) => (
         validate: validateTaxIdentification,
       }}
       error={errors.document_value?.message}
-      defaultValue={defaultValues?.document_value?.toString() || ''}
     />
 
     <CustomInput
@@ -96,7 +91,6 @@ const BankFields = ({ register, errors, defaultValues }: BankFieldsProps) => (
         },
       }}
       error={errors.send_method_value?.message}
-      defaultValue={defaultValues?.send_method_value || ''}
     />
   </>
 );

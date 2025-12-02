@@ -22,29 +22,29 @@ export function mapWalletDetails(wallet: MappedWallet): DetailItem[][] {
       case 'payoneer':
       case 'wise':
         return [
+          { label: 'Titular', value: safe(titular)},
           { label: 'Correo electrónico', value: safe(detail.emailAccount) },
-          { label: 'Titular', value: safe(titular), align: 'right' },
         ];
 
       case 'bank':
         return [
-          { label: 'Tipo de Documento', value: safe(detail.documentType) },
-          { label: 'Documento', value: safe(detail.documentValue) },
-          { label: 'Banco', value: safe(detail.bankName) },
           { label: 'Titular', value: safe(titular) },
+          { label: 'DNI | CUIL', value: safe(detail.documentValue) },
+          { label: 'Nombre del banco', value: safe(detail.bankName) },
+          { label: 'CBU | CVU | ALIAS', value: safe(detail.sendMethodValue) },
         ];
 
       case 'receiver_crypto':
         return [
-          { label: 'Dirección Wallet', value: safe(detail.wallet) },
-          { label: 'Red', value: safe(detail.network), align: 'right' },
+          { label: 'Red', value: safe(detail.network)},
+          { label: 'Dirección de billetera', value: safe(detail.wallet) },
         ];
 
       case 'pix':
         return [
+          { label: 'Titular', value: safe(titular) },
           { label: 'Clave PIX', value: safe(detail.pixValue) },
           { label: 'CPF', value: safe(detail.cpf) },
-          { label: 'Titular', value: safe(titular) },
         ];
 
       default:

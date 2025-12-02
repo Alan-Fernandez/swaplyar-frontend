@@ -12,6 +12,8 @@ import ShortButton from '@/components/ui/NewButtons/ShortButton';
 import WalletGroupCard from '@/components/wallets/WalletGroupCard';
 import useWalletStore from '@/store/useWalletStore';
 import { MappedWallet } from '@/types/wallets';
+import { Plus } from 'lucide-react';
+import { Pagination } from '@/components/ui/Pagination/pagination';
 
 export default function VirtualWallets() {
   const { data: session } = useSession();
@@ -20,9 +22,9 @@ export default function VirtualWallets() {
   const [open, setOpen] = useState(false);
   const [editingWallet, setEditingWallet] = useState<MappedWallet | null>(null);
   const [editModalOpen, setEditModalOpen] = useState(false);
-  
+
   // Usar el store en lugar de estado local
-  const { wallets, isLoading, error, fetchAndSetWallets, createWallet, removeWallet, setError } = useWalletStore();
+  const { wallets, isLoading, error, fetchAndSetWallets, createWallet, removeWallet, setError, currentPage, setCurrentPage, perPage } = useWalletStore();
 
   useEffect(() => {
     const token = session?.accessToken;
@@ -59,6 +61,7 @@ export default function VirtualWallets() {
     }
   };
 
+  // Primero ordenar TODAS las wallets
   const orderedWallets = [...wallets].sort((a, b) => {
     const typeA = a?.type ?? '';
     const typeB = b?.type ?? '';
@@ -69,10 +72,12 @@ export default function VirtualWallets() {
     return idA.localeCompare(idB);
   });
 
-  const groupedWallets = orderedWallets.reduce(
+  // Luego agrupar TODAS las wallets
+  const allGroupedWallets = orderedWallets.reduce(
     (acc, wallet) => {
       const detail = wallet.details?.[0] || {};
-      const provider = detail.type; // ej: 'wise', 'payoneer'
+      // Usar virtualBankType si está disponible (wise, paypal, payoneer), sino usar type
+      const provider = detail.virtualBankType || detail.type;
 
       const normalized = normalizeType(wallet.type, provider, wallet.currency);
 
@@ -82,6 +87,13 @@ export default function VirtualWallets() {
     },
     {} as { [key: string]: MappedWallet[] },
   );
+
+  // Finalmente paginar los GRUPOS (no las wallets individuales)
+  const groupEntries = Object.entries(allGroupedWallets);
+  const start = (currentPage - 1) * perPage;
+  const end = start + perPage;
+  const paginatedGroupEntries = groupEntries.slice(start, end);
+  const groupedWallets = Object.fromEntries(paginatedGroupEntries);
 
   const handleDelete = async (accountId: string) => {
     console.log('FRONTEND: Enviando ID para eliminar:', accountId);
@@ -108,14 +120,6 @@ export default function VirtualWallets() {
     }
   };
 
-  if (isLoading) {
-    return (
-      <div className="flex min-h-[50vh] w-full items-center justify-center">
-        <div className="h-10 w-10 animate-spin rounded-full border-b-2 border-[#012A8E] dark:border-[#EBE7E0]"></div>
-      </div>
-    );
-  }
-
   return (
     <section className="mx-auto mb-24 mt-20 w-full max-w-[1366px] px-4 sm:px-6 md:px-10 lg:px-14 xl:px-16">
       <div className="mb-8 flex flex-col gap-4">
@@ -127,11 +131,20 @@ export default function VirtualWallets() {
         <Dialog open={open} onOpenChange={setOpen}>
           <div className="mb-6 flex w-full justify-end px-2 sm:justify-end sm:px-0">
             <DialogTrigger asChild>
-              <ShortButton
-              text="Añadir Cuenta"
-              onButtonClick={() => setOpen(true)}
-              fondoOscuro={true}
-            />
+              <>
+                <ShortButton
+                  text="Añadir Cuenta"
+                  onButtonClick={() => setOpen(true)}
+                  fondoOscuro={true}
+                  className='hidden md-phone:block'
+                />
+                <button
+                  onClick={() => setOpen(true)}
+                  className="md-phone:hidden flex items-center justify-center rounded-full bg-custom-blue p-3 text-white shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                >
+                  <Plus className='text-custom-whiteD-500 size-4' />
+                </button>
+              </>
             </DialogTrigger>
           </div>
           <DialogContent
@@ -150,7 +163,7 @@ export default function VirtualWallets() {
           </DialogContent>
         </Dialog>
       </div>
-      <div className="space-y-5">
+      <div className="space-y-6 justify-items-center">
         {error ? (
           <div className="py-10 text-center text-red-500">{error}</div>
         ) : wallets.length === 0 ? (
@@ -159,11 +172,20 @@ export default function VirtualWallets() {
             <p className="max-w-md text-sm text-gray-600 dark:text-custom-grayD-100">
               Agrega una cuenta para recibir o enviar fondos y gestionarlas desde aquí.
             </p>
-            <ShortButton
-              text="Añadir Cuenta"
-              onButtonClick={() => setOpen(true)}
-              fondoOscuro={true}
-            />
+            <>
+              <ShortButton
+                text="Añadir Cuenta"
+                onButtonClick={() => setOpen(true)}
+                fondoOscuro={true}
+                className='hidden md:block'
+              />
+              <button
+                onClick={() => setOpen(true)}
+                className="md:hidden flex items-center justify-center rounded-full bg-custom-blue p-3 text-white shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+              >
+                <Plus className='text-custom-whiteD-500 size-4' />
+              </button>
+            </>
             <p className="mt-2 text-xs text-gray-600 dark:text-custom-grayD-100">
               ¿Necesitas ayuda?{' '}
               <Link href="/es/centro-de-ayuda" className="font-medium text-[#012A8E] underline dark:text-[#EBE7E0]">
@@ -172,15 +194,32 @@ export default function VirtualWallets() {
             </p>
           </div>
         ) : (
-          Object.entries(groupedWallets).map(([type, group]) => (
-            <WalletGroupCard
-              key={type}
-              type={type}
-              wallets={group}
-              onDelete={handleDelete}
-              onEdit={handleEdit}
-            />
-          ))
+          <>
+            {Object.entries(groupedWallets).map(([type, group]) => (
+              <WalletGroupCard
+                key={type}
+                type={type}
+                wallets={group}
+                onDelete={handleDelete}
+                onEdit={handleEdit}
+              />
+            ))}
+
+            {/* Componente de Paginación */}
+            {groupEntries.length > perPage && (
+              <div className="w-full mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+                <Pagination
+                  currentPage={currentPage}
+                  totalPages={Math.ceil(groupEntries.length / perPage)}
+                  totalItems={groupEntries.length}
+                  itemsCount={paginatedGroupEntries.length}
+                  onPageChange={setCurrentPage}
+                  type="billeteras"
+                  showMessage={false}
+                />
+              </div>
+            )}
+          </>
         )}
       </div>
 

@@ -13,6 +13,7 @@ import ButtonAuth from '../auth/AuthButton';
 import ButtonBack from '../ui/ButtonBack/ButtonBack';
 import WalletTypeSelector from './WalletTypeSelector';
 import { MappedWallet } from '@/types/wallets';
+import { normalizeType } from '@/components/admin/utils/normalizeType';
 
 interface AccountFormData {
   nombre?: string;
@@ -49,13 +50,44 @@ export default function AddAccountForm({
   initialData?: MappedWallet;
 }) {
   const { isDark } = useDarkTheme();
+  
+  // Preparar defaultValues desde initialData para useForm
+  const formDefaultValues = useMemo(() => {
+    if (!editMode || !initialData) return {};
+    
+    const detail = initialData.details[0];
+    if (!detail) return {};
+
+    return {
+      accountName: initialData.accountName,
+      firstName: detail.firstName,
+      lastName: detail.lastName,
+      // Bank fields
+      bankName: detail.bankName,
+      document_value: detail.documentValue,
+      send_method_value: detail.sendMethodValue,
+      currency: detail.currency,
+      // Virtual bank fields
+      email: detail.emailAccount || detail.email,
+      // Crypto fields
+      wallet: detail.wallet,
+      network: detail.network,
+      // PIX fields
+      pix_value: detail.pixValue,
+      cpf: detail.cpf?.toString(),
+    };
+  }, [editMode, initialData]);
+
   const {
     register,
     handleSubmit,
     formState: { errors, isDirty, isValid },
     control,
     reset,
-  } = useForm<AccountFormData>({ mode: 'onChange' });
+  } = useForm<AccountFormData>({ 
+    mode: 'onChange',
+    defaultValues: formDefaultValues 
+  });
   const [loading, setLoading] = useState(false);
   const [isSelectOpen, setIsSelectOpen] = useState(false);
 
@@ -90,65 +122,100 @@ export default function AddAccountForm({
     setWalletType(walletId);
   };
 
+  // Preparar defaultValues desde initialData
+  const getDefaultValues = () => {
+    if (!editMode || !initialData) return undefined;
+    
+    const detail = initialData.details[0];
+    if (!detail) return undefined;
+
+    return {
+      accountName: initialData.accountName,
+      firstName: detail.firstName,
+      lastName: detail.lastName,
+      // Bank fields
+      bankName: detail.bankName,
+      document_value: detail.documentValue,
+      send_method_value: detail.sendMethodValue,
+      currency: detail.currency,
+      // Virtual bank fields
+      email: detail.emailAccount || detail.email,
+      // Crypto fields
+      wallet: detail.wallet,
+      network: detail.network,
+      // PIX fields
+      pix_value: detail.pixValue,
+      cpf: detail.cpf?.toString(),
+    };
+  };
+
   const renderFields = () => {
     if (!walletType) return null;
+    const defaultValues = getDefaultValues();
+    console.log("default values", defaultValues)
+    
     switch (walletType) {
       case 'paypal':
-        return <PaymentFields register={register} errors={errors} currency="USD" type="paypal" />;
+        return <PaymentFields register={register} errors={errors} currency="USD" type="paypal" defaultValues={defaultValues} />;
       case 'crypto':
       case 'receiver_crypto':
-        return <CryptoFields register={register} errors={errors} control={control} />;
+        return <CryptoFields register={register} errors={errors} control={control} defaultValues={defaultValues} />;
       case 'pix':
-        return <PixFields register={register} errors={errors} />;
+        return <PixFields register={register} errors={errors} defaultValues={defaultValues} />;
       case 'payoneerUSD':
-        return <PaymentFields register={register} errors={errors} currency="USD" type="payoneer" />;
+        return <PaymentFields register={register} errors={errors} currency="USD" type="payoneer" defaultValues={defaultValues} />;
       case 'payoneerEUR':
-        return <PaymentFields register={register} errors={errors} currency="EUR" type="payoneer" />;
+        return <PaymentFields register={register} errors={errors} currency="EUR" type="payoneer" defaultValues={defaultValues} />;
       case 'wiseUSD':
-        return <PaymentFields register={register} errors={errors} currency="USD" type="wise" />;
+        return <PaymentFields register={register} errors={errors} currency="USD" type="wise" defaultValues={defaultValues} />;
       case 'wiseEUR':
-        return <PaymentFields register={register} errors={errors} currency="EUR" type="wise" />;
+        return <PaymentFields register={register} errors={errors} currency="EUR" type="wise" defaultValues={defaultValues} />;
       case 'bank':
-        return <BankFields register={register} errors={errors} />;
+        return <BankFields register={register} errors={errors} defaultValues={defaultValues} />;
       default:
         return null;
     }
   };
 
-  // Pre-llenar formulario en modo edición
+  // Configurar walletType en modo edición
   useEffect(() => {
     if (editMode && initialData && isOpen) {
       const detail = initialData.details[0];
-      if (detail) {
-        reset({
-          // Campos comunes
-          nombre: detail.firstName,
-          apellido: detail.lastName,
-          // Bank fields
-          nombreBanco: detail.bankName,
-          dni: detail.documentValue,
-          cvu: detail.sendMethodValue,
-          // Virtual bank fields
-          correo: detail.emailAccount || detail.email,
-          // Crypto fields
-          wallet: detail.wallet,
-          currency: detail.currency,
-          red: detail.network,
-          // PIX fields
-          pix_key: detail.pixValue,
-          cpf: detail.cpf?.toString(),
-        });
-        setWalletType(initialData.type);
-      }
+      const provider = detail?.virtualBankType || detail?.type;
+      const normalizedType = normalizeType(initialData.type, provider, initialData.currency);
+      
+      // Mapear el tipo normalizado a los IDs de availableWallets
+      const typeMapping: Record<string, string> = {
+        'wise_usd': 'wiseUSD',
+        'wise_eur': 'wiseEUR',
+        'payoneer_usd': 'payoneerUSD',
+        'payoneer_eur': 'payoneerEUR',
+        'tether': 'crypto',
+        'receiver_crypto': 'crypto',
+        'paypal': 'paypal',
+        'pix': 'pix',
+        'bank': 'bank',
+      };
+      
+      const mappedType = typeMapping[normalizedType] || normalizedType;
+      setWalletType(mappedType);
     }
-  }, [editMode, initialData, isOpen, reset, setWalletType]);
+  }, [editMode, initialData, isOpen, setWalletType]);
 
+  // Reset form with values when modal opens in edit mode
   useEffect(() => {
-    if (!isOpen && !editMode) {
+    if (editMode && initialData && isOpen) {
+      reset(formDefaultValues);
+    }
+  }, [editMode, initialData, isOpen, reset, formDefaultValues]);
+
+  // Limpiar formulario al cerrar
+  useEffect(() => {
+    if (!isOpen) {
       reset();
       setWalletType('');
     }
-  }, [isOpen, reset, setWalletType, editMode]);
+  }, [isOpen, reset, setWalletType]);
 
   return (
     <DialogContent
@@ -157,7 +224,7 @@ export default function AddAccountForm({
     >
       <form onSubmit={handleSubmit(onSubmit)} className="flex h-full flex-col gap-6 z-50">
         <h2 className="w-full text-center font-textFont text-custom-blue dark:text-custom-whiteD text-2xl xs-phone:text-4xl font-semibold">
-          {editMode ? 'Editar cuentas' : 'Añadir cuentas'}
+          {editMode ? 'Editar cuenta' : 'Añadir cuenta'}
         </h2>
 
         <div className="flex flex-col gap-4">

@@ -21,6 +21,7 @@ export function mapWalletFromApi(apiWallet: any): MappedWallet | null {
         firstName: financialAccount.firstName,
         lastName: financialAccount.lastName,
         type: paymentMethod.method,
+        virtualBankType: paymentMethod.type || null, // wise, paypal, payoneer, etc.
         // Bank fields
         bankName: paymentMethod.bankName,
         sendMethodKey: paymentMethod.sendMethodKey,
