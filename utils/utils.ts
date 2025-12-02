@@ -18,7 +18,6 @@ export const formatDate = (isoDateString: string) => {
   }).format(date);
 };
 
-
 /**
  * Obtiene el componente de icono según el tipo
  * @param type - Tipo de icono a renderizar

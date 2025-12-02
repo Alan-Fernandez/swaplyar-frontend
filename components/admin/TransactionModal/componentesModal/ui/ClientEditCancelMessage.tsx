@@ -50,16 +50,16 @@ const ClientEditCancelMessage = ({ type, message, createdAt, imageUrl }: ClientE
               <p className="font-weight-light p-2 text-base dark:text-gray-700">{message}</p>
             </div>
           </div>
-           {imageUrl && (
+          {imageUrl && (
             <div className="mt-2 flex justify-end">
               <button
                 onClick={() => setIsModalOpen(true)}
-                className="text-sm font-semibold bg-nav-blue hover:bg-nav-blue/90 rounded-lg px-2 py-1"
+                className="rounded-lg bg-nav-blue px-2 py-1 text-sm font-semibold hover:bg-nav-blue/90"
               >
                 Ver imagen
               </button>
             </div>
-            )}
+          )}
         </div>
       </div>
       {type === ClientMessageType.Cancel && (

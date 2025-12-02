@@ -8,7 +8,6 @@ import AnimatedBlurredCircles from '@/components/ui/animations/AnimatedBlurredCi
 import { regretsPhone } from '@/utils/assets/imgDatabaseCloudinary';
 import ButtonBack from '@/components/ui/ButtonBack/ButtonBack';
 
-
 const RepentanceFormAuth = () => {
   const { isDark } = useDarkTheme();
 
@@ -35,7 +34,7 @@ const RepentanceFormAuth = () => {
               alt="regretsPc"
               width={650}
               height={0}
-              className="h-full max-h-[557px] min-h-[557px] object-contain scale-90 drop-shadow-light dark:drop-shadow-darkmode"
+              className="h-full max-h-[557px] min-h-[557px] scale-90 object-contain drop-shadow-light dark:drop-shadow-darkmode"
             />
           </div>
 

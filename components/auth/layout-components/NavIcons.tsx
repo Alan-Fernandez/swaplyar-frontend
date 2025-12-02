@@ -23,43 +23,43 @@ export const NavIcons = ({ isFooter }: NavIconsProps) => {
   const pathname = usePathname();
   const isActive = pathname.split('/')[3];
   const { isDark } = useDarkTheme();
-  
+
   const navItems = [
-    { 
-      key: ActiveTab.SOLICITUD, 
-      href: '/es/auth/solicitud', 
-      text: 'Solicitud', 
+    {
+      key: ActiveTab.SOLICITUD,
+      href: '/es/auth/solicitud',
+      text: 'Solicitud',
       icon: SolicitudIcon,
-      activeKey: 'solicitud'
+      activeKey: 'solicitud',
     },
-    { 
-      key: ActiveTab.HISTORIAL, 
-      href: '/es/auth/historial', 
-      text: 'Historial', 
+    {
+      key: ActiveTab.HISTORIAL,
+      href: '/es/auth/historial',
+      text: 'Historial',
       icon: HistorialIcon,
-      activeKey: ActiveTab.HISTORIAL
+      activeKey: ActiveTab.HISTORIAL,
     },
-    { 
-      key: ActiveTab.PLUSREWARDS, 
-      href: '/es/auth/plus-rewards', 
-      text: 'Plus Rewards', 
+    {
+      key: ActiveTab.PLUSREWARDS,
+      href: '/es/auth/plus-rewards',
+      text: 'Plus Rewards',
       icon: PlusRewardsIcon,
-      activeKey: ActiveTab.PLUSREWARDS
+      activeKey: ActiveTab.PLUSREWARDS,
     },
-    { 
-      key: ActiveTab.CUENTASASOCIADAS, 
-      href: '/es/auth/cuentas', 
-      text: 'Cuentas', 
+    {
+      key: ActiveTab.CUENTASASOCIADAS,
+      href: '/es/auth/cuentas',
+      text: 'Cuentas',
       icon: CuentasAsociadasIcon,
-      activeKey: ActiveTab.CUENTASASOCIADAS
+      activeKey: ActiveTab.CUENTASASOCIADAS,
     },
-    { 
-      key: ActiveTab.CENTRODEAYUDA, 
-      href: '/es/auth/centro-de-ayuda', 
-      text: 'Centro de Ayuda', 
+    {
+      key: ActiveTab.CENTRODEAYUDA,
+      href: '/es/auth/centro-de-ayuda',
+      text: 'Centro de Ayuda',
       icon: CentroDeAyudaIcon,
-      activeKey: ActiveTab.CENTRODEAYUDA
-    }
+      activeKey: ActiveTab.CENTRODEAYUDA,
+    },
   ];
 
   return (
@@ -70,32 +70,26 @@ export const NavIcons = ({ isFooter }: NavIconsProps) => {
         const isLastItem = index === navItems.length - 1;
         const isPaddingRight = !isLastItem && !(navItems[index + 1] && isActive === navItems[index + 1].activeKey);
         return (
-          <div
-            key={item.key}
-            className={
-              isFooter && isItemActive
-                ? `relative bottom-0 w-full`
-                : 'h-full'
-            }
-          >
-            <div className="flex items-center justify-center h-full relative -mr-[0.5px]">
+          <div key={item.key} className={isFooter && isItemActive ? `relative bottom-0 w-full` : 'h-full'}>
+            <div className="relative -mr-[0.5px] flex h-full items-center justify-center">
               {/* Clip-path background para elemento activo */}
               {isItemActive && (
-                <div className='overflow-x-hidden absolute h-full w-[202px] inset-0'>
-                  <div className={`-top-[1px] h-full mask-icon w-[202px] ${isDark ? 'bg-custom-whiteD' : 'bg-nav-blue'} absolute inset-0`} />
+                <div className="absolute inset-0 h-full w-[202px] overflow-x-hidden">
+                  <div
+                    className={`mask-icon -top-[1px] h-full w-[202px] ${isDark ? 'bg-custom-whiteD' : 'bg-nav-blue'} absolute inset-0`}
+                  />
                 </div>
               )}
 
               <Link href={item.href} className={`${!isActive && 'cursor-pointer'} relative z-10 h-full`}>
                 {isItemActive ? (
-                  <IconsTablet 
-                    text={item.text} 
-                    classname={`relative -translate-y-4 xs:translate-y-[50px]`}
-                  >
+                  <IconsTablet text={item.text} classname={`relative -translate-y-4 xs:translate-y-[50px]`}>
                     <IconComponent />
                   </IconsTablet>
                 ) : (
-                    <IconComponent classname={`header-icon-svg h-full content-end ${isPaddingRight ? "lg:pr-4" : ""} ${isDark ? 'bg-custom-whiteD' : 'bg-nav-blue'}`} />
+                  <IconComponent
+                    classname={`header-icon-svg h-full content-end ${isPaddingRight ? 'lg:pr-4' : ''} ${isDark ? 'bg-custom-whiteD' : 'bg-nav-blue'}`}
+                  />
                 )}
               </Link>
             </div>

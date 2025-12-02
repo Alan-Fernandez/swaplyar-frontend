@@ -44,7 +44,7 @@ const CloseAccountModal = ({ show, setShow }: CloseAccountModalProps) => {
 
   const onSubmit = async (data: FormData) => {
     try {
-      if (!token) throw new Error("No access token available");
+      if (!token) throw new Error('No access token available');
       setLoading(true);
 
       if (data.alias) {
@@ -67,7 +67,7 @@ const CloseAccountModal = ({ show, setShow }: CloseAccountModalProps) => {
 
       setShow(false);
     } catch (err) {
-      console.error("Error al actualizar perfil:", err);
+      console.error('Error al actualizar perfil:', err);
     } finally {
       setLoading(false);
     }
@@ -88,7 +88,7 @@ const CloseAccountModal = ({ show, setShow }: CloseAccountModalProps) => {
       }}
     >
       <DialogContent className="!p-0">
-        <div className={`flex flex-col items-center text-center p-3 xs-phone:p-6 gap-6`}>
+        <div className={`flex flex-col items-center gap-6 p-3 text-center xs-phone:p-6`}>
           {/* Header */}
           <div className="relative w-full flex gap-3 items-center">
             <ButtonBack
@@ -96,40 +96,41 @@ const CloseAccountModal = ({ show, setShow }: CloseAccountModalProps) => {
               isDark={isDark}
               className='!absolute top-0 left-0 flex h-[38px]'
             />
-          <div className='flex flex-col items-center w-full h-full gap-6 pt-8'>
-            <NextImage
-              src={deleteAccountImg}
-              alt="Eliminar cuenta Imagen"
-              className="!relative object-cover rounded-full "
-              width={290}
-              height={194}
-            />
-            <h2 className="w-full text-center font-textFont text-custom-blue dark:text-custom-whiteD text-2xl xs-phone:text-4xl font-semibold">
-              ¿Estás seguro?
-            </h2>
-          </div>
+            <div className='flex flex-col items-center w-full h-full gap-6 pt-8'>
+              <NextImage
+                src={deleteAccountImg}
+                alt="Eliminar cuenta Imagen"
+                className="!relative object-cover rounded-full "
+                width={290}
+                height={194}
+              />
+              <h2 className="w-full text-center font-textFont text-custom-blue dark:text-custom-whiteD text-2xl xs-phone:text-4xl font-semibold">
+                ¿Estás seguro?
+              </h2>
+            </div>
           </div>
 
-          <div className='w-full'>
-
-            <p className='text-start'>Lamentamos verte partir. El cierre de la cuenta es permanente y no se puede deshacer.</p>
+          <div className="w-full">
+            <p className="text-start">
+              Lamentamos verte partir. El cierre de la cuenta es permanente y no se puede deshacer.
+            </p>
 
             {/* Footer - Save Button */}
-            <div className="flex flex-col justify-center items-center gap-4 pt-6 w-full">
+            <div className="flex w-full flex-col items-center justify-center gap-4 pt-6">
               <ShortButton
-                text='Mantener mi cuenta abierta'
+                text="Mantener mi cuenta abierta"
                 fondoOscuro
                 onButtonClick={() => setShow(false)}
                 className="min-w-[320px]"
               />
               <ButtonAuth
                 label="Continuar con el cierre de la cuenta"
-                variant='secondary'
+                variant="secondary"
                 isDark={isDark}
                 onClick={() => { }}
                 disabled={loading}
                 loading={loading}
-                className="min-w-[320px] !font-normal !text-base"
+                className="min-w-[320px] !text-base !font-normal"
               />
             </div>
           </div>

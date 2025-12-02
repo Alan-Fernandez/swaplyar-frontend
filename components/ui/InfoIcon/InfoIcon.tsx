@@ -6,7 +6,7 @@ interface InfoIconProps {
   className?: string;
 }
 
-const InfoIcon: FC<InfoIconProps> = ({className}) => {
+const InfoIcon: FC<InfoIconProps> = ({ className }) => {
   const { isDark } = useDarkTheme();
   return (
     <svg xmlns="http://www.w3.org/2000/svg" className={className} viewBox="0 0 30 30" fill="none">

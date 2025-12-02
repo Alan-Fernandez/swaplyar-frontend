@@ -32,7 +32,7 @@ const AuthTextarea: React.FC<AuthTextareaProps> = ({
   const inputProps = register ? register(name, validation) : {};
 
   return (
-    <div className="w-full relative">
+    <div className="relative w-full">
       <textarea
         name={name}
         rows={rows}
@@ -47,7 +47,7 @@ const AuthTextarea: React.FC<AuthTextareaProps> = ({
         onFocus={() => setIsFocused(true)}
         onBlur={(e) => setIsFocused(e.target.value !== '')}
         className={[
-          `peer w-full rounded-2xl border bg-custom-whiteD-200 p-3 pt-5 resize-none font-titleFont text-lightText dark:bg-transparent dark:text-custom-whiteD-200 ${className}`,
+          `peer w-full resize-none rounded-2xl border bg-custom-whiteD-200 p-3 pt-5 font-titleFont text-lightText dark:bg-transparent dark:text-custom-whiteD-200 ${className}`,
           error
             ? '!border-errorColor text-errorColor hover:!border-errorColor focus:!border-errorColor focus:!ring-errorColor'
             : 'border-inputLightDisabled hover:border-inputLight focus:border-inputLight dark:border-custom-whiteD-200 dark:hover:border-custom-whiteD-200 dark:focus:border-custom-whiteD-200',
@@ -59,11 +59,11 @@ const AuthTextarea: React.FC<AuthTextareaProps> = ({
       <label
         htmlFor={name}
         className={[
-          'absolute left-3 px-1 transition-all duration-200 ease-in-out font-textFont',
+          'absolute left-3 px-1 font-textFont transition-all duration-200 ease-in-out',
           isFocused || value || defaultValue
-            ? 'top-[-0.6rem] text-[12px] opacity-100 bg-custom-whiteD-200 dark:bg-custom-grayD-900'
+            ? 'top-[-0.6rem] bg-custom-whiteD-200 text-[12px] opacity-100 dark:bg-custom-grayD-900'
             : 'top-3 text-[14px]',
-          'peer-hover:text-inputLight peer-hover:dark:text-custom-whiteD-200 peer-focus:text-inputLightDisabled text-inputLightDisabled dark:text-inputLightDisabled peer-focus:dark:text-custom-whiteD-200',
+          'text-inputLightDisabled peer-hover:text-inputLight peer-focus:text-inputLightDisabled dark:text-inputLightDisabled peer-hover:dark:text-custom-whiteD-200 peer-focus:dark:text-custom-whiteD-200',
           error && '!text-errorColor',
         ]
           .filter(Boolean)
@@ -73,7 +73,7 @@ const AuthTextarea: React.FC<AuthTextareaProps> = ({
       </label>
 
       {error && (
-        <span className="absolute left-3 top-[-0.6rem] text-sm text-errorColor px-1 bg-custom-whiteD-200 dark:bg-custom-grayD-900">
+        <span className="absolute left-3 top-[-0.6rem] bg-custom-whiteD-200 px-1 text-sm text-errorColor dark:bg-custom-grayD-900">
           {error}
         </span>
       )}

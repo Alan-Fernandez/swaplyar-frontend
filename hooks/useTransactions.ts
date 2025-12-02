@@ -83,10 +83,9 @@ export function useTransactions(initialPage = 1) {
         setPagination({
           currentPage: data.pagination?.page ?? currentPage,
           totalPages: data.pagination?.totalPages ?? 1,
-          totalItems: data.pagination?.totalItems ?? (data.data?.length ?? 0),
+          totalItems: data.pagination?.totalItems ?? data.data?.length ?? 0,
           perPage: data.pagination?.pageSize ?? perPage,
         });
-
 
         setError(null);
       } catch (err: any) {

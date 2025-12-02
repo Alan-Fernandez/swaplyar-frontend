@@ -80,7 +80,8 @@ export const Ayuda1 = 'https://res.cloudinary.com/dwrhturiy/image/upload/v173254
 export const Ayuda2 = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1732547526/Ayuda2_new_utttp6.png';
 
 export const helpCenter1 = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678489/Group_55_g1thj8.png';
-export const helpCenter2 = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678216/Agregar_un_t%C3%ADtulo_16_1_nhvsxr.png';
+export const helpCenter2 =
+  'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678216/Agregar_un_t%C3%ADtulo_16_1_nhvsxr.png';
 export const helpCenter3 = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678215/Group_11_dtlz1j.png';
 export const helpCenter4 = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678570/Group_23_elupzn.png';
 export const helpCenter4Dark = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678569/Group_24_v6qfft.png';
@@ -89,32 +90,29 @@ export const helpCenter6 = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1
 
 /** Why Choose Us and Key Benefits **/
 export const ElegirSwaplyAr = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678572/Group_46_aaapct.png';
-export const Porqueelegirnos =
-  'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678572/Group_50_prvfsn.png';
-export const LideresenCambio =
-  'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678584/Group_52_bjxtmr.png';
+export const Porqueelegirnos = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678572/Group_50_prvfsn.png';
+export const LideresenCambio = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678584/Group_52_bjxtmr.png';
 export const SeguridadySatisfaccion =
   'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678572/Group_54_lh7bax.png';
 
 /** Transaction Calculator **/
 export const PaypalImg = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752677907/ppcom_1_qenolt.png';
 export const PaypalDarkImg = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752677907/ppcom_1_1_kwexmd.png';
-export const PayoneerUsdImg =
-  'https://res.cloudinary.com/dwrhturiy/image/upload/v1752677904/Frame_14_1_co6gfi.png';
-export const PayoneerUsdDarkImg =
-  'https://res.cloudinary.com/dwrhturiy/image/upload/v1752677904/Frame_14_2_du8qm5.png';
-export const PayoneerEurImg =
-  'https://res.cloudinary.com/dwrhturiy/image/upload/v1752677981/Frame_14_3_ir23zl.png';
-export const PayoneerEurDarkImg =
-  'https://res.cloudinary.com/dwrhturiy/image/upload/v1752677904/Frame_14_lywbbc.png';
+export const PayoneerUsdImg = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752677904/Frame_14_1_co6gfi.png';
+export const PayoneerUsdDarkImg = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752677904/Frame_14_2_du8qm5.png';
+export const PayoneerEurImg = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752677981/Frame_14_3_ir23zl.png';
+export const PayoneerEurDarkImg = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752677904/Frame_14_lywbbc.png';
 export const BankImg = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752677641/Frame_11_izy6ra.png';
 export const BankDarkImg = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752677904/Frame_12_vyqtzy.png';
 export const WiseUsdImg = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752677904/New_Wise_USD_Claro_f1dt7a.png';
-export const WiseUsdDarkImg = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752677904/New_Wise_USD_Claro_1_vmffgh.png';
+export const WiseUsdDarkImg =
+  'https://res.cloudinary.com/dwrhturiy/image/upload/v1752677904/New_Wise_USD_Claro_1_vmffgh.png';
 export const WiseEurImg = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752677905/New_Wise_EUR_Claro_ckwcsi.png';
-export const WiseEurDarkImg = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752677905/New_Wise_EUR_Claro_1_b3njsj.png';
+export const WiseEurDarkImg =
+  'https://res.cloudinary.com/dwrhturiy/image/upload/v1752677905/New_Wise_EUR_Claro_1_b3njsj.png';
 export const TetherImg = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752677905/New_Tether_Claro_zxxqqz.png';
-export const TetherDarkImg = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752677905/New_Tether_Oscuro_yver6o.png';
+export const TetherDarkImg =
+  'https://res.cloudinary.com/dwrhturiy/image/upload/v1752677905/New_Tether_Oscuro_yver6o.png';
 export const PixImg = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752677907/layer1_dw5lwr.png';
 export const PixDarkImg = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752677907/layer1_1_p9gahw.png';
 /** 404 Error **/
@@ -210,8 +208,7 @@ export const Post2_500 = 'https://res.cloudinary.com/dwrhturiy/image/upload/v173
 export const homeSearch = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678220/Group_16_sjuh4v.png';
 
 // Search Request
-export const searchRequestWeb =
-  'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678489/Group_59_iyi6zg.png';
+export const searchRequestWeb = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678489/Group_59_iyi6zg.png';
 export const searchRequestMovile =
   'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678216/Agregar_un_t%C3%ADtulo_16_1_nhvsxr.png';
 
@@ -289,18 +286,13 @@ export const star = 'https://res.cloudinary.com/dwrhturiy/image/upload/v17452441
 export const yellowStar = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1745244121/yellowStar_ikqrxq.svg';
 
 // home images PlusRewards component
-export const plusRewardsLight =
-  'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678490/e0c9ff33a4_ousiza.png';
+export const plusRewardsLight = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678490/e0c9ff33a4_ousiza.png';
 export const plusRewardsCard =
   'https://res.cloudinary.com/dwrhturiy/image/upload/v1751466671/plus-rewards-logo_twb9ci.png';
-export const plusRewardsDark =
-  'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678490/e0c9ff33a4_1_wngekc.png';
-export const solicitudImage =
-  'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678524/Group_60_kloyjo.png';
-export const userWinReward =
-  'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678583/Group_65_jijluy.png';
-export const swaplyPlusRewards =
-  'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678506/Group_66_xptizz.png';
+export const plusRewardsDark = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678490/e0c9ff33a4_1_wngekc.png';
+export const solicitudImage = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678524/Group_60_kloyjo.png';
+export const userWinReward = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678583/Group_65_jijluy.png';
+export const swaplyPlusRewards = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1752678506/Group_66_xptizz.png';
 export const swaplyPlusDNI = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1751466487/PlusRewardsDNI_vi3fdr.png';
 export const swaplyPlusDNI2 =
   'https://res.cloudinary.com/dwrhturiy/image/upload/v1751466456/PlusRewardsDNI2_hdk9tz.png';
@@ -352,10 +344,15 @@ export const coupon = 'https://res.cloudinary.com/dwrhturiy/image/upload/v175034
 export const couponDark = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1760627447/CuponDark_c9nt6f.png';
 
 // Auth Profile
-export const deleteAccountImg = "https://res.cloudinary.com/dwrhturiy/image/upload/v1764169722/Eliminar_cuenta_twpykh.png"
+export const deleteAccountImg =
+  'https://res.cloudinary.com/dwrhturiy/image/upload/v1764169722/Eliminar_cuenta_twpykh.png';
 
 // Avatar Users
-export const avatarUser1 = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1764169993/swaply-avatar-1-hombre_zx7j1j.png';
-export const avatarUser2 = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1764169977/swaply-avatar-2-hombre_deqh8b.png';
-export const avatarUser3 = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1764169954/swaply-avatar-2-mujer_qs04tb.png';
-export const avatarUser4 = 'https://res.cloudinary.com/dwrhturiy/image/upload/v1764169944/swaply-avatar-1-mujer_f8ovtx.png';
+export const avatarUser1 =
+  'https://res.cloudinary.com/dwrhturiy/image/upload/v1764169993/swaply-avatar-1-hombre_zx7j1j.png';
+export const avatarUser2 =
+  'https://res.cloudinary.com/dwrhturiy/image/upload/v1764169977/swaply-avatar-2-hombre_deqh8b.png';
+export const avatarUser3 =
+  'https://res.cloudinary.com/dwrhturiy/image/upload/v1764169954/swaply-avatar-2-mujer_qs04tb.png';
+export const avatarUser4 =
+  'https://res.cloudinary.com/dwrhturiy/image/upload/v1764169944/swaply-avatar-1-mujer_f8ovtx.png';

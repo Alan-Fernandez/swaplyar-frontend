@@ -53,7 +53,7 @@ const Form = () => {
     <form
       id="repentance-form"
       onSubmit={handleSubmit(handleFormSubmission)}
-      className="flex h-full w-full flex-col gap-4 mt-3"
+      className="mt-3 flex h-full w-full flex-col gap-4"
     >
       <BottomBorderInput
         label="Número de Solicitud"
@@ -110,7 +110,7 @@ const Form = () => {
             const country = watch('calling_code');
             const result = validatePhoneNumber(value, country);
             return result === true ? true : result;
-          }
+          },
         }}
         error={errors.phone_number?.message}
       >
@@ -125,8 +125,8 @@ const Form = () => {
             <SelectCountry
               selectedCodeCountry={field.value}
               setSelectedCodeCountry={(option) => {
-                field.onChange(option)
-                trigger('phone_number')
+                field.onChange(option);
+                trigger('phone_number');
               }}
               errors={fieldState.error ? { [field.name]: fieldState.error } : {}}
               textColor={['custom-blue-800', 'custom-blue-300']}
@@ -142,22 +142,20 @@ const Form = () => {
           register={register}
           error={errors.note?.message}
           rows={4}
-          className='bg-transparent'
+          className="bg-transparent"
         />
-
       </div>
-      <div className="w-full flex flex-row items-center justify-between gap-4 md:mt-4">
-        <ButtonBack route="/es/centro-de-ayuda" isDark={isDark} className='!mx-0' />
-        
+      <div className="flex w-full flex-row items-center justify-between gap-4 md:mt-4">
+        <ButtonBack route="/es/centro-de-ayuda" isDark={isDark} className="!mx-0" />
+
         <AuthButton
-          label='Solicitar Reembolso'
-          className='w-[272px] md:w-[394px]'
+          label="Solicitar Reembolso"
+          className="w-[272px] md:w-[394px]"
           disabled={!isValid || isLoading}
           isDark={isDark}
           loading={isLoading}
         />
       </div>
-
     </form>
   );
 };

@@ -8,10 +8,7 @@ interface UsersLoaderProps {
 }
 
 const UsersLoader: React.FC<UsersLoaderProps> = async ({ currentPage }) => {
-
-  return (
-    <UsersTable currentPage={currentPage} />
-  );
+  return <UsersTable currentPage={currentPage} />;
 };
 
 export default UsersLoader;

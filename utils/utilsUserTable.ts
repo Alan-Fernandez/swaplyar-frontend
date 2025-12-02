@@ -59,10 +59,13 @@ export const boardheaders = [
   },
 ];
 
-export const filtrarUsers = (users: VerificationItem[], selectedItem: string[], filters: filterUsers): VerificationItem[] => {
+export const filtrarUsers = (
+  users: VerificationItem[],
+  selectedItem: string[],
+  filters: filterUsers,
+): VerificationItem[] => {
   return users.filter((user) => {
-    const matchesStatus =
-      selectedItem.length === 0 || selectedItem.includes(user.verification_status);
+    const matchesStatus = selectedItem.length === 0 || selectedItem.includes(user.verification_status);
 
     return matchesStatus;
   });
@@ -71,9 +74,12 @@ export const filtrarUsers = (users: VerificationItem[], selectedItem: string[], 
 export const ordenarCampoDate = (users: VerificationItem[], order: string, orderby: string) => {
   if (orderby === 'submitted_at' || orderby === 'verified_at') {
     if (order === 'asc')
-      users.sort((a, b) => new Date(formatDate(a[orderby] || "")).getTime() - new Date(formatDate(b[orderby] || "")).getTime());
+      users.sort(
+        (a, b) => new Date(formatDate(a[orderby] || '')).getTime() - new Date(formatDate(b[orderby] || '')).getTime(),
+      );
     if (order === 'desc')
-      users.sort((a, b) => new Date(formatDate(b[orderby] || "")).getTime() - new Date(formatDate(a[orderby] || "")).getTime());
+      users.sort(
+        (a, b) => new Date(formatDate(b[orderby] || '')).getTime() - new Date(formatDate(a[orderby] || '')).getTime(),
+      );
   }
 };
-

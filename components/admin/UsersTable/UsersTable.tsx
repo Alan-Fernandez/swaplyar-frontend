@@ -19,7 +19,8 @@ import { VerificationStatus } from '@/types/verifiedUsers';
 import { useUserVerifyList } from '@/hooks/admin/usersPageHooks/useUserVerifyListState';
 
 const UsersTable: React.FC<UsersTableProps> = ({ currentPage }) => {
-  const{ verificationList, verificationListFiltered, setVerificationListFiltered, updateVerificationList } = useUserVerifyList();
+  const { verificationList, verificationListFiltered, setVerificationListFiltered, updateVerificationList } =
+    useUserVerifyList();
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const { selectedItem, handleSelect, clearSelectedItems } = useSelectedStatusFilter();
   const [filters, setFilters] = useState<filterUsers>({
@@ -107,19 +108,19 @@ const UsersTable: React.FC<UsersTableProps> = ({ currentPage }) => {
   // Función para obtener el badge de estado
   const getStatusBadge = (status: VerificationStatus) => {
     const statusConfig = {
-      'verified': {
+      verified: {
         bgColor: 'bg-green-100 dark:bg-green-900/30',
         textColor: 'text-green-800 dark:text-green-300',
         icon: <CheckCircle size={14} className="mr-1" />,
         label: 'Verificado',
       },
-      'pending': {
+      pending: {
         bgColor: 'bg-yellow-100 dark:bg-yellow-900/30',
         textColor: 'text-yellow-800 dark:text-yellow-300',
         icon: <Clock size={14} className="mr-1" />,
         label: 'En Progreso',
       },
-      'rejected': {
+      rejected: {
         bgColor: 'bg-red-100 dark:bg-red-900/30',
         textColor: 'text-red-800 dark:text-red-300',
         icon: <XCircle size={14} className="mr-1" />,
@@ -250,16 +251,20 @@ const UsersTable: React.FC<UsersTableProps> = ({ currentPage }) => {
                       <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-300">
                         {u.submitted_at ? formatDate(u.submitted_at) : 'No disponible'}
                       </td>
-                      <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-300">
-                        {u.id}
-                      </td>
+                      <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-300">{u.id}</td>
                       <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-300">
                         {u.user_profile.firstName} {u.user_profile.lastName}
                       </td>
                       <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-300">{u.user_profile.email}</td>
-                      <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-300">{u.user_profile.phone || "No disponible"}</td>
                       <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-300">
-                        {u.verification_status === 'verified' ? (u.verified_at ? formatDate(u.verified_at) : "Fecha sin especificar") : 'No verificado'}
+                        {u.user_profile.phone || 'No disponible'}
+                      </td>
+                      <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-300">
+                        {u.verification_status === 'verified'
+                          ? u.verified_at
+                            ? formatDate(u.verified_at)
+                            : 'Fecha sin especificar'
+                          : 'No verificado'}
                       </td>
                     </tr>
                   ))}

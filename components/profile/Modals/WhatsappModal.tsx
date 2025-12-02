@@ -1,5 +1,3 @@
-
-
 'use client';
 import SelectCountry from '@/components/request/form/inputs/SelectCountry';
 import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
@@ -65,7 +63,7 @@ const WhatsappModal = ({ show, setShow, onVerificationSuccess }: WhatsappVerific
 
       // Actualizar store localmente para testing
       setPhone(phoneWithPrefix);
-     
+
       onVerificationSuccess();
     } catch (err) {
       console.error('❌ Error:', err);
@@ -89,16 +87,16 @@ const WhatsappModal = ({ show, setShow, onVerificationSuccess }: WhatsappVerific
       }}
     >
       <DialogContent className="!p-0">
-        <div className="flex h-full flex-col items-center p-3 xs-phone:p-6 gap-8 text-center">
+        <div className="flex h-full flex-col items-center gap-8 p-3 text-center xs-phone:p-6">
           <FontAwesomeIcon
             icon={faWhatsapp}
             className={clsx('text-9xl', isDark ? 'text-green-400' : 'text-green-500')}
           />
-          <h2 className="w-full text-center font-textFont text-custom-blue dark:text-custom-whiteD text-2xl xs-phone:text-4xl font-semibold">
+          <h2 className="w-full text-center font-textFont text-2xl font-semibold text-custom-blue dark:text-custom-whiteD xs-phone:text-4xl">
             WhatsApp
           </h2>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="relative w-full flex flex-col gap-6">
+          <form onSubmit={handleSubmit(onSubmit)} className="relative flex w-full flex-col gap-6">
             <Controller
               name="calling_code"
               control={control}
@@ -135,9 +133,7 @@ const WhatsappModal = ({ show, setShow, onVerificationSuccess }: WhatsappVerific
               )}
             />
             {errors.phone && (
-              <p className="w-full text-center font-textFont text-sm text-errorColor">
-                {errors.phone.message}
-              </p>
+              <p className="w-full text-center font-textFont text-sm text-errorColor">{errors.phone.message}</p>
             )}
 
             <span className="text-start">
@@ -157,7 +153,7 @@ const WhatsappModal = ({ show, setShow, onVerificationSuccess }: WhatsappVerific
                 variant="primary"
                 label={loading ? 'Procesando...' : 'Enviar Código'}
                 isDark={isDark}
-                className='px-4'
+                className="px-4"
               />
             </div>
           </form>

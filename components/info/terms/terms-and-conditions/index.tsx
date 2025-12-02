@@ -8,16 +8,16 @@ import { sectionTermsAndConditions } from '@/data/sectionTermsAndConditions';
 
 const TermsAndConditions: React.FC = () => {
   return (
-    <div className="relative mx-auto  lg:mt-[55px] flex w-[clamp(320px,92vw,1026px)] max-w-screen-xl flex-col items-center py-10 text-custom-grayD px-4 md:px-8">
+    <div className="relative mx-auto flex w-[clamp(320px,92vw,1026px)] max-w-screen-xl flex-col items-center px-4 py-10 text-custom-grayD md:px-8 lg:mt-[55px]">
       <AnimatedBlurredCircles tope="top-[-1675px]" />
 
-      <section className="flex flex-col items-center md:flex-row md:items-center lg:items-center gap-2 w-full">
-        <h1 className="flex-1 text-center max-w-[592px] mt-[10px] w-full md:w-auto font-titleFont text-[28px] md:text-[40px] font-medium dark:text-darkText md:leading-tight">
+      <section className="flex w-full flex-col items-center gap-2 md:flex-row md:items-center lg:items-center">
+        <h1 className="mt-[10px] w-full max-w-[592px] flex-1 text-center font-titleFont text-[28px] font-medium dark:text-darkText md:w-auto md:text-[40px] md:leading-tight">
           Términos y condiciones de uso y navegación del sitio SwaplyAr
         </h1>
 
         <Image
-          className="hero-img mt-4 mx-auto hidden md:block w-full max-w-[401px] h-auto drop-shadow-light dark:drop-shadow-darkmode"
+          className="hero-img mx-auto mt-4 hidden h-auto w-full max-w-[401px] drop-shadow-light dark:drop-shadow-darkmode md:block"
           src={TerminosCondiciones}
           alt="terminos-y-condiciones"
           width={401}
@@ -25,14 +25,14 @@ const TermsAndConditions: React.FC = () => {
         />
       </section>
 
-      <section className="mt-[40px] lg:mb-[60px] mb-0 flex flex-col gap-6 w-full">
+      <section className="mb-0 mt-[40px] flex w-full flex-col gap-6 lg:mb-[60px]">
         {sectionTermsAndConditions.map((item, i: number) => {
           const divideTitle = item.title.split('.');
 
           return (
             <section
               key={i}
-              className="w-full md:max-w-[900px] mx-auto rounded-lg bg-custom-whiteD-900 p-4 shadow-md dark:bg-graytyc dark:text-darkText"
+              className="mx-auto w-full rounded-lg bg-custom-whiteD-900 p-4 shadow-md dark:bg-graytyc dark:text-darkText md:max-w-[900px]"
             >
               <h2 className="font-textFont text-[28px]">
                 {divideTitle[0]}. <span className="text-4xl">{divideTitle[1]}</span>

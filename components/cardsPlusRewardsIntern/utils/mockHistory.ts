@@ -1,4 +1,4 @@
-import { UserDiscount } from "../SwaplyPlusRewards";
+import { UserDiscount } from '../SwaplyPlusRewards';
 
 // Mock data for testing
 const MOCK_HISTORY: UserDiscount[] = [
@@ -228,6 +228,5 @@ const MOCK_HISTORY: UserDiscount[] = [
     isUsed: false,
   },
 ];
-
 
 export default MOCK_HISTORY;

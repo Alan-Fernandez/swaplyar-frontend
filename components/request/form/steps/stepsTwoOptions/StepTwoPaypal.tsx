@@ -11,16 +11,9 @@ interface StepTwoPaypalProps {
   formData: any;
 }
 
-const StepTwoPaypal: React.FC<StepTwoPaypalProps> = ({
-  register,
-  errors,
-  getValues,
-  blockAll,
-  formData,
-  watch,
-}) => {
+const StepTwoPaypal: React.FC<StepTwoPaypalProps> = ({ register, errors, getValues, blockAll, formData, watch }) => {
   return (
-    <div className="mx-0 grid grid-cols-1 gap-2 sm:mx-0 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-2 z-50">
+    <div className="z-50 mx-0 grid grid-cols-1 gap-2 sm:mx-0 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-2">
       <CustomInput
         label="Nombre"
         name="receiver_first_name"
@@ -28,11 +21,7 @@ const StepTwoPaypal: React.FC<StepTwoPaypalProps> = ({
         placeholder={errors.receiver_first_name ? 'Nombre *' : 'Nombre'}
         disabled={blockAll || formData.stepOne?.own_account === 'Si'}
         register={register}
-        value={
-          formData.stepOne?.own_account === 'Si'
-            ? formData.stepOne?.first_name
-            : watch('receiver_first_name')
-        }
+        value={formData.stepOne?.own_account === 'Si' ? formData.stepOne?.first_name : watch('receiver_first_name')}
         validation={{
           required: 'El Nombre es obligatorio',
           pattern: {
@@ -52,9 +41,7 @@ const StepTwoPaypal: React.FC<StepTwoPaypalProps> = ({
         disabled={blockAll || formData.stepOne?.own_account === 'Si'}
         register={register}
         value={
-          formData.stepOne?.own_account === 'Si'
-            ? formData.stepOne?.receiver_last_name
-            : watch('receiver_last_name')
+          formData.stepOne?.own_account === 'Si' ? formData.stepOne?.receiver_last_name : watch('receiver_last_name')
         }
         validation={{
           required: 'El Apellido es obligatorio',
@@ -71,11 +58,7 @@ const StepTwoPaypal: React.FC<StepTwoPaypalProps> = ({
         label="Correo Electrónico de PayPal"
         name="bank_email"
         type="email"
-        placeholder={
-          errors.bank_email
-            ? 'Correo Electrónico de PayPal *'
-            : 'Correo Electrónico de PayPal'
-        }
+        placeholder={errors.bank_email ? 'Correo Electrónico de PayPal *' : 'Correo Electrónico de PayPal'}
         disabled={blockAll}
         register={register}
         value={watch('bank_email')}
@@ -106,10 +89,7 @@ const StepTwoPaypal: React.FC<StepTwoPaypalProps> = ({
           required: 'El Correo Electrónico de PayPal es obligatorio',
           validate: (value: string) => {
             const originalValue = getValues('bank_email');
-            return (
-              value === originalValue ||
-              'Debe coincidir con el Correo Electrónico de PayPal'
-            );
+            return value === originalValue || 'Debe coincidir con el Correo Electrónico de PayPal';
           },
         }}
         error={errors.re_enter_bank_email?.message as string}

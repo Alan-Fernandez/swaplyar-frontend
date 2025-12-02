@@ -104,10 +104,10 @@ export async function getPlusRewards(token: string) {
     console.warn('Estructura de respuesta inesperada:', data);
     return { verification_status: 'REENVIAR_DATOS' };
   } catch (error) {
-  console.error('Error en getPlusRewards:', error);
-  // Permitir que el caller detecte Unauthorized
-  if ((error as Error)?.message === 'Unauthorized') throw error;
-  return { verification_status: 'REENVIAR_DATOS' };
+    console.error('Error en getPlusRewards:', error);
+    // Permitir que el caller detecte Unauthorized
+    if ((error as Error)?.message === 'Unauthorized') throw error;
+    return { verification_status: 'REENVIAR_DATOS' };
   }
 }
 
@@ -137,13 +137,13 @@ export async function getCardStatus(token: string) {
     return data;
   } catch (error) {
     console.error('Error en getPlusRewards:', error);
-  if ((error as Error)?.message === 'Unauthorized') throw error;
-  return null;
+    if ((error as Error)?.message === 'Unauthorized') throw error;
+    return null;
   }
 }
 
 export async function updateVerificationStatus(token: string) {
-   try {
+  try {
     const res = await fetch(`${NEXT_PUBLIC_BACKEND_URL}/verification/validate-user`, {
       method: 'POST',
       headers: {
@@ -167,7 +167,7 @@ export async function updateVerificationStatus(token: string) {
     };
   } catch (err) {
     console.error('❌ Error al validar verificación:', err);
-  throw err;
+    throw err;
   }
 }
 
@@ -178,9 +178,9 @@ export async function resendVerificationAfterRejection(token: string) {
       headers: { Authorization: `Bearer ${token}` },
     });
     const data = await res.json();
-    
+
     console.log('🔁 Respuesta del backend al reenviar verificación:', data);
-    
+
     if (!res.ok) {
       if (res.status === 401 || res.status === 403) {
         throw new Error('Unauthorized');

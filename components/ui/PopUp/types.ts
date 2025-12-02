@@ -16,7 +16,6 @@ export type TIconType = 'success' | 'info' | 'warning' | 'error' | 'usdt';
  */
 export type TIconSize = 'small' | 'medium' | 'large';
 
-
 /**
  * Mapeo de tamaños semánticos a valores numéricos en píxeles
  */
@@ -37,7 +36,7 @@ export interface IActionButton {
 
 /**
  * Props para el componente PopUp
- * 
+ *
  * @property variant - Variante del popup que determina el diseño y comportamiento
  * @property title - Título opcional del popup
  * @property text - Texto/contenido del popup
@@ -79,4 +78,3 @@ export interface INetworkOption {
   qrLight: string;
   qrDark: string;
 }
-

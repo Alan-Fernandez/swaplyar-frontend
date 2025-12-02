@@ -35,28 +35,16 @@ export function ProofModal({ isOpen, proofs, onClose }: ProofModalProps) {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
-      onClick={onClose}
-    >
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50" onClick={onClose}>
       <div
-        className="w-full !max-w-[350px] !px-4 !py-6 sm-phone:!max-w-[510px] sm-phone:!px-6 navbar-desktop:!max-w-[556px] bg-custom-whiteD-500 dark:bg-custom-grayD-800 rounded-md"
+        className="w-full !max-w-[350px] rounded-md bg-custom-whiteD-500 !px-4 !py-6 dark:bg-custom-grayD-800 sm-phone:!max-w-[510px] sm-phone:!px-6 navbar-desktop:!max-w-[556px]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 w-full mb-4">
-          <button
-            onClick={onClose}
-            className="flex items-center justify-center p-1"
-            aria-label="Volver"
-          >
-            <ChevronLeft
-              size={24}
-              className="dark:text-darkText"
-            />
+        <div className="mb-4 flex w-full items-center gap-3">
+          <button onClick={onClose} className="flex items-center justify-center p-1" aria-label="Volver">
+            <ChevronLeft size={24} className="dark:text-darkText" />
           </button>
-          <h2 className="font-textFont text-lg sm-phone:text-xl dark:text-darkText">
-            Comprobante
-          </h2>
+          <h2 className="font-textFont text-lg dark:text-darkText sm-phone:text-xl">Comprobante</h2>
         </div>
 
         <div className="flex items-center justify-center p-4">

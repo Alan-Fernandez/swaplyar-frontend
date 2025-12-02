@@ -36,7 +36,7 @@ export const useRewardsStore = create<RewardsStore>((set, get) => ({
   stars: 0,
   quantity: 0,
   discounts_ids: [],
-  
+
   used3USD: false,
   used5USD: false,
   used10USD: false,
@@ -53,10 +53,10 @@ export const useRewardsStore = create<RewardsStore>((set, get) => ({
     else if (couponAmount === 5 && !get().used5USD) set({ couponInstance: 'FIVE' });
     else if (couponAmount === 10 && !get().used10USD) set({ couponInstance: 'TEN' });
     //creamos nueva instancia para cupones combinados
-    else if (couponAmount === 8) {    set({ couponInstance: 'COMBINED' });
-    // console.log('🏷️ cupón asignado: 8 → instancia: COMBINED');
-  } 
-    else set({ couponInstance: 'MANUAL' });
+    else if (couponAmount === 8) {
+      set({ couponInstance: 'COMBINED' });
+      // console.log('🏷️ cupón asignado: 8 → instancia: COMBINED');
+    } else set({ couponInstance: 'MANUAL' });
   },
 
   addDiscountId: (id: string) => {

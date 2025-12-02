@@ -43,7 +43,7 @@ const StepThreeGeneral: React.FC<StepThreeGeneralProps> = ({
 }) => {
   const { isDark } = useDarkTheme();
   const emailAccount = detectarMail(selectedSendingSystem);
-  
+
   const handleOpenReceiptPopup = () => {
     PopUp({
       variant: 'receipt-examples',
@@ -53,17 +53,18 @@ const StepThreeGeneral: React.FC<StepThreeGeneralProps> = ({
 
   return (
     <>
-      <p className='text-sm sm:text-base font-textFont leading-5 sm:leading-6 dark:text-custom-grayD-200 text-custom-grayD-600'>        
+      <p className="font-textFont text-sm leading-5 text-custom-grayD-600 dark:text-custom-grayD-200 sm:text-base sm:leading-6">
         Realiza el pago a
         {selectedSendingSystem?.name === 'Bank' ? (
           <span>
-            {' '}la cuenta de <span className="font-semibold underline">JOHAN JAVIER SUAREZ MERCHAN</span> y el ALIAS es{' '}
+            {' '}
+            la cuenta de <span className="font-semibold underline">JOHAN JAVIER SUAREZ MERCHAN</span> y el ALIAS es{' '}
             <span className="font-semibold underline">SwaplyAr.com</span>
           </span>
         ) : (
           <span>l email {emailAccount}</span>
-        )}
-        {' '}por el monto de{' '}
+        )}{' '}
+        por el monto de{' '}
         <span className="font-semibold underline">
           {selectedSendingSystem?.coinSign} {sendAmount}
         </span>{' '}
@@ -117,13 +118,13 @@ const StepThreeGeneral: React.FC<StepThreeGeneralProps> = ({
             error={errors.send_amount ? (errors.send_amount as FieldError) : undefined}
           />
           <div className="flex w-full flex-col gap-4">
-            <div className='flex flex-col text-start text-sm'>
-              <span className='text-sm sm:text-base font-textFont leading-5 sm:leading-6 dark:text-custom-grayD-200 text-custom-grayD-600'> 
+            <div className="flex flex-col text-start text-sm">
+              <span className="font-textFont text-sm leading-5 text-custom-grayD-600 dark:text-custom-grayD-200 sm:text-base sm:leading-6">
                 Sube el comprobante de pago / los pagos
               </span>
-              <span className='text-sm sm:text-base font-textFont leading-5 sm:leading-6 dark:text-custom-grayD-200 text-custom-grayD-600'>
+              <span className="font-textFont text-sm leading-5 text-custom-grayD-600 dark:text-custom-grayD-200 sm:text-base sm:leading-6">
                 Si tienes dudas, puedes consultar los <span> </span>
-                <strong className="text-custom-blue dark:text-darkText cursor-pointer" onClick={handleOpenReceiptPopup}>
+                <strong className="cursor-pointer text-custom-blue dark:text-darkText" onClick={handleOpenReceiptPopup}>
                   ejemplos de como subir la documentación
                 </strong>
               </span>

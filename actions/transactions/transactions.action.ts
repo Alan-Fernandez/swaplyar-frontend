@@ -16,7 +16,7 @@ export const getAllTransactions = async (page: number, token: string): Promise<T
     });
 
     if (!response.ok) {
-      throw new Error(`Failed to fetch transactions: ${response.status} ${response.statusText}`)
+      throw new Error(`Failed to fetch transactions: ${response.status} ${response.statusText}`);
     }
 
     const data: TransactionArrayV2 = await response.json();
@@ -49,27 +49,19 @@ export async function getTransactionById(transactionId: string, token: string): 
   }
 }
 
-export const getTransactionStatusHistory = async (
-  transactionId: string,
-  token: string
-) => {
+export const getTransactionStatusHistory = async (transactionId: string, token: string) => {
   try {
-    const response = await fetch(
-      `${NEXT_PUBLIC_BACKEND_URL}/admin/transactions/status/${transactionId}`,
-      {
-        method: 'GET',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json',
-        },
-        cache: 'no-store',
-      }
-    );
+    const response = await fetch(`${NEXT_PUBLIC_BACKEND_URL}/admin/transactions/status/${transactionId}`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      cache: 'no-store',
+    });
 
     if (!response.ok) {
-      throw new Error(
-        `Failed to fetch transaction status history: ${response.status} ${response.statusText}`
-      );
+      throw new Error(`Failed to fetch transaction status history: ${response.status} ${response.statusText}`);
     }
 
     const json = await response.json();

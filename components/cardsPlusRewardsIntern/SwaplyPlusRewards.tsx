@@ -63,17 +63,15 @@ const SwaplyPlusRewards = ({ RewardsData }: { RewardsData: PlusRewards }) => {
   const monthName = now.toLocaleString('es-AR', { month: 'short' });
 
   const rewardsPerYear = Array.isArray(history)
-    ? history.filter(
-      (reward) => reward?.createdAt && new Date(reward.createdAt).getFullYear() === currentYear,
-    ).length
+    ? history.filter((reward) => reward?.createdAt && new Date(reward.createdAt).getFullYear() === currentYear).length
     : 0;
 
   const rewardsPerMonth = Array.isArray(history)
     ? history.filter((reward) => {
-      if (!reward?.createdAt) return false;
-      const date = new Date(reward.createdAt);
-      return date.getFullYear() === currentYear && date.getMonth() === currentMonth;
-    }).length
+        if (!reward?.createdAt) return false;
+        const date = new Date(reward.createdAt);
+        return date.getFullYear() === currentYear && date.getMonth() === currentMonth;
+      }).length
     : 0;
 
   const safeUpdate = useCallback(async () => {
@@ -118,8 +116,6 @@ const SwaplyPlusRewards = ({ RewardsData }: { RewardsData: PlusRewards }) => {
     };
 
     verifyStatus();
-
-
   }, [token, setStatus, setShowApprovedMessage, safeUpdate, session, update]);
 
   useEffect(() => {
@@ -132,10 +128,9 @@ const SwaplyPlusRewards = ({ RewardsData }: { RewardsData: PlusRewards }) => {
     const fetchRewards = async () => {
       try {
         // Historial de cupones usados
-        const resHistory = await fetch(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/discounts/user-history`,
-          { headers: { Authorization: `Bearer ${session.accessToken}` } },
-        );
+        const resHistory = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/discounts/user-history`, {
+          headers: { Authorization: `Bearer ${session.accessToken}` },
+        });
         console.log('Fetch history response status:', resHistory.status);
         console.log('Fetch history response ok:', resHistory.ok);
         if (resHistory.ok) {
@@ -155,10 +150,9 @@ const SwaplyPlusRewards = ({ RewardsData }: { RewardsData: PlusRewards }) => {
         }
 
         // Recompensas actuales
-        const resStars = await fetch(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/discounts/stars`,
-          { headers: { Authorization: `Bearer ${session.accessToken}` } },
-        );
+        const resStars = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/discounts/stars`, {
+          headers: { Authorization: `Bearer ${session.accessToken}` },
+        });
 
         if (resStars.ok) {
           const { data: starsData } = await resStars.json();
@@ -196,107 +190,55 @@ const SwaplyPlusRewards = ({ RewardsData }: { RewardsData: PlusRewards }) => {
 
   const MainLayout = memo(
     ({ left, right, bottom }: { left: React.ReactNode; right: React.ReactNode; bottom?: React.ReactNode }) => (
-      <div className="
-      relative z-0 mx-auto mt-14 
-      flex flex-col 
-      max-w-[500px] px-5 
-      lg:max-w-[1200px] lg:px-[100px]
-    ">
-
+      <div className="relative z-0 mx-auto mt-14 flex max-w-[500px] flex-col px-5 lg:max-w-[1200px] lg:px-[100px]">
         {/* TÍTULO */}
-        <h1 className="font-textFont text-[40px] font-medium mb-2">
-          SwaplyAr Plus Rewards
-        </h1>
+        <h1 className="mb-2 font-textFont text-[40px] font-medium">SwaplyAr Plus Rewards</h1>
 
         {/* DESCRIPCIÓN */}
-        <p className="text-[16px] mb-2">
-          Consigue beneficios exclusivos cada vez que realices transacciones
-          SwaplyAr Plus Rewards.
+        <p className="mb-2 text-[16px]">
+          Consigue beneficios exclusivos cada vez que realices transacciones SwaplyAr Plus Rewards.
         </p>
 
         {/* BLOQUE PRINCIPAL */}
-        <div
-          className="
-        flex flex-col 
-        lg:flex-row 
-        items-center
-        justify-center
-        gap-[20px]
-        max-w-[1000px]
-        mx-auto      /* ← ESTO VUELVE A CENTRAR TODO */
-        mt-[40px]"
-        >
+        <div className="/* ← ESTO VUELVE A CENTRAR TODO */ mx-auto mt-[40px] flex max-w-[1000px] flex-col items-center justify-center gap-[20px] lg:flex-row">
           {/* LEFT */}
-          <div className="flex-shrink-0 w-full lg:w-[361.5px]">
-            {left}
-          </div>
+          <div className="w-full flex-shrink-0 lg:w-[361.5px]">{left}</div>
 
           {/* RIGHT */}
-          <div className="flex-shrink-0 w-[340px] h-[200px]">
-            {right}
-          </div>
+          <div className="h-[200px] w-[340px] flex-shrink-0">{right}</div>
         </div>
 
         {/* BLOQUE INFERIOR */}
-        {bottom && (
-          <div className="mt-10 max-w-[1000px] mx-auto w-full">
-            {bottom}
-          </div>
-        )}
+        {bottom && <div className="mx-auto mt-10 w-full max-w-[1000px]">{bottom}</div>}
       </div>
-    )
+    ),
   );
 
   MainLayout.displayName = 'MainLayout';
 
-
-
   const RewardsInfo = memo(({ onShowModal }: { onShowModal: () => void }) => (
     <div className="flex flex-col">
-
       {/* Contenedor exacto → 361.5 × 300 */}
-      <div className="
-      flex items-center justify-center
-      w-full 
-      h-[300px]
-      lg:w-[361.5px]
-      overflow-hidden
-    ">
+      <div className="flex h-[300px] w-full items-center justify-center overflow-hidden lg:w-[361.5px]">
         <Image
           src={swaplyPlusRewards}
           alt="swaplyPlusRewards"
           width={486}
           height={404}
-          className="
-          w-full 
-          h-full 
-          object-contain
-        "
+          className="h-full w-full object-contain"
         />
       </div>
-
     </div>
   ));
 
   RewardsInfo.displayName = 'RewardsInfo';
 
-
   const RewardsHistoryInfo = memo(
-    ({
-      monthName,
-      rewardsPerMonth,
-      currentYear,
-      rewardsPerYear,
-      session,
-      onShowModal,
-    }: any) => (
+    ({ monthName, rewardsPerMonth, currentYear, rewardsPerYear, session, onShowModal }: any) => (
       <div className="mt-6 flex w-full flex-col text-start">
-
         <p>
           Fecha de inscripción:{' '}
-          {session?.user?.createdAt
-            ? new Date(session.user.createdAt).toLocaleDateString()
-            : 'Desconocida'}
+          {session?.user?.createdAt ? new Date(session.user.createdAt).toLocaleDateString() : 'Desconocida'}
         </p>
 
         <p>
@@ -307,19 +249,13 @@ const SwaplyPlusRewards = ({ RewardsData }: { RewardsData: PlusRewards }) => {
           Recompensas que obtuviste en {currentYear}: {rewardsPerYear}
         </p>
 
-        <p
-          className="mt-4 cursor-pointer self-end font-semibold underline"
-          onClick={onShowModal}
-        >
+        <p className="mt-4 cursor-pointer self-end font-semibold underline" onClick={onShowModal}>
           Ver detalles
         </p>
       </div>
-    )
+    ),
   );
   RewardsHistoryInfo.displayName = 'RewardsHistoryInfo';
-
-
-
 
   return (
     <>
@@ -333,11 +269,7 @@ const SwaplyPlusRewards = ({ RewardsData }: { RewardsData: PlusRewards }) => {
             <ModalVerify showVerify={showVerify} setShowVerify={setShowVerify} verifiedStatus={verifiedStatus} />
           )}
           <MainLayout
-            left={
-              <RewardsInfo
-                onShowModal={() => setShowModal(true)}
-              />
-            }
+            left={<RewardsInfo onShowModal={() => setShowModal(true)} />}
             right={
               <CardPlusRewards
                 verifiedStatus={verifiedStatus}

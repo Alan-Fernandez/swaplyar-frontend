@@ -15,11 +15,8 @@ interface IProps {
 }
 
 export default function Coupons({ balance, receivingCoin, children }: IProps) {
-  const {
-    couponInstance,
-    loading
-  } = useRewardsStore();
-  
+  const { couponInstance, loading } = useRewardsStore();
+
   if (loading) {
     return (
       <div className="flex min-h-[60px] w-full animate-pulse flex-col gap-6 xs:flex-row xs:gap-8">
@@ -36,10 +33,10 @@ export default function Coupons({ balance, receivingCoin, children }: IProps) {
   }
 
   return (
-    <div className="relative flex w-full xs:flex-row gap-2 sm:gap-6 items-center">
-      <div className="min-w-[122px] md:min-w-[180px] flex w-full flex-col items-end sm:items-center gap-2 xs:items-end">
-        <p className="text-end text-[10px] sm:text-xs text-lightText dark:text-darkText">Saldo sin Cupón</p>
-        <p className="w-full text-end text-lg sm:text-2xl font-light text-lightText dark:text-darkText">
+    <div className="relative flex w-full items-center gap-2 xs:flex-row sm:gap-6">
+      <div className="flex w-full min-w-[122px] flex-col items-end gap-2 xs:items-end sm:items-center md:min-w-[180px]">
+        <p className="text-end text-[10px] text-lightText dark:text-darkText sm:text-xs">Saldo sin Cupón</p>
+        <p className="w-full text-end text-lg font-light text-lightText dark:text-darkText sm:text-2xl">
           {balance.toFixed(2)}
           <span className="text-custom-blue-800 dark:text-darkText">{receivingCoin}</span>
           <span className="ml-auto block h-[2px] w-full bg-buttonsLigth dark:bg-darkText"></span>
@@ -48,8 +45,8 @@ export default function Coupons({ balance, receivingCoin, children }: IProps) {
       {children}
       <div className="flex w-full flex-col items-center gap-3">
         {couponInstance === 'TEN' && (
-          <div className="flex flex-col items-center gap-1 w-full">
-            <div className="flex items-center gap-1 w-full">
+          <div className="flex w-full flex-col items-center gap-1">
+            <div className="flex w-full items-center gap-1">
               <p className="text-xs font-semibold text-lightText dark:text-darkText">Plus Reward</p>
               <div className="flex gap-[2px]">
                 {[...Array(5)].map((_, index) => (

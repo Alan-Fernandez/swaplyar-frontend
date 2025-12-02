@@ -48,9 +48,9 @@ const ProfileModalLayout = ({
       }}
     >
       <DialogContent className="!p-0">
-        <div className={`flex flex-col items-center text-center p-3 xs-phone:p-6 gap-8 ${className}`}>
+        <div className={`flex flex-col items-center gap-8 p-3 text-center xs-phone:p-6 ${className}`}>
           {/* Header */}
-          <div className="relative w-full flex gap-3 items-center h-9 xs-phone:h-12">
+          <div className="relative flex h-9 w-full items-center gap-3 xs-phone:h-12">
             {showBackButton && (
               <ButtonBack
                 onClick={() => setShow(false)}
@@ -58,7 +58,7 @@ const ProfileModalLayout = ({
                 className='!absolute top-0 left-0 flex h-[38px]'
               />
             )}
-            <h2 className="w-full text-center font-textFont text-custom-blue dark:text-custom-whiteD text-2xl xs-phone:text-4xl font-semibold">
+            <h2 className="w-full text-center font-textFont text-2xl font-semibold text-custom-blue dark:text-custom-whiteD xs-phone:text-4xl">
               {title}
             </h2>
           </div>

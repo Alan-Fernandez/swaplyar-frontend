@@ -75,7 +75,7 @@ const InputCopy: FC<InputCopyProps> = ({
           error={error?.message}
           value={value}
           disabled={disabled}
-          className='w-full'
+          className="w-full"
         />
         <button
           type="button"
@@ -83,7 +83,11 @@ const InputCopy: FC<InputCopyProps> = ({
           disabled={copied}
           onClick={handleCopy}
         >
-          {copied ? <Tick copy={true} color={isDark ? '#646464' : '#252526'} /> : <Copy color={isDark ? '#646464' : '#252526'} />}
+          {copied ? (
+            <Tick copy={true} color={isDark ? '#646464' : '#252526'} />
+          ) : (
+            <Copy color={isDark ? '#646464' : '#252526'} />
+          )}
         </button>
       </div>
       {error && <p className="text-sm text-red-500">{error.message}</p>}

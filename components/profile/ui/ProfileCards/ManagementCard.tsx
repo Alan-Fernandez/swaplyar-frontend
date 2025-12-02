@@ -5,25 +5,23 @@ type ManagementCardProps = {
 };
 
 const ManagementCard = ({ setShow }: ManagementCardProps) => {
-
   return (
-    <section >
+    <section>
       <div className="flex items-center justify-between text-custom-grayD-800 dark:text-custom-whiteD">
         <h2 className="text-[24px] font-normal">Gestión de la cuenta</h2>
-        <UserMinusIcon className="w-[27px] h-[27px] " />
+        <UserMinusIcon className="h-[27px] w-[27px]" />
       </div>
-      <div className="p-3 flex items-center justify-between gap-2">
+      <div className="flex items-center justify-between gap-2 p-3">
         <p className="text-[16px] text-custom-grayD-800 dark:text-custom-whiteD">Cierre de la cuenta</p>
-        <div className='flex gap-2'>
-          <p className='italic text-sm'>Cerrar tu cuenta es una acción permanente que no se puede deshacer</p>
+        <div className="flex gap-2">
+          <p className="text-sm italic">Cerrar tu cuenta es una acción permanente que no se puede deshacer</p>
           <button
-            className="transition-all ms-2 font-light hover:font-semibold hover:underline dark:hover:text-[#E1E1E1]  hover:text-[#2A68FE] dark:text-[#C8C8C8] "
+            className="ms-2 font-light transition-all hover:font-semibold hover:text-[#2A68FE] hover:underline dark:text-[#C8C8C8] dark:hover:text-[#E1E1E1]"
             onClick={() => setShow(true)}
           >
             <ArrowRight />
           </button>
         </div>
-
       </div>
     </section>
   );

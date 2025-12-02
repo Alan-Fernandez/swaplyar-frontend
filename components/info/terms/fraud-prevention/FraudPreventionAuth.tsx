@@ -21,7 +21,7 @@ const FraudPreventionAuth = () => {
       <AnimatedBlurredCircles tope="top-[40px]" />
       <h1 className="self-center text-center text-4xl font-medium">Concientización sobre el fraude</h1>
 
-      <section className="flex w-[358px] md:w-[656px] lg:w-[1000px] mx-[56px] flex-col gap-2 md:gap-2 lg:flex-row lg:gap-20">
+      <section className="mx-[56px] flex w-[358px] flex-col gap-2 md:w-[656px] md:gap-2 lg:w-[1000px] lg:flex-row lg:gap-20">
         <FraudMobile
           isAnimating={isAnimating}
           selectedTextIndex={selectedTextIndex}

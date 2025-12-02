@@ -21,7 +21,7 @@ export const useDarkTheme = () => {
 
 export default function ThemeProvider({ children }: { children: ReactNode }) {
   const [isDark, setIsDark] = useState(false);
-  const [mounted, setMounted] = useState(false)
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const currentTheme = localStorage.getItem('theme');

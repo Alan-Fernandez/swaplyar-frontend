@@ -88,22 +88,20 @@ export const RegisterForm = () => {
     } catch (error) {
       setLoading(false);
       console.log('Error al crear el usuario:', error);
-      setErrorMessage(
-        error instanceof Error ? error.message : 'Ocurrió un error inesperado.'
-      );
+      setErrorMessage(error instanceof Error ? error.message : 'Ocurrió un error inesperado.');
     }
   };
 
   return (
-    <div className="flex my-[60px] md:mt-[120px] md:mb-[80px] lg:mt-[150px] lg:mb-[250px] px-4 flex-col items-center justify-center">
+    <div className="my-[60px] flex flex-col items-center justify-center px-4 md:mb-[80px] md:mt-[120px] lg:mb-[250px] lg:mt-[150px]">
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="relative flex w-full max-w-lg flex-col rounded-2xl gap-4 bg-custom-whiteD-500 py-10 px-5 shadow-md dark:bg-calculatorDark dark:shadow-dark-form"
+        className="relative flex w-full max-w-lg flex-col gap-4 rounded-2xl bg-custom-whiteD-500 px-5 py-10 shadow-md dark:bg-calculatorDark dark:shadow-dark-form"
       >
         <AuthTitle>Crear Cuenta</AuthTitle>
 
-        <div className="flex flex-wrap gap-4 w-full">
-          <div className="flex flex-col flex-1">
+        <div className="flex w-full flex-wrap gap-4">
+          <div className="flex flex-1 flex-col">
             <CustomInput
               label="Nombre"
               type="text"
@@ -115,7 +113,7 @@ export const RegisterForm = () => {
               disabled={loading}
             />
           </div>
-          <div className="flex flex-col flex-1">
+          <div className="flex flex-1 flex-col">
             <CustomInput
               label="Apellido"
               type="text"
@@ -153,10 +151,11 @@ export const RegisterForm = () => {
             id="termsConditions"
             type="checkbox"
             className={clsx(
-              watch('termsConditions') && 'border-inputLight bg-inputLight dark:border-custom-blue-300 dark:bg-transparent',
+              watch('termsConditions') &&
+                'border-inputLight bg-inputLight dark:border-custom-blue-300 dark:bg-transparent',
               'h-5 w-5 cursor-pointer appearance-none rounded-full border-2 border-inputLightDisabled transition-all duration-200 dark:border-custom-blue-300/50 dark:bg-transparent',
               'checked:border-inputLight checked:bg-inputLight checked:ring-opacity-0 dark:checked:border-custom-blue-300/50 dark:checked:bg-white',
-              'checked:after:content-["✓"] checked:after:text-white checked:after:text-xs checked:after:font-bold checked:after:flex checked:after:items-center checked:after:justify-center checked:after:w-full checked:after:h-full dark:checked:after:text-black',
+              'checked:after:flex checked:after:h-full checked:after:w-full checked:after:items-center checked:after:justify-center checked:after:text-xs checked:after:font-bold checked:after:text-white checked:after:content-["✓"] dark:checked:after:text-black',
               'focus:shadow-none focus:outline-none focus:ring-0 focus:ring-offset-0',
               'hover:border-inputLight checked:hover:border-inputLight checked:focus:border-inputLight checked:focus:bg-inputLight dark:checked:hover:border-custom-blue-300/50 dark:checked:focus:border-custom-blue-300/50 dark:checked:focus:bg-white',
               errors.termsConditions ? 'border-red-500 ring-2 ring-red-500' : '',
@@ -183,7 +182,6 @@ export const RegisterForm = () => {
           </div>
         )}
 
-
         <AuthButton
           label="Crear Cuenta"
           type="submit"
@@ -198,17 +196,12 @@ export const RegisterForm = () => {
           loading={loading}
           isDark={isDark}
           variant="primary"
-          className='md:text-lg lg:text-xl max-h-[42px]'
+          className="max-h-[42px] md:text-lg lg:text-xl"
         />
 
         <AuthSeparator />
 
-
-        <ShortButton
-          href='/es/iniciar-sesion'
-          text="Iniciar Sesión"
-          className='!w-full md:text-lg max-h-[42px]'
-        />
+        <ShortButton href="/es/iniciar-sesion" text="Iniciar Sesión" className="max-h-[42px] !w-full md:text-lg" />
       </form>
     </div>
   );

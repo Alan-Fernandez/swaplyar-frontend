@@ -26,7 +26,7 @@ export const useRealtimeRates = () => {
       transports: ['websocket'],
     });
 
-      socketRef.current = socket;
+    socketRef.current = socket;
     //conexión y eventos
     socket.on('connect', () => {
       console.log('🟢 Conectado al WebSocket (Conversions):', socket.id);
@@ -54,7 +54,7 @@ export const useRealtimeRates = () => {
       console.log('🧮 Resultado recibido del servidor:', data);
       setConversionResult(data);
     });
-     socket.on('calculationError', (err) => {
+    socket.on('calculationError', (err) => {
       console.error('❌ Error recibido:', err);
     });
 
@@ -62,14 +62,12 @@ export const useRealtimeRates = () => {
       console.log('🏦 Nueva comisión recibida (commission-update):', data);
     });
 
-
-      // Limpieza al desmontar
-      return () => {
-        socket.disconnect();
-      };
-    
+    // Limpieza al desmontar
+    return () => {
+      socket.disconnect();
+    };
   }, []);
-  // 👉 Función para emitir un cálculo manual 
+  // 👉 Función para emitir un cálculo manual
   const sendCalculation = useCallback((payload: ConversionRequest) => {
     if (socketRef.current?.connected) {
       console.log('🚀 Enviando cálculo al servidor...', payload);
@@ -79,9 +77,9 @@ export const useRealtimeRates = () => {
     }
   }, []);
 
-    // 👉 Función para esperar hasta que el socket esté conectado
+  // 👉 Función para esperar hasta que el socket esté conectado
   const waitForConnection = useCallback(() => {
-    return new Promise<void>(resolve => {
+    return new Promise<void>((resolve) => {
       const socket = socketRef.current;
       if (socket?.connected) {
         resolve();
@@ -91,5 +89,5 @@ export const useRealtimeRates = () => {
     });
   }, []);
 
-  return { rateUpdate, sendCalculation, conversionResult, waitForConnection};
+  return { rateUpdate, sendCalculation, conversionResult, waitForConnection };
 };

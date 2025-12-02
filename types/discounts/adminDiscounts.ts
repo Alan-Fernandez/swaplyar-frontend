@@ -2,13 +2,13 @@
 export enum UserRole {
   USER = 'user',
   ADMIN = 'admin',
-  SUPERADMIN = 'superadmin'
+  SUPERADMIN = 'superadmin',
 }
 
 export enum Gender {
   M = 'M',
   F = 'F',
-  OTHER = 'Other'
+  OTHER = 'Other',
 }
 
 // Interface para el perfil del usuario
@@ -78,11 +78,9 @@ export interface AdminDiscountsResponse {
   data: AdminDiscount[];
 }
 
-export interface UserStarsAndAmount { 
-  data: { 
-    quantity: number; 
-    stars: number; 
-  } 
+export interface UserStarsAndAmount {
+  data: {
+    quantity: number;
+    stars: number;
+  };
 }
-
-

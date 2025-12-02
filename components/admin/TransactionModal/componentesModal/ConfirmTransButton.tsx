@@ -37,7 +37,7 @@ const ConfirmTransButton: React.FC<ConfirmTransButtonProps> = ({
   transactionFlow,
 }) => {
   const [selected, setSelected] = useState<boolean | null>(value);
-  const [transferId, setTransferId] = useState<string>(trans.receiverAccount?.paymentMethod?.sendMethodValue || "");
+  const [transferId, setTransferId] = useState<string>(trans.receiverAccount?.paymentMethod?.sendMethodValue || '');
   const [isInputFocused, setIsInputFocused] = useState(false);
 
   const [showValidationModal, setShowValidationModal] = useState(false);
@@ -45,7 +45,7 @@ const ConfirmTransButton: React.FC<ConfirmTransButtonProps> = ({
   const [showResultModal, setShowResultModal] = useState(false);
   const [isSubmittingLocal, setIsSubmittingLocal] = useState(false);
   const [submitResult, setSubmitResult] = useState<boolean | null>(null);
-  const [errorMessage, setErrorMessage] = useState<string>("");
+  const [errorMessage, setErrorMessage] = useState<string>('');
 
   const sendButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -53,83 +53,80 @@ const ConfirmTransButton: React.FC<ConfirmTransButtonProps> = ({
   const currentStatus = transactionFlow.currentStatus;
   const isLoadingHistory = transactionFlow.isLoading;
 
-
   useEffect(() => {
-    setSelected(value)
-  }, [value])
+    setSelected(value);
+  }, [value]);
 
   useEffect(() => {
     if (transactionFlow.initialConfirmButtonValue !== null) {
-      setSelected(transactionFlow.initialConfirmButtonValue)
+      setSelected(transactionFlow.initialConfirmButtonValue);
     }
-  }, [transactionFlow.initialConfirmButtonValue])
+  }, [transactionFlow.initialConfirmButtonValue]);
 
   const handleSubmitTransferId = () => {
     if (isTransferConfirmed) return;
 
     if (!transferId.trim()) {
-      setShowValidationModal(true)
+      setShowValidationModal(true);
       return;
     }
     setShowConfirmModal(true);
-  }
+  };
 
   const handleConfirmSubmit = async () => {
-  if (isTransferConfirmed || isSubmittingLocal) return
-  
-  setIsSubmittingLocal(true)
-  
-  try {
-    await new Promise<void>((resolve, reject) => {
-      const handleError = (error: string | null) => {
-        if (error) {
-          setSubmitError(error);
-          setErrorMessage(error);
-          setSubmitResult(false);
+    if (isTransferConfirmed || isSubmittingLocal) return;
+
+    setIsSubmittingLocal(true);
+
+    try {
+      await new Promise<void>((resolve, reject) => {
+        const handleError = (error: string | null) => {
+          if (error) {
+            setSubmitError(error);
+            setErrorMessage(error);
+            setSubmitResult(false);
+            setShowResultModal(true);
+            setShowConfirmModal(false);
+            reject(new Error(error));
+          }
+        };
+
+        const handleSuccess = async (success: boolean) => {
+          setSubmitSuccess(success);
+          if (!success) {
+            return reject(new Error('Submit failed'));
+          }
+
+          setSubmitResult(true);
+          try {
+            await transactionFlow.refreshStatus();
+          } catch (refreshErr) {}
+
           setShowResultModal(true);
           setShowConfirmModal(false);
-          reject(new Error(error));
-        }
-      }
+          setTransferId('');
+          resolve();
+        };
 
-      const handleSuccess = async (success: boolean) => {
-        setSubmitSuccess(success);
-        if (!success) {
-          return reject(new Error("Submit failed"))
-        }
-        
-        setSubmitResult(true)
-        try {
-          await transactionFlow.refreshStatus()
-        } catch (refreshErr) {
-        }
-        
-        setShowResultModal(true);
-        setShowConfirmModal(false);
-        setTransferId('');
-        resolve();
-      }
-
-      submit(
-        'review_payment',
-        { review: transferId },
-        (isSubmitting: boolean) => setIsSubmitting(isSubmitting),
-        handleError,
-        handleSuccess
-      )
-    })
-  } catch (error: any) {
-  } finally {
-    setIsSubmittingLocal(false)
-  }
-}
-
+        submit(
+          'review_payment',
+          { review: transferId },
+          (isSubmitting: boolean) => setIsSubmitting(isSubmitting),
+          handleError,
+          handleSuccess,
+        );
+      });
+    } catch (error: any) {
+    } finally {
+      setIsSubmittingLocal(false);
+    }
+  };
 
   const handleResultModalClose = () => {
     setShowResultModal(false);
     setSubmitResult(null);
-    setErrorMessage("");
-  }
+    setErrorMessage('');
+  };
 
   const handleClick = (newValue: boolean) => {
     if (isTransferConfirmed && newValue === false) return;
@@ -137,7 +134,7 @@ const ConfirmTransButton: React.FC<ConfirmTransButtonProps> = ({
 
     setValue(newValue);
     setSelected(newValue);
-  }
+  };
 
   const getIcon = (variant: 'success' | 'error' | 'warning' | 'default' = 'default') => {
     switch (variant) {
@@ -174,13 +171,10 @@ const ConfirmTransButton: React.FC<ConfirmTransButtonProps> = ({
   return (
     <>
       <div className="rounded-lg border bg-white p-4 shadow-sm transition-all duration-300 hover:bg-gray-50 hover:shadow-md dark:border-gray-700 dark:bg-gray-800/90 dark:hover:bg-gray-800">
-        <h3 className="text-lg font-semibold dark:text-white">
-          Confirmación de transferencia
-          </h3>
+        <h3 className="text-lg font-semibold dark:text-white">Confirmación de transferencia</h3>
         <p className="text-sm dark:text-gray-300">
           ¿La transferencia ha sido recibida y ya está reflejada en nuestra cuenta?
         </p>
-        
 
         <div className="mt-2 flex justify-center gap-4">
           <TooltipProvider delayDuration={300}>
@@ -195,8 +189,7 @@ const ConfirmTransButton: React.FC<ConfirmTransButtonProps> = ({
                 >
                   <CheckCircle
                     className={`mr-2 h-5 w-5 ${
-                      selected === true || isTransferConfirmed 
-                      ? "text-white" : "text-green-500 dark:text-green-400"
+                      selected === true || isTransferConfirmed ? 'text-white' : 'text-green-500 dark:text-green-400'
                     }`}
                   />
                   <span>Sí, confirmado</span>
@@ -219,17 +212,17 @@ const ConfirmTransButton: React.FC<ConfirmTransButtonProps> = ({
                 <Button
                   onClick={() => handleClick(false)}
                   disabled={isTransferConfirmed}
-                  variant={selected === false && !isTransferConfirmed ? "destructive" : "outline"}
-                  className={getButtonClass("reject")}
+                  variant={selected === false && !isTransferConfirmed ? 'destructive' : 'outline'}
+                  className={getButtonClass('reject')}
                   size="lg"
                 >
                   <XCircle
                     className={`mr-2 h-5 w-5 ${
                       selected === false && !isTransferConfirmed
-                        ? 'text-white' 
+                        ? 'text-white'
                         : isTransferConfirmed
-                        ? 'text-gray-400' 
-                        : 'text-red-500 dark:text-red-400'
+                          ? 'text-gray-400'
+                          : 'text-red-500 dark:text-red-400'
                     }`}
                   />
                   <span>No recibida</span>
@@ -286,7 +279,7 @@ const ConfirmTransButton: React.FC<ConfirmTransButtonProps> = ({
                   }}
                   disabled={isTransferConfirmed}
                   className={`buttonSecond h-11 rounded-3xl bg-custom-blue text-white shadow-sm transition-all duration-300 hover:bg-blue-700 hover:shadow-blue-200 dark:bg-blue-700 dark:hover:bg-blue-600 dark:hover:shadow-blue-900/20 ${
-                    isTransferConfirmed ? 'opacity-50 cursor-not-allowed' : ''
+                    isTransferConfirmed ? 'cursor-not-allowed opacity-50' : ''
                   }`}
                   aria-label="Enviar ID de transferencia"
                 >
@@ -341,11 +334,11 @@ const ConfirmTransButton: React.FC<ConfirmTransButtonProps> = ({
                 onClick={handleConfirmSubmit}
                 disabled={isSubmittingLocal || isTransferConfirmed}
                 className={`bg-custom-blue text-white hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600 ${
-                  isSubmittingLocal ? "opacity-75 cursor-not-allowed" : ""
-                } disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-custom-blue`}
+                  isSubmittingLocal ? 'cursor-not-allowed opacity-75' : ''
+                } disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-custom-blue`}
               >
                 {isSubmittingLocal && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
-                {isSubmittingLocal ? "Enviando..." : "Confirmar"}
+                {isSubmittingLocal ? 'Enviando...' : 'Confirmar'}
               </Button>
               {!isSubmittingLocal && (
                 <Button
@@ -365,9 +358,9 @@ const ConfirmTransButton: React.FC<ConfirmTransButtonProps> = ({
         <DialogContent className="dark:border-gray-700 dark:bg-gray-800 sm:max-w-md">
           <DialogHeader>
             <div className="flex flex-col items-center text-center">
-              {getIcon(submitResult ? "success" : "error")}
+              {getIcon(submitResult ? 'success' : 'error')}
               <DialogTitle className="mt-2 text-xl font-semibold dark:text-white">
-                {submitResult ? "ID registrado" : "Error"}
+                {submitResult ? 'ID registrado' : 'Error'}
               </DialogTitle>
             </div>
           </DialogHeader>

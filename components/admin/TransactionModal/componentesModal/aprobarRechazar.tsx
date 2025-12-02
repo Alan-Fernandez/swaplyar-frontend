@@ -8,7 +8,7 @@ import Swal from 'sweetalert2';
 import { CheckCircle, XCircle, AlertTriangle, Loader2 } from 'lucide-react';
 import { TransactionService } from './ui/TransactionService';
 import DiscrepancySection from './DiscrepancySection';
-import type {  TransactionV2 } from '@/types/transactions/transactionsType';
+import type { TransactionV2 } from '@/types/transactions/transactionsType';
 import { Label } from '@/components/ui/Label';
 import { Input } from '@/components/ui/Input';
 import { TooltipContent, TooltipTrigger } from '@/components/ui/Tooltip';
@@ -25,7 +25,6 @@ import ServerErrorModal from '../../ModalErrorServidor/ModalErrorSevidor';
 import { TransactionFlowState } from '../../utils/useTransactionHistoryState';
 import { updateTransactionStatus } from '@/actions/transactions/transaction-status.action';
 
-
 interface AprobarRechazarProps {
   selected: 'stop' | 'accepted' | 'canceled' | null;
   onSelectChange: (value: 'stop' | 'accepted' | 'canceled' | null) => void;
@@ -39,9 +38,9 @@ interface AprobarRechazarProps {
   trans: TransactionV2;
   handleComponentStateChange: (key: keyof any['componentStates'], value: any) => void;
   setDiscrepancySend: (value: boolean) => void;
-  onApprovedChange?: (isApproved: boolean) => void
-  token?: string
-  transactionFlow: TransactionFlowState & { refreshStatus: () => void }
+  onApprovedChange?: (isApproved: boolean) => void;
+  token?: string;
+  transactionFlow: TransactionFlowState & { refreshStatus: () => void };
 }
 
 const AprobarRechazar: React.FC<AprobarRechazarProps> = ({
@@ -55,123 +54,120 @@ const AprobarRechazar: React.FC<AprobarRechazarProps> = ({
   token,
   transactionFlow,
 }) => {
-  const { componentStates } = useTransactionStore()
-  const [rejectionReason, setRejectionReason] = useState("")
-  const [isInputFocused, setIsInputFocused] = useState(false)
-  const [isApproving, setIsApproving] = useState(false)
+  const { componentStates } = useTransactionStore();
+  const [rejectionReason, setRejectionReason] = useState('');
+  const [isInputFocused, setIsInputFocused] = useState(false);
+  const [isApproving, setIsApproving] = useState(false);
 
-  const isApproved = transactionFlow.isApproved
-  const isRejected = transactionFlow.isRejected
-  const isDiscrepancy = transactionFlow.isInDiscrepancy
-  const currentStatus = transactionFlow.currentStatus
-  const hasPassedThroughDiscrepancy = transactionFlow.hasPassedThroughDiscrepancy
-  const hasPassedThroughModified = transactionFlow.hasPassedThroughModified
-  const isLoadingHistory = transactionFlow.isLoading
-  const isUnderReview = transactionFlow.isUnderReview 
-
-
-  
+  const isApproved = transactionFlow.isApproved;
+  const isRejected = transactionFlow.isRejected;
+  const isDiscrepancy = transactionFlow.isInDiscrepancy;
+  const currentStatus = transactionFlow.currentStatus;
+  const hasPassedThroughDiscrepancy = transactionFlow.hasPassedThroughDiscrepancy;
+  const hasPassedThroughModified = transactionFlow.hasPassedThroughModified;
+  const isLoadingHistory = transactionFlow.isLoading;
+  const isUnderReview = transactionFlow.isUnderReview;
 
   useEffect(() => {
-    if ((hasPassedThroughDiscrepancy || isDiscrepancy) && selected !== "stop") {
-      onSelectChange("stop")
+    if ((hasPassedThroughDiscrepancy || isDiscrepancy) && selected !== 'stop') {
+      onSelectChange('stop');
     }
-  }, [hasPassedThroughDiscrepancy, isDiscrepancy, selected, onSelectChange])
+  }, [hasPassedThroughDiscrepancy, isDiscrepancy, selected, onSelectChange]);
 
   useEffect(() => {
     if (!isLoadingHistory && onApprovedChange) {
-      onApprovedChange(isApproved)
+      onApprovedChange(isApproved);
     }
-  }, [isApproved, onApprovedChange, isLoadingHistory])
+  }, [isApproved, onApprovedChange, isLoadingHistory]);
 
-  const [openModalReject, setOpenModalReject] = useState(false)
-  const [openModalRejectResponse, setOpenModalRejectResponse] = useState(false)
-  const [modalServidor, setModalServidor] = useState(false)
+  const [openModalReject, setOpenModalReject] = useState(false);
+  const [openModalRejectResponse, setOpenModalRejectResponse] = useState(false);
+  const [modalServidor, setModalServidor] = useState(false);
 
   useEffect(() => {
-  // Solo aplicar esta lógica si no estamos cargando y no hay valor inicial definido
-  if (!transactionFlow.isLoading && 
+    // Solo aplicar esta lógica si no estamos cargando y no hay valor inicial definido
+    if (
+      !transactionFlow.isLoading &&
       transactionFlow.initialApproveRejectValue === null &&
       componentStates.confirmTransButton === false &&
-      selected !== "canceled" &&
-      selected !== "stop" &&
+      selected !== 'canceled' &&
+      selected !== 'stop' &&
       !isApproved &&
       !isRejected &&
       !isDiscrepancy &&
-      !transactionFlow.isUnderReview) {
-    onSelectChange("canceled");
-  }
-}, [
-  componentStates.confirmTransButton, 
-  selected, 
-  onSelectChange, 
-  isApproved, 
-  isRejected, 
-  isDiscrepancy, 
-  transactionFlow.isUnderReview,
-  transactionFlow.isLoading,
-  transactionFlow.initialApproveRejectValue
-]);
+      !transactionFlow.isUnderReview
+    ) {
+      onSelectChange('canceled');
+    }
+  }, [
+    componentStates.confirmTransButton,
+    selected,
+    onSelectChange,
+    isApproved,
+    isRejected,
+    isDiscrepancy,
+    transactionFlow.isUnderReview,
+    transactionFlow.isLoading,
+    transactionFlow.initialApproveRejectValue,
+  ]);
 
-   useEffect(() => {
-  if (transactionFlow.initialApproveRejectValue !== null) {
-    onSelectChange(transactionFlow.initialApproveRejectValue);
-  } else {
-    if (componentStates.confirmTransButton === false && 
-        !transactionFlow.isApproved && 
-        !transactionFlow.isRejected && 
-        !transactionFlow.isInDiscrepancy &&
-        !transactionFlow.isUnderReview) {
-      onSelectChange("canceled");
-    } else if (transactionFlow.hasPassedThroughDiscrepancy || transactionFlow.isInDiscrepancy) {
-      onSelectChange("stop");
+  useEffect(() => {
+    if (transactionFlow.initialApproveRejectValue !== null) {
+      onSelectChange(transactionFlow.initialApproveRejectValue);
     } else {
+      if (
+        componentStates.confirmTransButton === false &&
+        !transactionFlow.isApproved &&
+        !transactionFlow.isRejected &&
+        !transactionFlow.isInDiscrepancy &&
+        !transactionFlow.isUnderReview
+      ) {
+        onSelectChange('canceled');
+      } else if (transactionFlow.hasPassedThroughDiscrepancy || transactionFlow.isInDiscrepancy) {
+        onSelectChange('stop');
+      } else {
+        onSelectChange(null);
+      }
+    }
+  }, [transId, transactionFlow.initialApproveRejectValue, transactionFlow.isLoading]);
+
+  useEffect(() => {
+    if (componentStates.confirmTransButton === true && selected === 'canceled') {
       onSelectChange(null);
     }
-  }
-}, [
-  transId, 
-  transactionFlow.initialApproveRejectValue,
-  transactionFlow.isLoading 
-]);
+  }, [componentStates.confirmTransButton, selected, onSelectChange]);
 
-useEffect(() => {
-  if (componentStates.confirmTransButton === true && selected === "canceled") {
-    onSelectChange(null);
-  }
-}, [componentStates.confirmTransButton, selected, onSelectChange]);
-
-  const [loading, setLoading] = useState(false)
-  const [apiResponse, setApiResponse] = useState<any>("")
+  const [loading, setLoading] = useState(false);
+  const [apiResponse, setApiResponse] = useState<any>('');
 
   const handleApprove = async () => {
-    if (isApproved || isRejected || isApproving || isDiscrepancy) return
+    if (isApproved || isRejected || isApproving || isDiscrepancy) return;
 
-    setIsApproving(true)
+    setIsApproving(true);
 
     try {
-      const response = await updateTransactionStatus("approved", transId, {
-        message: "Solicitud aprobada por el administrador",
-      })
+      const response = await updateTransactionStatus('approved', transId, {
+        message: 'Solicitud aprobada por el administrador',
+      });
 
       if (!response.success) {
         Swal.fire({
-          title: "Error",
-          text: "No se pudo aprobar la solicitud. Intente nuevamente.",
-          icon: "error",
-          confirmButtonText: "OK",
-        })
+          title: 'Error',
+          text: 'No se pudo aprobar la solicitud. Intente nuevamente.',
+          icon: 'error',
+          confirmButtonText: 'OK',
+        });
 
-        throw new Error(response.error || "Error al aprobar la solicitud")
+        throw new Error(response.error || 'Error al aprobar la solicitud');
       }
 
-      transactionFlow.refreshStatus()
+      transactionFlow.refreshStatus();
     } catch (error: any) {
-      console.error("Error al aprobar la transacción:", error)
+      console.error('Error al aprobar la transacción:', error);
     } finally {
-      setIsApproving(false)
+      setIsApproving(false);
     }
-  }
+  };
 
   const handleSubmitRejection = async () => {
     if (!rejectionReason.trim() || isApproved || isRejected || isDiscrepancy) return;
@@ -201,22 +197,22 @@ useEffect(() => {
   };
 
   const acceptReject = async () => {
-    const response = await TransactionService("rejected", transId, {
+    const response = await TransactionService('rejected', transId, {
       descripcion: rejectionReason,
     });
     return response;
   };
 
   const getButtonClass = (type: 'accepted' | 'stop' | 'canceled') => {
-    const isActionCompleted = isApproved || isRejected || isDiscrepancy
-    const isStopSelected = selected === "stop"
-    const isModifiedStatus = currentStatus === "modified"
-    const shouldShowStopAsSelected = hasPassedThroughDiscrepancy || isDiscrepancy || isModifiedStatus
+    const isActionCompleted = isApproved || isRejected || isDiscrepancy;
+    const isStopSelected = selected === 'stop';
+    const isModifiedStatus = currentStatus === 'modified';
+    const shouldShowStopAsSelected = hasPassedThroughDiscrepancy || isDiscrepancy || isModifiedStatus;
 
     const baseClass =
       'w-[150px] h-[40px] relative flex items-center justify-center gap-2 px-5 py-3 rounded-lg font-medium transition-all duration-300';
 
-    if (type === "stop") {
+    if (type === 'stop') {
       if (shouldShowStopAsSelected && !isUnderReview) {
         return `${baseClass} bg-amber-300 dark:bg-amber-400 text-amber-900 dark:text-amber-800 shadow-lg shadow-amber-200 dark:shadow-amber-900/20 cursor-not-allowed`;
       }
@@ -236,19 +232,23 @@ useEffect(() => {
       return `${baseClass} bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-2 border-amber-500 dark:border-amber-600 hover:bg-amber-50 dark:hover:bg-amber-900/20`;
     }
 
-    if (type === "accepted" && isApproved) {
-      return `${baseClass} bg-green-600 dark:bg-green-700 text-white shadow-lg shadow-green-200 dark:shadow-green-900/20`
+    if (type === 'accepted' && isApproved) {
+      return `${baseClass} bg-green-600 dark:bg-green-700 text-white shadow-lg shadow-green-200 dark:shadow-green-900/20`;
     }
 
-    if (type === "canceled" && isRejected) {
-      return `${baseClass} bg-red-600 dark:bg-red-700 text-white shadow-lg shadow-red-200 dark:shadow-red-900/20`
+    if (type === 'canceled' && isRejected) {
+      return `${baseClass} bg-red-600 dark:bg-red-700 text-white shadow-lg shadow-red-200 dark:shadow-red-900/20`;
     }
 
     const isDisabled =
-  (!isUnderReview && type !== "canceled") ||
-  isApproving ||
-  (type === "accepted" && (isRejected || isApproved || isDiscrepancy || isStopSelected)) ||
-  (type === "canceled" && (isApproved || isDiscrepancy || isStopSelected || (componentStates.confirmTransButton === true && !isUnderReview)))
+      (!isUnderReview && type !== 'canceled') ||
+      isApproving ||
+      (type === 'accepted' && (isRejected || isApproved || isDiscrepancy || isStopSelected)) ||
+      (type === 'canceled' &&
+        (isApproved ||
+          isDiscrepancy ||
+          isStopSelected ||
+          (componentStates.confirmTransButton === true && !isUnderReview)));
 
     if (isDisabled) {
       return `${baseClass} bg-gray-200 dark:bg-gray-700 text-gray-400 dark:text-gray-500 cursor-not-allowed`;
@@ -256,77 +256,77 @@ useEffect(() => {
 
     switch (type) {
       case 'accepted':
-        return `${baseClass} bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 hover:border-green-500 hover:text-green-600 dark:hover:text-green-400`
+        return `${baseClass} bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 hover:border-green-500 hover:text-green-600 dark:hover:text-green-400`;
       case 'canceled':
-  return `${baseClass} ${
-    selected === 'canceled' && !isActionCompleted
-      ? 'bg-red-600 dark:bg-red-700 text-white shadow-lg shadow-red-200 dark:shadow-red-900/20'
-      : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 hover:border-red-500 hover:text-red-600 dark:hover:text-red-400'
-  }`
+        return `${baseClass} ${
+          selected === 'canceled' && !isActionCompleted
+            ? 'bg-red-600 dark:bg-red-700 text-white shadow-lg shadow-red-200 dark:shadow-red-900/20'
+            : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 hover:border-red-500 hover:text-red-600 dark:hover:text-red-400'
+        }`;
     }
   };
 
-  const getTooltipContent = (type: "accepted" | "stop" | "canceled") => {
-    const isStopSelected = selected === "stop"
-    const isModifiedStatus = currentStatus === "modified"
-    const shouldShowStopAsSelected = hasPassedThroughDiscrepancy || isDiscrepancy || isModifiedStatus
+  const getTooltipContent = (type: 'accepted' | 'stop' | 'canceled') => {
+    const isStopSelected = selected === 'stop';
+    const isModifiedStatus = currentStatus === 'modified';
+    const shouldShowStopAsSelected = hasPassedThroughDiscrepancy || isDiscrepancy || isModifiedStatus;
 
     if (shouldShowStopAsSelected) {
-      if (type === "stop") {
+      if (type === 'stop') {
         if (isModifiedStatus) {
           return {
-            className: "border-amber-500 bg-amber-500 text-white",
-            text: "Discrepancia resuelta - Status modificado",
-          }
-        } else if (hasPassedThroughDiscrepancy && currentStatus === "approved") {
+            className: 'border-amber-500 bg-amber-500 text-white',
+            text: 'Discrepancia resuelta - Status modificado',
+          };
+        } else if (hasPassedThroughDiscrepancy && currentStatus === 'approved') {
           return {
-            className: "border-amber-500 bg-amber-500 text-white",
-            text: "Transacción pasó por discrepancia - Ahora aprobada",
-          }
+            className: 'border-amber-500 bg-amber-500 text-white',
+            text: 'Transacción pasó por discrepancia - Ahora aprobada',
+          };
         } else {
           return {
-            className: "border-amber-500 bg-amber-500 text-white",
+            className: 'border-amber-500 bg-amber-500 text-white',
             text: isModifiedStatus
-              ? "Discrepancia resuelta - Status modificado"
-              : "Transacción en discrepancia - Resuélvela para continuar",
-          }
+              ? 'Discrepancia resuelta - Status modificado'
+              : 'Transacción en discrepancia - Resuélvela para continuar',
+          };
         }
       }
       return {
-        className: "border-gray-500 bg-gray-500 text-white",
-        text: "Deshabilitado - Transacción pasó por discrepancia",
-      }
+        className: 'border-gray-500 bg-gray-500 text-white',
+        text: 'Deshabilitado - Transacción pasó por discrepancia',
+      };
     }
 
-    if (isStopSelected && type !== "stop") {
+    if (isStopSelected && type !== 'stop') {
       return {
-        className: "border-gray-500 bg-gray-500 text-white",
-        text: "Deshabilitado - Stop seleccionado, resuelve la discrepancia primero",
-      }
+        className: 'border-gray-500 bg-gray-500 text-white',
+        text: 'Deshabilitado - Stop seleccionado, resuelve la discrepancia primero',
+      };
     }
 
-    if (isApproved && type !== "accepted") {
-      return { className: "border-gray-500 bg-gray-500 text-white", text: "Deshabilitado - Solicitud ya aprobada" }
+    if (isApproved && type !== 'accepted') {
+      return { className: 'border-gray-500 bg-gray-500 text-white', text: 'Deshabilitado - Solicitud ya aprobada' };
     }
-    if (isRejected && type !== "canceled") {
-      return { className: "border-gray-500 bg-gray-500 text-white", text: "Deshabilitado - Solicitud ya rechazada" }
+    if (isRejected && type !== 'canceled') {
+      return { className: 'border-gray-500 bg-gray-500 text-white', text: 'Deshabilitado - Solicitud ya rechazada' };
     }
-    if (!isUnderReview && type !== "canceled") {
+    if (!isUnderReview && type !== 'canceled') {
       return {
-        className: "border-gray-500 bg-gray-500 text-white",
-        text: "Deshabilitado - Confirmar transferencia primero",
-      }
+        className: 'border-gray-500 bg-gray-500 text-white',
+        text: 'Deshabilitado - Confirmar transferencia primero',
+      };
     }
 
     switch (type) {
-      case "accepted":
-        return { className: "border-green-600 bg-green-600 text-white", text: "Aprobar solicitud" }
-      case "stop":
-        return { className: "border-amber-500 bg-amber-500 text-white", text: "Pausar para revisión" }
-      case "canceled":
-        return { className: "border-red-600 bg-red-600 text-white", text: "Rechazar solicitud" }
+      case 'accepted':
+        return { className: 'border-green-600 bg-green-600 text-white', text: 'Aprobar solicitud' };
+      case 'stop':
+        return { className: 'border-amber-500 bg-amber-500 text-white', text: 'Pausar para revisión' };
+      case 'canceled':
+        return { className: 'border-red-600 bg-red-600 text-white', text: 'Rechazar solicitud' };
     }
-  }
+  };
 
   return (
     <>
@@ -341,12 +341,7 @@ useEffect(() => {
                 <Button
                   onClick={handleApprove}
                   disabled={
-                    isApproving ||
-                    isApproved ||
-                    isRejected ||
-                    isDiscrepancy ||
-                    selected === "stop" ||
-                    !isUnderReview
+                    isApproving || isApproved || isRejected || isDiscrepancy || selected === 'stop' || !isUnderReview
                   }
                   variant="outline"
                   className={clsx(getButtonClass('accepted'), 'rounded-3xl shadow-none')}
@@ -358,14 +353,11 @@ useEffect(() => {
                       className={`mr-2 h-5 w-5 ${isApproved ? 'text-white' : 'text-green-500 dark:text-green-400'}`}
                     />
                   )}
-                  <span>{isApproving ? "Aprobando..." : isApproved ? "Aprobado" : "Aprobar"}</span>
+                  <span>{isApproving ? 'Aprobando...' : isApproved ? 'Aprobado' : 'Aprobar'}</span>
                 </Button>
               </TooltipTrigger>
-              <TooltipContent 
-                side="top" 
-                className={`${getTooltipContent("accepted").className}`}
-              >
-                <p>{getTooltipContent("accepted").text}</p>
+              <TooltipContent side="top" className={`${getTooltipContent('accepted').className}`}>
+                <p>{getTooltipContent('accepted').text}</p>
               </TooltipContent>
             </Tooltip>
 
@@ -375,30 +367,21 @@ useEffect(() => {
                 <Button
                   onClick={() => {
                     if (!isDiscrepancy && !isApproved && !isRejected) {
-                      onSelectChange("stop");
+                      onSelectChange('stop');
                     }
                   }}
-                  disabled={
-                    isApproving ||
-                    isApproved ||
-                    isRejected ||
-                    isDiscrepancy ||
-                    !isUnderReview
-                  }
+                  disabled={isApproving || isApproved || isRejected || isDiscrepancy || !isUnderReview}
                   variant="outline"
-                  className={clsx(getButtonClass("stop"), "rounded-3xl shadow-none")}
+                  className={clsx(getButtonClass('stop'), 'rounded-3xl shadow-none')}
                 >
                   <AlertTriangle
-                    className={`mr-2 h-5 w-5 ${selected === "stop" ? "text-white" : "text-amber-500 dark:text-amber-400"}`}
+                    className={`mr-2 h-5 w-5 ${selected === 'stop' ? 'text-white' : 'text-amber-500 dark:text-amber-400'}`}
                   />
                   <span className="font-bold">STOP</span>
                 </Button>
               </TooltipTrigger>
-              <TooltipContent 
-                side="top" 
-                className={`${getTooltipContent("stop").className}`}
-              >
-                <p>{getTooltipContent("stop").text}</p>
+              <TooltipContent side="top" className={`${getTooltipContent('stop').className}`}>
+                <p>{getTooltipContent('stop').text}</p>
               </TooltipContent>
             </Tooltip>
 
@@ -406,27 +389,25 @@ useEffect(() => {
               <TooltipTrigger asChild>
                 <Button
                   onClick={() =>
-                    !isApproved && !isRejected && !isDiscrepancy && selected !== "stop" && onSelectChange('canceled')
+                    !isApproved && !isRejected && !isDiscrepancy && selected !== 'stop' && onSelectChange('canceled')
                   }
-                  disabled={isApproved || isDiscrepancy || selected === "stop"}
+                  disabled={isApproved || isDiscrepancy || selected === 'stop'}
                   variant="outline"
-                  className={clsx(getButtonClass("canceled"), "rounded-3xl shadow-none")}
+                  className={clsx(getButtonClass('canceled'), 'rounded-3xl shadow-none')}
                 >
-                  <XCircle className={`mr-2 h-5 w-5 ${isRejected ? "text-white" : "text-red-500 dark:text-red-400"}`} />
-                  <span>{isRejected ? "Rechazado" : "Rechazar"}</span>
+                  <XCircle className={`mr-2 h-5 w-5 ${isRejected ? 'text-white' : 'text-red-500 dark:text-red-400'}`} />
+                  <span>{isRejected ? 'Rechazado' : 'Rechazar'}</span>
                 </Button>
               </TooltipTrigger>
-              <TooltipContent 
-                side="top" 
-                className={`${getTooltipContent("canceled").className}`}
-              >
-                <p>{getTooltipContent("canceled").text}</p>
+              <TooltipContent side="top" className={`${getTooltipContent('canceled').className}`}>
+                <p>{getTooltipContent('canceled').text}</p>
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>
         </div>
 
-        {(selected === 'canceled' && componentStates.confirmTransButton === false) &&
+        {selected === 'canceled' &&
+          componentStates.confirmTransButton === false &&
           !isApproved &&
           !isRejected &&
           !isDiscrepancy && (
@@ -451,8 +432,8 @@ useEffect(() => {
                       onBlur={() => setIsInputFocused(false)}
                       disabled={isApproved || isRejected || isDiscrepancy}
                       className={`h-11 transition-all duration-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 ${
-                        isInputFocused ? 'ring-primary border-primary ring-2' : ""
-                      } ${isApproved || isRejected || isDiscrepancy ? "cursor-not-allowed opacity-50" : ""}`}
+                        isInputFocused ? 'ring-primary border-primary ring-2' : ''
+                      } ${isApproved || isRejected || isDiscrepancy ? 'cursor-not-allowed opacity-50' : ''}`}
                       aria-required="true"
                     />
                   </div>
@@ -461,7 +442,7 @@ useEffect(() => {
                     onClick={() => setOpenModalReject(true)}
                     disabled={isApproved || isRejected || !rejectionReason.trim() || isDiscrepancy}
                     className={`h-11 rounded-3xl bg-custom-blue text-white shadow-sm transition-all duration-300 hover:bg-blue-700 hover:shadow-blue-200 dark:bg-blue-700 dark:hover:bg-blue-600 dark:hover:shadow-blue-900/20 ${
-                      isApproved || isRejected || isDiscrepancy ? "cursor-not-allowed opacity-50" : ""
+                      isApproved || isRejected || isDiscrepancy ? 'cursor-not-allowed opacity-50' : ''
                     }`}
                     aria-label="Enviar motivo de rechazo"
                   >
@@ -490,7 +471,7 @@ useEffect(() => {
 
             <MessageWpp text="Comunicate mediante **WhatsApp** del Remitente para solucionar la discrepancia " />
 
-            <DiscrepancySection 
+            <DiscrepancySection
               trans={trans}
               value={true}
               hasPassedThroughDiscrepancy={hasPassedThroughDiscrepancy}
@@ -546,7 +527,7 @@ useEffect(() => {
               disabled={loading || isApproved || isRejected || isDiscrepancy}
               className="bg-red-600 text-white hover:bg-red-700 dark:bg-red-500 dark:hover:bg-red-600"
             >
-              <span>{loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Enviar"}</span>
+              <span>{loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Enviar'}</span>
             </Button>
             <Button
               onClick={() => setOpenModalReject(false)}

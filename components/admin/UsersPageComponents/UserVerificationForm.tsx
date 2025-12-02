@@ -65,7 +65,10 @@ export function UserVerificationForm({ verification, onSave }: UserVerificationF
               Verificación de usuario pendiente
             </h3>
             <p className="mt-1 text-sm text-amber-700 dark:text-amber-300">
-              Estado actual: <span className="font-semibold">{verification?.verification_status === 'pending' ? 'Pendiente' : 'Reenviar Datos'}</span>
+              Estado actual:{' '}
+              <span className="font-semibold">
+                {verification?.verification_status === 'pending' ? 'Pendiente' : 'Reenviar Datos'}
+              </span>
             </p>
           </div>
         </div>
@@ -91,8 +94,8 @@ export function UserVerificationForm({ verification, onSave }: UserVerificationF
                   placeholder={field.placeholder}
                   disabled={true}
                   className={cn(
-                    'h-10 w-full transition-all !cursor-default duration-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200',
-                    '!cursor-default disabled:opacity-60 disabled:bg-gray-100 dark:disabled:bg-gray-900' 
+                    'h-10 w-full !cursor-default transition-all duration-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200',
+                    '!cursor-default disabled:bg-gray-100 disabled:opacity-60 dark:disabled:bg-gray-900',
                   )}
                 />
               </div>
@@ -103,9 +106,9 @@ export function UserVerificationForm({ verification, onSave }: UserVerificationF
         <div className="mt-6 flex justify-center space-x-4">
           <button
             type="button"
-            onClick={() => handleSubmit("verified")}
+            onClick={() => handleSubmit('verified')}
             disabled={isSubmitting}
-            className="flex flex-row justify-center align-middle rounded-full bg-green-600 px-6 py-2 font-medium text-gray-200 transition-all duration-200 hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-green-700 dark:hover:bg-green-600"
+            className="flex flex-row justify-center rounded-full bg-green-600 px-6 py-2 align-middle font-medium text-gray-200 transition-all duration-200 hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-green-700 dark:hover:bg-green-600"
           >
             {isSubmitting ? (
               <>
@@ -113,15 +116,15 @@ export function UserVerificationForm({ verification, onSave }: UserVerificationF
                 Procesando...
               </>
             ) : (
-              <div className="flex flex-row justify-center items-center gap-1">
-                <CheckCircle className="h-4 w-4 text-gray-200 " />
-                <p className="h-4 flex items-center">Aprobar</p>
+              <div className="flex flex-row items-center justify-center gap-1">
+                <CheckCircle className="h-4 w-4 text-gray-200" />
+                <p className="flex h-4 items-center">Aprobar</p>
               </div>
             )}
           </button>
           <button
             type="button"
-            onClick={() => handleSubmit("resend-data")}
+            onClick={() => handleSubmit('resend-data')}
             disabled={isSubmitting}
             className="rounded-full bg-gray-600 px-6 py-2 font-medium text-gray-200 transition-all duration-200 hover:bg-gray-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-gray-700 dark:hover:bg-gray-600"
           >
@@ -129,12 +132,12 @@ export function UserVerificationForm({ verification, onSave }: UserVerificationF
           </button>
           <button
             type="button"
-            onClick={() => handleSubmit("rejected")}
+            onClick={() => handleSubmit('rejected')}
             disabled={isSubmitting}
-            className=" flex flex-row justify-center items-center gap-1 rounded-full bg-red-600 px-6 py-2 font-medium text-gray-200 transition-all duration-200 hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-red-700 dark:text-gray-200 dark:hover:bg-red-600"
+            className="flex flex-row items-center justify-center gap-1 rounded-full bg-red-600 px-6 py-2 font-medium text-gray-200 transition-all duration-200 hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-red-700 dark:text-gray-200 dark:hover:bg-red-600"
           >
-            <XCircle className="h-4 w-4 text-gray-200 " />
-            <p className="h-4 flex items-center">Rechazar</p>
+            <XCircle className="h-4 w-4 text-gray-200" />
+            <p className="flex h-4 items-center">Rechazar</p>
           </button>
         </div>
       </div>

@@ -26,7 +26,7 @@ export async function getCroppedImg(
   imageSrc: string,
   pixelCrop: Area,
   rotation: number = 0,
-  flip: { horizontal: boolean; vertical: boolean } = { horizontal: false, vertical: false }
+  flip: { horizontal: boolean; vertical: boolean } = { horizontal: false, vertical: false },
 ): Promise<File> {
   const image = await createImage(imageSrc);
   const canvas = document.createElement('canvas');
@@ -69,7 +69,7 @@ export async function getCroppedImg(
     0,
     0,
     pixelCrop.width,
-    pixelCrop.height
+    pixelCrop.height,
   );
 
   return new Promise((resolve) => {

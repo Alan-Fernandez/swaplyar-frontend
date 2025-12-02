@@ -12,7 +12,7 @@ export default function ManualCouponInput() {
   const setCouponInstance = useRewardsStore((state) => state.setCouponInstance);
   const markManualUsed = useRewardsStore((state) => state.markManualUsed);
   const { isDark } = useDarkTheme();
-  
+
   const handleApplyCoupon = () => {
     const code = inputValue.trim().toLowerCase();
 
@@ -24,8 +24,8 @@ export default function ManualCouponInput() {
   };
 
   return (
-    <div className="flex items-start max-h-[42px]">
-      <p className="mb-1 text-center text-xs text-lightText dark:text-darkText dark:bg-darkText">
+    <div className="flex max-h-[42px] items-start">
+      <p className="mb-1 text-center text-xs text-lightText dark:bg-darkText dark:text-darkText">
         {isLocked ? 'Cupón aplicado' : ''}
       </p>
       <div className="relative">
@@ -44,10 +44,10 @@ export default function ManualCouponInput() {
             if (e.key === 'Enter') handleApplyCoupon();
           }}
           disabled={isLocked}
-          className={`w-full dark:bg-custom-grayD-800 placeholder:text-violet-700 dark:placeholder-darkText rounded-2xl border p-2 pl-10 text-xs sm:text-base focus:border-violet-600 focus:shadow-none focus:outline-none focus:ring-0 focus:ring-transparent focus-visible:ring-0 ${
+          className={`w-full rounded-2xl border p-2 pl-10 text-xs placeholder:text-violet-700 focus:border-violet-600 focus:shadow-none focus:outline-none focus:ring-0 focus:ring-transparent focus-visible:ring-0 dark:bg-custom-grayD-800 dark:placeholder-darkText sm:text-base ${
             isLocked
               ? 'border-violet-600 font-bold uppercase text-violet-700 dark:text-violet-400'
-              : 'border-violet-600 text-darkLight '
+              : 'text-darkLight border-violet-600'
           }`}
           placeholder="Ingrese el cupón acá"
         />

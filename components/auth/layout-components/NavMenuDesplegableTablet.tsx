@@ -26,7 +26,7 @@ interface Props {
   isActive: string;
 }
 
-export default function NavMenuDesplegableTablet({isDark, isActive}: Props) {
+export default function NavMenuDesplegableTablet({ isDark, isActive }: Props) {
   const [drawerMenu, setDrawerMenu] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
 
@@ -87,11 +87,11 @@ export default function NavMenuDesplegableTablet({isDark, isActive}: Props) {
     <>
       <div
         onClick={() => setDrawerMenu(true)}
-        className={`hidden h-full content-center md-phone:block xs:pr-10 md:pr-0 lg:hidden ${
+        className={`hidden h-full content-center xs:pr-10 md-phone:block md:pr-0 lg:hidden ${
           isDark ? 'bg-custom-whiteD' : 'bg-nav-blue'
         } -ml-[1px]`}
       >
-        <Menu className="size-9 text-white dark:text-black cursor-pointer" />
+        <Menu className="size-9 cursor-pointer text-white dark:text-black" />
       </div>
 
       {drawerMenu && (
@@ -109,7 +109,7 @@ export default function NavMenuDesplegableTablet({isDark, isActive}: Props) {
                 isDark ? 'bg-custom-whiteD' : 'bg-nav-blue'
               } p-6 pt-0 shadow-lg`}
             >
-              <div className="max-w-56 w-40 pr-5 pt-7">
+              <div className="w-40 max-w-56 pr-5 pt-7">
                 {menuItems.map((item) => {
                   const IconComponent = item.icon;
                   const isItemActive = isActive === item.activeKey;
@@ -133,10 +133,7 @@ export default function NavMenuDesplegableTablet({isDark, isActive}: Props) {
                 })}
               </div>
 
-              <button
-                onClick={() => signOut()}
-                className="hidden h-16 w-full relative mt-auto mb-6 xs:block"
-              >
+              <button onClick={() => signOut()} className="relative mb-6 mt-auto hidden h-16 w-full xs:block">
                 <CerrarSesion />
               </button>
             </div>

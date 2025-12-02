@@ -45,7 +45,6 @@ export function WalletDetail({ wallet, onSelectWallet }: WalletsListProps) {
     },
   ];
 
-
   return (
     <div className="mb-4">
       <button
@@ -60,7 +59,7 @@ export function WalletDetail({ wallet, onSelectWallet }: WalletsListProps) {
       <div className="rounded-t-lg border-b bg-white p-4 dark:border-gray-700 dark:bg-gray-800/90">
         <div className="flex items-center gap-4">
           <div className="flex items-center justify-center">
-              <Logos wallet={wallet} />
+            <Logos wallet={wallet} />
           </div>
           <div>
             <div className="flex items-center gap-2">
@@ -84,33 +83,66 @@ export function WalletDetail({ wallet, onSelectWallet }: WalletsListProps) {
       {/* Wallet Details */}
       <div className="border-b p-4">
         <h4 className="mb-2 font-medium">Detalles de la {tipoCuenta(wallet.payment_type)}</h4>
-      </div> 
+      </div>
       <div className="border-b p-4">
-        {wallet.details[0].email && <p className="text-gray-600 dark:text-gray-400">Email: {wallet.details[0].email}</p>}
-        {wallet.details[0].firstName && <p className="text-gray-600 dark:text-gray-400">Nombre: {wallet.details[0].firstName}</p>}
-        {wallet.details[0].lastName && <p className="text-gray-600 dark:text-gray-400">Apellido: {wallet.details[0].lastName}</p>}
-        {wallet.details[0].bank_name && <p className="text-gray-600 dark:text-gray-400">Banco: {wallet.details[0].bank_name}</p>}
-        {wallet.details[0].currency && <p className="text-gray-600 dark:text-gray-400">Moneda: {wallet.details[0].currency}</p>}
-        {wallet.details[0].send_method_key && <p className="text-gray-600 dark:text-gray-400">{wallet.details[0].send_method_key}: {wallet.details[0].send_method_value}</p>}
-        {wallet.details[0].document_type && wallet.details[0].document_value && <p className="text-gray-600 dark:text-gray-400">{wallet.details[0].document_type}: {wallet.details[0].document_value}</p>}
-        {wallet.details[0].transfer_code && <p className="text-gray-600 dark:text-gray-400">Código de Transferencia: {wallet.details[0].transfer_code}</p>}
-        {wallet.details[0].receiver_crypto && <p className="text-gray-600 dark:text-gray-400">Receptor Cripto: {wallet.details[0].receiver_crypto}</p>}
-        {wallet.details[0].network && <p className="text-gray-600 dark:text-gray-400">Red: {wallet.details[0].network}</p>}
-        {wallet.details[0].wallet && <p className="text-gray-600 dark:text-gray-400">Billetera: {wallet.details[0].wallet}</p>}
+        {wallet.details[0].email && (
+          <p className="text-gray-600 dark:text-gray-400">Email: {wallet.details[0].email}</p>
+        )}
+        {wallet.details[0].firstName && (
+          <p className="text-gray-600 dark:text-gray-400">Nombre: {wallet.details[0].firstName}</p>
+        )}
+        {wallet.details[0].lastName && (
+          <p className="text-gray-600 dark:text-gray-400">Apellido: {wallet.details[0].lastName}</p>
+        )}
+        {wallet.details[0].bank_name && (
+          <p className="text-gray-600 dark:text-gray-400">Banco: {wallet.details[0].bank_name}</p>
+        )}
+        {wallet.details[0].currency && (
+          <p className="text-gray-600 dark:text-gray-400">Moneda: {wallet.details[0].currency}</p>
+        )}
+        {wallet.details[0].send_method_key && (
+          <p className="text-gray-600 dark:text-gray-400">
+            {wallet.details[0].send_method_key}: {wallet.details[0].send_method_value}
+          </p>
+        )}
+        {wallet.details[0].document_type && wallet.details[0].document_value && (
+          <p className="text-gray-600 dark:text-gray-400">
+            {wallet.details[0].document_type}: {wallet.details[0].document_value}
+          </p>
+        )}
+        {wallet.details[0].transfer_code && (
+          <p className="text-gray-600 dark:text-gray-400">Código de Transferencia: {wallet.details[0].transfer_code}</p>
+        )}
+        {wallet.details[0].receiver_crypto && (
+          <p className="text-gray-600 dark:text-gray-400">Receptor Cripto: {wallet.details[0].receiver_crypto}</p>
+        )}
+        {wallet.details[0].network && (
+          <p className="text-gray-600 dark:text-gray-400">Red: {wallet.details[0].network}</p>
+        )}
+        {wallet.details[0].wallet && (
+          <p className="text-gray-600 dark:text-gray-400">Billetera: {wallet.details[0].wallet}</p>
+        )}
         {wallet.details[0].iban && <p className="text-gray-600 dark:text-gray-400">IBAN: {wallet.details[0].iban}</p>}
         {wallet.details[0].bic && <p className="text-gray-600 dark:text-gray-400">BIC: {wallet.details[0].bic}</p>}
-        {wallet.details[0].wise_id && <p className="text-gray-600 dark:text-gray-400">ID de Wise: {wallet.details[0].wise_id}</p>}
-        {wallet.details[0].pix_key && <p className="text-gray-600 dark:text-gray-400">Clave PIX: {wallet.details[0].pix_key}</p>}
-        {wallet.details[0].pix_value && <p className="text-gray-600 dark:text-gray-400">Valor PIX: {wallet.details[0].pix_value}</p>}
+        {wallet.details[0].wise_id && (
+          <p className="text-gray-600 dark:text-gray-400">ID de Wise: {wallet.details[0].wise_id}</p>
+        )}
+        {wallet.details[0].pix_key && (
+          <p className="text-gray-600 dark:text-gray-400">Clave PIX: {wallet.details[0].pix_key}</p>
+        )}
+        {wallet.details[0].pix_value && (
+          <p className="text-gray-600 dark:text-gray-400">Valor PIX: {wallet.details[0].pix_value}</p>
+        )}
         {wallet.details[0].cpf && <p className="text-gray-600 dark:text-gray-400">CPF: {wallet.details[0].cpf}</p>}
-        {wallet.details[0].cpf && <p className="text-gray-600 dark:text-gray-400">Creada: {wallet.details[0].userAccount.createdAt}</p>}
-
+        {wallet.details[0].cpf && (
+          <p className="text-gray-600 dark:text-gray-400">Creada: {wallet.details[0].userAccount.createdAt}</p>
+        )}
       </div>
 
       {/* Recent Transactions */}
       <div className="border-b p-4">
         <h4 className="mb-2 font-medium">Transacciones recientes</h4>
-      </div> 
+      </div>
 
       {/* Transactions List */}
       <div className="flex-1 divide-y overflow-y-auto">
@@ -149,8 +181,7 @@ export function WalletDetail({ wallet, onSelectWallet }: WalletsListProps) {
             </div>
           </div>
         ))}
-      </div> 
+      </div>
     </div>
   );
 }
-

@@ -112,8 +112,6 @@ const StepTwo = ({ blockAll }: { blockAll: boolean }) => {
     [initialValues, formValues, deepEqual],
   );
 
-
-
   const onSubmit = (data: StepTwoData) => {
     setLoading(true);
     updateFormData(1, data);
@@ -224,21 +222,19 @@ const StepTwo = ({ blockAll }: { blockAll: boolean }) => {
               Tratar
               <div
                 className={clsx(
-                  "flex h-5 w-5 sm:h-[30px] sm:w-[30px] items-center justify-center rounded-full border-lightText transition-all duration-300",
+                  'flex h-5 w-5 items-center justify-center rounded-full border-lightText transition-all duration-300 sm:h-[30px] sm:w-[30px]',
                   isDark
-                    ? "group-bg-[#414244]"
-                    : "group-bg-custom-whiteD-900 group-hover:bg-buttonsLigth group-focus:shadow-[0_4px_4px_rgba(1,42,142,0.3)]"
+                    ? 'group-bg-[#414244]'
+                    : 'group-bg-custom-whiteD-900 group-hover:bg-buttonsLigth group-focus:shadow-[0_4px_4px_rgba(1,42,142,0.3)]',
                 )}
               >
                 <ArrowUp
                   className={clsx(
-                    "h-4 w-4 sm:h-6 sm:w-6 transition-colors duration-300",
-                    isDark
-                      ? "group-text-[#414244]"
-                      : "group-text-[#012a8e] group-hover:text-[#FCFBFA]"
+                    'h-4 w-4 transition-colors duration-300 sm:h-6 sm:w-6',
+                    isDark ? 'group-text-[#414244]' : 'group-text-[#012a8e] group-hover:text-[#FCFBFA]',
                   )}
                 />
-              </div> 
+              </div>
             </button>
           )
         ) : (

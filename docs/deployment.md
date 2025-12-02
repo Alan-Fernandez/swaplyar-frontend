@@ -12,11 +12,9 @@ Este documento detalla los pasos necesarios para desplegar la aplicación **Swap
 Antes de comenzar, asegúrate de que tu entorno cumpla con los siguientes requisitos:
 
 1. **Node.js y npm instalados:**
-
    - Recomendamos instalar la última versión LTS de Node.js desde [Node.js](https://nodejs.org/).
 
 2. **Repositorio configurado:**
-
    - Clona el repositorio desde GitHub:
      ```bash
      git clone git@github.com:SwaplyAr/swaplyar-frontend.git
@@ -24,7 +22,6 @@ Antes de comenzar, asegúrate de que tu entorno cumpla con los siguientes requis
      ```
 
 3. **Dependencias instaladas:**
-
    - Ejecuta el siguiente comando para instalar todas las dependencias del proyecto:
      ```bash
      npm install
@@ -171,11 +168,9 @@ sudo systemctl restart nginx
 Para garantizar un funcionamiento continuo, considera las siguientes prácticas:
 
 1. **Monitorización:**
-
    - Utiliza herramientas como [Sentry](https://sentry.io/) para capturar errores en tiempo real.
 
 2. **Actualizaciones:**
-
    - Revisa regularmente las dependencias y las notas de la versión de Next.js.
 
 3. **Backups:**

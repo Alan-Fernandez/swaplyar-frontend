@@ -84,16 +84,12 @@ export default function WalletSelect({ filteredWallets, selectedWalletId, onChan
     <div className="relative w-full pb-4 sm:pb-6">
       {/* El componente Select. Fíjate que el botón 'X' ya no está dentro del Trigger. */}
       <Select value={selectedWalletId ?? ''} onValueChange={onChange}>
-        <SelectTrigger 
-          className={`
-            max-sm:max-h-[34px] h-[41px] w-full pr-10
-            border 
-            ${selectedWallet 
-              ? "border-custom-blue-800 text-custom-blue-800 dark:text-darkText dark:border-darkText" 
-              : "border-custom-blue-300 text-custom-blue-300 dark:text-darkText dark:border-darkText"
-            }
-            bg-transparent rounded-3xl dark:focus-darkLight
-          `}
+        <SelectTrigger
+          className={`h-[41px] w-full border pr-10 max-sm:max-h-[34px] ${
+            selectedWallet
+              ? 'border-custom-blue-800 text-custom-blue-800 dark:border-darkText dark:text-darkText'
+              : 'border-custom-blue-300 text-custom-blue-300 dark:border-darkText dark:text-darkText'
+          } dark:focus-darkLight rounded-3xl bg-transparent`}
         >
           {selectedWallet ? (
             <div className="flex min-w-0 items-center gap-4">
@@ -120,7 +116,7 @@ export default function WalletSelect({ filteredWallets, selectedWalletId, onChan
             <SelectValue placeholder="Selecciona una Cartera" />
           )}
         </SelectTrigger>
-        <SelectContent className="bg-[#FFFFFB] dark:bg-[#4B4B4B] cursor-pointer">
+        <SelectContent className="cursor-pointer bg-[#FFFFFB] dark:bg-[#4B4B4B]">
           {filteredWallets.map((wallet) => {
             const detail = wallet.details?.[0] || {};
             const normalizedWalletType = normalizeType(wallet.type, detail.virtualBankType || detail.type, wallet.currency);
@@ -142,11 +138,15 @@ export default function WalletSelect({ filteredWallets, selectedWalletId, onChan
                   </div>
                   <div className="min-w-0">
                     <SelectPrimitive.ItemText>
-                      <span className="truncate text-sm font-medium dark:text-darkText text-blue-800">{primaryText}</span>
+                      <span className="truncate text-sm font-medium text-blue-800 dark:text-darkText">
+                        {primaryText}
+                      </span>
                     </SelectPrimitive.ItemText>
                   </div>
                   <div className="ml-auto flex-shrink-0 pl-4">
-                    <span className="truncate text-sm font-medium dark:text-darkText text-blue-800">{secondaryText}</span>
+                    <span className="truncate text-sm font-medium text-blue-800 dark:text-darkText">
+                      {secondaryText}
+                    </span>
                   </div>
                 </div>
               </SelectPrimitive.Item>
