@@ -41,11 +41,32 @@ const CustomInput: React.FC<CustomInputProps> = ({
   maxLength
 }) => {
   const [isFocused, setIsFocused] = React.useState(false);
+  const [internalValue, setInternalValue] = React.useState('');
+  const inputRef = React.useRef<HTMLInputElement | null>(null);
   const inputProps = register ? register(name, validation) : {};
   const { isDark } = useDarkTheme();
 
-  const hasValue = !!value || (inputProps?.value && inputProps.value !== '');
+  // Combinar la ref de react-hook-form con nuestra ref interna
+  const combinedRef = React.useCallback(
+    (element: HTMLInputElement | null) => {
+      if (inputProps.ref) {
+        inputProps.ref(element);
+      }
+      inputRef.current = element;
+    },
+    [inputProps.ref]
+  );
+
+  const hasValue = !!value || !!internalValue;
   const isLabelFloating = isFocused || hasValue;
+
+  // Verificar si el input tiene valor al montarse o actualizarse (para modo edición)
+  React.useEffect(() => {
+    if (inputRef.current && inputRef.current.value) {
+      setInternalValue(inputRef.current.value);
+      setIsFocused(true);
+    }
+  }, []);
 
   React.useEffect(() => {
     if (hasValue) setIsFocused(true);
@@ -78,12 +99,17 @@ const CustomInput: React.FC<CustomInputProps> = ({
           readOnly={readOnly}
           maxLength={maxLength}
           {...inputProps}
+          ref={combinedRef}
           onChange={(e) => {
+            setInternalValue(e.target.value);
             onChange?.(e);
             if (inputProps.onChange) inputProps.onChange(e);
           }}
           onFocus={() => setIsFocused(true)}
-          onBlur={(e) => setIsFocused(e.target.value !== '')}
+          onBlur={(e) => {
+            setInternalValue(e.target.value);
+            setIsFocused(e.target.value !== '');
+          }}
           className={[
             'peer flex-1 bg-transparent border-none px-2 font-textFont focus:outline-none focus:ring-0', classNameInput,
             isDark
