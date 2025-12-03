@@ -71,6 +71,8 @@ export default function WalletGroupCard({ type, wallets, onDelete, onEdit, onTog
   // Obtener el nombre de la primera cuenta para mostrar en la vista contraída
   const firstWallet = wallets[0];
   const accountDisplayName = firstWallet?.accountName || 'Sin nombre';
+  const isFav = isFavorite ? isFavorite(firstWallet?.id || '') : false;
+
 
   return (
     <Card
@@ -105,7 +107,13 @@ export default function WalletGroupCard({ type, wallets, onDelete, onEdit, onTog
           {/* Vista contraída - solo visible en móvil cuando NO está expandido */}
           <div className={`pt-3 pb-3 md-phone:hidden ${expanded ? 'hidden' : 'block'}`}>
             <div className="flex items-start gap-2">
-              <Star className="size-6 mt-1 flex-shrink-0" strokeWidth={1} />
+              <Star
+                className={`size-6 mt-2 flex-shrink-0 ${isFav
+                  ? 'fill-yellow-400 text-yellow-400'
+                  : 'text-gray-400 dark:text-gray-500'
+                  }`}
+                strokeWidth={1.5}
+              />
               <div className="flex flex-col">
                 <span className="text-xs text-[#535862] dark:text-custom-grayD-100">
                   Cuenta
@@ -123,7 +131,7 @@ export default function WalletGroupCard({ type, wallets, onDelete, onEdit, onTog
           <div onClick={(e) => e.stopPropagation()}>
             <div className={`md-phone:block ${expanded ? 'block' : 'hidden'}`}>
               {wallets.map((wallet, index) => (
-                <div 
+                <div
                   key={wallet.id}
                   className={wallets.length > 1 && index < wallets.length - 1 ? 'border-b border-gray-200 dark:border-gray-700' : ''}
                 >
