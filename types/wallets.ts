@@ -54,6 +54,8 @@ export interface PaymentMethod {
   // Crypto fields
   wallet?: string;
   network?: string;
+  iban?: string;
+  bic?: string;
 }
 
 // Interface para la cuenta financiera
@@ -114,9 +116,10 @@ export interface AccountDetails {
   transfer_code?: number;
   wise_id?: string;
   pix_key?: string;
+  pixKey?: string;
   pix_value?: string;
   pixValue?: string;
-  cpf?: number;
+  cpf?: string;
   receiver_crypto?: string;
   network?: CryptoNetwork;
   wallet?: string;
