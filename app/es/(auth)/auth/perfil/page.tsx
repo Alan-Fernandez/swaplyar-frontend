@@ -4,10 +4,7 @@ import AnimatedBlurredCircles from '@/components/ui/animations/AnimatedBlurredCi
 
 const ProfilePage = () => {
   return (
-    <>
-      <AnimatedBlurredCircles tope="top-[124px] z-10 "></AnimatedBlurredCircles>
-      <Profile />
-    </>
+    <Profile />
   );
 };
 
