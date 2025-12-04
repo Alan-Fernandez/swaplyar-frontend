@@ -7,40 +7,67 @@ import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
 import { signOut, useSession } from 'next-auth/react';
 import Link from 'next/link';
 import clsx from 'clsx';
-import { normalizeType } from '@/components/admin/utils/normalizeType';
 import ShortButton from '@/components/ui/NewButtons/ShortButton';
 import WalletGroupCard from '@/components/wallets/WalletGroupCard';
-import useWalletStore from '@/store/useWalletStore';
-import { MappedWallet } from '@/types/wallets';
+import { usePaymentAccountsStore } from '@/store/usePaymentAccountsStore';
+import {
+  convertFormDataToBankRequest,
+  convertFormDataToVirtualBankRequest,
+  convertFormDataToCryptoRequest,
+} from '@/utils/accountFormAdapter';
+import type { PaymentAccount } from '@/types/paymentAccounts';
+import type { AccountFormData } from '@/types/forms';
 import { Plus } from 'lucide-react';
 import { Pagination } from '@/components/ui/Pagination/pagination';
 
 export default function VirtualWallets() {
   const { data: session } = useSession();
   const { isDark } = useDarkTheme();
-  const [walletType, setWalletType] = useState<string | null>(null);
+  const [accountType, setAccountType] = useState<'bank' | 'virtual_bank' | 'crypto' | null>(null);
   const [open, setOpen] = useState(false);
-  const [editingWallet, setEditingWallet] = useState<MappedWallet | null>(null);
+  const [editingAccount, setEditingAccount] = useState<PaymentAccount | null>(null);
   const [editModalOpen, setEditModalOpen] = useState(false);
   const hasInitialized = useRef(false);
 
-  // Usar el store en lugar de estado local
-  const { wallets, isLoading, error, fetchAndSetWallets, createWallet, removeWallet, setError, currentPage, setCurrentPage, perPage, loadFavoritesFromStorage, toggleFavorite, isFavorite } = useWalletStore();
+  // Usar el nuevo store de Payment Accounts
+  const {
+    bankAccounts,
+    virtualBankAccounts,
+    cryptoAccounts,
+    isLoading,
+    error,
+    fetchAllUserAccounts,
+    setError,
+    clearError,
+    currentPage,
+    setCurrentPage,
+    perPage,
+    loadFavoritesFromStorage,
+    toggleFavorite,
+    isFavorite,
+    getAllAccounts,
+    createBank,
+    createVirtualBank,
+    createCrypto,
+    deleteBank,
+    deleteVirtualBank,
+    deleteCrypto,
+  } = usePaymentAccountsStore();
 
   // Cargar favoritos desde localStorage al montar (solo una vez)
   useEffect(() => {
     loadFavoritesFromStorage();
   }, []);
 
-  // Fetch initial wallets (solo una vez al montar o cambiar sesión)
+  // Fetch initial accounts (solo una vez al montar o cambiar sesión)
   useEffect(() => {
     const token = session?.accessToken;
-    
+
     if ((session as any)?.error === 'RefreshAccessTokenError') {
       signOut({ callbackUrl: '/es/iniciar-sesion' });
       return;
     }
-    
+
     if (!token) {
       return;
     }
@@ -48,68 +75,90 @@ export default function VirtualWallets() {
     // Solo hacer fetch UNA SOLA VEZ al inicio
     if (!hasInitialized.current) {
       hasInitialized.current = true;
-      
-      fetchAndSetWallets(token).catch((err) => {
+
+      fetchAllUserAccounts(token).catch((err) => {
         if (err?.message === 'Unauthorized') {
           setError('Tu sesión expiró. Por favor, inicia sesión nuevamente.');
           signOut({ callbackUrl: '/es/iniciar-sesion' });
         }
       });
     }
-  }, [session?.accessToken]);
+  }, [session, fetchAllUserAccounts, setError]);
 
-  const handleAccountAdded = async (formData: any) => {
+  const handleAccountAdded = async (formData: AccountFormData) => {
     const token = session?.accessToken;
     if (!token) {
       setError('No estás autenticado. Por favor, inicia sesión de nuevo.');
       return;
     }
 
+    if (!accountType) {
+      setError('Por favor, selecciona un tipo de cuenta.');
+      return;
+    }
+
     try {
-      await createWallet(formData, walletType, token);
+      // Convertir datos del formulario según el tipo de cuenta
+      switch (accountType) {
+        case 'bank': {
+          const bankData = convertFormDataToBankRequest(formData);
+          await createBank(bankData, token);
+          break;
+        }
+
+        case 'virtual_bank': {
+          const virtualData = convertFormDataToVirtualBankRequest(formData);
+          await createVirtualBank(virtualData, token);
+          break;
+        }
+
+        case 'crypto': {
+          const cryptoData = convertFormDataToCryptoRequest(formData);
+          await createCrypto(cryptoData, token);
+          break;
+        }
+
+        default:
+          throw new Error(`Tipo de cuenta no soportado: ${accountType}`);
+      }
+
       setOpen(false);
+      clearError();
     } catch (error) {
       console.error('Error al agregar la cuenta:', error);
       setError('No se pudo agregar la cuenta. Inténtalo de nuevo.');
     }
   };
 
-  // Primero ordenar TODAS las wallets
-  const orderedWallets = [...wallets].sort((a, b) => {
-    const typeA = a?.type ?? '';
-    const typeB = b?.type ?? '';
-    if (typeA !== typeB) return typeA.localeCompare(typeB);
+  // Obtener todas las cuentas unificadas
+  const allAccounts = getAllAccounts();
 
-    const idA = a?.id ?? '';
-    const idB = b?.id ?? '';
-    return idA.localeCompare(idB);
-  });
-
-  // Luego agrupar TODAS las wallets
-  const allGroupedWallets = orderedWallets.reduce(
-    (acc, wallet) => {
-      const detail = wallet.details?.[0] || {};
-      // Usar virtualBankType si está disponible (wise, paypal, payoneer), sino usar type
-      const provider = detail.virtualBankType || detail.type;
-
-      const normalized = normalizeType(wallet.type, provider, wallet.currency);
-
-      if (!acc[normalized]) acc[normalized] = [];
-      acc[normalized].push(wallet);
+  // Agrupar cuentas por tipo
+  const groupedAccountsByType = allAccounts.reduce(
+    (acc, account) => {
+      const type = account.accountType;
+      if (!acc[type]) acc[type] = [];
+      acc[type].push(account);
       return acc;
     },
-    {} as { [key: string]: MappedWallet[] },
+    {} as { [key: string]: PaymentAccount[] }
   );
 
-  // Finalmente paginar los GRUPOS (no las wallets individuales)
-  const groupEntries = Object.entries(allGroupedWallets);
+  // Ordenar cuentas dentro de cada grupo
+  Object.keys(groupedAccountsByType).forEach((type) => {
+    groupedAccountsByType[type].sort((a, b) => {
+      return (a.accountName || '').localeCompare(b.accountName || '');
+    });
+  });
+
+  // Convertir a array de entries y paginar
+  const groupEntries = Object.entries(groupedAccountsByType);
   const start = (currentPage - 1) * perPage;
   const end = start + perPage;
   const paginatedGroupEntries = groupEntries.slice(start, end);
-  const groupedWallets = Object.fromEntries(paginatedGroupEntries);
+  const paginatedGroupedAccounts = Object.fromEntries(paginatedGroupEntries);
 
   const handleDelete = async (accountId: string) => {
-    console.log('FRONTEND: Enviando ID para eliminar:', accountId);
     const token = session?.accessToken;
     if (!token) {
       setError('No estás autenticado. Por favor, inicia sesión de nuevo.');
@@ -117,7 +166,25 @@ export default function VirtualWallets() {
     }
 
     try {
-      await removeWallet(accountId, token);
+      // Determinar qué tipo de cuenta es y usar el método correcto
+      const account = allAccounts.find((acc) => acc.id === accountId);
+      if (!account) {
+        setError('Cuenta no encontrada.');
+        return;
+      }
+
+      switch (account.accountType) {
+        case 'bank':
+          await deleteBank(accountId, token);
+          break;
+        case 'virtual_bank':
+          await deleteVirtualBank(accountId, token);
+          break;
+        case 'crypto':
+          await deleteCrypto(accountId, token);
+          break;
+      }
+      clearError();
     } catch (error) {
       console.error('Error eliminando cuenta:', error);
       setError('No se pudo eliminar la cuenta. Inténtalo de nuevo.');
@@ -125,10 +192,9 @@ export default function VirtualWallets() {
   };
 
   const handleEdit = (accountId: string) => {
-    console.log('FRONTEND: Editando cuenta:', accountId);
-    const wallet = wallets.find(w => w.id === accountId);
-    if (wallet) {
-      setEditingWallet(wallet);
+    const account = allAccounts.find((acc) => acc.id === accountId);
+    if (account) {
+      setEditingAccount(account);
       setEditModalOpen(true);
     }
   };
@@ -168,8 +234,8 @@ export default function VirtualWallets() {
           >
             <AddAccountForm
               onSubmitData={handleAccountAdded}
-              walletType={walletType}
-              setWalletType={setWalletType}
+              walletType={accountType}
+              setWalletType={setAccountType as any}
               isOpen={open}
               setOpen={setOpen}
             />
@@ -180,7 +246,7 @@ export default function VirtualWallets() {
         {error && (
           <div className="py-10 text-center text-red-500">{error}</div>
         )}
-        {wallets.length === 0 ? (
+        {allAccounts.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-4 rounded-3xl border bg-[#FFFFFB] p-8 text-center shadow-lg dark:border-gray-700 dark:bg-[#4B4B4B]">
             <h2 className="text-2xl font-semibold text-gray-800 dark:text-darkText">Aún no tienes billeteras</h2>
             <p className="max-w-md text-sm text-gray-600 dark:text-custom-grayD-100">
@@ -209,11 +275,11 @@ export default function VirtualWallets() {
           </div>
         ) : (
           <>
-            {Object.entries(groupedWallets).map(([type, group]) => (
+            {Object.entries(paginatedGroupedAccounts).map(([type, accounts]) => (
               <WalletGroupCard
                 key={type}
                 type={type}
-                wallets={group}
+                wallets={accounts as any}
                 onDelete={handleDelete}
                 onEdit={handleEdit}
                 onToggleFavorite={toggleFavorite}
@@ -247,20 +313,20 @@ export default function VirtualWallets() {
             isDark ? 'dark:!border-[#373737] dark:!bg-[#4B4B4B]' : '!bg-custom-whiteD-500',
           )}
         >
-          {editingWallet && (
+          {editingAccount && (
             <AddAccountForm
               onSubmitData={async (formData) => {
-                // TODO: Implementar lógica de actualización
-                console.log('Actualizar wallet:', editingWallet.id, formData);
+                // TODO: Implementar lógica de actualización según tipo de cuenta
+                console.log('Actualizar cuenta:', editingAccount.id, editingAccount.accountType, formData);
                 setEditModalOpen(false);
-                setEditingWallet(null);
+                setEditingAccount(null);
               }}
-              walletType={walletType}
-              setWalletType={setWalletType}
+              walletType={editingAccount.accountType}
+              setWalletType={setAccountType as any}
               isOpen={editModalOpen}
               setOpen={setEditModalOpen}
               editMode={true}
-              initialData={editingWallet}
+              initialData={editingAccount as any}
             />
           )}
         </DialogContent>

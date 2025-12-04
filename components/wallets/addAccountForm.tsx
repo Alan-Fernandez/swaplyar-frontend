@@ -14,23 +14,7 @@ import ButtonBack from '../ui/ButtonBack/ButtonBack';
 import WalletTypeSelector from './WalletTypeSelector';
 import { MappedWallet } from '@/types/wallets';
 import { normalizeType } from '@/components/admin/utils/normalizeType';
-
-interface AccountFormData {
-  nombre?: string;
-  apellido?: string;
-  dni?: string;
-  correo?: string;
-  nombreBanco?: string;
-  cvu?: string;
-  wallet?: string;
-  currency?: string;
-  red?: string;
-  numeroCuenta?: string;
-  pais?: string;
-  tipoCuenta?: string;
-  pix_key?: string;
-  cpf?: string;
-}
+import type { AccountFormData } from '@/types/forms';
 
 export default function AddAccountForm({
   walletType,
