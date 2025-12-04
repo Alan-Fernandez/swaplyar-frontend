@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/Dialog';
 import AddAccountForm from '@/components/wallets/addAccountForm';
 import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
@@ -22,25 +22,33 @@ export default function VirtualWallets() {
   const [open, setOpen] = useState(false);
   const [editingWallet, setEditingWallet] = useState<MappedWallet | null>(null);
   const [editModalOpen, setEditModalOpen] = useState(false);
+  const hasInitialized = useRef(false);
 
   // Usar el store en lugar de estado local
   const { wallets, isLoading, error, fetchAndSetWallets, createWallet, removeWallet, setError, currentPage, setCurrentPage, perPage, loadFavoritesFromStorage, toggleFavorite, isFavorite } = useWalletStore();
 
-  // Cargar favoritos desde localStorage al montar
+  // Cargar favoritos desde localStorage al montar (solo una vez)
   useEffect(() => {
     loadFavoritesFromStorage();
-  }, [loadFavoritesFromStorage]);
+  }, []);
 
+  // Fetch initial wallets (solo una vez al montar o cambiar sesión)
   useEffect(() => {
     const token = session?.accessToken;
+    
     if ((session as any)?.error === 'RefreshAccessTokenError') {
       signOut({ callbackUrl: '/es/iniciar-sesion' });
       return;
     }
-    if (!token) return;
+    
+    if (!token) {
+      return;
+    }
 
-    // Solo fetch si no hay wallets cargadas
-    if (wallets.length === 0 && !isLoading) {
+    // Solo hacer fetch UNA SOLA VEZ al inicio
+    if (!hasInitialized.current) {
+      hasInitialized.current = true;
+      
       fetchAndSetWallets(token).catch((err) => {
         if (err?.message === 'Unauthorized') {
           setError('Tu sesión expiró. Por favor, inicia sesión nuevamente.');
@@ -48,7 +56,7 @@ export default function VirtualWallets() {
         }
       });
     }
-  }, [session, wallets.length, isLoading, fetchAndSetWallets, setError]);
+  }, [session?.accessToken]);
 
   const handleAccountAdded = async (formData: any) => {
     const token = session?.accessToken;
@@ -169,9 +177,10 @@ export default function VirtualWallets() {
         </Dialog>
       </div>
       <div className="space-y-6 justify-items-center">
-        {error ? (
+        {error && (
           <div className="py-10 text-center text-red-500">{error}</div>
-        ) : wallets.length === 0 ? (
+        )}
+        {wallets.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-4 rounded-3xl border bg-[#FFFFFB] p-8 text-center shadow-lg dark:border-gray-700 dark:bg-[#4B4B4B]">
             <h2 className="text-2xl font-semibold text-gray-800 dark:text-darkText">Aún no tienes billeteras</h2>
             <p className="max-w-md text-sm text-gray-600 dark:text-custom-grayD-100">
