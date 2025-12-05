@@ -17,6 +17,8 @@ import ShortButton from '@/components/ui/NewButtons/ShortButton';
 import { Menu } from 'lucide-react';
 import LogoSwaplyMobile from '@/public/LogoSwaplyMobile.svg';
 
+import { usePathname } from 'next/navigation';
+
 // Array de enlaces de navegación
 const NAVIGATION_LINKS = [
   {
@@ -40,6 +42,8 @@ const NavbarLanding = () => {
   const [selectedItem, setSelectedItem] = useState<string | null>(null);
   const [drawerMenu, setDrawerMenu] = useState(false);
   const [shouldRenderDrawer, setShouldRenderDrawer] = useState(false);
+  const pathname = usePathname();
+  const isRegistro = pathname === '/es/registro';
 
   useEffect(() => {
     let timer: NodeJS.Timeout;
@@ -128,7 +132,7 @@ const NavbarLanding = () => {
         <div className="flex h-full w-full flex-row items-center justify-between p-0">
           {/* Botón para iniciar sesión o cerrar sesión */}
           <span className="hidden sm-phone:flex sm-phone:h-[41px] sm-phone:max-w-[156px] navbar-desktop:hidden">
-            {status === 'authenticated' ? (
+            {status === 'authenticated' && !isRegistro ? (
               <>
                 <Button
                   aria-describedby={id1}
@@ -138,29 +142,39 @@ const NavbarLanding = () => {
                 >
                   <Image src={swaplyArAvatar} alt="profile" width={40} height={40} className="h-11 w-11 rounded-full" />
                 </Button>
+
                 <Popover
-                  id={id1}
-                  open={open1}
-                  anchorEl={anchorEl1}
-                  onClose={handleClose1}
+                  id={id}
+                  open={open}
+                  anchorEl={anchorEl}
+                  onClose={handleClose}
                   anchorOrigin={{
                     vertical: 'bottom',
-                    horizontal: 'left',
+                    horizontal: 'right',
                   }}
                   transformOrigin={{
                     vertical: 'top',
-                    horizontal: 'left',
+                    horizontal: 'right',
                   }}
                   sx={{ mt: 1 }}
                   slotProps={{
                     paper: {
                       className:
-                        'bg-[#FBFCFD] dark:bg-[#424141] p-2 text-lightText dark:text-darkText rounded-2xl flex flex-col gap-1 items-center', // Aplicando el fondo con slotProps
+                        'bg-[#FBFCFD] dark:bg-[#424141] p-2 text-lightText dark:text-darkText rounded-2xl flex flex-col gap-1 items-center',
                     },
                   }}
                 >
                   <p>Bienvenido!</p>
                   <p className="text-sm underline">{session?.user?.email}</p>
+
+                  {session?.user?.role === 'admin' && (
+                    <Link href={'/admin/transactions'}>
+                      <p className="text-blue-600 underline transition-all duration-150 hover:text-blue-800 active:text-blue-900">
+                        Administración
+                      </p>
+                    </Link>
+                  )}
+
                   <button
                     onClick={() => signOut()}
                     className={clsx(
@@ -346,12 +360,12 @@ const NavbarLanding = () => {
             {/* Navegación completa */}
             <section className="hidden navbar-desktop:flex navbar-desktop:items-center navbar-desktop:gap-2">
               <NavLinks />
-              {status === 'authenticated' ? (
+              {status === 'authenticated' && !isRegistro ? (
                 <>
                   <Button
-                    aria-describedby={id}
+                    aria-describedby={id1}
                     variant="contained"
-                    onClick={handleClick}
+                    onClick={handleClick1}
                     className="h-11 w-11 min-w-[inherit] rounded-full bg-buttonsLigth p-0"
                   >
                     <Image
@@ -362,6 +376,7 @@ const NavbarLanding = () => {
                       className="h-11 w-11 rounded-full"
                     />
                   </Button>
+
                   <Popover
                     id={id}
                     open={open}
@@ -379,19 +394,21 @@ const NavbarLanding = () => {
                     slotProps={{
                       paper: {
                         className:
-                          'bg-[#FBFCFD] dark:bg-[#424141] p-2 text-lightText dark:text-darkText rounded-2xl flex flex-col gap-1 items-center', // Aplicando el fondo con slotProps
+                          'bg-[#FBFCFD] dark:bg-[#424141] p-2 text-lightText dark:text-darkText rounded-2xl flex flex-col gap-1 items-center',
                       },
                     }}
                   >
                     <p>Bienvenido!</p>
                     <p className="text-sm underline">{session?.user?.email}</p>
-                    {session?.user?.role === 'admin' ? (
+
+                    {session?.user?.role === 'admin' && (
                       <Link href={'/admin/transactions'}>
-                        <p className="text-blue-600 underline decoration-white transition-all duration-150 hover:text-blue-800 hover:decoration-blue-800 active:text-blue-900">
+                        <p className="text-blue-600 underline transition-all duration-150 hover:text-blue-800 active:text-blue-900">
                           Administración
                         </p>
                       </Link>
-                    ) : null}
+                    )}
+
                     <button
                       onClick={() => signOut()}
                       className={clsx(
