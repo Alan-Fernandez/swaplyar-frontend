@@ -7,7 +7,7 @@ import Image from 'next/image';
 import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
 import ReusableWalletCard from './walletCard';
 import { mapWalletDetails } from '@/utils/wallet/mapWalletDetails';
-import { MappedWallet } from '@/types/wallets';
+import type { PaymentAccount } from '@/types/paymentAccounts';
 import {
   PaypalImg,
   PaypalDarkImg,
@@ -29,7 +29,7 @@ import {
 
 interface WalletGroupCardProps {
   type: string;
-  wallets: MappedWallet[];
+  wallets: PaymentAccount[];
   onDelete: (accountId: string) => void;
   onEdit?: (accountId: string) => void;
   onToggleFavorite?: (walletId: string) => void;
@@ -138,7 +138,7 @@ export default function WalletGroupCard({ type, wallets, onDelete, onEdit, onTog
                   <ReusableWalletCard
                     accountId={wallet.id}
                     details={mapWalletDetails(wallet)}
-                    type={wallet.type}
+                    type={wallet.accountType}
                     onDelete={onDelete}
                     onEdit={onEdit}
                     onToggleFavorite={onToggleFavorite}

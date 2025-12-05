@@ -2,6 +2,10 @@
  * Bank Accounts - Cuentas bancarias
  */
 
+import { User } from "../user";
+import { PaymentProvidersDto } from "../paymentProviders.types";
+import { CountryDto } from "../countries/countries.types";
+
 export interface BankAccountDetailResponseDto {
   fieldKey: string; // Clave del campo
   fieldLabel: string; // Etiqueta del campo
@@ -11,27 +15,28 @@ export interface BankAccountDetailResponseDto {
 
 export interface BankAccountResponseDto {
   bankAccountId: string; // UUID
-  userId: string; // UUID del usuario propietario
-  paymentProviderId: string; // UUID del proveedor de pago usado
-  countryCode: string; // Código de país (ARG, BRA, etc.)
+  user: User; // Usuario propietario
+  paymentProvider: PaymentProvidersDto; // Proveedor de pago completo
+  country: CountryDto; // País completo
+  countryId: string; // UUID del país
   holderName: string; // Nombre del titular
   documentType: string; // DNI, PASSPORT, CE, etc.
   documentValue: string; // Número de documento
   bankName: string; // Nombre del banco
   accountNumber: string; // Número de cuenta
-  iban?: string; // IBAN (opcional)
-  swift?: string; // Código SWIFT (opcional)
+  iban?: string | null; // IBAN (opcional)
+  swift?: string | null; // Código SWIFT (opcional)
   currency: string; // ARS, USD, BRL, etc.
-  ownerType: 'user' | 'business'; // Por defecto 'user'
+  ownerType: 'individual' | 'business'; // user o business
   isActive: boolean;
-  createdAt: string; // Timestamp ISO
-  createdById: string; // Usuario que creó la cuenta
   details: BankAccountDetailResponseDto[]; // Array de detalles adicionales
+  createdAt: string; // Timestamp ISO
+  updatedAt: string; // Timestamp ISO
 }
 
 export interface CreateBankAccountRequest {
   paymentProviderId: string;
-  countryCode: string;
+  countryId: string;
   holderName: string;
   documentType: string;
   documentValue: string;

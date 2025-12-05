@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/Dialog';
-import AddAccountForm from '@/components/wallets/addAccountForm';
 import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
 import { signOut, useSession } from 'next-auth/react';
 import Link from 'next/link';
@@ -19,11 +18,12 @@ import type { PaymentAccount } from '@/types/paymentAccounts';
 import type { AccountFormData } from '@/types/forms';
 import { Plus } from 'lucide-react';
 import { Pagination } from '@/components/ui/Pagination/pagination';
+import AddAccountForm from '@/components/wallets/AddAccountForm';
 
 export default function VirtualWallets() {
   const { data: session } = useSession();
   const { isDark } = useDarkTheme();
-  const [accountType, setAccountType] = useState<'bank' | 'virtual_bank' | 'crypto' | null>(null);
+  const [accountType, setAccountType] = useState<'bank' | 'virtual_bank' | 'crypto' | 'pix' | null>(null);
   const [open, setOpen] = useState(false);
   const [editingAccount, setEditingAccount] = useState<PaymentAccount | null>(null);
   const [editModalOpen, setEditModalOpen] = useState(false);
@@ -57,7 +57,7 @@ export default function VirtualWallets() {
   // Cargar favoritos desde localStorage al montar (solo una vez)
   useEffect(() => {
     loadFavoritesFromStorage();
-  }, []);
+  }, [loadFavoritesFromStorage]);
 
   // Fetch initial accounts (solo una vez al montar o cambiar sesión)
   useEffect(() => {
@@ -118,6 +118,13 @@ export default function VirtualWallets() {
           break;
         }
 
+        case 'pix': {
+          // TODO: Implement PIX backend integration when available
+          console.log('PIX account creation pending backend integration:', formData);
+          setError('PIX aún no está disponible. Próximamente.');
+          return;
+        }
+
         default:
           throw new Error(`Tipo de cuenta no soportado: ${accountType}`);
       }
@@ -157,6 +164,7 @@ export default function VirtualWallets() {
   const end = start + perPage;
   const paginatedGroupEntries = groupEntries.slice(start, end);
   const paginatedGroupedAccounts = Object.fromEntries(paginatedGroupEntries);
+  console.log("paginatedGroupedAccounts", paginatedGroupedAccounts);
 
   const handleDelete = async (accountId: string) => {
     const token = session?.accessToken;
@@ -234,9 +242,8 @@ export default function VirtualWallets() {
           >
             <AddAccountForm
               onSubmitData={handleAccountAdded}
-              walletType={accountType}
-              setWalletType={setAccountType as any}
-              isOpen={open}
+              accountType={accountType}
+              setAccountType={setAccountType}
               setOpen={setOpen}
             />
           </DialogContent>
@@ -275,11 +282,11 @@ export default function VirtualWallets() {
           </div>
         ) : (
           <>
-            {Object.entries(paginatedGroupedAccounts).map(([type, accounts]) => (
+            {Object.entries(paginatedGroupedAccounts).map(([type, wallets]) => (
               <WalletGroupCard
                 key={type}
                 type={type}
-                wallets={accounts as any}
+                wallets={wallets}
                 onDelete={handleDelete}
                 onEdit={handleEdit}
                 onToggleFavorite={toggleFavorite}
@@ -315,18 +322,15 @@ export default function VirtualWallets() {
         >
           {editingAccount && (
             <AddAccountForm
-              onSubmitData={async (formData) => {
+              onSubmitData={async (formData: AccountFormData) => {
                 // TODO: Implementar lógica de actualización según tipo de cuenta
                 console.log('Actualizar cuenta:', editingAccount.id, editingAccount.accountType, formData);
                 setEditModalOpen(false);
                 setEditingAccount(null);
               }}
-              walletType={editingAccount.accountType}
-              setWalletType={setAccountType as any}
-              isOpen={editModalOpen}
+              accountType={editingAccount.accountType as 'bank' | 'virtual_bank' | 'crypto' | 'pix'}
+              setAccountType={setAccountType}
               setOpen={setEditModalOpen}
-              editMode={true}
-              initialData={editingAccount as any}
             />
           )}
         </DialogContent>

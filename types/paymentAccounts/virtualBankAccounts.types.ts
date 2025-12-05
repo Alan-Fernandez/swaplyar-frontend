@@ -2,7 +2,7 @@
  * Virtual Bank Accounts - PayPal, Wise, Payoneer, etc.
  */
 
-import type { PaymentProvidersDto } from './paymentProviders.types';
+import type { PaymentProvidersDto } from '../paymentProviders.types';
 
 export interface VirtualBankAccountResponseDto {
   virtualBankAccountId: string; // UUID

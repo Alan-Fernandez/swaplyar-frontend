@@ -1,9 +1,9 @@
 'use server';
 
 import type {
-  PaymentProvidersDto,
   ApiErrorResponse,
 } from '@/types/paymentAccounts';
+import { PaymentProvidersDto } from '@/types/paymentProviders.types';
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 

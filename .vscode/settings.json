@@ -1,0 +1,11 @@
+{
+  "ipynb.experimental.serialization": false,
+  "ipynb.pasteImagesAsAttachments.enabled": false,
+  "dotnetAcquisitionExtension.enableTelemetry": false,
+  "csharp.preview.improvedLaunchExperience": false,
+  "dotnet.automaticallyCreateSolutionInWorkspace": false,
+  "dart.showExtensionRecommendations": false,
+  "telemetry.editStats.enabled": false,
+  "telemetry.feedback.enabled": false,
+  "conventionalCommits.scopes": ["frontend"]
+}

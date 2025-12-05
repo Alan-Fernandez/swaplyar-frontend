@@ -48,7 +48,7 @@ export function convertFormDataToBankRequest(
 ): CreateBankAccountRequest {
   return {
     paymentProviderId: formData.paymentProviderId || '',
-    countryCode: formData.countryCode || 'ARG',
+    countryId: formData.countryId || 'ARG',
     holderName: `${formData.nombre || ''} ${formData.apellido || ''}`.trim(),
     documentType: formData.documentType || 'DNI',
     documentValue: formData.dni || formData.document_value || '',

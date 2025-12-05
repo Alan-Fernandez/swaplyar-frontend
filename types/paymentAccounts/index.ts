@@ -1,9 +1,3 @@
-// Payment Platforms
-export type { PaymentPlatformResponseDto } from './paymentPlatforms.types';
-
-// Payment Providers
-export type { PaymentProvidersDto } from './paymentProviders.types';
-
 // Bank Accounts
 export type {
   BankAccountDetailResponseDto,

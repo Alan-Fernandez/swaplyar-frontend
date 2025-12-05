@@ -2,7 +2,7 @@
  * Crypto Accounts - Criptodivisas
  */
 
-import type { PaymentProvidersDto } from './paymentProviders.types';
+import type { PaymentProvidersDto } from '../paymentProviders.types';
 
 export interface CryptoNetworkDto {
   cryptoNetworkId: string;

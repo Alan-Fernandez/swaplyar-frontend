@@ -9,14 +9,14 @@ const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 /**
  * Obtener todos los países disponibles
  * GET /countries
- * No requiere autenticación
  */
-export async function getCountries(): Promise<CountryResponseDto[]> {
+export async function getCountries(token: string): Promise<CountryResponseDto[]> {
   try {
     const res = await fetch(`${BACKEND_URL}/countries`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
       },
       cache: 'no-store',
     });
@@ -38,12 +38,13 @@ export async function getCountries(): Promise<CountryResponseDto[]> {
  * Obtener un país específico por ID
  * GET /countries/:id
  */
-export async function getCountryById(countryId: string): Promise<CountryResponseDto> {
+export async function getCountryById(token: string,countryId: string): Promise<CountryResponseDto> {
   try {
     const res = await fetch(`${BACKEND_URL}/countries/${countryId}`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
       },
       cache: 'no-store',
     });

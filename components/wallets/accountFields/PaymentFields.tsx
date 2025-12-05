@@ -6,27 +6,27 @@ interface PaymentFieldsProps {
   register: any;
   errors: any;
   currency: 'USD' | 'EUR';
-  type: 'payoneer' | 'wise' | 'paypal';
+  ownerType: 'individual';
   defaultValues?: {
-    accountName?: string;
+    accountAlias?: string;
     firstName?: string;
     lastName?: string;
     email?: string;
   };
 }
 
-const PaymentFields: React.FC<PaymentFieldsProps> = ({ register, errors, currency, type, defaultValues }) => {
+const PaymentFields: React.FC<PaymentFieldsProps> = ({ register, errors, currency, ownerType, defaultValues }) => {
   return (
     <>
       <CustomInput
         label="Nombre de la cuenta"
-        name="accountName"
+        name="accountAlias"
         register={register}
         validation={{
           required: 'El nombre de la cuenta es obligatorio',
           minLength: { value: 2, message: 'Debe tener al menos 2 caracteres' },
         }}
-        error={errors.accountName?.message}
+        error={errors.accountAlias?.message}
         placeholder="Nombre de la cuenta"
       />
 
@@ -71,8 +71,9 @@ const PaymentFields: React.FC<PaymentFieldsProps> = ({ register, errors, currenc
       />
 
       <input type="hidden" {...register('currency')} value={currency} />
-      <input type="hidden" {...register('accountType')} value="virtual_bank" />
-      <input type="hidden" {...register('type')} value={type} />
+      {/* Esta hardcodeado por ahora */}
+      <input type="hidden" {...register('paymentProviderId')} value="8387cd06-a946-40a9-bb49-46c4f81aaf9d" />
+      <input type="hidden" {...register('ownerType')} value={ownerType} />
     </>
   );
 };

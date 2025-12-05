@@ -12,7 +12,6 @@ interface BankFieldsProps {
   register: any;
   errors: any;
   defaultValues?: {
-    accountName?: string;
     bankName?: string;
     send_method_key?: string;
     send_method_value?: string;
@@ -28,15 +27,6 @@ const BankFields = ({ register, errors, defaultValues }: BankFieldsProps) => (
   <>
     <input type="hidden" {...register('userAccValues.accountType')} defaultValue="bank" />
     <input type="hidden" {...register('userAccValues.currency')} defaultValue={defaultValues?.currency || 'USD'} />
-
-    <CustomInput
-      label="Nombre de la cuenta"
-      name="accountName"
-      placeholder="Nombre de la cuenta"
-      register={register}
-      validation={{ required: 'El nombre de la cuenta es obligatorio' }}
-      error={errors.accountName?.message}
-    />
 
     <CustomInput
       label="Nombre"

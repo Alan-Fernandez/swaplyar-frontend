@@ -2,8 +2,9 @@
  * Payment Providers - Proveedores de pago
  */
 
-import type { PaymentPlatformResponseDto } from './paymentPlatforms.types';
-import type { CountryDto } from '../countries/countries.types';
+import { CountryDto } from "../countries";
+import { PaymentPlatformResponseDto } from "../paymentPlatforms.types";
+
 
 export interface PaymentProvidersDto {
   paymentProviderId: string; // UUID

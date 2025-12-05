@@ -1,7 +1,4 @@
 import { create } from 'zustand';
-import { getPaymentPlatforms } from '@/actions/paymentAccounts/paymentPlatforms.action';
-import { getPaymentProviders } from '@/actions/paymentAccounts/paymentProviders.action';
-import { getCountries } from '@/actions/countries/countries.action';
 import {
   getMyBankAccounts,
   createBankAccount,
@@ -21,8 +18,6 @@ import {
   updateCryptoAccount,
 } from '@/actions/paymentAccounts/cryptoAccounts.action';
 import type {
-  PaymentPlatformResponseDto,
-  PaymentProvidersDto,
   BankAccountResponseDto,
   VirtualBankAccountResponseDto,
   CryptoAccountResponseDto,
@@ -31,14 +26,8 @@ import type {
   CreateVirtualBankAccountRequest,
   CreateCryptoAccountRequest,
 } from '@/types/paymentAccounts';
-import type { CountryResponseDto } from '@/types/countries';
 
 interface PaymentAccountsStoreState {
-  // Data bases - lazy loaded
-  paymentPlatforms: PaymentPlatformResponseDto[] | null;
-  paymentProviders: PaymentProvidersDto[] | null;
-  countries: CountryResponseDto[] | null;
-
   // User accounts
   bankAccounts: BankAccountResponseDto[];
   virtualBankAccounts: VirtualBankAccountResponseDto[];
@@ -52,11 +41,6 @@ interface PaymentAccountsStoreState {
   currentPage: number;
   perPage: number;
   favoriteAccounts: Set<string>;
-
-  // Actions - lazy load (cargar solo cuando se necesite)
-  ensurePaymentPlatformsLoaded: () => Promise<void>;
-  ensurePaymentProvidersLoaded: () => Promise<void>;
-  ensureCountriesLoaded: () => Promise<void>;
 
   // Fetch user accounts
   fetchUserBankAccounts: (token: string) => Promise<void>;
@@ -133,9 +117,6 @@ const saveFavoritesToLocalStorage = (favorites: Set<string>) => {
 export const usePaymentAccountsStore = create<PaymentAccountsStoreState>(
   (set, get) => ({
     // Initial state
-    paymentPlatforms: null,
-    paymentProviders: null,
-    countries: null,
     bankAccounts: [],
     virtualBankAccounts: [],
     cryptoAccounts: [],
@@ -144,62 +125,6 @@ export const usePaymentAccountsStore = create<PaymentAccountsStoreState>(
     currentPage: 1,
     perPage: 5,
     favoriteAccounts: new Set(),
-
-    // ========== LAZY LOAD METHODS ==========
-
-    ensurePaymentPlatformsLoaded: async () => {
-      const { paymentPlatforms } = get();
-      if (paymentPlatforms !== null) return; // Ya está cargado
-
-      set({ isLoading: true, error: null });
-      try {
-        const platforms = await getPaymentPlatforms();
-        set({ paymentPlatforms: platforms, isLoading: false });
-      } catch (error) {
-        console.error('Error loading payment platforms:', error);
-        set({
-          isLoading: false,
-          error: 'Error al cargar plataformas de pago',
-        });
-        throw error;
-      }
-    },
-
-    ensurePaymentProvidersLoaded: async () => {
-      const { paymentProviders } = get();
-      if (paymentProviders !== null) return; // Ya está cargado
-
-      set({ isLoading: true, error: null });
-      try {
-        const providers = await getPaymentProviders();
-        set({ paymentProviders: providers, isLoading: false });
-      } catch (error) {
-        console.error('Error loading payment providers:', error);
-        set({
-          isLoading: false,
-          error: 'Error al cargar proveedores de pago',
-        });
-        throw error;
-      }
-    },
-
-    ensureCountriesLoaded: async () => {
-      const { countries } = get();
-      if (countries !== null) return; // Ya está cargado
-
-      set({ isLoading: true, error: null });
-      try {
-        const countriesList = await getCountries();
-        set({ countries: countriesList, isLoading: false });
-      } catch (error) {
-        console.error('Error loading countries:', error);
-        set({
-          isLoading: false,
-          error: 'Error al cargar países',
-        });
-        throw error;
-      }
-    },
 
     // ========== FETCH USER ACCOUNTS ==========
 

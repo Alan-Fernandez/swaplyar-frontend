@@ -54,7 +54,7 @@ export interface AccountFormData {
 
   // Campos específicos para Payment Accounts
   paymentProviderId?: string;
-  countryCode?: string;
+  countryId?: string;
 
   // Campos adicionales
   details?: string | { fieldKey: string; fieldValue: string }[];
