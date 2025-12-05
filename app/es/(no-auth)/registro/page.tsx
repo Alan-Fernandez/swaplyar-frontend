@@ -4,6 +4,9 @@ import AnimatedBlurredCircles from '@/components/ui/animations/AnimatedBlurredCi
 import { FlyerTrabajoImg } from '@/utils/assets/imgDatabaseCloudinary';
 import { Metadata } from 'next';
 
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
+
 export const metadata: Metadata = {
   title: 'Registrate | Accede a Beneficios',
   description:
@@ -11,6 +14,9 @@ export const metadata: Metadata = {
 };
 
 export default function RegisterPage() {
+  const sessionCookie = cookies().get('authjs.session-token.1')?.value;
+  if (sessionCookie) redirect('auth/solicitud');
+
   return (
     <>
       <AnimatedBlurredCircles tope="top-[124px]" />
