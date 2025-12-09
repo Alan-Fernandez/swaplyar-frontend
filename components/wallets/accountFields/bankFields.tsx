@@ -3,7 +3,6 @@
 import CustomInput from '@/components/ui/Input/CustomInput';
 
 import {
-  getTaxIdentificationType,
   getTransferIdentificationType,
   validateTaxIdentification,
 } from '@/utils/validationUtils';
@@ -12,21 +11,21 @@ interface BankFieldsProps {
   register: any;
   errors: any;
   defaultValues?: {
-    bankName?: string;
-    send_method_key?: string;
-    send_method_value?: string;
-    document_type?: string;
-    document_value?: string;
-    currency?: string;
     firstName?: string;
     lastName?: string;
+    bankName?: string;
+    documentValue?: string;
+    accountNumber?: string;
+    currency?: string;
   };
 }
 
 const BankFields = ({ register, errors, defaultValues }: BankFieldsProps) => (
   <>
-    <input type="hidden" {...register('userAccValues.accountType')} defaultValue="bank" />
-    <input type="hidden" {...register('userAccValues.currency')} defaultValue={defaultValues?.currency || 'USD'} />
+    <input type="hidden" {...register('accountType')} defaultValue="bank" />
+    <input type="hidden" {...register('currency')} defaultValue={defaultValues?.currency || 'ARS'} />
+    <input type="hidden" {...register('ownerType')} defaultValue="individual" />
+    <input type="hidden" {...register('ownerType')} defaultValue="individual" />
 
     <CustomInput
       label="Nombre"
@@ -35,6 +34,7 @@ const BankFields = ({ register, errors, defaultValues }: BankFieldsProps) => (
       register={register}
       validation={{ required: 'El nombre es obligatorio' }}
       error={errors.firstName?.message}
+      defaultValue={defaultValues?.firstName}
     />
 
     <CustomInput
@@ -44,6 +44,7 @@ const BankFields = ({ register, errors, defaultValues }: BankFieldsProps) => (
       register={register}
       validation={{ required: 'El apellido es obligatorio' }}
       error={errors.lastName?.message}
+      defaultValue={defaultValues?.lastName}
     />
 
     <CustomInput
@@ -53,23 +54,25 @@ const BankFields = ({ register, errors, defaultValues }: BankFieldsProps) => (
       register={register}
       validation={{ required: 'El nombre del banco es obligatorio' }}
       error={errors.bankName?.message}
+      defaultValue={defaultValues?.bankName}
     />
 
     <CustomInput
       label="DNI/CUIT/CUIL"
-      name="document_value"
+      name="documentValue"
       placeholder="DNI/CUIT/CUIL"
       register={register}
       validation={{
         required: 'El DNI/CUIT/CUIL es obligatorio',
         validate: validateTaxIdentification,
       }}
-      error={errors.document_value?.message}
+      error={errors.documentValue?.message}
+      defaultValue={defaultValues?.documentValue}
     />
 
     <CustomInput
       label="CBU/CVU/ALIAS"
-      name="send_method_value"
+      name="accountNumber"
       placeholder="CBU/CVU/ALIAS"
       register={register}
       validation={{
@@ -80,7 +83,8 @@ const BankFields = ({ register, errors, defaultValues }: BankFieldsProps) => (
           return 'El formato de CBU/CVU/ALIAS es inválido';
         },
       }}
-      error={errors.send_method_value?.message}
+      error={errors.accountNumber?.message}
+      defaultValue={defaultValues?.accountNumber}
     />
   </>
 );

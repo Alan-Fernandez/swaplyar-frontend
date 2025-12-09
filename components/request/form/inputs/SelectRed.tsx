@@ -1,8 +1,4 @@
-import IconArbitrum from '@/components/ui/IconsRed/IconArbitrum';
-import IconBnb from '@/components/ui/IconsRed/IconBnb';
-import IconOptimism from '@/components/ui/IconsRed/IconOptimism';
-import IconTron from '@/components/ui/IconsRed/IconTron';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useMemo } from 'react';
 import clsx from 'clsx';
 import { FieldError, SelectRedProps } from '@/types/request/request';
 import { cn } from '@/lib/utils';
@@ -10,13 +6,15 @@ import { ChevronDown } from 'lucide-react';
 import { motion } from 'framer-motion';
 import CustomInput from '@/components/ui/Input/CustomInput';
 import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useCryptoNetworksStore } from '@/store/useCryptoNetworksStore';
+import { fallbackCryptoNetworks, getCryptoNetworkIcon } from '@/utils/cryptoNetworksFallback';
+import { useSession } from 'next-auth/react';
 
-const options = [
-  { value: 'arbitrum', label: 'Arbitrum One', image: <IconArbitrum className="h-7 w-7" /> },
-  { value: 'bnb', label: 'BNB Chain (BEP-20)', image: <IconBnb className="h-7 w-7" /> },
-  { value: 'tron', label: 'Tron (TRC20)', image: <IconTron className="h-7 w-7" /> },
-  { value: 'optimism', label: 'Optimism', image: <IconOptimism className="h-7 w-7" /> },
-];
+interface CryptoNetworkOption {
+  value: string;
+  label: string;
+  image: JSX.Element;
+}
 
 const SelectRed: React.FC<SelectRedProps> = ({ selectedRed, setSelectedRed, errors, blockAll }) => {
   const fieldName = 'red_selection';
@@ -24,6 +22,30 @@ const SelectRed: React.FC<SelectRedProps> = ({ selectedRed, setSelectedRed, erro
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const { isDark } = useDarkTheme();
+  const { data: session } = useSession();
+  
+  // Store para redes de criptomonedas
+  const { networks, ensureNetworksLoaded, getActiveNetworks } = useCryptoNetworksStore();
+
+  // Lazy load networks
+  useEffect(() => {
+    if (session?.accessToken) {
+      ensureNetworksLoaded(session.accessToken).catch((err) => {
+        console.warn('Failed to load crypto networks, using fallback:', err);
+      });
+    }
+  }, [ensureNetworksLoaded, session?.accessToken]);
+
+  // Construir opciones desde el store o fallback
+  const options = useMemo<CryptoNetworkOption[]>(() => {
+    const activeNetworks = networks ? getActiveNetworks() : fallbackCryptoNetworks;
+    
+    return activeNetworks.map((network) => ({
+      value: network.code.toLowerCase(),
+      label: network.title,
+      image: getCryptoNetworkIcon(network.code),
+    }));
+  }, [networks, getActiveNetworks]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {

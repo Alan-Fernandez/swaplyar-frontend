@@ -19,44 +19,21 @@ const PaymentFields: React.FC<PaymentFieldsProps> = ({ register, errors, currenc
   return (
     <>
       <CustomInput
-        label="Nombre de la cuenta"
+        label="Alias"
         name="accountAlias"
         register={register}
         validation={{
-          required: 'El nombre de la cuenta es obligatorio',
+          required: 'El alias de la cuenta es obligatorio',
           minLength: { value: 2, message: 'Debe tener al menos 2 caracteres' },
         }}
         error={errors.accountAlias?.message}
-        placeholder="Nombre de la cuenta"
-      />
-
-      <CustomInput
-        label="Nombre"
-        name="firstName"
-        register={register}
-        validation={{
-          required: 'El nombre es obligatorio',
-          minLength: { value: 2, message: 'Debe tener al menos 2 caracteres' },
-        }}
-        error={errors.firstName?.message}
-        placeholder="Nombre"
-      />
-
-      <CustomInput
-        label="Apellido"
-        name="lastName"
-        register={register}
-        validation={{
-          required: 'El apellido es obligatorio',
-          minLength: { value: 2, message: 'Debe tener al menos 2 caracteres' },
-        }}
-        error={errors.lastName?.message}
-        placeholder="Apellido"
+        placeholder="Alias de la cuenta"
+        defaultValue={defaultValues?.accountAlias}
       />
 
       <CustomInput
         label="Correo electrónico"
-        name="email"
+        name="emailAccount"
         type="email"
         register={register}
         validation={{
@@ -66,13 +43,12 @@ const PaymentFields: React.FC<PaymentFieldsProps> = ({ register, errors, currenc
             message: 'Correo electrónico inválido',
           },
         }}
-        error={errors.email?.message}
+        error={errors.emailAccount?.message}
         placeholder="Correo electrónico"
+        defaultValue={defaultValues?.email}
       />
 
       <input type="hidden" {...register('currency')} value={currency} />
-      {/* Esta hardcodeado por ahora */}
-      <input type="hidden" {...register('paymentProviderId')} value="8387cd06-a946-40a9-bb49-46c4f81aaf9d" />
       <input type="hidden" {...register('ownerType')} value={ownerType} />
     </>
   );

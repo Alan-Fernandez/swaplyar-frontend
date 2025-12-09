@@ -22,11 +22,15 @@ export default function AddAccountForm({
   setAccountType,
   onSubmitData,
   setOpen,
+  defaultValues,
+  isEditing = false,
 }: {
   accountType: 'bank' | 'virtual_bank' | 'crypto' | 'pix' | null;
   setAccountType: React.Dispatch<React.SetStateAction<'bank' | 'virtual_bank' | 'crypto' | 'pix' | null>>;
   onSubmitData: (data: AccountFormData) => void;
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  defaultValues?: Partial<AccountFormData>;
+  isEditing?: boolean;
 }) {
   const { isDark } = useDarkTheme();
   const { 
@@ -46,6 +50,7 @@ export default function AddAccountForm({
     reset,
   } = useForm<AccountFormData>({
     mode: 'onChange',
+    defaultValues: defaultValues || {},
   });
   const [loading, setLoading] = useState(false);
 
@@ -53,6 +58,13 @@ export default function AddAccountForm({
   useEffect(() => {
     ensureProvidersLoaded();
   }, [ensureProvidersLoaded]);
+
+  // Inicializar valores cuando estamos editando
+  useEffect(() => {
+    if (isEditing && defaultValues?.paymentProviderId && providers) {
+      setSelectedProviderId(defaultValues.paymentProviderId);
+    }
+  }, [isEditing, defaultValues?.paymentProviderId, providers]);
 
   // Crear wallets mock desde paymentProviders para el WalletTypeSelector
   const availableWallets: MappedWallet[] = useMemo(() => {
@@ -119,6 +131,7 @@ export default function AddAccountForm({
 
   const onSubmit = async (data: AccountFormData) => {
     setLoading(true);
+    console.log("form data", data)
     try {
       await onSubmitData(data);
     } catch (err) {
@@ -147,17 +160,18 @@ export default function AddAccountForm({
 
     switch (accountType) {
       case 'bank':
-        return <BankFields {...baseProps} />;
+        return <BankFields {...baseProps} defaultValues={defaultValues} />;
       case 'virtual_bank':
         return (
           <PaymentFields
             {...baseProps}
             ownerType="individual"
             currency={(selectedProvider.country?.currency_default as 'USD' | 'EUR') || 'USD'}
+            defaultValues={defaultValues}
           />
         );
       case 'crypto':
-        return <CryptoFields {...baseProps} />;
+        return <CryptoFields {...baseProps} defaultValues={defaultValues} />;
       default:
         return null;
     }
@@ -171,7 +185,7 @@ export default function AddAccountForm({
     >
       <form onSubmit={handleSubmit(onSubmit)} className="flex h-full flex-col gap-6 z-50">
         <h2 className="w-full text-center font-textFont text-custom-blue dark:text-custom-whiteD text-2xl xs-phone:text-4xl font-semibold">
-          Añadir cuenta
+          {isEditing ? 'Editar cuenta' : 'Añadir cuenta'}
         </h2>
 
         <div className="flex flex-col gap-4">
@@ -201,10 +215,10 @@ export default function AddAccountForm({
           />
           {(selectedProviderId || accountType === 'pix') && (
             <ButtonAuth
-              disabled={!isDirty || !isValid}
+              disabled={isEditing ? !isValid : (!isDirty || !isValid)}
               loading={loading}
               variant="primary"
-              label="Agregar"
+              label={isEditing ? 'Guardar cambios' : 'Agregar'}
               isDark={isDark}
               className='w-full max-w-[270px]'
             />

@@ -23,12 +23,12 @@ export function detectAccountType(
   formData: AccountFormData
 ): 'bank' | 'virtual_bank' | 'crypto' | null {
   // Si tiene campos bancarios específicos
-  if (formData.bankName || formData.nombreBanco || formData.accountNumber) {
+  if (formData.bankName || formData.accountNumber) {
     return 'bank';
   }
 
   // Si tiene campos de email o virtual bank
-  if (formData.email || formData.correo || formData.emailAccount) {
+  if (formData.emailAccount || formData.accountAlias) {
     return 'virtual_bank';
   }
 
@@ -46,20 +46,22 @@ export function detectAccountType(
 export function convertFormDataToBankRequest(
   formData: AccountFormData
 ): CreateBankAccountRequest {
+  // Combinar firstName y lastName en holderName
+  const holderName = `${formData.firstName || formData.nombre || ''} ${formData.lastName || formData.apellido || ''}`.trim();
+  
   return {
     paymentProviderId: formData.paymentProviderId || '',
-    countryId: formData.countryId || 'ARG',
-    holderName: `${formData.nombre || ''} ${formData.apellido || ''}`.trim(),
+    countryId: formData.countryId || '',
+    holderName,
     documentType: formData.documentType || 'DNI',
-    documentValue: formData.dni || formData.document_value || '',
-    bankName: formData.nombreBanco || formData.bankName || '',
-    accountNumber: formData.numeroCuenta || formData.accountNumber || '',
+    documentValue: formData.documentValue || '',
+    bankName: formData.bankName || '',
+    accountNumber: formData.accountNumber || '',
     currency: formData.currency || 'ARS',
-    iban: formData.iban,
-    swift: formData.swift,
-    details: Array.isArray(formData.details)
-      ? formData.details
-      : undefined,
+    ownerType: formData.ownerType || 'individual',
+    isActive: formData.isActive !== undefined ? formData.isActive : true,
+    iban: formData.iban || '',
+    swift: formData.swift || '',
   };
 }
 
@@ -71,8 +73,8 @@ export function convertFormDataToVirtualBankRequest(
 ): CreateVirtualBankAccountRequest {
   return {
     paymentProviderId: formData.paymentProviderId || '',
-    emailAccount: formData.correo || formData.email || formData.emailAccount || '',
-    accountAlias: formData.accountName || formData.nombre,
+    emailAccount: formData.emailAccount || '',
+    accountAlias: formData.accountAlias || '',
     currency: formData.currency,
   };
 }

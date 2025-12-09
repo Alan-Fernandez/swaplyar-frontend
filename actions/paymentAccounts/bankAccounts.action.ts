@@ -90,6 +90,7 @@ export async function createBankAccount(
   token: string
 ): Promise<BankAccountResponseDto> {
   try {
+    console.log("Creating bank account with data:", data)
     const res = await fetch(`${BACKEND_URL}/bank-accounts`, {
       method: 'POST',
       headers: {
@@ -98,6 +99,8 @@ export async function createBankAccount(
       },
       body: JSON.stringify(data),
     });
+
+    console.log("response action", res)
 
     if (!res.ok) {
       const error = (await res.json()) as ApiErrorResponse;

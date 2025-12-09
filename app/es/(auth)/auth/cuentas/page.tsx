@@ -49,6 +49,9 @@ export default function VirtualWallets() {
     createBank,
     createVirtualBank,
     createCrypto,
+    updateBank,
+    updateVirtualBank,
+    updateCrypto,
     deleteBank,
     deleteVirtualBank,
     deleteCrypto,
@@ -87,6 +90,7 @@ export default function VirtualWallets() {
 
   const handleAccountAdded = async (formData: AccountFormData) => {
     const token = session?.accessToken;
+    
     if (!token) {
       setError('No estás autenticado. Por favor, inicia sesión de nuevo.');
       return;
@@ -97,12 +101,14 @@ export default function VirtualWallets() {
       return;
     }
 
-    try {
+    try {  
       // Convertir datos del formulario según el tipo de cuenta
       switch (accountType) {
         case 'bank': {
           const bankData = convertFormDataToBankRequest(formData);
-          await createBank(bankData, token);
+          console.log("BankData", bankData);
+          const response = await createBank(bankData, token);
+          console.log("Bank account created:", response);
           break;
         }
 
@@ -140,31 +146,31 @@ export default function VirtualWallets() {
   // Obtener todas las cuentas unificadas
   const allAccounts = getAllAccounts();
 
-  // Agrupar cuentas por tipo
-  const groupedAccountsByType = allAccounts.reduce(
+  // Agrupar cuentas por proveedor (paymentProvider.code) en lugar de accountType
+  const groupedAccountsByProvider = allAccounts.reduce(
     (acc, account) => {
-      const type = account.accountType;
-      if (!acc[type]) acc[type] = [];
-      acc[type].push(account);
+      const providerCode = account.details?.paymentProvider?.code || 'unknown';
+      if (!acc[providerCode]) acc[providerCode] = [];
+      acc[providerCode].push(account);
       return acc;
     },
     {} as { [key: string]: PaymentAccount[] }
   );
 
   // Ordenar cuentas dentro de cada grupo
-  Object.keys(groupedAccountsByType).forEach((type) => {
-    groupedAccountsByType[type].sort((a, b) => {
+  Object.keys(groupedAccountsByProvider).forEach((providerCode) => {
+    groupedAccountsByProvider[providerCode].sort((a, b) => {
       return (a.accountName || '').localeCompare(b.accountName || '');
     });
   });
 
   // Convertir a array de entries y paginar
-  const groupEntries = Object.entries(groupedAccountsByType);
+  const groupEntries = Object.entries(groupedAccountsByProvider);
   const start = (currentPage - 1) * perPage;
   const end = start + perPage;
   const paginatedGroupEntries = groupEntries.slice(start, end);
   const paginatedGroupedAccounts = Object.fromEntries(paginatedGroupEntries);
-  console.log("paginatedGroupedAccounts", paginatedGroupedAccounts);
+  console.log("paginatedGroupedAccounts (grouped by provider)", paginatedGroupedAccounts);
 
   const handleDelete = async (accountId: string) => {
     const token = session?.accessToken;
@@ -282,10 +288,10 @@ export default function VirtualWallets() {
           </div>
         ) : (
           <>
-            {Object.entries(paginatedGroupedAccounts).map(([type, wallets]) => (
+            {Object.entries(paginatedGroupedAccounts).map(([providerCode, wallets]) => (
               <WalletGroupCard
-                key={type}
-                type={type}
+                key={providerCode}
+                type={providerCode}
                 wallets={wallets}
                 onDelete={handleDelete}
                 onEdit={handleEdit}
@@ -320,19 +326,102 @@ export default function VirtualWallets() {
             isDark ? 'dark:!border-[#373737] dark:!bg-[#4B4B4B]' : '!bg-custom-whiteD-500',
           )}
         >
-          {editingAccount && (
-            <AddAccountForm
-              onSubmitData={async (formData: AccountFormData) => {
-                // TODO: Implementar lógica de actualización según tipo de cuenta
-                console.log('Actualizar cuenta:', editingAccount.id, editingAccount.accountType, formData);
-                setEditModalOpen(false);
-                setEditingAccount(null);
-              }}
-              accountType={editingAccount.accountType as 'bank' | 'virtual_bank' | 'crypto' | 'pix'}
-              setAccountType={setAccountType}
-              setOpen={setEditModalOpen}
-            />
-          )}
+          {editingAccount && (() => {
+            // Construir defaultValues según el tipo de cuenta
+            const getDefaultValues = (): Partial<AccountFormData> => {
+              const base = {
+                paymentProviderId: editingAccount.details.paymentProvider?.paymentProviderId || '',
+                accountName: editingAccount.accountName || '',
+              };
+
+              switch (editingAccount.accountType) {
+                case 'bank': {
+                  const details = editingAccount.details as any;
+                  return {
+                    ...base,
+                    countryId: details.countryId,
+                    firstName: details.holderName?.split(' ')[0] || '',
+                    lastName: details.holderName?.split(' ').slice(1).join(' ') || '',
+                    documentValue: details.documentValue,
+                    documentType: details.documentType,
+                    bankName: details.bankName,
+                    accountNumber: details.accountNumber,
+                    currency: details.currency || editingAccount.currency,
+                    iban: details.iban,
+                    swift: details.swift,
+                  };
+                }
+                case 'virtual_bank': {
+                  const details = editingAccount.details as any;
+                  return {
+                    ...base,
+                    emailAccount: details.emailAccount,
+                    accountAlias: details.accountAlias,
+                    currency: details.currency || editingAccount.currency,
+                  };
+                }
+                case 'crypto': {
+                  const details = editingAccount.details as any;
+                  return {
+                    ...base,
+                    cryptoNetworkId: details.cryptoNetwork?.cryptoNetworkId || '',
+                    wallet: details.walletAddress,
+                    tagOrMemo: details.tagOrMemo,
+                  };
+                }
+                default:
+                  return base;
+              }
+            };
+
+            return (
+              <AddAccountForm
+                onSubmitData={async (formData: AccountFormData) => {
+                  const token = session?.accessToken;
+                  const userId = session?.user?.id;
+                  
+                  if (!token || !userId) {
+                    setError('No estás autenticado. Por favor, inicia sesión de nuevo.');
+                    return;
+                  }
+
+                  try {
+                    const formDataWithUserId = { ...formData, userId };
+                    
+                    switch (editingAccount.accountType) {
+                      case 'bank': {
+                        const bankData = convertFormDataToBankRequest(formDataWithUserId);
+                        await updateBank(editingAccount.id, bankData, token);
+                        break;
+                      }
+                      case 'virtual_bank': {
+                        const virtualData = convertFormDataToVirtualBankRequest(formDataWithUserId);
+                        await updateVirtualBank(editingAccount.id, virtualData, token);
+                        break;
+                      }
+                      case 'crypto': {
+                        const cryptoData = convertFormDataToCryptoRequest(formDataWithUserId);
+                        await updateCrypto(editingAccount.id, cryptoData, token);
+                        break;
+                      }
+                    }
+                    
+                    setEditModalOpen(false);
+                    setEditingAccount(null);
+                    clearError();
+                  } catch (error) {
+                    console.error('Error actualizando cuenta:', error);
+                    setError('No se pudo actualizar la cuenta. Inténtalo de nuevo.');
+                  }
+                }}
+                accountType={editingAccount.accountType as 'bank' | 'virtual_bank' | 'crypto' | 'pix'}
+                setAccountType={setAccountType}
+                setOpen={setEditModalOpen}
+                defaultValues={getDefaultValues()}
+                isEditing={true}
+              />
+            );
+          })()}
         </DialogContent>
       </Dialog>
     </section>

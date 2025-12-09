@@ -45,5 +45,7 @@ export interface CreateBankAccountRequest {
   iban?: string;
   swift?: string;
   currency: string;
+  ownerType: 'individual' | 'business';
+  isActive?: boolean;
   details?: Array<{ fieldKey: string; fieldValue: string }>;
 }

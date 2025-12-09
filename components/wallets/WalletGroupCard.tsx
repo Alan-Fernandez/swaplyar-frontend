@@ -28,7 +28,7 @@ import {
 } from '@/utils/assets/imgDatabaseCloudinary';
 
 interface WalletGroupCardProps {
-  type: string;
+  type: string; // Este es el providerCode (paypal, bank, wise_eur, tether, etc.)
   wallets: PaymentAccount[];
   onDelete: (accountId: string) => void;
   onEdit?: (accountId: string) => void;
@@ -36,8 +36,8 @@ interface WalletGroupCardProps {
   isFavorite?: (walletId: string) => boolean;
 }
 
-const getWalletLogos = (type: string) => {
-  switch (type) {
+const getWalletLogos = (providerCode: string) => {
+  switch (providerCode) {
     case 'paypal':
       return { logo: PaypalImg, logoDark: PaypalDarkImg };
     case 'payoneer_eur':
@@ -61,15 +61,22 @@ const getWalletLogos = (type: string) => {
   }
 };
 
-export default function WalletGroupCard({ type, wallets, onDelete, onEdit, onToggleFavorite, isFavorite }: WalletGroupCardProps) {
+export default function WalletGroupCard({ type: providerCode, wallets, onDelete, onEdit, onToggleFavorite, isFavorite }: WalletGroupCardProps) {
   const { isDark } = useDarkTheme();
   const [expanded, setExpanded] = useState(false);
   const toggleExpand = () => setExpanded(!expanded);
 
-  const { logo, logoDark } = getWalletLogos(type);
+  // Obtener el logo del provider del primer wallet (todos del mismo proveedor tendrán el mismo logo)
+  const firstWallet = wallets[0];
+  const providerLogoUrl = firstWallet?.details?.paymentProvider?.logoUrl;
+  
+  // Fallback a logos hardcodeados si no hay logoUrl del backend
+  const { logo: fallbackLogo, logoDark: fallbackLogoDark } = getWalletLogos(providerCode);
+  
+  // Usar logoUrl del provider si existe, sino usar fallback basado en providerCode
+  const logoToUse = providerLogoUrl || (isDark ? fallbackLogoDark : fallbackLogo);
 
   // Obtener el nombre de la primera cuenta para mostrar en la vista contraída
-  const firstWallet = wallets[0];
   const accountDisplayName = firstWallet?.accountName || 'Sin nombre';
   const isFav = isFavorite ? isFavorite(firstWallet?.id || '') : false;
 
@@ -85,8 +92,8 @@ export default function WalletGroupCard({ type, wallets, onDelete, onEdit, onTog
           <div className="flex justify-between items-center mb-2">
             <div className="pt-2 flex w-full md-phone:justify-center items-center gap-3">
               <Image
-                src={isDark ? logoDark : logo}
-                alt={type}
+                src={logoToUse}
+                alt={providerCode}
                 width={120}
                 height={40}
                 className="h-10 w-[120px] object-contain"

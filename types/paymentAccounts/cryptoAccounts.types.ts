@@ -6,9 +6,13 @@ import type { PaymentProvidersDto } from '../paymentProviders.types';
 
 export interface CryptoNetworkDto {
   cryptoNetworkId: string;
-  name: string; // 'Bitcoin', 'Ethereum', 'Tron', etc.
-  code: string; // 'BTC', 'ETH', 'TRX', etc.
+  code: string; // 'arbitrum', 'bnb', 'tron', 'TRC20', etc.
+  title: string; // 'Arbitrum One', 'BNB Chain (BEP-20)', 'Tron (TRC20)', etc.
+  logoUrl: string;
+  description: string;
   isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface CryptoAccountResponseDto {

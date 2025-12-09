@@ -17,22 +17,18 @@ export interface AccountFormData {
   // Campos de documento
   documentType?: string;
   dni?: string;
-  document_value?: string;
+  documentValue?: string;
   cpf?: string;
 
   // Campos bancarios
-  nombreBanco?: string;
   bankName?: string;
-  numeroCuenta?: string;
   accountNumber?: string;
-  accountName?: string;
   iban?: string;
   swift?: string;
 
   // Campos de billetera virtual
-  correo?: string;
-  email?: string;
   emailAccount?: string;
+  accountAlias?: string;
 
   // Campos de criptomoneda
   wallet?: string;
@@ -53,10 +49,18 @@ export interface AccountFormData {
   pais?: string;
 
   // Campos específicos para Payment Accounts
-  paymentProviderId?: string;
+  paymentProviderId: string;
   countryId?: string;
+  accountType?: string;
+  ownerType?: 'individual' | 'business';
+  isActive?: boolean;
 
   // Campos adicionales
-  details?: string | { fieldKey: string; fieldValue: string }[];
+  details?: string | Array<{ 
+    fieldKey: string; 
+    fieldLabel?: string;
+    fieldValue: string;
+    isEncrypted?: boolean;
+  }>;
   cvu?: string;
 }

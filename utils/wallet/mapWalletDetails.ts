@@ -34,7 +34,7 @@ export function mapWalletDetails(account: PaymentAccount): DetailItem[][] {
     case 'crypto': {
       const details = account.details as CryptoAccountResponseDto;
       return [[
-        { label: 'Red', value: safe(details.cryptoNetwork?.name) },
+        { label: 'Red', value: safe(details.cryptoNetwork?.title) },
         { label: 'Dirección de billetera', value: safe(details.walletAddress) },
       ]];
     }
