@@ -9,7 +9,7 @@ export const createHandleAccountAdd = ({
   setWallets,
   setOpen,
 }: {
-  walletType: string;
+  walletType: string | null;
   token: string;
   session: any;
   setWallets: (wallets: any[]) => void;

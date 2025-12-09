@@ -1,15 +1,15 @@
 'use client';
 
-import { Wallet as WalletList } from '@/types/wallets';
+import { Wallet } from '@/types/wallets';
 import { CreditCard, ChevronDown } from 'lucide-react';
-import { Logos, tipoCuenta } from './WalletList';
+import { WalletLogo, getAccountTypeName } from './walletLogos';
 
-interface WalletsListProps {
-  wallet: WalletList;
-  onSelectWallet: (wallet: any) => void;
+interface WalletDetailProps {
+  wallet: Wallet;
+  onSelectWallet: (wallet: Wallet | null) => void;
 }
 
-export function WalletDetail({ wallet, onSelectWallet }: WalletsListProps) {
+export function WalletDetail({ wallet, onSelectWallet }: WalletDetailProps) {
   const transactions = [
     {
       id: 1,
@@ -59,21 +59,21 @@ export function WalletDetail({ wallet, onSelectWallet }: WalletsListProps) {
       <div className="rounded-t-lg border-b bg-white p-4 dark:border-gray-700 dark:bg-gray-800/90">
         <div className="flex items-center gap-4">
           <div className="flex items-center justify-center">
-            <Logos wallet={wallet} />
+            <WalletLogo wallet={wallet} size="lg" />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <h3 className="text-lg font-semibold dark:text-white">{wallet.accountName}</h3>
             </div>
-            <p className="text-gray-600 dark:text-gray-400">ID: {wallet.details[0].userAccount.account_id}</p>
+            <p className="text-gray-600 dark:text-gray-400">ID: {wallet.userAccount.accountId}</p>
             <div className="mt-1 flex items-center gap-2">
               <span
                 className={`inline-block h-2 w-2 rounded-full ${
-                  wallet.details[0].userAccount.status ? 'bg-green-500' : 'bg-red-500'
+                  wallet.userAccount.status ? 'bg-green-500' : 'bg-red-500'
                 }`}
               ></span>
               <span className="text-sm text-gray-500 dark:text-gray-400">
-                {wallet.details[0].userAccount.status ? 'Activa' : 'Inactiva'}
+                {wallet.userAccount.status ? 'Activa' : 'Inactiva'}
               </span>
             </div>
           </div>
@@ -82,61 +82,64 @@ export function WalletDetail({ wallet, onSelectWallet }: WalletsListProps) {
 
       {/* Wallet Details */}
       <div className="border-b p-4">
-        <h4 className="mb-2 font-medium">Detalles de la {tipoCuenta(wallet.payment_type)}</h4>
+        <h4 className="mb-2 font-medium">
+          Detalles de la {getAccountTypeName(wallet.financialAccount.paymentMethod.method, wallet.financialAccount.paymentMethod.emailAccount)}
+        </h4>
       </div>
       <div className="border-b p-4">
-        {wallet.details[0].email && (
-          <p className="text-gray-600 dark:text-gray-400">Email: {wallet.details[0].email}</p>
+        {wallet.financialAccount.paymentMethod.emailAccount && (
+          <p className="text-gray-600 dark:text-gray-400">Email: {wallet.financialAccount.paymentMethod.emailAccount}</p>
         )}
-        {wallet.details[0].firstName && (
-          <p className="text-gray-600 dark:text-gray-400">Nombre: {wallet.details[0].firstName}</p>
+        {wallet.financialAccount.firstName && (
+          <p className="text-gray-600 dark:text-gray-400">Nombre: {wallet.financialAccount.firstName}</p>
         )}
-        {wallet.details[0].lastName && (
-          <p className="text-gray-600 dark:text-gray-400">Apellido: {wallet.details[0].lastName}</p>
+        {wallet.financialAccount.lastName && (
+          <p className="text-gray-600 dark:text-gray-400">Apellido: {wallet.financialAccount.lastName}</p>
         )}
-        {wallet.details[0].bank_name && (
-          <p className="text-gray-600 dark:text-gray-400">Banco: {wallet.details[0].bank_name}</p>
+        {wallet.financialAccount.paymentMethod.bankName && (
+          <p className="text-gray-600 dark:text-gray-400">Banco: {wallet.financialAccount.paymentMethod.bankName}</p>
         )}
-        {wallet.details[0].currency && (
-          <p className="text-gray-600 dark:text-gray-400">Moneda: {wallet.details[0].currency}</p>
+        {wallet.financialAccount.paymentMethod.currency && (
+          <p className="text-gray-600 dark:text-gray-400">Moneda: {wallet.financialAccount.paymentMethod.currency}</p>
         )}
-        {wallet.details[0].send_method_key && (
+        {wallet.financialAccount.paymentMethod.sendMethodKey && (
           <p className="text-gray-600 dark:text-gray-400">
-            {wallet.details[0].send_method_key}: {wallet.details[0].send_method_value}
+            {wallet.financialAccount.paymentMethod.sendMethodKey}: {wallet.financialAccount.paymentMethod.sendMethodValue}
           </p>
         )}
-        {wallet.details[0].document_type && wallet.details[0].document_value && (
+        {wallet.financialAccount.paymentMethod.documentType && wallet.financialAccount.paymentMethod.documentValue && (
           <p className="text-gray-600 dark:text-gray-400">
-            {wallet.details[0].document_type}: {wallet.details[0].document_value}
+            {wallet.financialAccount.paymentMethod.documentType}: {wallet.financialAccount.paymentMethod.documentValue}
           </p>
         )}
-        {wallet.details[0].transfer_code && (
-          <p className="text-gray-600 dark:text-gray-400">Código de Transferencia: {wallet.details[0].transfer_code}</p>
+        {wallet.financialAccount.paymentMethod.transferCode && (
+          <p className="text-gray-600 dark:text-gray-400">Código de Transferencia: {wallet.financialAccount.paymentMethod.transferCode}</p>
         )}
-        {wallet.details[0].receiver_crypto && (
-          <p className="text-gray-600 dark:text-gray-400">Receptor Cripto: {wallet.details[0].receiver_crypto}</p>
+        {wallet.financialAccount.paymentMethod.wallet && (
+          <p className="text-gray-600 dark:text-gray-400">Receptor Cripto: {wallet.financialAccount.paymentMethod.wallet}</p>
         )}
-        {wallet.details[0].network && (
-          <p className="text-gray-600 dark:text-gray-400">Red: {wallet.details[0].network}</p>
+        {wallet.financialAccount.paymentMethod.network && (
+          <p className="text-gray-600 dark:text-gray-400">Red: {wallet.financialAccount.paymentMethod.network}</p>
         )}
-        {wallet.details[0].wallet && (
-          <p className="text-gray-600 dark:text-gray-400">Billetera: {wallet.details[0].wallet}</p>
+        {wallet.financialAccount.paymentMethod.wallet && (
+          <p className="text-gray-600 dark:text-gray-400">Billetera: {wallet.financialAccount.paymentMethod.wallet}</p>
         )}
-        {wallet.details[0].iban && <p className="text-gray-600 dark:text-gray-400">IBAN: {wallet.details[0].iban}</p>}
-        {wallet.details[0].bic && <p className="text-gray-600 dark:text-gray-400">BIC: {wallet.details[0].bic}</p>}
-        {wallet.details[0].wise_id && (
-          <p className="text-gray-600 dark:text-gray-400">ID de Wise: {wallet.details[0].wise_id}</p>
+        {wallet.financialAccount.paymentMethod.iban && (
+          <p className="text-gray-600 dark:text-gray-400">IBAN: {wallet.financialAccount.paymentMethod.iban}</p>
         )}
-        {wallet.details[0].pix_key && (
-          <p className="text-gray-600 dark:text-gray-400">Clave PIX: {wallet.details[0].pix_key}</p>
+        {wallet.financialAccount.paymentMethod.bic && (
+          <p className="text-gray-600 dark:text-gray-400">BIC: {wallet.financialAccount.paymentMethod.bic}</p>
         )}
-        {wallet.details[0].pix_value && (
-          <p className="text-gray-600 dark:text-gray-400">Valor PIX: {wallet.details[0].pix_value}</p>
+        {wallet.financialAccount.paymentMethod.pixKey && (
+          <p className="text-gray-600 dark:text-gray-400">Clave PIX: {wallet.financialAccount.paymentMethod.pixKey}</p>
         )}
-        {wallet.details[0].cpf && <p className="text-gray-600 dark:text-gray-400">CPF: {wallet.details[0].cpf}</p>}
-        {wallet.details[0].cpf && (
-          <p className="text-gray-600 dark:text-gray-400">Creada: {wallet.details[0].userAccount.createdAt}</p>
+        {wallet.financialAccount.paymentMethod.pixValue && (
+          <p className="text-gray-600 dark:text-gray-400">Valor PIX: {wallet.financialAccount.paymentMethod.pixValue}</p>
         )}
+        {wallet.financialAccount.paymentMethod.cpf && (
+          <p className="text-gray-600 dark:text-gray-400">CPF: {wallet.financialAccount.paymentMethod.cpf}</p>
+        )}
+        <p className="text-gray-600 dark:text-gray-400">Creada: {wallet.userAccount.createdAt}</p>
       </div>
 
       {/* Recent Transactions */}
