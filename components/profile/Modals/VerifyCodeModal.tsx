@@ -8,10 +8,9 @@ import { ChevronLeft } from 'lucide-react';
 import ButtonAuth from '@/components/auth/AuthButton';
 import clsx from 'clsx';
 import { useSession } from 'next-auth/react';
-import { updatePhone } from '../services/profileServices';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
-import { useProfileStore } from '@/store/useProfileStore';
+import { showSwalAlert, showWhatsAppAlert } from '@/utils/swalConfig';
 
 
 interface VerificationCodeForm {
@@ -27,11 +26,9 @@ interface VerifyCodeModalProps {
 
 export const VerifyCodeModal = ({ show, setShow, fullPhone, onVerificationSuccess }: VerifyCodeModalProps) => {
   const { isDark } = useDarkTheme();
-  const { data: session, update } = useSession();
+  const { data: session } = useSession();
   const [isLocked, setIsLocked] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [successModalOpen, setSuccessModalOpen] = useState(false);
-  const { phone, updatePhone: updatePhoneStore } = useProfileStore();
   
 
   const {
@@ -43,58 +40,31 @@ export const VerifyCodeModal = ({ show, setShow, fullPhone, onVerificationSucces
     clearErrors
   } = useForm<VerificationCodeForm>();
 
-  const onOtpVerified = () => {
-    setShow(false); // cerrar modal de verificación
-    setSuccessModalOpen(true); // abrir modal de éxito con confetti
-    onVerificationSuccess(); // función original
-  };
-
   const onSubmit = async (data: VerificationCodeForm) => {
-    console.log('onSubmit llamado con data:', data);
     if (!session?.accessToken) {
-      console.log('No hay accessToken');
       return;
     }
     setLoading(true);
 
     try {
       const verificationCode = data.verificationCode.join('');
-      console.log('Enviando código:', verificationCode, 'para teléfono:', fullPhone);
       const response = await fetch('/api/whatsapp/verify-otp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ phone: fullPhone, code: verificationCode }),
       });
 
-      console.log('Respuesta del servidor:', response.status);
       const result = await response.json();
-      console.log('Resultado:', result);
       if (result.success) {
-        console.log('Verificación exitosa, mostrando modal de éxito');
-        // Actualizar teléfono solo si cambió
-        if (fullPhone !== session?.user?.profile?.phone) {
-
-          const res = await updatePhone(session.accessToken, fullPhone);
-          
-          if (session.user) {
-            await update({
-              user: {
-                ...session.user,
-                profile: { ...session.user.profile, phone: res.phone },
-              },
-            });
-          }
-        }
-
-        onOtpVerified(); // disparar modal de éxito con confetti
+        showWhatsAppAlert('WhatsApp', 'listo tu WhatsApp ya esta verificado', isDark, true);
+        onVerificationSuccess();
+        setShow(false);
       } else {
-        console.error('Código inválido');
-        alert('Código inválido. Verifica el código enviado por WhatsApp.');
+        showWhatsAppAlert('Error', result.message || 'Código inválido. Verifica el código enviado por WhatsApp.', isDark);
       }
     } catch (err) {
       console.error('❌ Error:', err);
-      // Para testing, forzar mostrar modal
-      onOtpVerified();
+      showWhatsAppAlert('Error', 'Ocurrió un error al verificar el código', isDark);
     } finally {
       setLoading(false);
     }

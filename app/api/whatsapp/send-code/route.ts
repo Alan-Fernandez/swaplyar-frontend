@@ -70,7 +70,7 @@ export async function POST(request: NextRequest) {
     console.error('Error sending WhatsApp message:', error);
     return NextResponse.json({
       success: false,
-      message: 'Failed to send verification code'
+      message: error instanceof Error ? error.message : 'Failed to send verification code'
     }, { status: 500 });
   }
 }

@@ -1006,3 +1006,52 @@ div:where(.swal2-container).swal2-noanimation {
 .container-spacing {
   @apply px-4 md:px-8 navbar-desktop:px-4 my-[40px] md:my-[80px] navbar-desktop:my-[120px];
 }
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SweetAlert2 Dark Theme */
+.swal-dark {
+  background: #323232 !important;
+  color: #ebe7e0 !important;
+}
+
+.swal-dark .swal2-popup {
+  background: #323232 !important;
+  color: #ebe7e0 !important;
+}
+
+.swal-light {
+  background: #fffffb !important;
+  color: #252526 !important;
+}
+
+.swal-light .swal2-popup {
+  background: #fffffb !important;
+  color: #252526 !important;
+}
+
+.swal-confirm-btn {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+}
+
+.swal2-icon {
+  display: none !important;
+}
+
+.swal2-icon-content {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  margin: 0 auto !important;
+}
+
+.swal-whatsapp {
+  min-height: 250px !important;
+  padding: 20px !important;
+}
+
+.swal-whatsapp .swal2-html-container {
+  margin: 20px 0 !important;
+}
