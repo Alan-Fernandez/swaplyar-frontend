@@ -15,6 +15,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import clsx from 'clsx';
 import { ChevronLeft } from 'lucide-react';
+import ButtonBack from '@/components/ui/ButtonBack/ButtonBack';
 
 interface WhatsappVerificationProps {
   show: boolean;
@@ -140,21 +141,11 @@ const WhatsappModal = ({ show, setShow, onVerificationSuccess }: WhatsappVerific
             </span>
 
             <div className="flex justify-between gap-4 pt-5">
-              <button
-                type="button"
+              <ButtonBack
                 onClick={() => setShow(false)}
-                className="btn-back flex h-[38px] items-center rounded-full hover:bg-transparent dark:bg-none dark:text-darkText"
-              >
-                <div className="relative size-8 content-center overflow-hidden">
-                  <ChevronLeft
-                    color={isDark ? '#ebe7e0' : '#252526'}
-                    width={32}
-                    height={32}
-                    strokeWidth={2}
-                    className="inline-block"
-                  />
-                </div>
-              </button>
+                isDark={isDark}
+                className='!m-0'
+              />
 
               <ButtonAuth
                 loading={loading}

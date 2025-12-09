@@ -2,7 +2,7 @@
 
 import { useTransactions } from '@/hooks/useTransactions';
 import { TransactionCard } from '@/components/historial/transactionCard';
-import { Pagination } from '@/components/historial/pagination';
+import { Pagination } from '@/components/ui/Pagination/pagination';
 import { LoadingState } from '@/components/historial/loadingState';
 import { ErrorState } from '@/components/historial/errorState';
 import { EmptyState } from '@/components/historial/emptyState';

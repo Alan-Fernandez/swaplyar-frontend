@@ -4,6 +4,7 @@ import { Dialog, DialogContent } from '@mui/material';
 import { ChevronLeft } from 'lucide-react';
 import { ReactNode } from 'react';
 import ButtonAuth from '@/components/auth/AuthButton';
+import ButtonBack from '@/components/ui/ButtonBack/ButtonBack';
 
 type ProfileModalLayoutProps = {
   show: boolean;
@@ -51,34 +52,24 @@ const ProfileModalLayout = ({
           {/* Header */}
           <div className="relative flex h-9 w-full items-center gap-3 xs-phone:h-12">
             {showBackButton && (
-              <button
-                type="button"
+              <ButtonBack
                 onClick={() => setShow(false)}
-                className="btn-back !absolute left-0 top-0 flex h-[38px] items-center rounded-full hover:bg-transparent dark:bg-none dark:text-darkText"
-              >
-                <div className="relative size-8 content-center overflow-hidden">
-                  <ChevronLeft
-                    color={isDark ? '#ebe7e0' : '#252526'}
-                    width={32}
-                    height={32}
-                    strokeWidth={2}
-                    className="inline-block"
-                  />
-                </div>
-              </button>
+                isDark={isDark}
+                className='!absolute top-0 left-0 flex h-[38px]'
+              />
             )}
             <h2 className="w-full text-center font-textFont text-2xl font-semibold text-custom-blue dark:text-custom-whiteD xs-phone:text-4xl">
               {title}
             </h2>
           </div>
 
-          <div className="w-full">
+          <div className='w-full'>
             {/* Content */}
             {children}
 
             {/* Footer - Save Button */}
             {onSave && (
-              <div className="flex w-full justify-center gap-4 pt-5">
+              <div className="flex justify-center gap-4 pt-5 w-full">
                 <ButtonAuth
                   label={saveButtonLabel}
                   isDark={isDark}
