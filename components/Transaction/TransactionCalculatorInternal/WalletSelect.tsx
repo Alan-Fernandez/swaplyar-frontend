@@ -23,12 +23,12 @@ import {
   PayoneerEurDarkImg,
   PixDarkImg,
 } from '@/utils/assets/imgDatabaseCloudinary';
-import { Wallet } from '@/store/useWalletStore';
 import { cn } from '@/lib/utils';
 import { normalizeType } from '@/components/admin/utils/normalizeType';
+import { MappedWallet } from '@/types/wallets';
 
 interface WalletSelectProps {
-  filteredWallets: Wallet[];
+  filteredWallets: MappedWallet[];
   selectedWalletId: string | null;
   onChange: (walletId: string) => void;
 }
@@ -59,19 +59,19 @@ const getWalletLogos = (type: string) => {
 export default function WalletSelect({ filteredWallets, selectedWalletId, onChange }: WalletSelectProps) {
   const { isDark } = useDarkTheme();
 
-  const getPrimaryText = (wallet: Wallet, detail: any) => {
-    switch (detail.platformId) {
+  const getPrimaryText = (wallet: MappedWallet, detail: any) => {
+    switch (detail.type || wallet.type) {
       case 'virtual_bank':
-        return detail.emailAccount || '';
+        return detail.emailAccount || detail.email || '';
       case 'pix':
         return detail.pixValue || '';
       case 'receiver_crypto':
         const addr = detail.wallet || '';
         return addr ? `${addr.slice(0, 6)}...${addr.slice(-4)}` : '';
       case 'bank':
-        return detail.sendMethodValue || ''; // ALIAS, CBU, etc.
+        return detail.sendMethodValue || '';
       default:
-        return wallet.name;
+        return wallet.accountName;
     }
   };
 
@@ -97,13 +97,13 @@ export default function WalletSelect({ filteredWallets, selectedWalletId, onChan
                 src={
                   isDark
                     ? getWalletLogos(
-                        normalizeType(selectedWallet.type, selectedWallet.details?.[0]?.type, selectedWallet.currency),
+                        normalizeType(selectedWallet.type, selectedWallet.details?.[0]?.virtualBankType || selectedWallet.details?.[0]?.type, selectedWallet.currency),
                       ).logoDark
                     : getWalletLogos(
-                        normalizeType(selectedWallet.type, selectedWallet.details?.[0]?.type, selectedWallet.currency),
+                        normalizeType(selectedWallet.type, selectedWallet.details?.[0]?.virtualBankType || selectedWallet.details?.[0]?.type, selectedWallet.currency),
                       ).logo
                 }
-                alt={selectedWallet.name || 'logo'}
+                alt={selectedWallet.accountName || 'logo'}
                 width={60}
                 height={60}
                 className="h-auto w-auto flex-shrink-0 rounded-sm"
@@ -119,7 +119,7 @@ export default function WalletSelect({ filteredWallets, selectedWalletId, onChan
         <SelectContent className="cursor-pointer bg-[#FFFFFB] dark:bg-[#4B4B4B]">
           {filteredWallets.map((wallet) => {
             const detail = wallet.details?.[0] || {};
-            const normalizedWalletType = normalizeType(wallet.type, detail.type, wallet.currency);
+            const normalizedWalletType = normalizeType(wallet.type, detail.virtualBankType || detail.type, wallet.currency);
             const { logo, logoDark } = getWalletLogos(normalizedWalletType);
             const primaryText = getPrimaryText(wallet, detail);
             const secondaryText = `${detail.firstName || ''} ${detail.lastName || ''}`.trim();
@@ -130,7 +130,7 @@ export default function WalletSelect({ filteredWallets, selectedWalletId, onChan
                   <div className="flex-shrink-0">
                     <Image
                       src={isDark ? logoDark : logo}
-                      alt={wallet.name || 'logo'}
+                      alt={wallet.accountName || 'logo'}
                       width={60}
                       height={60}
                       className="h-auto w-auto rounded-sm"

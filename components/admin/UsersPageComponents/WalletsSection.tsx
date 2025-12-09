@@ -2,14 +2,18 @@
 
 import { useState } from 'react';
 import { Search, ChevronDown, ChevronUp } from 'lucide-react';
-import { Wallet as WalletR } from '@/types/wallets';
+import { Wallet } from '@/types/wallets';
 import { WalletsList } from './WalletList';
 import { WalletDetail } from './WalletDetails';
 
-export function WalletsSection({ wallets }: { wallets: WalletR[] }) {
+interface WalletsSectionProps {
+  wallets: Wallet[];
+}
+
+export function WalletsSection({ wallets }: WalletsSectionProps) {
   const [isExpanded, setIsExpanded] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedWallet, setSelectedWallet] = useState<WalletR | null>(null);
+  const [selectedWallet, setSelectedWallet] = useState<Wallet | null>(null);
 
   const toggleExpand = () => {
     setIsExpanded(!isExpanded);
@@ -20,7 +24,7 @@ export function WalletsSection({ wallets }: { wallets: WalletR[] }) {
   const filteredWallets = wallets.filter(
     (wallet) =>
       (wallet.accountName?.toLowerCase() ?? '').includes(normalizedQuery) ||
-      (wallet.details?.[0]?.detailId?.toLowerCase() ?? '').includes(normalizedQuery),
+      (wallet.financialAccount.id?.toLowerCase() ?? '').includes(normalizedQuery),
   );
 
   return (
