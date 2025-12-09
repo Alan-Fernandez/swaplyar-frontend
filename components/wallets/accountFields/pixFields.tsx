@@ -4,7 +4,7 @@ import CustomInput from '@/components/ui/Input/CustomInput';
 import { detectarTipoPixKey } from '@/utils/validationUtils';
 
 const PixFields = ({ register, errors, defaultValues }: any) => (
-  <div className="flex flex-col gap-4">
+  <>
     <CustomInput
       label="Nombre de la cuenta"
       type="text"
@@ -27,7 +27,6 @@ const PixFields = ({ register, errors, defaultValues }: any) => (
       }}
       error={errors.firstName?.message}
       placeholder="Nombre"
-      defaultValue={defaultValues?.firstName || ''}
     />
 
     <CustomInput
@@ -40,7 +39,6 @@ const PixFields = ({ register, errors, defaultValues }: any) => (
       }}
       error={errors.lastName?.message}
       placeholder="Apellido"
-      defaultValue={defaultValues?.lastName || ''}
     />
 
     <CustomInput
@@ -78,7 +76,7 @@ const PixFields = ({ register, errors, defaultValues }: any) => (
 
     <input type="hidden" {...register('currency')} value="BRL" />
     <input type="hidden" {...register('accountType')} value="pix" />
-  </div>
+  </>
 );
 
 export default PixFields;

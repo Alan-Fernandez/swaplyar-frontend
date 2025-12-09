@@ -3,7 +3,7 @@
 import InputField from '@/components/ui/contact-form/InputField';
 
 const VirtualBankFields = ({ register, errors }: any) => (
-  <div className="flex flex-col gap-4">
+  <>
     <InputField
       id="nombre"
       placeholder="Nombre"
@@ -43,7 +43,7 @@ const VirtualBankFields = ({ register, errors }: any) => (
       error={errors.correo?.message}
     />
     <input type="hidden" {...register('transfer_code')} value="123456" />
-  </div>
+  </>
 );
 
 export default VirtualBankFields;
