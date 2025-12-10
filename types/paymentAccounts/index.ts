@@ -13,7 +13,6 @@ export type {
 
 // Crypto Accounts
 export type {
-  CryptoNetworkDto,
   CryptoAccountResponseDto,
   CreateCryptoAccountRequest,
 } from './cryptoAccounts.types';

@@ -14,7 +14,6 @@ import ButtonBack from '../ui/ButtonBack/ButtonBack';
 import WalletTypeSelector from './WalletTypeSelector';
 import type { AccountFormData } from '@/types/forms';
 import { usePaymentProvidersStore } from '@/store/usePaymentProvidersStore';
-import type { PaymentProvidersDto } from '@/types/paymentAccounts/paymentProviders.types';
 import { MappedWallet } from '@/types/wallets';
 
 export default function AddAccountForm({
