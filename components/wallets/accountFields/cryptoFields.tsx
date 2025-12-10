@@ -117,6 +117,7 @@ const CryptoFields = ({ register, errors, control, defaultValues }: CryptoFields
                 }}
                 errors={errors}
                 blockAll={false}
+                token={session?.accessToken}
               />
               <input type="hidden" {...field} />
             </>

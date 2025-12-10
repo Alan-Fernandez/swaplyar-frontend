@@ -47,5 +47,5 @@ export interface CreateBankAccountRequest {
   currency: string;
   ownerType: 'individual' | 'business';
   isActive?: boolean;
-  details?: Array<{ fieldKey: string; fieldValue: string }>;
+  details?: BankAccountDetailResponseDto[]; // Array de detalles adicionales
 }

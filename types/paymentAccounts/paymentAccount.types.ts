@@ -18,7 +18,6 @@ export interface PaymentAccount {
   currency: string; // Moneda
   status: boolean; // Estado activo/inactivo
   isActive: boolean;
-  providerName?: string; // Nombre del proveedor (para virtual/crypto)
   createdAt: string;
-  details: PaymentAccountDetails; // Datos específicos según tipo
+  details?: PaymentAccountDetails; // Datos específicos según tipo (incluye paymentProvider)
 }

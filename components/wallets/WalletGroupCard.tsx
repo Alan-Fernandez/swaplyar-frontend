@@ -7,25 +7,8 @@ import Image from 'next/image';
 import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
 import ReusableWalletCard from './walletCard';
 import { mapWalletDetails } from '@/utils/wallet/mapWalletDetails';
+import { getWalletLogos } from '@/utils/wallet/getWalletLogos';
 import type { PaymentAccount } from '@/types/paymentAccounts';
-import {
-  PaypalImg,
-  PaypalDarkImg,
-  PayoneerUsdImg,
-  PayoneerUsdDarkImg,
-  WiseUsdImg,
-  WiseUsdDarkImg,
-  TetherImg,
-  TetherDarkImg,
-  PixImg,
-  PixDarkImg,
-  BankImg,
-  BankDarkImg,
-  WiseEurImg,
-  WiseEurDarkImg,
-  PayoneerEurImg,
-  PayoneerEurDarkImg,
-} from '@/utils/assets/imgDatabaseCloudinary';
 
 interface WalletGroupCardProps {
   type: string; // Este es el providerCode (paypal, bank, wise_eur, tether, etc.)
@@ -35,31 +18,6 @@ interface WalletGroupCardProps {
   onToggleFavorite?: (walletId: string) => void;
   isFavorite?: (walletId: string) => boolean;
 }
-
-const getWalletLogos = (providerCode: string) => {
-  switch (providerCode) {
-    case 'paypal':
-      return { logo: PaypalImg, logoDark: PaypalDarkImg };
-    case 'payoneer_eur':
-      return { logo: PayoneerEurImg, logoDark: PayoneerEurDarkImg };
-    case 'payoneer_usd':
-      return { logo: PayoneerUsdImg, logoDark: PayoneerUsdDarkImg };
-    case 'wise_eur':
-      return { logo: WiseEurImg, logoDark: WiseEurDarkImg };
-    case 'wise_usd':
-      return { logo: WiseUsdImg, logoDark: WiseUsdDarkImg };
-    case 'tether':
-    case 'receiver_crypto':
-      return { logo: TetherImg, logoDark: TetherDarkImg };
-    case 'pix':
-      return { logo: PixImg, logoDark: PixDarkImg };
-    case 'bank':
-    case 'transferencia':
-      return { logo: BankImg, logoDark: BankDarkImg };
-    default:
-      return { logo: BankImg, logoDark: BankDarkImg };
-  }
-};
 
 export default function WalletGroupCard({ type: providerCode, wallets, onDelete, onEdit, onToggleFavorite, isFavorite }: WalletGroupCardProps) {
   const { isDark } = useDarkTheme();

@@ -8,7 +8,6 @@ import CustomInput from '@/components/ui/Input/CustomInput';
 import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
 import { useCryptoNetworksStore } from '@/store/useCryptoNetworksStore';
 import { fallbackCryptoNetworks, getCryptoNetworkIcon } from '@/utils/cryptoNetworksFallback';
-import { useSession } from 'next-auth/react';
 
 interface CryptoNetworkOption {
   value: string;
@@ -16,25 +15,24 @@ interface CryptoNetworkOption {
   image: JSX.Element;
 }
 
-const SelectRed: React.FC<SelectRedProps> = ({ selectedRed, setSelectedRed, errors, blockAll }) => {
+const SelectRed: React.FC<SelectRedProps & { token?: string }> = ({ selectedRed, setSelectedRed, errors, blockAll, token }) => {
   const fieldName = 'red_selection';
   const errorMessage = (errors as { [key: string]: FieldError })[fieldName]?.message;
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const { isDark } = useDarkTheme();
-  const { data: session } = useSession();
   
-  // Store para redes de criptomonedas
+  // Store para redes de criptomonedas (compartido con CryptoFields)
   const { networks, ensureNetworksLoaded, getActiveNetworks } = useCryptoNetworksStore();
 
-  // Lazy load networks
+  // Lazy load networks solo si se pasó token (evitar duplicación)
   useEffect(() => {
-    if (session?.accessToken) {
-      ensureNetworksLoaded(session.accessToken).catch((err) => {
+    if (token) {
+      ensureNetworksLoaded(token).catch((err) => {
         console.warn('Failed to load crypto networks, using fallback:', err);
       });
     }
-  }, [ensureNetworksLoaded, session?.accessToken]);
+  }, [ensureNetworksLoaded, token]);
 
   // Construir opciones desde el store o fallback
   const options = useMemo<CryptoNetworkOption[]>(() => {

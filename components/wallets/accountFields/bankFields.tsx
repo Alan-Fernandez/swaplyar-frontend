@@ -25,7 +25,6 @@ const BankFields = ({ register, errors, defaultValues }: BankFieldsProps) => (
     <input type="hidden" {...register('accountType')} defaultValue="bank" />
     <input type="hidden" {...register('currency')} defaultValue={defaultValues?.currency || 'ARS'} />
     <input type="hidden" {...register('ownerType')} defaultValue="individual" />
-    <input type="hidden" {...register('ownerType')} defaultValue="individual" />
 
     <CustomInput
       label="Nombre"

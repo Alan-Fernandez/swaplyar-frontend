@@ -10,9 +10,8 @@ import ShortButton from '@/components/ui/NewButtons/ShortButton';
 import WalletGroupCard from '@/components/wallets/WalletGroupCard';
 import { usePaymentAccountsStore } from '@/store/usePaymentAccountsStore';
 import {
-  convertFormDataToBankRequest,
-  convertFormDataToVirtualBankRequest,
-  convertFormDataToCryptoRequest,
+  processAccountFormData,
+  getAccountDefaultValues,
 } from '@/utils/accountFormAdapter';
 import type { PaymentAccount } from '@/types/paymentAccounts';
 import type { AccountFormData } from '@/types/forms';
@@ -101,38 +100,28 @@ export default function VirtualWallets() {
       return;
     }
 
-    try {  
+    try {
+      // Manejar PIX por separado (no implementado aún)
+      if (accountType === 'pix') {
+        console.log('PIX account creation pending backend integration:', formData);
+        setError('PIX aún no está disponible. Próximamente.');
+        return;
+      }
+
       // Convertir datos del formulario según el tipo de cuenta
+      const accountData = processAccountFormData(formData, accountType) as any;
+      
+      // Ejecutar la acción de crear según el tipo
       switch (accountType) {
-        case 'bank': {
-          const bankData = convertFormDataToBankRequest(formData);
-          console.log("BankData", bankData);
-          const response = await createBank(bankData, token);
-          console.log("Bank account created:", response);
+        case 'bank':
+          await createBank(accountData, token);
           break;
-        }
-
-        case 'virtual_bank': {
-          const virtualData = convertFormDataToVirtualBankRequest(formData);
-          await createVirtualBank(virtualData, token);
+        case 'virtual_bank':
+          await createVirtualBank(accountData, token);
           break;
-        }
-
-        case 'crypto': {
-          const cryptoData = convertFormDataToCryptoRequest(formData);
-          await createCrypto(cryptoData, token);
+        case 'crypto':
+          await createCrypto(accountData, token);
           break;
-        }
-
-        case 'pix': {
-          // TODO: Implement PIX backend integration when available
-          console.log('PIX account creation pending backend integration:', formData);
-          setError('PIX aún no está disponible. Próximamente.');
-          return;
-        }
-
-        default:
-          throw new Error(`Tipo de cuenta no soportado: ${accountType}`);
       }
 
       setOpen(false);
@@ -327,53 +316,6 @@ export default function VirtualWallets() {
           )}
         >
           {editingAccount && (() => {
-            // Construir defaultValues según el tipo de cuenta
-            const getDefaultValues = (): Partial<AccountFormData> => {
-              const base = {
-                paymentProviderId: editingAccount.details.paymentProvider?.paymentProviderId || '',
-                accountName: editingAccount.accountName || '',
-              };
-
-              switch (editingAccount.accountType) {
-                case 'bank': {
-                  const details = editingAccount.details as any;
-                  return {
-                    ...base,
-                    countryId: details.countryId,
-                    firstName: details.holderName?.split(' ')[0] || '',
-                    lastName: details.holderName?.split(' ').slice(1).join(' ') || '',
-                    documentValue: details.documentValue,
-                    documentType: details.documentType,
-                    bankName: details.bankName,
-                    accountNumber: details.accountNumber,
-                    currency: details.currency || editingAccount.currency,
-                    iban: details.iban,
-                    swift: details.swift,
-                  };
-                }
-                case 'virtual_bank': {
-                  const details = editingAccount.details as any;
-                  return {
-                    ...base,
-                    emailAccount: details.emailAccount,
-                    accountAlias: details.accountAlias,
-                    currency: details.currency || editingAccount.currency,
-                  };
-                }
-                case 'crypto': {
-                  const details = editingAccount.details as any;
-                  return {
-                    ...base,
-                    cryptoNetworkId: details.cryptoNetwork?.cryptoNetworkId || '',
-                    wallet: details.walletAddress,
-                    tagOrMemo: details.tagOrMemo,
-                  };
-                }
-                default:
-                  return base;
-              }
-            };
-
             return (
               <AddAccountForm
                 onSubmitData={async (formData: AccountFormData) => {
@@ -387,23 +329,22 @@ export default function VirtualWallets() {
 
                   try {
                     const formDataWithUserId = { ...formData, userId };
+                    const accountData = processAccountFormData(
+                      formDataWithUserId, 
+                      editingAccount.accountType as 'bank' | 'virtual_bank' | 'crypto'
+                    ) as any;
                     
+                    // Ejecutar la acción de update según el tipo
                     switch (editingAccount.accountType) {
-                      case 'bank': {
-                        const bankData = convertFormDataToBankRequest(formDataWithUserId);
-                        await updateBank(editingAccount.id, bankData, token);
+                      case 'bank':
+                        await updateBank(editingAccount.id, accountData, token);
                         break;
-                      }
-                      case 'virtual_bank': {
-                        const virtualData = convertFormDataToVirtualBankRequest(formDataWithUserId);
-                        await updateVirtualBank(editingAccount.id, virtualData, token);
+                      case 'virtual_bank':
+                        await updateVirtualBank(editingAccount.id, accountData, token);
                         break;
-                      }
-                      case 'crypto': {
-                        const cryptoData = convertFormDataToCryptoRequest(formDataWithUserId);
-                        await updateCrypto(editingAccount.id, cryptoData, token);
+                      case 'crypto':
+                        await updateCrypto(editingAccount.id, accountData, token);
                         break;
-                      }
                     }
                     
                     setEditModalOpen(false);
@@ -417,7 +358,7 @@ export default function VirtualWallets() {
                 accountType={editingAccount.accountType as 'bank' | 'virtual_bank' | 'crypto' | 'pix'}
                 setAccountType={setAccountType}
                 setOpen={setEditModalOpen}
-                defaultValues={getDefaultValues()}
+                defaultValues={getAccountDefaultValues(editingAccount)}
                 isEditing={true}
               />
             );

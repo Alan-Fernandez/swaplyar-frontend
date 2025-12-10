@@ -8,59 +8,108 @@
  * Combina campos del formulario antiguo y nuevos para Payment Accounts
  */
 export interface AccountFormData {
-  // Campos de identificación básicos
+  // ===== CAMPOS LEGACY (NO USAR EN CÓDIGO NUEVO) =====
+  /**
+   * @deprecated Use `firstName` instead
+   */
   nombre?: string;
+  
+  /**
+   * @deprecated Use `lastName` instead
+   */
   apellido?: string;
-  firstName?: string;
-  lastName?: string;
-
-  // Campos de documento
-  documentType?: string;
+  
+  /**
+   * @deprecated Use `documentValue` instead
+   */
   dni?: string;
-  documentValue?: string;
+  
+  /**
+   * @deprecated Use `documentValue` instead (for Brazilian documents)
+   */
   cpf?: string;
-
-  // Campos bancarios
-  bankName?: string;
-  accountNumber?: string;
-  iban?: string;
-  swift?: string;
-
-  // Campos de billetera virtual
-  emailAccount?: string;
-  accountAlias?: string;
-
-  // Campos de criptomoneda
-  wallet?: string;
-  walletAddress?: string;
+  
+  /**
+   * @deprecated Use `network` or `cryptoNetworkId` instead
+   */
   red?: string;
-  network?: string;
-  cryptoNetworkId?: string;
-  tagOrMemo?: string;
-
-  // Campos de PIX
+  
+  /**
+   * @deprecated Use `wallet` instead
+   */
+  walletAddress?: string;
+  
+  /**
+   * @deprecated PIX not yet implemented - pending backend integration
+   */
   pix_key?: string;
+  
+  /**
+   * @deprecated PIX not yet implemented - pending backend integration
+   */
   pix_value?: string;
+  
+  /**
+   * @deprecated Use `pixValue` instead (consistent naming)
+   */
   pixValue?: string;
-
-  // Campos de moneda y configuración
-  currency?: string;
+  
+  /**
+   * @deprecated Use `accountType` instead
+   */
   tipoCuenta?: string;
+  
+  /**
+   * @deprecated Use `countryId` instead
+   */
   pais?: string;
-
-  // Campos específicos para Payment Accounts
-  paymentProviderId: string;
-  countryId?: string;
-  accountType?: string;
-  ownerType?: 'individual' | 'business';
-  isActive?: boolean;
-
-  // Campos adicionales
+  
+  /**
+   * @deprecated Legacy field, no longer used
+   */
+  cvu?: string;
+  
+  /**
+   * @deprecated Legacy field, use specific typed fields instead
+   */
   details?: string | Array<{ 
     fieldKey: string; 
     fieldLabel?: string;
     fieldValue: string;
     isEncrypted?: boolean;
   }>;
-  cvu?: string;
+
+  // ===== CAMPOS ACTUALES (Payment Accounts API) =====
+  
+  // Identificación personal
+  firstName?: string;
+  lastName?: string;
+
+  // Documentación
+  documentType?: string;
+  documentValue?: string;
+
+  // Bancarios
+  bankName?: string;
+  accountNumber?: string;
+  iban?: string;
+  swift?: string;
+
+  // Billetera virtual
+  emailAccount?: string;
+  accountAlias?: string;
+
+  // Criptomoneda
+  wallet?: string;
+  network?: string;
+  cryptoNetworkId?: string; // UUID de la red crypto
+  tagOrMemo?: string;
+
+  // Configuración
+  currency?: string;
+  paymentProviderId: string; // UUID del proveedor de pago
+  countryId?: string; // UUID del país
+  accountType?: string;
+  ownerType?: 'individual' | 'business';
+  isActive?: boolean;
 }

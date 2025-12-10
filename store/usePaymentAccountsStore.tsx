@@ -452,20 +452,16 @@ export const usePaymentAccountsStore = create<PaymentAccountsStoreState>(
           currency: acc.currency || 'USD',
           status: acc.isActive,
           isActive: acc.isActive,
-          providerName: acc.paymentProvider.name,
           createdAt: acc.createdAt,
-          details: acc,
         })),
         ...cryptoAccounts.map((acc) => ({
           id: acc.cryptoAccountId,
           accountType: 'crypto' as const,
-          accountName: acc.cryptoNetwork.name,
+          accountName: acc.cryptoNetwork.title,
           currency: acc.cryptoNetwork.code,
           status: acc.isActive,
           isActive: acc.isActive,
-          providerName: acc.paymentProvider.name,
           createdAt: acc.createdAt,
-          details: acc,
         })),
       ];
 

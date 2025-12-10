@@ -92,3 +92,72 @@ export function convertFormDataToCryptoRequest(
     tagOrMemo: formData.tagOrMemo,
   };
 }
+
+/**
+ * Función unificada para procesar datos de formulario según el tipo de cuenta
+ * Útil para eliminar duplicación en create/update
+ */
+export function processAccountFormData(
+  formData: AccountFormData,
+  accountType: 'bank' | 'virtual_bank' | 'crypto'
+): CreateBankAccountRequest | CreateVirtualBankAccountRequest | CreateCryptoAccountRequest {
+  switch (accountType) {
+    case 'bank':
+      return convertFormDataToBankRequest(formData);
+    case 'virtual_bank':
+      return convertFormDataToVirtualBankRequest(formData);
+    case 'crypto':
+      return convertFormDataToCryptoRequest(formData);
+    default:
+      throw new Error(`Tipo de cuenta no soportado: ${accountType}`);
+  }
+}
+
+/**
+ * Extrae valores por defecto de un PaymentAccount para pre-llenar el formulario de edición
+ */
+export function getAccountDefaultValues(account: any): Partial<AccountFormData> {
+  const base = {
+    paymentProviderId: account.details.paymentProvider?.paymentProviderId || '',
+    accountName: account.accountName || '',
+  };
+
+  switch (account.accountType) {
+    case 'bank': {
+      const details = account.details as any;
+      return {
+        ...base,
+        countryId: details.countryId,
+        firstName: details.holderName?.split(' ')[0] || '',
+        lastName: details.holderName?.split(' ').slice(1).join(' ') || '',
+        documentValue: details.documentValue,
+        documentType: details.documentType,
+        bankName: details.bankName,
+        accountNumber: details.accountNumber,
+        currency: details.currency || account.currency,
+        iban: details.iban,
+        swift: details.swift,
+      };
+    }
+    case 'virtual_bank': {
+      const details = account.details as any;
+      return {
+        ...base,
+        emailAccount: details.emailAccount,
+        accountAlias: details.accountAlias,
+        currency: details.currency || account.currency,
+      };
+    }
+    case 'crypto': {
+      const details = account.details as any;
+      return {
+        ...base,
+        cryptoNetworkId: details.cryptoNetwork?.cryptoNetworkId || '',
+        wallet: details.walletAddress,
+        tagOrMemo: details.tagOrMemo,
+      };
+    }
+    default:
+      return base;
+  }
+}
