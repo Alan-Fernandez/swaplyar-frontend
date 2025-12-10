@@ -81,7 +81,7 @@ export const useAmountCalculator = () => {
 
     const timeout = setTimeout(() => {
       calculate(parseFloat(sendAmount));
-    }, 300); // 👈 espera 300 ms tras dejar de escribir
+    }, 2000); // 👈 espera 2000 ms tras dejar de escribir
 
     return () => clearTimeout(timeout);
   }, [sendAmount, selectedSendingSystem, selectedReceivingSystem]);
@@ -97,7 +97,7 @@ export const useAmountCalculator = () => {
 
     const timeout = setTimeout(() => {
       calculate(parseFloat(receiveAmount), true);
-    }, 300); // 👈 igual retardo
+    }, 2000); // 👈 igual retardo
 
     return () => clearTimeout(timeout);
   }, [receiveAmount, selectedSendingSystem, selectedReceivingSystem]);

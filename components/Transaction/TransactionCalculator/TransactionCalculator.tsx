@@ -14,6 +14,7 @@ import { useStepperStore } from '@/store/stateStepperStore';
 import SystemInfo from '../SystemInfo/SystemInfo';
 import { systems } from '@/utils/dataCoins';
 import { validSendReceive } from '@/utils/currencyApis';
+import { calculateSendAmountFromReceive } from '@/utils/calculateSendAmountFromReceive';
 //components y otros
 import InvertSystems from '../InvertSystems/InvertSystems';
 import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
@@ -50,11 +51,40 @@ export default function TransactionCalculator() {
   const sendAmountNum = sendAmount ? parseFloat(sendAmount) : 0;
   const receiveAmountNum = receiveAmount ? parseFloat(receiveAmount) : 0;
   const { rates } = getExchangeRateStore.getState();
+  const usdToArsRate = rates?.currentValueUSDBlueSale ?? 0;
+  const eurToUsdRate = rates?.currentValueEURToUSD ?? 0;
+  const usdToBrlRate = rates?.currentValueUSDToBRL ?? 0;
+  const arsToBrlRate = usdToArsRate > 0 ? (1 / usdToArsRate) * usdToBrlRate : 0;
+
   useEffect(() => {
     if (!pass && pathname === '/es/inicio/formulario-de-solicitud') {
       router.push('/es/inicio');
     }
   }, [pass, pathname, router]);
+
+  const handleReceiveAmountChangeWithCalculation = (value: string) => {
+    handleReceiveAmountChange(value);
+
+    if (!value || parseFloat(value) <= 0) {
+      handleSendAmountChange('');
+      return;
+    }
+
+    const sendCalculated = calculateSendAmountFromReceive({
+      receiveValue: value,
+      couponUsdAmount: 0,
+      selectedSendingSystem,
+      selectedReceivingSystem,
+      rateForOne,
+      rateForOneBank: rateForOne,
+      usdToArsRate,
+      eurToUsdRate,
+      usdToBrlRate,
+      arsToBrlRate,
+    });
+
+    handleSendAmountChange(sendCalculated.toFixed(2));
+  };
 
   const handleDirection = () => {
     sessionStorage.setItem('accesoPermitido', 'true');
@@ -138,7 +168,7 @@ export default function TransactionCalculator() {
             showOptions={activeSelect === 'receive'}
             toggleSelect={() => toggleSelect('receive')}
             value={receiveAmount}
-            onChange={handleReceiveAmountChange}
+            onChange={handleReceiveAmountChangeWithCalculation}
             isSending={false}
           />
           <div className="flex min-h-[25px] w-full items-end justify-center sm:min-h-[30px]">
