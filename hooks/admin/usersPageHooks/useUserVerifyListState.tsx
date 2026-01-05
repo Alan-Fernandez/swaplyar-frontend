@@ -26,15 +26,17 @@ export const UserVerifyContext = createContext<UserVerifyContextType | undefined
 
 export function UserVerifyListProvider({ children }: { children: ReactNode }) {
   const [verificationList, setVerificationList] = useState<VerifiedUsersResponse>(initialVerificationList);
-  const [verificationListFiltered, setVerificationListFiltered] = useState<VerificationItem[]>(verificationList.data || []);
+  const [verificationListFiltered, setVerificationListFiltered] = useState<VerificationItem[]>(
+    verificationList.data || [],
+  );
 
   const updateVerificationList = useCallback(async (currentPage: number, perPage: number) => {
     try {
-    const newVerificationList = await getverificationList(currentPage, perPage);
-    setVerificationList(newVerificationList);
-    setVerificationListFiltered(newVerificationList.data || []);
+      const newVerificationList = await getverificationList(currentPage, perPage);
+      setVerificationList(newVerificationList);
+      setVerificationListFiltered(newVerificationList.data || []);
     } catch (error) {
-      console.error('Error updating verification list:', error);  
+      console.error('Error updating verification list:', error);
     }
   }, []);
 

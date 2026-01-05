@@ -8,12 +8,7 @@ type ArrowDownProps = {
 
 const ArrowDown: FC<ArrowDownProps> = ({ copy = false, color, className }) => {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      viewBox="0 0 48 48"
-      style={{ color }}
-    >
+    <svg xmlns="http://www.w3.org/2000/svg" className={className} viewBox="0 0 48 48" style={{ color }}>
       <path
         fill="none"
         stroke={copy ? '#12C971' : 'currentColor'}

@@ -6,11 +6,7 @@ import ServiceTransaction from '@/components/admin/TransactionPageComponents/Ser
 /**
  * Hook para actualizar periódicamente el estado de la transacción
  */
-export function useTransactionStatusUpdate(
-  transId: string,
-  setStatus: (status: string) => void,
-  token: string
-) {
+export function useTransactionStatusUpdate(transId: string, setStatus: (status: string) => void, token: string) {
   // Update transaction status periodically
   useEffect(() => {
     if (!transId || !token) return;

@@ -5,7 +5,6 @@ type TickProps = {
 };
 
 const Copy: FC<TickProps> = ({ color }) => {
-
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="31" height="31" viewBox="0 0 41 41" fill="none">
       <path

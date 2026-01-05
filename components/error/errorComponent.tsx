@@ -46,7 +46,7 @@ const NotFoundComponent = () => {
               alt="Descripción de la imagen 404"
               width={1600}
               height={800}
-              className="hidden md-phone:block w-[120%] scale-125 object-cover object-center xl-desktop:px-0 transition-all duration-500"
+              className="hidden w-[120%] scale-125 object-cover object-center transition-all duration-500 md-phone:block xl-desktop:px-0"
             />
 
             <Image
@@ -84,14 +84,14 @@ const NotFoundComponent = () => {
             <Image
               src={Post1_404}
               alt="Man smiling with tablet"
-              className="z-10 h-[291px] w-[200px] object-fit hidden md:block md:h-[355px] lg:h-[475px] scale-75"
+              className="object-fit z-10 hidden h-[291px] w-[200px] scale-75 md:block md:h-[355px] lg:h-[475px]"
               width={400}
               height={220}
             />
             <Image
               src={Post2_404}
               alt="Woman smiling with a laptop"
-              className=" hidden md:block z-10 h-[291px] w-[185px] object-fit md:h-[355px] md:w-[350px] lg:h-[475px] lg:w-[400px] scale-75"
+              className="object-fit z-10 hidden h-[291px] w-[185px] scale-75 md:block md:h-[355px] md:w-[350px] lg:h-[475px] lg:w-[400px]"
               width={300}
               height={220}
             />

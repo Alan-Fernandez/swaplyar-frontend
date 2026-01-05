@@ -55,10 +55,10 @@ export const LoginForm = () => {
   };
 
   return (
-    <div className="flex my-[60px] md:mt-[120px] md:mb-[80px] lg:mt-[150px] lg:mb-[250px] px-4 flex-col items-center justify-center">
+    <div className="my-[60px] flex flex-col items-center justify-center px-4 md:mb-[80px] md:mt-[120px] lg:mb-[250px] lg:mt-[150px]">
       <form
         onSubmit={handleSubmit(submitEmail)}
-        className="flex w-full max-w-96 md:max-w-[430px] lg:max-w-[484px] flex-col rounded-2xl gap-3 bg-custom-whiteD-500 py-10 px-5 shadow-md dark:bg-calculatorDark dark:shadow-dark-form"
+        className="flex w-full max-w-96 flex-col gap-3 rounded-2xl bg-custom-whiteD-500 px-5 py-10 shadow-md dark:bg-calculatorDark dark:shadow-dark-form md:max-w-[430px] lg:max-w-[484px]"
       >
         <AuthTitle>Iniciar Sesión</AuthTitle>
 
@@ -79,24 +79,18 @@ export const LoginForm = () => {
           disabled={loading}
         />
 
-        
-          <AuthButton
-            label="Ingresar"
-            disabled={loading || !watch('email') || !!errors.email}
-            loading={loading}
+        <AuthButton
+          label="Ingresar"
+          disabled={loading || !watch('email') || !!errors.email}
+          loading={loading}
           isDark={isDark}
-          className='md:text-lg lg:text-xl max-h-[42px]'
-          />
-        
+          className="max-h-[42px] md:text-lg lg:text-xl"
+        />
 
         <AuthSeparator />
 
-        <ShortButton
-          href='/es/registro'
-          text="Registrate aquí"
-          className='!w-full md:text-lg max-h-[42px]'
-        />
-        
+        <ShortButton href="/es/registro" text="Registrate aquí" className="max-h-[42px] !w-full md:text-lg" />
+
         {errorMessage && <p className="mt-5 text-center text-errorColor">{errorMessage}</p>}
       </form>
     </div>

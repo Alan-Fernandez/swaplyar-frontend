@@ -31,7 +31,7 @@ export default auth((req) => {
     }
     //Si está logueado y va a /es/inicio, redirigir
     if (isLoggedIn && pathname === '/es/inicio') {
-          return NextResponse.redirect(new URL('/es/auth/solicitud', req.url));
+      return NextResponse.redirect(new URL('/es/auth/solicitud', req.url));
     }
     // 3) Si ya está logueado y visita rutas de login/registro, redirigir según rol
     if (isLoggedIn && isLoginRoute) {

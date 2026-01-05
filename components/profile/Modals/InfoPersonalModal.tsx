@@ -37,7 +37,7 @@ const InfoPersonalModal = ({ show, setShow }: InfoPersonalModalProps) => {
 
   const onSubmit = async (data: FormData) => {
     try {
-      if (!token) throw new Error("No access token available");
+      if (!token) throw new Error('No access token available');
       setLoading(true);
 
       if (data.alias) {
@@ -57,9 +57,8 @@ const InfoPersonalModal = ({ show, setShow }: InfoPersonalModalProps) => {
           });
         }
       }
-
     } catch (err) {
-      console.error("Error al actualizar perfil:", err);
+      console.error('Error al actualizar perfil:', err);
     } finally {
       setLoading(false);
       setShow(false);
@@ -77,7 +76,9 @@ const InfoPersonalModal = ({ show, setShow }: InfoPersonalModalProps) => {
     >
       <div className="flex flex-col gap-4 text-start font-textFont">
         <span>Decinos cómo te gusta que te llamen</span>
-        <span className="italic font-light">Usaremos este apodo cada vez que te hablemos por mensajes o notificaciones.</span>
+        <span className="font-light italic">
+          Usaremos este apodo cada vez que te hablemos por mensajes o notificaciones.
+        </span>
         <form onSubmit={handleSubmit(onSubmit)} className="w-full">
           <CustomInput
             label="Apodo"
@@ -88,7 +89,7 @@ const InfoPersonalModal = ({ show, setShow }: InfoPersonalModalProps) => {
             value={watch('alias')}
           />
         </form>
-        {errors.alias && <p className="text-red-500 text-sm">{errors.alias.message}</p>}
+        {errors.alias && <p className="text-sm text-red-500">{errors.alias.message}</p>}
       </div>
     </ProfileModalLayout>
   );

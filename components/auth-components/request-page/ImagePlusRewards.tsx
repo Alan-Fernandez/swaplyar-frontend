@@ -20,7 +20,7 @@ export const ImagePlusRewards = () => {
         <Image
           src={plusRewardsLight}
           alt="Plus Rewards"
-            width={187.5}
+          width={187.5}
           height={96}
           className="object-cover xs-mini-phone:w-[220px] md-phone:w-[260px]"
         />

@@ -8,7 +8,6 @@ export interface TransactionByUserId {
   data: Transaction[];
 }
 
-
 export interface Transaction {
   id: string;
   countryTransaction: string;
@@ -43,18 +42,18 @@ export interface SenderAccount {
 }
 
 export interface SenderAccountCreateTransaction {
+  id: string;
+  paymentMethod: {
     id: string;
-    paymentMethod: {
-        id: string;
-        platformId: string;
-        method: string;
-        currency: string | null;
-        bankName: string | null;
-        sendMethodKey: string | null;
-        sendMethodValue: string | null;
-        documentType: string | null;
-        documentValue: string | null;
-    };
+    platformId: string;
+    method: string;
+    currency: string | null;
+    bankName: string | null;
+    sendMethodKey: string | null;
+    sendMethodValue: string | null;
+    documentType: string | null;
+    documentValue: string | null;
+  };
 }
 
 export interface ReceiverAccount {
@@ -67,18 +66,18 @@ export interface ReceiverAccount {
 }
 
 export interface ReceiverAccountCreateTransaction {
+  id: string;
+  paymentMethod: {
     id: string;
-    paymentMethod: {
-        id: string;
-        platformId: string;
-        method: string;
-        currency: string | null;
-        bankName: string | null;
-        sendMethodKey: string | null;
-        sendMethodValue: string | null;
-        documentType: string | null;
-        documentValue: string | null;
-    };
+    platformId: string;
+    method: string;
+    currency: string | null;
+    bankName: string | null;
+    sendMethodKey: string | null;
+    sendMethodValue: string | null;
+    documentType: string | null;
+    documentValue: string | null;
+  };
 }
 
 export interface Amount {
@@ -91,7 +90,7 @@ export interface Amount {
 }
 
 export interface ProofOfPayment {
-    id: string;
-    imgUrl: string;
-    createAt: string;
+  id: string;
+  imgUrl: string;
+  createAt: string;
 }

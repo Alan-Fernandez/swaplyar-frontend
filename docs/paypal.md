@@ -19,12 +19,10 @@ El componente acepta los siguientes props dinámicos para personalizar su funcio
 ### **Flujo del Componente**
 
 1. **Creación de Órdenes**:
-
    - El componente realiza una solicitud `POST` a la API `/api/paypal` para crear una orden de compra.
    - Los valores de `currency` y `amount` se envían como parte de la solicitud.
 
 2. **Captura de Pago**:
-
    - Cuando el usuario aprueba el pago (`onApprove`), el sistema captura la información del pagador:
      - Nombre completo del pagador.
      - Correo electrónico asociado al pago.
@@ -87,12 +85,10 @@ La ruta API de PayPal es responsable de manejar la comunicación con los servido
 ## 🎯 Notas Adicionales
 
 - **Entornos de PayPal**:
-
   - La integración se prueba inicialmente en el entorno **sandbox**.
   - Una vez funcional, se migra al entorno de **producción** utilizando las credenciales apropiadas.
 
 - **Seguridad**:
-
   - Las credenciales (`clientId` y `secretKey`) nunca deben estar expuestas en el frontend.
   - Asegúrate de almacenarlas de manera segura en variables de entorno en el servidor.
 

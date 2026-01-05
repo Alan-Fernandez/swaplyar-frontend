@@ -7,7 +7,6 @@ interface ReceiverDataProps {
 }
 
 const ReceiverData: React.FC<ReceiverDataProps> = ({ trans }) => {
-
   return (
     <article className={`${trans.regret_id ? 'hidden' : 'inline-flex'} w-[100%] flex-col gap-2`}>
       <article className="divide-b-2 flex flex-col items-start gap-3">
@@ -16,9 +15,7 @@ const ReceiverData: React.FC<ReceiverDataProps> = ({ trans }) => {
           {getReceiverLabels(trans).map((item, index) => (
             <article key={index} className="flex w-full justify-between rounded-lg bg-gray-100 p-3 dark:bg-gray-800">
               <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">{item.label}</p>
-              <p className="text-base text-gray-700 dark:text-white">
-                {item.value || 'No disponible'}
-              </p>
+              <p className="text-base text-gray-700 dark:text-white">{item.value || 'No disponible'}</p>
             </article>
           ))}
         </div>

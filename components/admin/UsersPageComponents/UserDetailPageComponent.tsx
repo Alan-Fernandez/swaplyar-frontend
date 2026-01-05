@@ -1,4 +1,3 @@
-
 import { UserDetailsSection } from './UserDetailsSection';
 import { UserDocumentSection } from './UserDocumentSection';
 import { UserHeader } from './UserHeader';
@@ -23,7 +22,7 @@ export async function UserDetailPageComponent({ verificationId }: { verification
   const wallets = await getUserWalletAccountByUserId(verification?.data.user_id, token || '');
   const transactions = await getAdminTransactionsByEmail(verification?.data.user_profile.email);
   // const discounts = await getDiscountsByUserId(verification?.data.user_id, token || '');
-  
+
   return (
     <div className="min-h-screen">
       <UserVerifyProvider verification={verification.data}>
@@ -42,7 +41,7 @@ export async function UserDetailPageComponent({ verificationId }: { verification
               {wallets.length > 0 ? (
                 <WalletsSection wallets={wallets} />
               ) : (
-                <div className="border rounded-md p-4 text-muted-foreground text-sm italic">
+                <div className="text-muted-foreground rounded-md border p-4 text-sm italic">
                   Este usuario no tiene cuentas registradas.
                 </div>
               )}

@@ -20,7 +20,7 @@ import ClientEditCancelMessage, {
 } from '../TransactionModal/componentesModal/ui/ClientEditCancelMessage';
 import type { TransactionV2 } from '@/types/transactions/transactionsType';
 import { useTransactionFlow } from '../utils/useTransactionHistoryState';
-import type { Note } from '@/types/transactions/transactionsType'
+import type { Note } from '@/types/transactions/transactionsType';
 
 interface TransactionPageClientComponentProps {
   initialTransaction: TransactionV2;
@@ -188,7 +188,11 @@ export default function TransactionPageClientComponent({
                       ? ClientMessageType.Edit
                       : null
                 }
-                message={initialTransaction.regret?.description ? initialTransaction.regret.description : initialTransaction.note?.message}
+                message={
+                  initialTransaction.regret?.description
+                    ? initialTransaction.regret.description
+                    : initialTransaction.note?.message
+                }
                 imageUrl={initialTransaction.note?.img_url}
                 createdAt={initialTransaction.createdAt}
               />

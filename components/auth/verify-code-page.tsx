@@ -21,7 +21,6 @@ type FormInputs = {
 
 const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 
-
 export const VerifyCodePage = () => {
   const {
     register,
@@ -120,7 +119,8 @@ export const VerifyCodePage = () => {
       }
       console.log('Verification result en verify-code-page:', result);
       if (!result.ok) {
-        const errorMessage = typeof result.message === 'string' ? result.message : 'El código ingresado es incorrecto o ha expirado.';
+        const errorMessage =
+          typeof result.message === 'string' ? result.message : 'El código ingresado es incorrecto o ha expirado.';
         const cleanMessage = errorMessage.replace(/Read more at.*$/, '').trim();
         setError('verificationCode', {
           type: 'manual',
@@ -194,22 +194,23 @@ export const VerifyCodePage = () => {
   const verificationCodeValues = watch('verificationCode');
   const isCodeComplete = verificationCodeValues?.join('').length === 6;
 
-
   return (
-    <div className="flex h-full my-[60px] md:mt-[120px] md:mb-[80px] lg:mt-[150px] lg:mb-[250px] flex-col items-center justify-start">
+    <div className="my-[60px] flex h-full flex-col items-center justify-start md:mb-[80px] md:mt-[120px] lg:mb-[250px] lg:mt-[150px]">
       <form
         onSubmit={handleSubmit(verifyCode)}
-        className="flex w-[356px] md:w-[430px] lg:w-[484px] px-2 py-5 flex-col gap-2 rounded-2xl font-textFont bg-custom-whiteD-500 shadow-md dark:bg-calculatorDark"
+        className="flex w-[356px] flex-col gap-2 rounded-2xl bg-custom-whiteD-500 px-2 py-5 font-textFont shadow-md dark:bg-calculatorDark md:w-[430px] lg:w-[484px]"
       >
-        <AuthTitle >Iniciar Sesión</AuthTitle>
+        <AuthTitle>Iniciar Sesión</AuthTitle>
 
-        <label htmlFor="verificationCode" className={'my-2 flex flex-col text-center text-lightText dark:text-darkText'}>
-          Se envió un código de verificación a
-          <span className="font-bold">{email}</span>
+        <label
+          htmlFor="verificationCode"
+          className={'my-2 flex flex-col text-center text-lightText dark:text-darkText'}
+        >
+          Se envió un código de verificación a<span className="font-bold">{email}</span>
         </label>
 
-        <div className='relative'>
-          <span className='w-full flex justify-center items-center mb-4'>Ingrese el código de verificación</span>
+        <div className="relative">
+          <span className="mb-4 flex w-full items-center justify-center">Ingrese el código de verificación</span>
 
           <VerificationCodeInput
             register={register}
@@ -223,14 +224,15 @@ export const VerifyCodePage = () => {
             error={errors.verificationCode ? errors.verificationCode.message : undefined}
             isDark={isDark}
             clearErrors={() => clearErrors('verificationCode')}
-            className="h-[46px] md:h-[56px] lg:h-[58px] gap-[6px] md:gap-[10px] lg:gap-4"
+            className="h-[46px] gap-[6px] md:h-[56px] md:gap-[10px] lg:h-[58px] lg:gap-4"
           />
 
-          {errors.verificationCode && <p className="relative w-full text-center my-4 text-sm text-red-500">• {errors.verificationCode.message}</p>}
+          {errors.verificationCode && (
+            <p className="relative my-4 w-full text-center text-sm text-red-500">• {errors.verificationCode.message}</p>
+          )}
         </div>
 
-
-        <div className="flex justify-end mt-4 mr-1">
+        <div className="mr-1 mt-4 flex justify-end">
           <p
             onClick={timer === 0 && !reLoading && !isLocked ? resendCode : undefined}
             className={clsx('text-buttonsLigth dark:text-darkText', {
@@ -242,7 +244,7 @@ export const VerifyCodePage = () => {
           </p>
         </div>
 
-        <div className="my-3 flex justify-between items-center w-full">
+        <div className="my-3 flex w-full items-center justify-between">
           <div className="flex justify-start">
             <ButtonBack route="/es/iniciar-sesion" isDark={isDark} />
           </div>
@@ -252,24 +254,22 @@ export const VerifyCodePage = () => {
               disabled={!isCodeComplete || loading}
               loading={loading}
               isDark={isDark}
-              className="px-4 w-[220px] xs:w-[250px]"
+              className="w-[220px] px-4 xs:w-[250px]"
             />
           </div>
         </div>
 
-
-
-        {(attempts > 0 && attempts !== 3 && !reLoading) ? (
-          <div className='relative'>
+        {attempts > 0 && attempts !== 3 && !reLoading ? (
+          <div className="relative">
             <p className="relative w-full text-center text-sm dark:text-darkText">
               Tienes {attempts} {attempts === 1 ? 'intento' : 'intentos'} para reenviar el código
             </p>
           </div>
         ) : (
-          <span className='text-sm w-full flex justify-center items-center'>Ingrese el código de verificación</span>
+          <span className="flex w-full items-center justify-center text-sm">Ingrese el código de verificación</span>
         )}
         {isLocked && (
-          <div className='relative'>
+          <div className="relative">
             <p className="relative w-full text-center text-base text-red-500">Estás bloqueado por 5 minutos.</p>
           </div>
         )}

@@ -5,22 +5,20 @@ import { ChevronDown, ChevronUp, Edit } from 'lucide-react';
 import { EditUserModal } from './EditUserModal';
 import { getUserProfileById } from '@/actions/userVerification/verification.action';
 
-
 export function UserAdditionalInfo({ user }: { user: any }) {
   const [isExpanded, setIsExpanded] = useState(true);
   const [openModal, setOpenModal] = useState(false);
   const [profile, setProfile] = useState<any>(null);
   const [refreshKey, setRefreshKey] = useState(0);
-  
-  useEffect(() => {
-  const fetchProfile = async () => {
-    const res = await getUserProfileById(user.user_id);
-    setProfile(res.data);
-    console.log(res.data);
-  };
-  if (user.user_id) fetchProfile();
-}, [user.user_id, refreshKey]);
 
+  useEffect(() => {
+    const fetchProfile = async () => {
+      const res = await getUserProfileById(user.user_id);
+      setProfile(res.data);
+      console.log(res.data);
+    };
+    if (user.user_id) fetchProfile();
+  }, [user.user_id, refreshKey]);
 
   const handleProfileUpdated = () => {
     setRefreshKey((prev) => prev + 1);
@@ -66,7 +64,7 @@ export function UserAdditionalInfo({ user }: { user: any }) {
           ))}
         </div>
 
-        <div className="flex justify-end mt-4">
+        <div className="mt-4 flex justify-end">
           <button
             onClick={() => setOpenModal(true)}
             className="flex items-center gap-1 rounded-full p-2 hover:bg-gray-100 dark:hover:bg-gray-700"
@@ -77,11 +75,7 @@ export function UserAdditionalInfo({ user }: { user: any }) {
       </div>
 
       {openModal && (
-        <EditUserModal
-          user={profile}
-          onClose={() => setOpenModal(false)}
-          onUpdated={handleProfileUpdated} 
-        />
+        <EditUserModal user={profile} onClose={() => setOpenModal(false)} onUpdated={handleProfileUpdated} />
       )}
     </div>
   );

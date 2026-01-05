@@ -24,7 +24,6 @@ En este caso, el contenedor externo envuelve un único div interno. Este div int
 #### **Clases Utilizadas**
 
 1. **Contenedor externo (`<div className="px-4 md:px-8 lg:px-4">`)**:
-
    - Controla los márgenes horizontales.
    - `px-4`: Márgenes pequeños por defecto.
    - `md:px-8`: Márgenes más amplios en pantallas medianas.
@@ -71,7 +70,6 @@ Las clases de espaciado y tamaño se aplican directamente al **contenedor extern
 #### **Clases Utilizadas**
 
 1. **Contenedor externo**:
-
    - `px-4`, `md:px-8`, `lg:px-4`: Márgenes horizontales.
    - `w-full`: Ocupa todo el ancho del contenedor padre.
    - `max-w-screen-phone`, `xs-mini-phone2:max-w-screen-tablet`, `md:max-w-screen-desktop`: Ajustan el ancho máximo para cada breakpoint.
@@ -128,7 +126,6 @@ Las fuentes personalizadas están configuradas en `tailwind.config.ts` y se util
 ### **Cómo Usarlas**
 
 1. **Clases de Fuentes**:
-
    - `font-titleFont`: Aplica la fuente **OpenSans**.
    - `font-textFont`: Aplica la fuente **Roboto**.
 

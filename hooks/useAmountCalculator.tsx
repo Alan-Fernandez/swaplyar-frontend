@@ -81,7 +81,7 @@ export const useAmountCalculator = () => {
 
     const timeout = setTimeout(() => {
       calculate(parseFloat(sendAmount));
-    }, 300); // 👈 espera 300 ms tras dejar de escribir
+    }, 2000); // 👈 espera 2000 ms tras dejar de escribir
 
     return () => clearTimeout(timeout);
   }, [sendAmount, selectedSendingSystem, selectedReceivingSystem]);
@@ -97,7 +97,7 @@ export const useAmountCalculator = () => {
 
     const timeout = setTimeout(() => {
       calculate(parseFloat(receiveAmount), true);
-    }, 300); // 👈 igual retardo
+    }, 2000); // 👈 igual retardo
 
     return () => clearTimeout(timeout);
   }, [receiveAmount, selectedSendingSystem, selectedReceivingSystem]);
@@ -122,7 +122,6 @@ export const useAmountCalculator = () => {
     }
   }, [conversionResult, selectedSendingSystem?.coin]);
 
-
   // obtiene rateForOne inicial al montar o cambiar sistemas
   useEffect(() => {
     if (
@@ -130,7 +129,8 @@ export const useAmountCalculator = () => {
       !selectedReceivingSystem?.id ||
       !isSystemBackendId(selectedSendingSystem.id) ||
       !isSystemBackendId(selectedReceivingSystem.id)
-    ) return;
+    )
+      return;
 
     const timeout = setTimeout(async () => {
       let fromSystem = selectedSendingSystem.id;
@@ -142,11 +142,7 @@ export const useAmountCalculator = () => {
         toSystem = selectedSendingSystem.id;
       }
 
-      const payload = mapSystemsToTotalPayload(
-        fromSystem as SystemBackendId,
-        toSystem as SystemBackendId,
-        1
-      );
+      const payload = mapSystemsToTotalPayload(fromSystem as SystemBackendId, toSystem as SystemBackendId, 1);
 
       console.log('⚙️ Preparando solicitud inicial de rateForOne...', payload);
       await waitForConnection();
@@ -157,18 +153,11 @@ export const useAmountCalculator = () => {
     return () => clearTimeout(timeout);
   }, [selectedSendingSystem?.id, selectedReceivingSystem?.id]);
 
-
   useEffect(() => {
     const activePair = activePairRef.current;
 
     // 🧩 Verificamos que haya un par activo antes de comparar
-    if (
-      !activePair ||
-      !activePair.from ||
-      !activePair.to ||
-      !activePair.fromPlatform ||
-      !activePair.toPlatform
-    ) {
+    if (!activePair || !activePair.from || !activePair.to || !activePair.fromPlatform || !activePair.toPlatform) {
       console.log('⏸️ No hay par activo definido aún, se ignora comparación.');
       return;
     }
@@ -194,10 +183,7 @@ export const useAmountCalculator = () => {
 
     // 🧩 Comparación estricta contra el par activo real del backend
     const sameCurrencyPair =
-      !!newFrom &&
-      !!newTo &&
-      normalize(newFrom) === normalize(from) &&
-      normalize(newTo) === normalize(to);
+      !!newFrom && !!newTo && normalize(newFrom) === normalize(from) && normalize(newTo) === normalize(to);
 
     const samePlatformPair =
       !!newFromPlatform &&
@@ -218,38 +204,27 @@ export const useAmountCalculator = () => {
 
     // 🚫 Si no coinciden las monedas o plataformas, ignoramos el update global
     if (!sameCurrencyPair || !samePlatformPair) {
-      console.log(
-        '⚠️ rate/commission update ignorado: no corresponde al par actual.'
-      );
+      console.log('⚠️ rate/commission update ignorado: no corresponde al par actual.');
       return;
     }
 
     // 🧠 Solo seguimos si los valores realmente cambiaron
     const rateChanged = newRate !== null && newRate !== lastRateRef.current;
-    const commissionChanged =
-      newCommissionRate !== null && newCommissionRate !== lastCommissionRef.current;
+    const commissionChanged = newCommissionRate !== null && newCommissionRate !== lastCommissionRef.current;
 
     if (rateChanged || commissionChanged) {
-      console.log(
-        '🔁 Cambios detectados en rate/commission relevantes. Recalculando rateForOne...'
-      );
+      console.log('🔁 Cambios detectados en rate/commission relevantes. Recalculando rateForOne...');
 
       lastRateRef.current = newRate ?? lastRateRef.current;
       lastCommissionRef.current = newCommissionRate ?? lastCommissionRef.current;
 
-      const payload = mapSystemsToTotalPayload(
-        selectedSendingSystem.id,
-        selectedReceivingSystem.id,
-        1
-      );
+      const payload = mapSystemsToTotalPayload(selectedSendingSystem.id, selectedReceivingSystem.id, 1);
 
       sendCalculation(payload);
     } else {
       console.log('✅ No hay cambios relevantes en rate ni commission.');
     }
   }, [rateUpdate, conversionResult]);
-
-
 
   const handleSendAmountChange = (v: string) => {
     if (!/^[0-9]*\.?[0-9]{0,2}$/.test(v)) return;

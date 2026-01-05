@@ -55,29 +55,28 @@ export function calculateReceiveAmountWithCoupon({
   if (!shouldApplyCoupon) return receiveAmountNum;
 
   if (isSendingEUR && (isReceivingUSD || isReceivingUSDT) && rateForOne > 0) {
-    receiveAmountWithCoupon += couponUsdAmount ;
+    receiveAmountWithCoupon += couponUsdAmount;
   } else if ((isSendingUSD || isSendingUSDT) && isReceivingEUR && rateForOne > 0) {
-    receiveAmountWithCoupon += (couponUsdAmount * rateForOne); 
+    receiveAmountWithCoupon += couponUsdAmount * rateForOne;
   } else if (isSendingARS && (isReceivingUSD || isReceivingUSDT)) {
     receiveAmountWithCoupon += couponUsdAmount;
   } else if (isSendingARS && isReceivingEUR && eurToUsdRate > 0) {
-    receiveAmountWithCoupon += (couponUsdAmount / eurToUsdRate);
+    receiveAmountWithCoupon += couponUsdAmount / eurToUsdRate;
   } else if (isSendingARS && isReceivingBRL && usdToBrlRate > 0) {
-    receiveAmountWithCoupon += (couponUsdAmount * usdToBrlRate);
+    receiveAmountWithCoupon += couponUsdAmount * usdToBrlRate;
   } else if (isSendingEUR && isReceivingBRL && usdToBrlRate > 0) {
-    receiveAmountWithCoupon += (couponUsdAmount * usdToBrlRate);
+    receiveAmountWithCoupon += couponUsdAmount * usdToBrlRate;
   } else if (isReceivingUSDT) {
     receiveAmountWithCoupon += couponUsdAmount;
   } else if (isReceivingUSD) {
     receiveAmountWithCoupon += couponUsdAmount;
   } else if (isReceivingARS && usdToArsRate > 0) {
-    receiveAmountWithCoupon += (couponUsdAmount * usdToArsRate);
+    receiveAmountWithCoupon += couponUsdAmount * usdToArsRate;
   } else if (isReceivingEUR && eurToUsdRate > 0) {
-    receiveAmountWithCoupon += (couponUsdAmount / eurToUsdRate);
+    receiveAmountWithCoupon += couponUsdAmount / eurToUsdRate;
   } else if (isReceivingBRL && usdToBrlRate > 0) {
-    receiveAmountWithCoupon += (couponUsdAmount * usdToBrlRate);
+    receiveAmountWithCoupon += couponUsdAmount * usdToBrlRate;
   }
-
 
   return receiveAmountWithCoupon;
 }

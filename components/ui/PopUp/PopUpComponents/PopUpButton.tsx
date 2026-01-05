@@ -11,19 +11,13 @@ interface PopUpButtonProps {
 
 /**
  * Botón específico para PopUps que no depende de ThemeProvider
- * 
+ *
  * Soporta 3 variantes:
  * - default: Estilos normales de botón (azul/oscuro según isDark)
  * - cancel: Botón rojo para cancelaciones
  * - whatsapp: Botón verde para WhatsApp
  */
-export const PopUpButton: React.FC<PopUpButtonProps> = ({ 
-  text, 
-  onClick, 
-  isDark = false, 
-  variant,
-  className = '' 
-}) => {
+export const PopUpButton: React.FC<PopUpButtonProps> = ({ text, onClick, isDark = false, variant, className = '' }) => {
   const getVariantStyles = () => {
     switch (variant) {
       case 'cancel':
@@ -32,7 +26,7 @@ export const PopUpButton: React.FC<PopUpButtonProps> = ({
         return `bg-[#25D366] border-[#25D366] !shadow-[#25D366] text-white hover:bg-[#20BD5A] dark:bg-[#25D366] dark:border-[#25D366] dark:text-white ${isDark ? 'buttonWhatsappDark' : 'buttonWhatsapp'}`;
       case 'default':
       default:
-        return isDark 
+        return isDark
           ? 'buttonSecondDark border-darkText bg-darkText text-lightText dark:border-darkText dark:bg-darkText dark:text-lightText'
           : 'buttonSecond border-buttonsLigth bg-buttonsLigth text-white dark:border-darkText dark:bg-darkText dark:text-lightText';
     }
@@ -48,12 +42,14 @@ export const PopUpButton: React.FC<PopUpButtonProps> = ({
   const finalClass = clsx(baseClass, getVariantStyles(), className);
 
   return (
-    <button onClick={() => {
-      onClick();
-      Swal.close();
-    }} className={finalClass}
+    <button
+      onClick={() => {
+        onClick();
+        Swal.close();
+      }}
+      className={finalClass}
     >
-      <span className='text-sm sm-phone:text-lg'>{text}</span>
+      <span className="text-sm sm-phone:text-lg">{text}</span>
     </button>
   );
 };

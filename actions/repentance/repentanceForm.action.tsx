@@ -99,7 +99,6 @@ export const createRegret = async (createRepentance: FormData) => {
       message: errorMessage,
       status: response.status,
     };
-
   } catch (error) {
     console.error('Error en createRegret:', error);
     return {

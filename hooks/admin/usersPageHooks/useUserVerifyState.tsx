@@ -13,9 +13,15 @@ interface UserVerifyContextType {
 
 const UserVerifyContext = createContext<UserVerifyContextType | undefined>(undefined);
 
-export function UserVerifyProvider({ children, verification }: { children: ReactNode, verification: DetailedVerificationItem }) {
+export function UserVerifyProvider({
+  children,
+  verification,
+}: {
+  children: ReactNode;
+  verification: DetailedVerificationItem;
+}) {
   const [verificationById, setVerificationById] = useState<DetailedVerificationItem>(verification);
-  const{ verificationList, updateVerificationList } = useUserVerifyList();
+  const { verificationList, updateVerificationList } = useUserVerifyList();
 
   const updateVerificationNote = useCallback((note: string) => {
     setVerificationById((prev) => {
@@ -26,12 +32,12 @@ export function UserVerifyProvider({ children, verification }: { children: React
     });
   }, []);
 
-    const updateVerificationStatus = useCallback(async(status: VerificationStatus) => {
+  const updateVerificationStatus = useCallback(async (status: VerificationStatus) => {
     setVerificationById((prev) => {
-        return {
-          ...prev,
-          verification_status: status,
-        };
+      return {
+        ...prev,
+        verification_status: status,
+      };
     });
     await updateVerificationList(verificationList.page, 10);
   }, []);
@@ -40,7 +46,7 @@ export function UserVerifyProvider({ children, verification }: { children: React
     verificationById,
     setVerificationById,
     updateVerificationNote,
-    updateVerificationStatus
+    updateVerificationStatus,
   };
 
   return <UserVerifyContext.Provider value={value}>{children}</UserVerifyContext.Provider>;

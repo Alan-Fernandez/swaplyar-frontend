@@ -1,6 +1,12 @@
 'use server';
-import auth from "@/auth";
-import { VerifyForm, VerificationResponse, SingleVerificationResponse, VerifiedUsersResponse, DetailedVerificationItem } from "@/types/verifiedUsers";
+import auth from '@/auth';
+import {
+  VerifyForm,
+  VerificationResponse,
+  SingleVerificationResponse,
+  VerifiedUsersResponse,
+  DetailedVerificationItem,
+} from '@/types/verifiedUsers';
 
 const NEXT_PUBLIC_BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 
@@ -23,11 +29,21 @@ export const getverificationList = async (page: Number = 1, perPage: number = 10
     return user;
   } catch (e) {
     console.error('Error fetching user:', e);
-    throw new Error(JSON.stringify({ success: false, message: 'Error fetching user', page: 0, limit: 0, total: 0, totalPages: 0, data: [] }));
+    throw new Error(
+      JSON.stringify({
+        success: false,
+        message: 'Error fetching user',
+        page: 0,
+        limit: 0,
+        total: 0,
+        totalPages: 0,
+        data: [],
+      }),
+    );
   }
-}
+};
 
-export const getVerificationById = async(id: string): Promise<SingleVerificationResponse | undefined> => {
+export const getVerificationById = async (id: string): Promise<SingleVerificationResponse | undefined> => {
   try {
     const session = await auth();
     const token = session?.accessToken;
@@ -46,9 +62,12 @@ export const getVerificationById = async(id: string): Promise<SingleVerification
   } catch (e) {
     console.error('Error fetching user:', e);
   }
-}
+};
 
-export const sendChangeStatus = async (verification_id: string, verifyForm: VerifyForm) : Promise<VerificationResponse> => {
+export const sendChangeStatus = async (
+  verification_id: string,
+  verifyForm: VerifyForm,
+): Promise<VerificationResponse> => {
   try {
     const session = await auth();
     const token = session?.accessToken;
@@ -84,17 +103,14 @@ export const updateUserProfileAdmin = async (profileId: string, payload: Record<
       return { success: false, message: 'No autorizado' };
     }
 
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/admin/profiles/${profileId}`,
-      {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(payload),
-      }
-    );
+    const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/admin/profiles/${profileId}`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(payload),
+    });
 
     const data = await response.json();
     if (!response.ok) {
@@ -117,17 +133,14 @@ export const getUserProfileById = async (userId: string) => {
     const session = await auth();
     const token = session?.accessToken;
 
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/admin/profiles/by-id?userId=${userId}`,
-      {
-        method: 'GET',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json',
-        },
-        cache: 'no-store',
-      }
-    );
+    const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/admin/profiles/by-id?userId=${userId}`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      cache: 'no-store',
+    });
 
     if (!res.ok) {
       console.error('❌ Error fetching user profile:', await res.text());
@@ -147,27 +160,24 @@ export const getUserProfileByUserId = async (userId: string) => {
     const session = await auth();
     const token = session?.accessToken;
 
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/admin/profiles/by-id?userId=${userId}`,
-      {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        cache: "no-store",
-      }
-    );
+    const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/admin/profiles/by-id?userId=${userId}`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      cache: 'no-store',
+    });
 
     if (!res.ok) {
-      console.error("❌ Error fetching user profile:", await res.text());
-      return { success: false, message: "No se pudo obtener el perfil" };
+      console.error('❌ Error fetching user profile:', await res.text());
+      return { success: false, message: 'No se pudo obtener el perfil' };
     }
 
     const data = await res.json();
     return { success: true, data: data.result };
   } catch (error) {
-    console.error("⚠️ Error en getUserProfileByUserId:", error);
-    return { success: false, message: "Error interno" };
+    console.error('⚠️ Error en getUserProfileByUserId:', error);
+    return { success: false, message: 'Error interno' };
   }
 };

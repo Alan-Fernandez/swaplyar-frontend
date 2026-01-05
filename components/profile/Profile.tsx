@@ -1,4 +1,3 @@
-
 'use client';
 
 import Image from 'next/image';
@@ -47,7 +46,9 @@ const Profile = () => {
   const ProfileSectionCard = ({ children }: { children: React.ReactNode }) => {
     const { isDark } = useDarkTheme();
     return (
-      <div className={`shadow-infoCard w-full max-w-[796px] rounded-2xl z-30 p-3 sm:px-6 sm:py-2.5 md-tablet:w-full ${isDark ? 'bg-[#4B4B4B]' : 'bg-white text-black'}`}>
+      <div
+        className={`z-30 w-full max-w-[796px] rounded-2xl p-3 shadow-infoCard sm:px-6 sm:py-2.5 md-tablet:w-full ${isDark ? 'bg-[#4B4B4B]' : 'bg-white text-black'}`}
+      >
         {children}
       </div>
     );
@@ -72,17 +73,21 @@ const Profile = () => {
   const profilePictureUrl = userProfile?.profilePictureUrl || session?.user.profile?.profilePictureUrl || avatarUser1;
 
   return (
-    <div className={`container-spacing ${(!loading) && 'min-h-screen'} !px-0 font-textFont text-white`}>
-      <header className={`mb-10 flex max-h-[150px] w-full items-center justify-center ${isDark ? 'bg-[#4B4B4B]' : 'bg-nav-blue text-white'}`}>
-        <div className="h-full flex w-full max-w-[1040px] justify-between py-4 px-8">
-          <h1 className="text-2xl md:text-3.5xl font-bold">Perfil</h1>
-          <div className="flex items-end flex-row justify-end">
-            <div className={`flex flex-col items-end px-2 xs:px-10 ${isDark ? 'bg-[#4B4B4B]' : 'bg-nav-blue text-white'}`}>
-              <p className="text-sm xs:text-xl font-semibold capitalize text-end">{displayName}</p>
-              <p className="text-xs underline">Registrado en { getYearOfRegister(userProfile?.user.createdAt || '')}</p>
+    <div className={`container-spacing ${!loading && 'min-h-screen'} !px-0 font-textFont text-white`}>
+      <header
+        className={`mb-10 flex max-h-[150px] w-full items-center justify-center ${isDark ? 'bg-[#4B4B4B]' : 'bg-nav-blue text-white'}`}
+      >
+        <div className="flex h-full w-full max-w-[1040px] justify-between px-8 py-4">
+          <h1 className="text-2xl font-bold md:text-3.5xl">Perfil</h1>
+          <div className="flex flex-row items-end justify-end">
+            <div
+              className={`flex flex-col items-end px-2 xs:px-10 ${isDark ? 'bg-[#4B4B4B]' : 'bg-nav-blue text-white'}`}
+            >
+              <p className="text-end text-sm font-semibold capitalize xs:text-xl">{displayName}</p>
+              <p className="text-xs underline">Registrado en {getYearOfRegister(userProfile?.user?.createdAt || new Date().toISOString())}</p>
             </div>
             <div
-              className="relative z-50 size-20 md:size-[120px] cursor-pointer"
+              className="relative z-50 size-20 cursor-pointer md:size-[120px]"
               onClick={() => setShowPictureModal(true)}
             >
               <Image
@@ -91,7 +96,7 @@ const Profile = () => {
                 fill
                 className="rounded-full object-cover hover:opacity-80"
               />
-              <div className="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 opacity-0 hover:opacity-100 transition">
+              <div className="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 opacity-0 transition hover:opacity-100">
                 <span className="text-sm text-white">Cambiar</span>
               </div>
             </div>
@@ -101,7 +106,7 @@ const Profile = () => {
         </div>
       </header>
 
-      <div className="mt-5 mx-4 md:mx-8 flex flex-col gap-7 items-center">
+      <div className="mx-4 mt-5 flex flex-col items-center gap-7 md:mx-8">
         <ProfileSectionCard>
           <InfoCard setShow={setShowProfileModal} />
           {showProfileModal && <InfoPersonalModal show={showProfileModal} setShow={setShowProfileModal} />}
@@ -133,27 +138,15 @@ const Profile = () => {
         )}
 
         <ProfileSectionCard>
-          <SocialNetworkCard
-            onEdit={() => setShowSocialNetworkModal(true)}
-          />
+          <SocialNetworkCard onEdit={() => setShowSocialNetworkModal(true)} />
           {showSocialNetworkModal && (
-            <SocialNetworkModal
-              show={showSocialNetworkModal}
-              setShow={setShowSocialNetworkModal}
-            />
+            <SocialNetworkModal show={showSocialNetworkModal} setShow={setShowSocialNetworkModal} />
           )}
         </ProfileSectionCard>
 
         <ProfileSectionCard>
-          <ManagementCard
-            setShow={setShowManagementModal}
-          />
-          {showManagementModal && (
-            <CloseAccountModal
-              show={showManagementModal}
-              setShow={setShowManagementModal}
-            />
-          )}
+          <ManagementCard setShow={setShowManagementModal} />
+          {showManagementModal && <CloseAccountModal show={showManagementModal} setShow={setShowManagementModal} />}
         </ProfileSectionCard>
       </div>
     </div>

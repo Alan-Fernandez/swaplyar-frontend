@@ -2,7 +2,7 @@
 
 import { useTransactions } from '@/hooks/useTransactions';
 import { TransactionCard } from '@/components/historial/transactionCard';
-import { Pagination } from '@/components/historial/pagination';
+import { Pagination } from '@/components/ui/Pagination/pagination';
 import { LoadingState } from '@/components/historial/loadingState';
 import { ErrorState } from '@/components/historial/errorState';
 import { EmptyState } from '@/components/historial/emptyState';
@@ -65,8 +65,8 @@ export function HistorialContent() {
   }
 
   return (
-    <div className="mx-auto mb-24 mt-10 w-full max-w-[1000px] rounded-xl p-6 sm:my-6">
-      <h1 className="mb-8 mt-10 text-start text-3xl font-bold">Historial de Transacciones</h1>
+    <div className="container-spacing mx-auto w-full max-w-[1000px] rounded-xl md:!px-8">
+      <h1 className="mb-8 mt-10 text-start text-3xl font-medium">Historial de Transacciones</h1>
 
       {transactions.length === 0 ? (
         <EmptyState />

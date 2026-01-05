@@ -34,7 +34,13 @@ import { useStepperStore } from '@/store/stateStepperStore';
 import { normalizeType } from '@/components/admin/utils/normalizeType';
 
 //agregamos combined como instancia de cupon
-export const allowedCouponInstances: CouponInstance[] = ['THREE', 'FIVE', /* 'THREE_FIVE', */ 'TEN', 'MANUAL', 'COMBINED'];
+export const allowedCouponInstances: CouponInstance[] = [
+  'THREE',
+  'FIVE',
+  /* 'THREE_FIVE', */ 'TEN',
+  'MANUAL',
+  'COMBINED',
+];
 
 export default function InternalTransactionCalculator({
   discounts,
@@ -67,14 +73,8 @@ export default function InternalTransactionCalculator({
   const [isProcessing, setIsProcessing] = useState(false);
   const [customReceiveInput, setCustomReceiveInput] = useState('');
   const [isCustomInputActive, setIsCustomInputActive] = useState(false);
-  const {
-    sendAmount,
-    receiveAmount,
-    handleSendAmountChange,
-    handleReceiveAmountChange,
-    rateForOne,
-    error
-  } = useAmountCalculator();
+  const { sendAmount, receiveAmount, handleSendAmountChange, handleReceiveAmountChange, rateForOne, error } =
+    useAmountCalculator();
 
   const couponUsdAmount = useRef(0);
   const shouldApplyCoupon = useRef(false);
@@ -140,7 +140,17 @@ export default function InternalTransactionCalculator({
     }
     // console.log('🌟 Datos de estrellas antes de setData:', stars.data)
     setData(stars.data.stars, sendAmountNum);
-  }, [discounts, stars, addDiscountId, isUsed, resetDiscounts, sendAmountNum, setCouponInstanceByAmount, setData, couponInstance]);
+  }, [
+    discounts,
+    stars,
+    addDiscountId,
+    isUsed,
+    resetDiscounts,
+    sendAmountNum,
+    setCouponInstanceByAmount,
+    setData,
+    couponInstance,
+  ]);
 
   // 🧮 Calcular si se aplica el cupón
 
@@ -166,7 +176,6 @@ export default function InternalTransactionCalculator({
   // console.log('💵 Monto recibido con cupón aplicado:', receiveAmountWithCoupon.current);
   // console.log('💰 Monto enviado:', sendAmountNum, 'Monto recibido sin cupón:', receiveAmountNum);
 
-
   receiveAmountInputValue.current = shouldApplyCoupon ? formatAmount(receiveAmountWithCoupon.current) : receiveAmount;
 
   const handleSubmit = () => {
@@ -174,9 +183,9 @@ export default function InternalTransactionCalculator({
     resetToDefault();
     setTimeout(() => {
       try {
-        sessionStorage.setItem('accesoPermitido', 'true')
+        sessionStorage.setItem('accesoPermitido', 'true');
         document.cookie = 'requestPass=1; Max-Age=120; Path=/; SameSite=Lax';
-      } catch { }
+      } catch {}
       setPassTrue();
       router.push('/es/auth/solicitud/formulario-de-solicitud');
     }, 2000);
@@ -204,7 +213,7 @@ export default function InternalTransactionCalculator({
 
     const walletsToShow = userWallets.filter((wallet) => {
       const detail = wallet.details?.[0] || {};
-      const provider = detail.type;
+      const provider = detail.virtualBankType || detail.type;
       const currency = wallet.currency;
       const normalizedWalletType = normalizeType(wallet.type, provider, currency);
       const isMatch = normalizedWalletType === selectedReceivingSystem.id;
@@ -242,34 +251,31 @@ export default function InternalTransactionCalculator({
 
   return (
     <div className={`not-design-system flex w-full flex-col items-center`}>
-      <div className="mat-card calculator-container flex w-full flex-col items-center rounded-2xl bg-calculatorLight p-2.5 sm:p-5 sm:shadow-md dark:bg-calculatorDark dark:text-white sm:min-h-[460px] lg:max-w-[590px]">
+      <div className="mat-card calculator-container flex w-full flex-col items-center rounded-2xl bg-calculatorLight p-2.5 dark:bg-calculatorDark dark:text-white sm:min-h-[460px] sm:p-5 sm:shadow-md lg:max-w-[590px]">
         <div className="relative flex w-full flex-col items-center text-[#012c8a] dark:text-darkText">
-          <p className="flex w-full items-center gap-[7px] font-textFont text-custom-grayD dark:text-darkText mb-1 sm:mb-3">
+          <p className="mb-1 flex w-full items-center gap-[7px] font-textFont text-custom-grayD dark:text-darkText sm:mb-3">
             {selectedSendingSystem?.coin === 'ARS' ? (
               <>
-                <span className="text-[20px] sm:text-[32px] font-light">1</span>
-                <span className="text-[16px] sm:text-[21px] font-semibold">{selectedSendingSystem?.coin}</span>
-                <span className="text-[16px] sm:text-[21px] font-normal">=</span>
-                <span className="text-[20px] sm:text-[32px] font-light">{rateForOne.toFixed(5)}</span>
-                <span className="text-[16px] sm:text-[21px] font-semibold">{selectedReceivingSystem?.coin}</span>
+                <span className="text-[20px] font-light sm:text-[32px]">1</span>
+                <span className="text-[16px] font-semibold sm:text-[21px]">{selectedSendingSystem?.coin}</span>
+                <span className="text-[16px] font-normal sm:text-[21px]">=</span>
+                <span className="text-[20px] font-light sm:text-[32px]">{rateForOne.toFixed(5)}</span>
+                <span className="text-[16px] font-semibold sm:text-[21px]">{selectedReceivingSystem?.coin}</span>
               </>
             ) : (
               <>
-                <span className="text-[20px] sm:text-[32px] font-light">1</span>
-                <span className="text-[16px] sm:text-[21px] font-semibold">{selectedSendingSystem?.coin}</span>
-                <span className="text-[16px] sm:text-[21px] font-normal">=</span>
-                <span className="text-[20px] sm:text-[32px] font-light">{rateForOne.toFixed(2)}</span>
-                <span className="text-[16px] sm:text-[21px] font-semibold">{selectedReceivingSystem?.coin}</span>
+                <span className="text-[20px] font-light sm:text-[32px]">1</span>
+                <span className="text-[16px] font-semibold sm:text-[21px]">{selectedSendingSystem?.coin}</span>
+                <span className="text-[16px] font-normal sm:text-[21px]">=</span>
+                <span className="text-[20px] font-light sm:text-[32px]">{rateForOne.toFixed(2)}</span>
+                <span className="text-[16px] font-semibold sm:text-[21px]">{selectedReceivingSystem?.coin}</span>
               </>
             )}
-
           </p>
 
           {error && (
-            <div className="w-full mb-3 p-3 bg-red-50 dark:bg-red-900/20 border border-red-300 dark:border-red-700 rounded-lg">
-              <p className="text-sm text-red-700 dark:text-red-400 font-medium">
-                ⚠️ {error}
-              </p>
+            <div className="mb-3 w-full rounded-lg border border-red-300 bg-red-50 p-3 dark:border-red-700 dark:bg-red-900/20">
+              <p className="text-sm font-medium text-red-700 dark:text-red-400">⚠️ {error}</p>
             </div>
           )}
 
@@ -287,16 +293,16 @@ export default function InternalTransactionCalculator({
             }}
             isSending={true}
           />
-          <div className='flex items-center gap-1 sm:gap-3 my-1 sm:my-3 w-full'>
+          <div className="my-1 flex w-full items-center gap-1 sm:my-3 sm:gap-3">
             <Coupons balance={receiveAmountNum} receivingCoin={selectedReceivingSystem?.coin}>
               <div className="absolute left-0 top-1/2 -translate-y-1/2">
                 <SystemInfo pointBorder="border" linePosition="up">
-                  <p className="font-textFont text-xs font-light xs:text-sm hidden">
+                  <p className="hidden font-textFont text-xs font-light xs:text-sm">
                     Información del sistema de recepción
                   </p>
                 </SystemInfo>
               </div>
-              <div className="flex flex-col h-full items-center justify-center">
+              <div className="flex h-full flex-col items-center justify-center">
                 <InvertSystems onInvert={handleInvertSystemsClick} selectedReceivingSystem={selectedReceivingSystem} />
               </div>
             </Coupons>
@@ -361,7 +367,7 @@ export default function InternalTransactionCalculator({
             selectedSendingSystem={selectedSendingSystem}
             sendAmount={sendAmount}
             sendAmountNum={sendAmountNum}
-          // isDisabled={isDisabled}
+            // isDisabled={isDisabled}
           />
         </div>
       </div>

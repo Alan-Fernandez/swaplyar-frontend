@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { ProfileResponse } from '@/types/profileServices';
-import { 
-  getProfile, 
+import {
+  getProfile,
   updateProfile as updateProfileService,
   updatePhone as updatePhoneService,
   updatePicture as updatePictureService,
@@ -10,7 +10,16 @@ import {
 } from '@/components/profile/services/profileServices';
 import { buildSocialPayload, convertSocialsToArray } from '@/utils/profileStoreHelpers';
 
-export type PlataformSocial = 'facebook' | 'instagram' | 'twitterX' | 'linkedin' | 'whatsappNumber' | 'tiktok' | 'snapchat' | 'youtube' | 'pinterest';
+export type PlataformSocial =
+  | 'facebook'
+  | 'instagram'
+  | 'twitterX'
+  | 'linkedin'
+  | 'whatsappNumber'
+  | 'tiktok'
+  | 'snapchat'
+  | 'youtube'
+  | 'pinterest';
 
 export type SocialMedia = {
   id: string;
@@ -65,12 +74,12 @@ export const useProfileStore = create<ProfileStore>((set, get) => ({
     set({ loading: true, error: null });
     try {
       const profile = await getProfile(token);
-      
+
       // Convertir socials de objeto a array
       const socialAccounts = convertSocialsToArray(profile.socials);
-      
-      set({ 
-        userProfile: profile, 
+
+      set({
+        userProfile: profile,
         loading: false,
         // Initialize form state from profile
         alias: profile.nickName || '',
@@ -86,9 +95,7 @@ export const useProfileStore = create<ProfileStore>((set, get) => ({
 
   updateProfileField: (field, value) => {
     set((state) => ({
-      userProfile: state.userProfile
-        ? { ...state.userProfile, [field]: value }
-        : null,
+      userProfile: state.userProfile ? { ...state.userProfile, [field]: value } : null,
     }));
   },
 
@@ -96,13 +103,11 @@ export const useProfileStore = create<ProfileStore>((set, get) => ({
     try {
       set({ loading: true, error: null });
       const response = await updateProfileService(token, nickname);
-      
+
       // Update store with new nickname
       const nickNameFromRes = response.nickName ?? response.nickname ?? nickname;
       set((state) => ({
-        userProfile: state.userProfile
-          ? { ...state.userProfile, nickName: nickNameFromRes }
-          : null,
+        userProfile: state.userProfile ? { ...state.userProfile, nickName: nickNameFromRes } : null,
         alias: nickNameFromRes,
         loading: false,
       }));
@@ -117,12 +122,10 @@ export const useProfileStore = create<ProfileStore>((set, get) => ({
     try {
       set({ loading: true, error: null });
       const response = await updatePhoneService(token, phone);
-      
+
       // Update store with new phone
       set((state) => ({
-        userProfile: state.userProfile
-          ? { ...state.userProfile, phone: response.phone || phone }
-          : null,
+        userProfile: state.userProfile ? { ...state.userProfile, phone: response.phone || phone } : null,
         phone: response.phone || phone,
         loading: false,
       }));
@@ -137,12 +140,10 @@ export const useProfileStore = create<ProfileStore>((set, get) => ({
     try {
       set({ loading: true, error: null });
       const response = await updatePictureService(token, file);
-      
+
       // Update store with new picture URL
       set((state) => ({
-        userProfile: state.userProfile
-          ? { ...state.userProfile, profilePictureUrl: response.result.imgUrl }
-          : null,
+        userProfile: state.userProfile ? { ...state.userProfile, profilePictureUrl: response.result.imgUrl } : null,
         loading: false,
       }));
     } catch (error) {
@@ -156,12 +157,10 @@ export const useProfileStore = create<ProfileStore>((set, get) => ({
     try {
       set({ loading: true, error: null });
       const response = await updateEmailService(token, email);
-      
+
       // Update store with new email
       set((state) => ({
-        userProfile: state.userProfile
-          ? { ...state.userProfile, email }
-          : null,
+        userProfile: state.userProfile ? { ...state.userProfile, email } : null,
         loading: false,
       }));
     } catch (error) {
@@ -173,11 +172,11 @@ export const useProfileStore = create<ProfileStore>((set, get) => ({
 
   // Form state actions
   setAlias: (alias) => set({ alias }),
-  
+
   setPhone: (phone) => set({ phone }),
-  
+
   setSocials: (accounts) => set({ socialAccounts: accounts }),
-  
+
   addSocial: async (token: string, account: SocialMedia) => {
     try {
       set({ loading: true, error: null });
@@ -192,7 +191,7 @@ export const useProfileStore = create<ProfileStore>((set, get) => ({
       throw error;
     }
   },
-  
+
   removeSocial: async (token: string, id: string) => {
     try {
       set({ loading: true, error: null });
@@ -211,13 +210,14 @@ export const useProfileStore = create<ProfileStore>((set, get) => ({
   setFormError: (error) => set({ formError: error }),
 
   // Reset all state
-  reset: () => set({
-    userProfile: null,
-    loading: false,
-    error: null,
-    alias: '',
-    phone: '',
-    socialAccounts: [],
-    formError: '',
-  }),
+  reset: () =>
+    set({
+      userProfile: null,
+      loading: false,
+      error: null,
+      alias: '',
+      phone: '',
+      socialAccounts: [],
+      formError: '',
+    }),
 }));

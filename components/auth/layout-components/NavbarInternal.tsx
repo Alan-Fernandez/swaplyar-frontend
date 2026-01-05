@@ -37,7 +37,7 @@ const NavbarInternal = () => {
   return (
     <header className="sticky top-0 z-[1000] w-full">
       <div className="bg-white dark:bg-lightText">
-        <div className="xl:mx-auto xl:max-w-screen-desktop flex h-16 items-center justify-around mini-phone:mx-8 mini-phone:justify-between xs:mx-10 md:mx-20">
+        <div className="flex h-16 items-center justify-around mini-phone:mx-8 mini-phone:justify-between xs:mx-10 md:mx-20 xl:mx-auto xl:max-w-screen-desktop">
           <Link href="/es/auth/solicitud">
             <Image
               src={isDark ? SwaplyArlogoMobileWhite : SwaplyArLogoComplete}
@@ -60,20 +60,21 @@ const NavbarInternal = () => {
         </div>
       </div>
 
-      <div className="flex w-full h-16">
-        <div className={`min-w-4 sm:min-w-6 md:min-w-10 lg:min-w-14 xl:min-w-16 xl:flex-1 xl:flex-grow ${isDark ? 'bg-custom-whiteD' : 'bg-nav-blue'}`}/>
-        <div className="flex flex-grow xl:w-[1204px] max-w-screen-desktop xs:px-0">
+      <div className="flex h-16 w-full">
+        <div
+          className={`min-w-4 sm:min-w-6 md:min-w-10 lg:min-w-14 xl:min-w-16 xl:flex-1 xl:flex-grow ${isDark ? 'bg-custom-whiteD' : 'bg-nav-blue'}`}
+        />
+        <div className="flex max-w-screen-desktop flex-grow xs:px-0 xl:w-[1204px]">
           <div className="flex h-full w-full items-center">
-
             <NavFotoDePerfil isDark={isDark} isActive={isActive} />
 
-            <span className={`flex-1 grow h-full ${isDark ? 'bg-custom-whiteD' : 'bg-nav-blue'}`}></span>
+            <span className={`h-full flex-1 grow ${isDark ? 'bg-custom-whiteD' : 'bg-nav-blue'}`}></span>
 
-            <div className={`hidden h-full lg:flex lg:max-w-[460px] -ml-[1px]`}>
+            <div className={`-ml-[1px] hidden h-full lg:flex lg:max-w-[460px]`}>
               <NavIcons />
             </div>
 
-            <div className={`flex-1 max-w-10 grow h-full ${isDark ? 'bg-custom-whiteD' : 'bg-nav-blue'}`} />
+            <div className={`h-full max-w-10 flex-1 grow ${isDark ? 'bg-custom-whiteD' : 'bg-nav-blue'}`} />
 
             <button onClick={() => signOut()} className="block md-phone:hidden lg:block">
               <CerrarSesion />
@@ -81,7 +82,9 @@ const NavbarInternal = () => {
             <NavMenuDesplegableTablet isDark={isDark} isActive={isActive} />
           </div>
         </div>
-        <div className={`min-w-4 sm:min-w-6 md:min-w-10 lg:min-w-14 xl:min-w-16 xl:flex-1 xl:flex-grow ${isDark ? 'bg-custom-whiteD' : 'bg-nav-blue'}`}/>
+        <div
+          className={`min-w-4 sm:min-w-6 md:min-w-10 lg:min-w-14 xl:min-w-16 xl:flex-1 xl:flex-grow ${isDark ? 'bg-custom-whiteD' : 'bg-nav-blue'}`}
+        />
       </div>
     </header>
   );

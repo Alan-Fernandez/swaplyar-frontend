@@ -23,15 +23,14 @@ export async function refreshAccessToken(token: JWT): Promise<JWT> {
       throw new Error('No refresh token present');
     }
 
-  const refreshUrl = `${BACKEND_URL}/token/refresh`;
- const res = await fetch(refreshUrl, {
+    const refreshUrl = `${BACKEND_URL}/token/refresh`;
+    const res = await fetch(refreshUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({ refresh_token: token.refreshToken }),
     });
-
 
     let data: any = null;
     try {
@@ -59,7 +58,7 @@ export async function refreshAccessToken(token: JWT): Promise<JWT> {
     }
 
     const expiresIn = data.expires_in || 3600;
-    const computedExpiresAt = accessExpMs ?? (Date.now() + expiresIn * 1000);
+    const computedExpiresAt = accessExpMs ?? Date.now() + expiresIn * 1000;
 
     return {
       ...token,
@@ -95,7 +94,7 @@ export const {
   callbacks: {
     //se agrega session para que este disponible en jwt
     async jwt({ token, user, trigger, session }) {
-       // 1️⃣ Si hubo error de refresh previo, no intentamos nada
+      // 1️⃣ Si hubo error de refresh previo, no intentamos nada
       if ((token as any).error === 'RefreshAccessTokenError') {
         return token;
       }
@@ -111,12 +110,12 @@ export const {
       }
       // 3️⃣ Update manual desde `update({ user: ... })`
       // ✅ Nuevo: actualizar datos de usuario con update()
-       if (trigger === 'update' && session?.user) {
+      if (trigger === 'update' && session?.user) {
         console.log('🔁 Trigger "update" → merge de session.user en token');
 
         token.user = {
-          ...token.user,  //lo que ya estaba
-          ...session.user,  // aplicamos los cambios
+          ...token.user, //lo que ya estaba
+          ...session.user, // aplicamos los cambios
           profile: {
             ...(token.user?.profile || {}), //mantenemos el profile previo
             ...(session.user.profile || {}), // actualizamos el profile, si viene
@@ -137,7 +136,7 @@ export const {
       isRefreshing = true;
       refreshPromise = refreshAccessToken(token);
       const refreshedToken = await refreshPromise;
-      
+
       if ((refreshedToken as any).error === 'RefreshAccessTokenError') {
         // No log de éxito si falló
         isRefreshing = false;
@@ -151,8 +150,7 @@ export const {
       return refreshedToken;
     },
 
-
-  async session({ session, token }) {
+    async session({ session, token }) {
       // ✅ Nuevo: siempre tomar el user completo desde token
       session.user = token.user as any;
       session.accessToken = token.accessToken as string;
@@ -161,4 +159,4 @@ export const {
     },
   },
 });
-export default auth
+export default auth;

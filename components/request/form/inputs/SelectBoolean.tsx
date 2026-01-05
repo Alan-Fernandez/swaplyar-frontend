@@ -15,7 +15,7 @@ const SelectBoolean: React.FC<SelectBooleanProps> = ({ selectedOption, setSelect
       <label
         className={clsx(
           errorMessage ? 'text-errorColor' : 'text-gray-900 dark:text-gray-300',
-          'font-textFont text-lightText dark:text-darkText sm-phone:ml-0 text-sm md:text-base'
+          'font-textFont text-sm text-lightText dark:text-darkText sm-phone:ml-0 md:text-base',
         )}
       >
         ¿Se transfiere a una cuenta propia?
@@ -28,22 +28,22 @@ const SelectBoolean: React.FC<SelectBooleanProps> = ({ selectedOption, setSelect
             disabled={blockAll}
             onClick={() => setSelectedOption(option)}
             className={clsx(
-              'text-xs md:text-base w-6 h-6 sm:w-8 sm:h-8 rounded-full border flex items-center justify-center transition-colors',
+              'flex h-6 w-6 items-center justify-center rounded-full border text-xs transition-colors sm:h-8 sm:w-8 md:text-base',
               selectedOption === option
                 ? isDark
-                  ? 'bg-buttonsLigth text-custom-whiteD-500 border-custom-grayD-500'
-                  : 'bg-buttonsLigth text-custom-whiteD-500 border-buttonsLigth'
+                  ? 'border-custom-grayD-500 bg-buttonsLigth text-custom-whiteD-500'
+                  : 'border-buttonsLigth bg-buttonsLigth text-custom-whiteD-500'
                 : isDark
-                  ? 'bg-transparent text-custom-grayD-500 border-custom-grayD-500 hover:bg-buttonsLigth hover:text-custom-whiteD-500'
-                  : 'bg-transparent text-buttonsLigth border-buttonsLigth hover:bg-buttonsLigth hover:text-custom-whiteD-500',
-              blockAll && 'opacity-50 cursor-not-allowed'
+                  ? 'border-custom-grayD-500 bg-transparent text-custom-grayD-500 hover:bg-buttonsLigth hover:text-custom-whiteD-500'
+                  : 'border-buttonsLigth bg-transparent text-buttonsLigth hover:bg-buttonsLigth hover:text-custom-whiteD-500',
+              blockAll && 'cursor-not-allowed opacity-50',
             )}
           >
             {option}
           </button>
         ))}
       </div>
-      {errorMessage && <p className="text-sm text-errorColor mt-1">{errorMessage}</p>}
+      {errorMessage && <p className="mt-1 text-sm text-errorColor">{errorMessage}</p>}
     </div>
   );
 };

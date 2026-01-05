@@ -23,12 +23,12 @@ import {
   PayoneerEurDarkImg,
   PixDarkImg,
 } from '@/utils/assets/imgDatabaseCloudinary';
-import { Wallet } from '@/store/useWalletStore';
 import { cn } from '@/lib/utils';
 import { normalizeType } from '@/components/admin/utils/normalizeType';
+import { MappedWallet } from '@/types/wallets';
 
 interface WalletSelectProps {
-  filteredWallets: Wallet[];
+  filteredWallets: MappedWallet[];
   selectedWalletId: string | null;
   onChange: (walletId: string) => void;
 }
@@ -59,19 +59,19 @@ const getWalletLogos = (type: string) => {
 export default function WalletSelect({ filteredWallets, selectedWalletId, onChange }: WalletSelectProps) {
   const { isDark } = useDarkTheme();
 
-  const getPrimaryText = (wallet: Wallet, detail: any) => {
-    switch (detail.platformId) {
+  const getPrimaryText = (wallet: MappedWallet, detail: any) => {
+    switch (detail.type || wallet.type) {
       case 'virtual_bank':
-        return detail.emailAccount || '';
+        return detail.emailAccount || detail.email || '';
       case 'pix':
         return detail.pixValue || '';
       case 'receiver_crypto':
         const addr = detail.wallet || '';
         return addr ? `${addr.slice(0, 6)}...${addr.slice(-4)}` : '';
       case 'bank':
-        return detail.sendMethodValue || ''; // ALIAS, CBU, etc.
+        return detail.sendMethodValue || '';
       default:
-        return wallet.name;
+        return wallet.accountName;
     }
   };
 
@@ -84,16 +84,12 @@ export default function WalletSelect({ filteredWallets, selectedWalletId, onChan
     <div className="relative w-full pb-4 sm:pb-6">
       {/* El componente Select. Fíjate que el botón 'X' ya no está dentro del Trigger. */}
       <Select value={selectedWalletId ?? ''} onValueChange={onChange}>
-        <SelectTrigger 
-          className={`
-            max-sm:max-h-[34px] h-[41px] w-full pr-10
-            border 
-            ${selectedWallet 
-              ? "border-custom-blue-800 text-custom-blue-800 dark:text-darkText dark:border-darkText" 
-              : "border-custom-blue-300 text-custom-blue-300 dark:text-darkText dark:border-darkText"
-            }
-            bg-transparent rounded-3xl dark:focus-darkLight
-          `}
+        <SelectTrigger
+          className={`h-[41px] w-full border pr-10 max-sm:max-h-[34px] ${
+            selectedWallet
+              ? 'border-custom-blue-800 text-custom-blue-800 dark:border-darkText dark:text-darkText'
+              : 'border-custom-blue-300 text-custom-blue-300 dark:border-darkText dark:text-darkText'
+          } dark:focus-darkLight rounded-3xl bg-transparent`}
         >
           {selectedWallet ? (
             <div className="flex min-w-0 items-center gap-4">
@@ -101,13 +97,13 @@ export default function WalletSelect({ filteredWallets, selectedWalletId, onChan
                 src={
                   isDark
                     ? getWalletLogos(
-                        normalizeType(selectedWallet.type, selectedWallet.details?.[0]?.type, selectedWallet.currency),
+                        normalizeType(selectedWallet.type, selectedWallet.details?.[0]?.virtualBankType || selectedWallet.details?.[0]?.type, selectedWallet.currency),
                       ).logoDark
                     : getWalletLogos(
-                        normalizeType(selectedWallet.type, selectedWallet.details?.[0]?.type, selectedWallet.currency),
+                        normalizeType(selectedWallet.type, selectedWallet.details?.[0]?.virtualBankType || selectedWallet.details?.[0]?.type, selectedWallet.currency),
                       ).logo
                 }
-                alt={selectedWallet.name || 'logo'}
+                alt={selectedWallet.accountName || 'logo'}
                 width={60}
                 height={60}
                 className="h-auto w-auto flex-shrink-0 rounded-sm"
@@ -120,10 +116,10 @@ export default function WalletSelect({ filteredWallets, selectedWalletId, onChan
             <SelectValue placeholder="Selecciona una Cartera" />
           )}
         </SelectTrigger>
-        <SelectContent className="bg-[#FFFFFB] dark:bg-[#4B4B4B] cursor-pointer">
+        <SelectContent className="cursor-pointer bg-[#FFFFFB] dark:bg-[#4B4B4B]">
           {filteredWallets.map((wallet) => {
             const detail = wallet.details?.[0] || {};
-            const normalizedWalletType = normalizeType(wallet.type, detail.type, wallet.currency);
+            const normalizedWalletType = normalizeType(wallet.type, detail.virtualBankType || detail.type, wallet.currency);
             const { logo, logoDark } = getWalletLogos(normalizedWalletType);
             const primaryText = getPrimaryText(wallet, detail);
             const secondaryText = `${detail.firstName || ''} ${detail.lastName || ''}`.trim();
@@ -134,7 +130,7 @@ export default function WalletSelect({ filteredWallets, selectedWalletId, onChan
                   <div className="flex-shrink-0">
                     <Image
                       src={isDark ? logoDark : logo}
-                      alt={wallet.name || 'logo'}
+                      alt={wallet.accountName || 'logo'}
                       width={60}
                       height={60}
                       className="h-auto w-auto rounded-sm"
@@ -142,11 +138,15 @@ export default function WalletSelect({ filteredWallets, selectedWalletId, onChan
                   </div>
                   <div className="min-w-0">
                     <SelectPrimitive.ItemText>
-                      <span className="truncate text-sm font-medium dark:text-darkText text-blue-800">{primaryText}</span>
+                      <span className="truncate text-sm font-medium text-blue-800 dark:text-darkText">
+                        {primaryText}
+                      </span>
                     </SelectPrimitive.ItemText>
                   </div>
                   <div className="ml-auto flex-shrink-0 pl-4">
-                    <span className="truncate text-sm font-medium dark:text-darkText text-blue-800">{secondaryText}</span>
+                    <span className="truncate text-sm font-medium text-blue-800 dark:text-darkText">
+                      {secondaryText}
+                    </span>
                   </div>
                 </div>
               </SelectPrimitive.Item>

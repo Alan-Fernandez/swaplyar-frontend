@@ -41,7 +41,7 @@ export async function updateTransactionStatus(
     descripcion?: string;
     additionalData?: Record<string, any>;
     [key: string]: any;
-  }
+  },
 ) {
   try {
     // Validar autenticación y rol de usuario
@@ -78,9 +78,8 @@ export async function updateTransactionStatus(
     };
 
     if (payload.message || payload.descripcion || status === 'review_payment') {
-  body.message = payload.message || payload.descripcion || 'Solicitud en revisión por el administrador';
-  }
-
+      body.message = payload.message || payload.descripcion || 'Solicitud en revisión por el administrador';
+    }
 
     console.log('Enviando a backend:', body);
 

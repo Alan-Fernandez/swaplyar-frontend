@@ -30,14 +30,14 @@ const AuthInput: React.FC<AuthInputProps> = ({
   // Para compatibilidad con react-hook-form, value y onChange pueden venir de register
   const inputProps = register ? register(name, validation) : {};
   return (
-    <div className="w-full mb-4 flex flex-col relative">
+    <div className="relative mb-4 flex w-full flex-col">
       <label
         htmlFor={name}
         className={[
-          'font-textFont text-lightText dark:text-darkText mb-1 ml-2.5 text-sm absolute -top-5 left-0 transition-all duration-200 ease-in-out transform',
+          'absolute -top-5 left-0 mb-1 ml-2.5 transform font-textFont text-sm text-lightText transition-all duration-200 ease-in-out dark:text-darkText',
           isFocused || value || (inputProps && inputProps.value)
-            ? 'opacity-100 translate-y-0'
-            : 'opacity-0 translate-y-2 pointer-events-none',
+            ? 'translate-y-0 opacity-100'
+            : 'pointer-events-none translate-y-2 opacity-0',
         ]
           .filter(Boolean)
           .join(' ')}
@@ -48,7 +48,7 @@ const AuthInput: React.FC<AuthInputProps> = ({
       <input
         type={type}
         value={value}
-        onChange={e => {
+        onChange={(e) => {
           onChange?.(e);
           if (inputProps.onChange) inputProps.onChange(e);
         }}
@@ -57,11 +57,10 @@ const AuthInput: React.FC<AuthInputProps> = ({
         disabled={disabled}
         {...inputProps}
         onFocus={() => setIsFocused(true)}
-        onBlur={e => setIsFocused(e.target.value !== '')}
+        onBlur={(e) => setIsFocused(e.target.value !== '')}
         className={[
           'rounded-2xl border bg-custom-whiteD-200 p-2 focus:shadow-none focus:outline-none focus:ring-0 dark:bg-inputDark',
-          (value || (inputProps && inputProps.value)) &&
-          'border-inputLight dark:border-lightText mt-5',
+          (value || (inputProps && inputProps.value)) && 'mt-5 border-inputLight dark:border-lightText',
           error
             ? 'mb-0 !border-errorColor text-errorColor placeholder-errorColor'
             : 'mb-5 border-inputLightDisabled placeholder-inputLightDisabled hover:border-inputLight hover:placeholder-inputLight dark:border-transparent dark:text-lightText dark:placeholder-placeholderDark dark:hover:border-lightText dark:hover:placeholder-lightText',
@@ -69,11 +68,8 @@ const AuthInput: React.FC<AuthInputProps> = ({
           .filter(Boolean)
           .join(' ')}
       />
-      {error && (
-        <span className="mb-5 ml-2.5 mt-1 text-sm text-errorColor">{error}</span>
-      )}
+      {error && <span className="mb-5 ml-2.5 mt-1 text-sm text-errorColor">{error}</span>}
     </div>
-
   );
 };
 

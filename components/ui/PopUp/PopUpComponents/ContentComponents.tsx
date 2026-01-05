@@ -28,7 +28,7 @@ interface DepositUsdPopUpProps extends ContentComponentProps {
 const TextContent: React.FC<{ text?: string; isHtml?: boolean; className?: string }> = ({
   text,
   isHtml,
-  className = "font-textFont dark:text-darkText"
+  className = 'font-textFont dark:text-darkText',
 }) => {
   if (!text) return null;
 
@@ -43,8 +43,8 @@ const TextContent: React.FC<{ text?: string; isHtml?: boolean; className?: strin
  * Contenido completo para success con avión: Título grande + Texto + Botón
  */
 export const FullContent: React.FC<ContentComponentProps> = ({ title, text, isHtml, isDark }) => (
-  <div className='flex flex-col gap-6'>
-    <h2 className="font-textFont text-3xl sm-phone:text-4xl text-custom-blue font-semibold dark:text-darkText">
+  <div className="flex flex-col gap-6">
+    <h2 className="font-textFont text-3xl font-semibold text-custom-blue dark:text-darkText sm-phone:text-4xl">
       {title}
     </h2>
     <TextContent text={text} isHtml={isHtml} />
@@ -56,7 +56,7 @@ export const FullContent: React.FC<ContentComponentProps> = ({ title, text, isHt
  * Contenido solo con texto (sin título) para success compacto
  */
 export const TextOnlyContent: React.FC<ContentComponentProps> = ({ text, isHtml, isDark }) => (
-  <div className='flex flex-col gap-6'>
+  <div className="flex flex-col gap-6">
     <TextContent text={text} isHtml={isHtml} />
     <div id="back-button-container" className="flex items-center justify-center"></div>
   </div>
@@ -66,14 +66,19 @@ export const TextOnlyContent: React.FC<ContentComponentProps> = ({ text, isHtml,
  * Contenido detallado para info: Título + Texto + Nota + Botón (todo centrado)
  */
 export const DetailedContent: React.FC<ContentComponentProps> = ({ title, text, note, isHtml, isDark }) => (
-  <div className='flex flex-col gap-6'>
-    <h2 className="font-textFont text-lg sm-phone:text-3xl font-semibold text-custom-blue dark:text-darkText text-center">
+  <div className="flex flex-col gap-6">
+    <h2 className="text-center font-textFont text-lg font-semibold text-custom-blue dark:text-darkText sm-phone:text-3xl">
       {title}
     </h2>
-    <TextContent text={text} isHtml={isHtml} className="font-textFont dark:text-darkText text-center text-base sm-phone:text-lg" />
+    <TextContent
+      text={text}
+      isHtml={isHtml}
+      className="text-center font-textFont text-base dark:text-darkText sm-phone:text-lg"
+    />
     {note && (
-      <p className="font-textFont text-start text-[10px] sm-phone:text-sm dark:text-darkText">
-        <strong className='text-custom-blue'>Nota: </strong>{note}
+      <p className="text-start font-textFont text-[10px] dark:text-darkText sm-phone:text-sm">
+        <strong className="text-custom-blue">Nota: </strong>
+        {note}
       </p>
     )}
     <div id="back-button-container" className="flex items-center justify-center"></div>
@@ -84,10 +89,8 @@ export const DetailedContent: React.FC<ContentComponentProps> = ({ title, text, 
  * Contenido simple para error/warning: Solo título pequeño + Botón
  */
 export const SimpleContent: React.FC<ContentComponentProps> = ({ title, isDark }) => (
-  <div className='flex flex-col gap-6'>
-    <h2 className="font-textFont text-lg sm-phone:text-2xl font-semibold dark:text-darkText">
-      {title}
-    </h2>
+  <div className="flex flex-col gap-6">
+    <h2 className="font-textFont text-lg font-semibold dark:text-darkText sm-phone:text-2xl">{title}</h2>
     <div id="back-button-container" className="flex items-center justify-center"></div>
   </div>
 );
@@ -97,7 +100,7 @@ export const SimpleContent: React.FC<ContentComponentProps> = ({ title, isDark }
  * En tablet/desktop muestra imagen de avión en esquina inferior derecha
  */
 export const StatusContent: React.FC<ContentComponentProps> = ({ text, status, isHtml, isDark }) => (
-  <div className='flex flex-col gap-6 static'>
+  <div className="static flex flex-col gap-6">
     {/* Texto descriptivo */}
     <TextContent text={text} isHtml={isHtml} />
 
@@ -108,14 +111,9 @@ export const StatusContent: React.FC<ContentComponentProps> = ({ text, status, i
     <div id="back-button-container" className="flex items-center justify-center"></div>
 
     {/* Avión en esquina inferior derecha - solo visible en tablet+ */}
-    <div className="hidden sm-phone:block absolute -bottom-16 -right-11 pointer-events-none z-10">
+    <div className="pointer-events-none absolute -bottom-16 -right-11 z-10 hidden sm-phone:block">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={plane}
-        alt="Imagen del avión"
-        width={136}
-        height={136}
-      />
+      <img src={plane} alt="Imagen del avión" width={136} height={136} />
     </div>
   </div>
 );
@@ -127,12 +125,12 @@ export const ReceiptExamplesContent: React.FC<ContentComponentProps> = ({
   text = 'Sube foto o captura del <strong>comprobante de pago legible.</strong> Asegúrate de que se vea el <strong>monto, fecha y destinatario.</strong>',
   images = [comprobanteBienHecho, comprobanteMalHecho],
   isHtml,
-  isDark
+  isDark,
 }) => {
   return (
-    <div className='flex flex-col gap-4'>
+    <div className="flex flex-col gap-4">
       {/* Texto descriptivo */}
-      <TextContent text={text} isHtml={isHtml} className="font-textFont text-sm text-start dark:text-darkText" />
+      <TextContent text={text} isHtml={isHtml} className="text-start font-textFont text-sm dark:text-darkText" />
 
       {/* Instrucción con icono de lupa */}
       <div className="flex items-center gap-2 text-sm dark:text-darkText">
@@ -154,14 +152,14 @@ export const UsdtDepositContent: React.FC<DepositUsdPopUpProps> = ({
   note = 'Asegúrese de que mediante esta dirección solo se hacen depósitos de USDT. De lo contrario, los fondos que haya enviado no se añadirán a la billetera disponible ni se reembolsarán. Para un depósito correcto, asegúrese de que la dirección del monedero es exacta. Tenga en cuenta que el activo actual no permite el depósito mediante el contrato inteligente. Si lo usa, los fondos que haya enviado no se añadirán a la dirección disponible ni se reembolsarán.',
 }) => {
   return (
-    <div className="flex flex-col gap-6 items-center">
+    <div className="flex flex-col items-center gap-6">
       <div id="select-red-container" data-network={networkName} className="w-full pt-2" />
 
-      <div id="qr-image-container" className="w-40 h-44" />
+      <div id="qr-image-container" className="h-44 w-40" />
 
       <div id="wallet-input-container" data-wallet-address={walletAddress} className="w-full" />
 
-      {note && <div className="text-xs text-gray-500 text-center">{note}</div>}
+      {note && <div className="text-center text-xs text-gray-500">{note}</div>}
 
       <div id="back-button-container" className="flex items-center justify-center"></div>
     </div>

@@ -55,19 +55,19 @@ const StepThree = ({ blockAll }: { blockAll: boolean }) => {
   // Setear valores iniciales del formulario
   useEffect(() => {
     const { proof_of_payment, note, red_selection } = formData.stepThree;
-    
+
     const newValues = {
       ...formData.stepThree,
       proof_of_payment,
       note,
     };
-    
+
     const sendAmountValue = sendAmount || '0';
     const receiveAmountValue = receiveAmount || '0';
-           
+
     setValue('send_amount', sendAmountValue, { shouldValidate: true });
     setValue('receive_amount', receiveAmountValue, { shouldValidate: true });
-    
+
     setValue('pay_email', '');
     setValue('proof_of_payment', proof_of_payment);
     setValue('note', note);
@@ -94,13 +94,11 @@ const StepThree = ({ blockAll }: { blockAll: boolean }) => {
   // Inicializar previews de imágenes SOLO al montar si hay archivos guardados
   useEffect(() => {
     const initialProofOfPayment = formData.stepThree.proof_of_payment;
-    
+
     if (initialProofOfPayment && initialProofOfPayment.length > 0) {
       const files = Array.from(initialProofOfPayment);
-      const previews = files
-        .filter(file => file.type.startsWith('image/'))
-        .map(file => URL.createObjectURL(file));
-      
+      const previews = files.filter((file) => file.type.startsWith('image/')).map((file) => URL.createObjectURL(file));
+
       setPreviewImages(previews);
       setStoredFiles(files);
     }
@@ -120,7 +118,6 @@ const StepThree = ({ blockAll }: { blockAll: boolean }) => {
 
   const [loading, setLoading] = useState(false);
   const onSubmit = (data: FormData) => {
-    
     data.proof_of_payment = storedFiles;
 
     setLoading(true);
@@ -132,22 +129,20 @@ const StepThree = ({ blockAll }: { blockAll: boolean }) => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const hasChanges = useMemo(
-    () => {
-      const result = initialValues &&
-        !Object.keys(initialValues).every(
-          (key) => initialValues[key as keyof FormData] === formValues[key as keyof FormData],
-        );
-      return result;
-    },
-    [initialValues, formValues],
-  );
+  const hasChanges = useMemo(() => {
+    const result =
+      initialValues &&
+      !Object.keys(initialValues).every(
+        (key) => initialValues[key as keyof FormData] === formValues[key as keyof FormData],
+      );
+    return result;
+  }, [initialValues, formValues]);
 
   const { onChange, ...restRegister } = register('proof_of_payment', {
     required: false,
     validate: (value) => {
       return true;
-    }
+    },
   });
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -161,15 +156,15 @@ const StepThree = ({ blockAll }: { blockAll: boolean }) => {
           (existingFile) =>
             existingFile.name === newFile.name &&
             existingFile.size === newFile.size &&
-            existingFile.lastModified === newFile.lastModified
-        )
+            existingFile.lastModified === newFile.lastModified,
+        ),
     );
 
     if (filteredNewFiles.length < newFiles.length) {
       PopUp({
         variant: 'simple-error',
         title: 'La imagen que intentás subir ya existe, no se pueden subir duplicados.',
-        isDark
+        isDark,
       });
     }
 
@@ -202,30 +197,30 @@ const StepThree = ({ blockAll }: { blockAll: boolean }) => {
     } as React.ChangeEvent<HTMLInputElement>;
 
     onChange(syntheticEvent);
-  }; 
+  };
 
   const handleRemoveImage = (index: number) => {
     URL.revokeObjectURL(previewImages[index]);
 
-    setPreviewImages(prev => prev.filter((_, i) => i !== index));
-    
+    setPreviewImages((prev) => prev.filter((_, i) => i !== index));
+
     setStoredFiles((prev) => {
       const updatedFiles = prev.filter((_, i) => i !== index);
-      
+
       setValue('proof_of_payment', updatedFiles, { shouldValidate: true });
-      
+
       const dataTransfer = new DataTransfer();
-      updatedFiles.forEach(file => dataTransfer.items.add(file));
-      
+      updatedFiles.forEach((file) => dataTransfer.items.add(file));
+
       const syntheticEvent = {
         target: {
-          files: dataTransfer.files
+          files: dataTransfer.files,
         },
         currentTarget: {
-          files: dataTransfer.files
-        }
+          files: dataTransfer.files,
+        },
       } as React.ChangeEvent<HTMLInputElement>;
-      
+
       onChange(syntheticEvent);
 
       if (updatedFiles.length === 0) {
@@ -236,21 +231,23 @@ const StepThree = ({ blockAll }: { blockAll: boolean }) => {
     });
   };
 
-  useEffect(() => {
-    const hasImages = storedFiles.length > 0;
+  //-- CODIGO QUE HABILITABA EL BOTON
 
-    if (hasImages && !completedSteps[2]) {
-      markStepAsCompleted(2);
-    }
+  // useEffect(() => {
+  //   const hasImages = storedFiles.length > 0;
 
-    if (!hasImages && completedSteps[2]) {
-      completedSteps[2] = false;
-    }
-  }, [storedFiles, completedSteps, markStepAsCompleted]);
+  //   if (hasImages && !completedSteps[2]) {
+  //     markStepAsCompleted(2);
+  //   }
+
+  //   if (!hasImages && completedSteps[2]) {
+  //     completedSteps[2] = false;
+  //   }
+  // }, [storedFiles, completedSteps, markStepAsCompleted]);
 
   useEffect(() => {
     return () => {
-      previewImages.forEach(url => URL.revokeObjectURL(url));
+      previewImages.forEach((url) => URL.revokeObjectURL(url));
     };
   }, [previewImages]);
 
@@ -331,21 +328,19 @@ const StepThree = ({ blockAll }: { blockAll: boolean }) => {
                 type="submit"
                 disabled={blockAll}
               >
-                Tratar                              
+                Tratar
                 <div
                   className={clsx(
-                    "flex h-5 w-5 sm:h-[30px] sm:w-[30px] items-center justify-center rounded-full border-lightText transition-all duration-300",
+                    'flex h-5 w-5 items-center justify-center rounded-full border-lightText transition-all duration-300 sm:h-[30px] sm:w-[30px]',
                     isDark
-                      ? "group-bg-[#414244]"
-                      : "group-bg-custom-whiteD-900 group-hover:bg-buttonsLigth group-focus:shadow-[0_4px_4px_rgba(1,42,142,0.3)]"
+                      ? 'group-bg-[#414244]'
+                      : 'group-bg-custom-whiteD-900 group-hover:bg-buttonsLigth group-focus:shadow-[0_4px_4px_rgba(1,42,142,0.3)]',
                   )}
                 >
                   <ArrowUp
                     className={clsx(
-                      "h-4 w-4 sm:h-6 sm:w-6 transition-colors duration-300",
-                      isDark
-                        ? "group-text-[#414244]"
-                        : "group-text-[#012a8e] group-hover:text-[#FCFBFA]"
+                      'h-4 w-4 transition-colors duration-300 sm:h-6 sm:w-6',
+                      isDark ? 'group-text-[#414244]' : 'group-text-[#012a8e] group-hover:text-[#FCFBFA]',
                     )}
                   />
                 </div>

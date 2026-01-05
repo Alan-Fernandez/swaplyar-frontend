@@ -20,7 +20,7 @@ const useQuestion = (options: UseQuestionOptions = {}) => {
 
     // Solo fetch si no hay preguntas cargadas, a menos que force=true
     if (!force && currentList.length > 0) return;
-    
+
     const fetchQuestions = async () => {
       try {
         setLoading(true);
@@ -44,19 +44,18 @@ const useQuestion = (options: UseQuestionOptions = {}) => {
           const data = await res.json();
           console.log('Response:', data);
           const questionsData = extractArray(data);
-          const uniqueQuestions = questionsData.filter((question, index, self) =>
-            index === self.findIndex(q => q.id === question.id)
+          const uniqueQuestions = questionsData.filter(
+            (question, index, self) => index === self.findIndex((q) => q.id === question.id),
           );
           setList(uniqueQuestions);
           setLoading(false);
           return;
         }
 
-      
         const collected: any[] = [];
         let p = targetPage || 1;
         let pageSize = 0;
-        const maxPages = 20; 
+        const maxPages = 20;
 
         while (collected.length < minCount && p <= maxPages) {
           const url = `${BASE_URL}${path}?page=${p}`;
@@ -70,9 +69,8 @@ const useQuestion = (options: UseQuestionOptions = {}) => {
             if (!collected.find((e) => e.id === q.id)) collected.push(q);
           }
 
-     
           if (batch.length === 0) break;
-    
+
           if (pageSize > 0 && batch.length < pageSize) break;
 
           p += 1;
@@ -87,17 +85,20 @@ const useQuestion = (options: UseQuestionOptions = {}) => {
           {
             id: '1',
             title: '¿Es seguro usar SwaplyAr?',
-            description: 'Sí, SwaplyAr es una plataforma segura y confiable. Contamos con sistemas de verificación para garantizar la protección de cada transacción y asegurar que tu dinero llegue correctamente al destino seleccionado.',
+            description:
+              'Sí, SwaplyAr es una plataforma segura y confiable. Contamos con sistemas de verificación para garantizar la protección de cada transacción y asegurar que tu dinero llegue correctamente al destino seleccionado.',
           },
           {
             id: '2',
             title: '¿Cuánto tarda en completarse la operación?',
-            description: 'El proceso suele tardar menos de 5 minutos una vez que hemos confirmado el pago y recibido el comprobante.',
+            description:
+              'El proceso suele tardar menos de 5 minutos una vez que hemos confirmado el pago y recibido el comprobante.',
           },
           {
             id: '3',
             title: '¿Qué métodos de pago aceptan?',
-            description: 'Aceptamos pagos mediante transferencias bancarias y billeteras digitales. Puedes ver las opciones disponibles en nuestra calculadora.',
+            description:
+              'Aceptamos pagos mediante transferencias bancarias y billeteras digitales. Puedes ver las opciones disponibles en nuestra calculadora.',
           },
         ];
         setList(fallbackQuestions);

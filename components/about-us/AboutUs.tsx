@@ -76,14 +76,14 @@ const AboutUs = () => {
   return (
     <>
       <AnimatedBlurredCircles tope="top-[0px]" />
-      <div className="relative flex flex-col items-center justify-center container-spacing">
-        <div className="flex w-full lg:max-w-[1000px] flex-col gap-5 md:gap-8 lg:gap-10 items-center justify-center text-lightText dark:text-darkText">
-          <section className="lg:max-w-[1000px] flex flex-col gap-5 md:gap-8 lg:gap-10">
-            <h1 className="text-center font-titleFont text-3.5xl md:text-4xl font-medium lg2:text-4xl">
+      <div className="container-spacing relative flex flex-col items-center justify-center">
+        <div className="flex w-full flex-col items-center justify-center gap-5 text-lightText dark:text-darkText md:gap-8 lg:max-w-[1000px] lg:gap-10">
+          <section className="flex flex-col gap-5 md:gap-8 lg:max-w-[1000px] lg:gap-10">
+            <h1 className="text-center font-titleFont text-3.5xl font-medium md:text-4xl lg2:text-4xl">
               Nuestra Historia, Misión, Visión y Valores
             </h1>
 
-            <section className="flex flex-col gap-5 md:gap-8 lg:gap-10 rs-wrapper-v4 lg:max-w-[1000px] text-left font-textFont font-light md:w-full">
+            <section className="rs-wrapper-v4 flex flex-col gap-5 text-left font-textFont font-light md:w-full md:gap-8 lg:max-w-[1000px] lg:gap-10">
               <p className="md:text-base lg:text-xl">
                 En SwaplyAr, transformamos la forma en que las personas y empresas realizan transacciones
                 internacionales, garantizando un intercambio seguro y confiable entre las principales billeteras
@@ -102,20 +102,20 @@ const AboutUs = () => {
             <CaedAboutUs cardsData={cardsData} />
           </div>
 
-          <section className="flex flex-col gap-5 md:gap-8 lg:gap-10 text-lightText dark:text-darkText lg2:gap-10">
+          <section className="flex flex-col gap-5 text-lightText dark:text-darkText md:gap-8 lg:gap-10 lg2:gap-10">
             {sectionsData.map((section, i) => (
               <article key={i}>
                 <h2 className="font-textFont text-3xl md:text-4xl">{section.title}</h2>
-                <p className="font-textFont font-light text-base">{section.description}</p>
+                <p className="font-textFont text-base font-light">{section.description}</p>
                 {section.secondaryDescription && (
-                  <p className="font-textFont font-light text-base">{section.secondaryDescription}</p>
+                  <p className="font-textFont text-base font-light">{section.secondaryDescription}</p>
                 )}
               </article>
             ))}
           </section>
 
-          <section className="flex w-full lg:max-w-[1000px] justify-center">
-            <section className="py-6 md:py-0 grid w-full grid-cols-1 items-center justify-center gap-6 md:w-full md:grid-cols-2">
+          <section className="flex w-full justify-center lg:max-w-[1000px]">
+            <section className="grid w-full grid-cols-1 items-center justify-center gap-6 py-6 md:w-full md:grid-cols-2 md:py-0">
               <article className="col-right order-2 text-left font-textFont text-lg text-lightText dark:text-darkText md:order-2">
                 <p>
                   "Nos Dedicamos a transformar la manera en que las personas manejan su dinero, utilizando las

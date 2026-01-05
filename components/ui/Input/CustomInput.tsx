@@ -38,38 +38,58 @@ const CustomInput: React.FC<CustomInputProps> = ({
   children,
   className = '',
   classNameInput = '',
-  maxLength
+  maxLength,
 }) => {
   const [isFocused, setIsFocused] = React.useState(false);
+  const [internalValue, setInternalValue] = React.useState('');
+  const inputRef = React.useRef<HTMLInputElement | null>(null);
   const inputProps = register ? register(name, validation) : {};
   const { isDark } = useDarkTheme();
 
-  const hasValue = !!value || (inputProps?.value && inputProps.value !== '');
+  // Combinar la ref de react-hook-form con nuestra ref interna
+  const combinedRef = React.useCallback(
+    (element: HTMLInputElement | null) => {
+      if (inputProps.ref) {
+        inputProps.ref(element);
+      }
+      inputRef.current = element;
+    },
+    [inputProps.ref]
+  );
+
+  const hasValue = !!value || !!internalValue;
   const isLabelFloating = isFocused || hasValue;
+
+  // Verificar si el input tiene valor al montarse o actualizarse (para modo edición)
+  React.useEffect(() => {
+    if (inputRef.current && inputRef.current.value) {
+      setInternalValue(inputRef.current.value);
+      setIsFocused(true);
+    }
+  }, []);
 
   React.useEffect(() => {
     if (hasValue) setIsFocused(true);
   }, [hasValue]);
 
   return (
-    <div className={['w-full relative', className].filter(Boolean).join(' ')}>
+    <div className={['relative w-full', className].filter(Boolean).join(' ')}>
       <div
         className={[
-          'flex items-center w-full rounded-2xl border h-[40px] sm:h-[45px] md:h-[50px] transition-colors duration-150',
-          children ? '' : 'px-2',          
+          'flex h-[40px] w-full items-center rounded-2xl border transition-colors duration-150 sm:h-[45px] md:h-[50px]',
+          children ? '' : 'px-2',
           error
             ? isDark
-              ? 'bg-custom-grayD-900 border-errorColorDark focus-within:border-errorColorDark text-custom-whiteD-200'
-              : 'bg-custom-whiteD-200 border-errorColor focus-within:border-errorColor text-custom-dark'
+              ? 'border-errorColorDark bg-custom-grayD-900 text-custom-whiteD-200 focus-within:border-errorColorDark'
+              : 'text-custom-dark border-errorColor bg-custom-whiteD-200 focus-within:border-errorColor'
             : isDark
-              ? 'bg-custom-grayD-900 border-inputLightDisabled text-custom-whiteD-200 hover:border-custom-whiteD-200 focus-within:border-custom-whiteD-200'
-              : 'bg-custom-whiteD-200 border-inputLightDisabled text-custom-dark hover:border-inputLight focus-within:border-inputLight',
+              ? 'border-inputLightDisabled bg-custom-grayD-900 text-custom-whiteD-200 focus-within:border-custom-whiteD-200 hover:border-custom-whiteD-200'
+              : 'text-custom-dark border-inputLightDisabled bg-custom-whiteD-200 focus-within:border-inputLight hover:border-inputLight',
         ]
           .filter(Boolean)
           .join(' ')}
       >
-        {children && <div 
-          className={`flex items-center pr-2' ${isSelect ? 'pl-2.5' : ''}`}>{children}</div>}
+        {children && <div className={`pr-2' flex items-center ${isSelect ? 'pl-2.5' : ''}`}>{children}</div>}
         <input
           type={type}
           value={value}
@@ -78,14 +98,20 @@ const CustomInput: React.FC<CustomInputProps> = ({
           readOnly={readOnly}
           maxLength={maxLength}
           {...inputProps}
+          ref={combinedRef}
           onChange={(e) => {
+            setInternalValue(e.target.value);
             onChange?.(e);
             if (inputProps.onChange) inputProps.onChange(e);
           }}
           onFocus={() => setIsFocused(true)}
-          onBlur={(e) => setIsFocused(e.target.value !== '')}
+          onBlur={(e) => {
+            setInternalValue(e.target.value);
+            setIsFocused(e.target.value !== '');
+          }}
           className={[
-            'peer flex-1 bg-transparent border-none px-2 font-textFont focus:outline-none focus:ring-0', classNameInput,
+            'peer flex-1 border-none bg-transparent px-2 font-textFont focus:outline-none focus:ring-0',
+            classNameInput,
             isDark
               ? 'text-custom-whiteD-200 placeholder:text-placeholderDark'
               : 'text-custom-dark placeholder:text-inputLightDisabled',
@@ -96,15 +122,15 @@ const CustomInput: React.FC<CustomInputProps> = ({
         <label
           htmlFor={name}
           className={[
-            'absolute px-1 transition-all duration-200 ease-in-out font-textFont pointer-events-none',
-            isLabelFloating ? 'left-3' : (children && !isSelect) ? 'left-[108px]' : 'left-3',
+            'pointer-events-none absolute px-1 font-textFont transition-all duration-200 ease-in-out',
+            isLabelFloating ? 'left-3' : children && !isSelect ? 'left-[108px]' : 'left-3',
             isLabelFloating
               ? `-top-2 text-[12px] opacity-100 ${isDark ? 'bg-inputDark' : 'bg-custom-whiteD-200'}`
               : 'top-1/2 -translate-y-1/2 text-[14px]',
             'text-inputLightDisabled',
             error && (isDark ? '!text-errorColorDark' : '!text-errorColor'),
             isDark
-              ? 'peer-hover:text-custom-whiteD-200 peer-focus:text-custom-whiteD-200 dark:bg-custom-grayD-900 focus:border-custom-whiteD-200 hover:border-custom-whiteD-200 hover:text-custom-whiteD-200'
+              ? 'peer-hover:text-custom-whiteD-200 peer-focus:text-custom-whiteD-200 hover:border-custom-whiteD-200 hover:text-custom-whiteD-200 focus:border-custom-whiteD-200 dark:bg-custom-grayD-900'
               : 'peer-hover:text-inputLight peer-focus:text-inputLight',
           ]
             .filter(Boolean)
@@ -116,10 +142,8 @@ const CustomInput: React.FC<CustomInputProps> = ({
       {error && (
         <span
           className={[
-            'absolute left-3 top-[-0.5rem] font-textFont text-xs px-1',
-            isDark
-              ? 'dark:bg-custom-grayD-900 text-errorTextColorDark'
-              : 'bg-custom-whiteD-200 text-errorColor',
+            'absolute left-3 top-[-0.5rem] px-1 font-textFont text-xs',
+            isDark ? 'text-errorTextColorDark dark:bg-custom-grayD-900' : 'bg-custom-whiteD-200 text-errorColor',
           ]
             .filter(Boolean)
             .join(' ')}

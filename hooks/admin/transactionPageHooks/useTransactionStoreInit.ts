@@ -2,9 +2,8 @@
 
 import { useEffect } from 'react';
 import { useTransactionStore } from '@/store/transactionModalStorage';
-import { Note, TransactionV2, emptyNote} from '@/types/transactions/transactionsType'
+import { Note, TransactionV2, emptyNote } from '@/types/transactions/transactionsType';
 import type { RegretTypeSingle } from '@/types/transactions/regretsType';
-
 
 interface UseTransactionStoreInitProps {
   initialTransaction: TransactionV2;
@@ -31,7 +30,7 @@ export function useTransactionStoreInit({
   useEffect(() => {
     useTransactionStore.setState({
       trans: initialTransaction,
-      noteEdit: noteEdit || emptyNote ,
+      noteEdit: noteEdit || emptyNote,
       regretCancel: regretCancel || {
         note: '',
         regret_id: '',

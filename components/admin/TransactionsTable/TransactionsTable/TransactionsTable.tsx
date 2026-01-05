@@ -60,37 +60,36 @@ const TransactionsTable: React.FC<TransactionsTableProps> = ({ transactions, cur
   const popoverRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const router = useRouter();
 
-const fetchFilteredTransactions = useCallback(async (page = 1) => {
-  try {
-    setIsLoading(true);
-    const params = new URLSearchParams();
+  const fetchFilteredTransactions = useCallback(
+    async (page = 1) => {
+      try {
+        setIsLoading(true);
+        const params = new URLSearchParams();
 
+        if (filters.status.length > 0) params.append('status', filters.status.join(','));
+        if (filters.min_date) params.append('from', filters.min_date);
+        if (filters.max_date) params.append('to', filters.max_date);
+        if (filters.search) params.append('search', filters.search);
+        if (filters.country) params.append('country', filters.country);
 
-    if (filters.status.length > 0) params.append('status', filters.status.join(','));
-    if (filters.min_date) params.append('from', filters.min_date);
-    if (filters.max_date) params.append('to', filters.max_date);
-    if (filters.search) params.append('search', filters.search);
-    if (filters.country) params.append('country', filters.country);
+        params.append('page', String(page));
+        params.append('perPage', '12');
 
-    params.append('page', String(page));
-    params.append('perPage', '12');
-
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/admin/transactions?${params.toString()}`,
-      {
-        headers: { Authorization: `Bearer ${session?.accessToken}` },
-        cache: 'no-store',
+        const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/admin/transactions?${params.toString()}`, {
+          headers: { Authorization: `Bearer ${session?.accessToken}` },
+          cache: 'no-store',
+        });
+        if (!response.ok) throw new Error('Error al obtener transacciones');
+        const data = await response.json();
+        setTransactionsData(data);
+      } catch (err) {
+        console.error('❌ Error en fetchFilteredTransactions:', err);
+      } finally {
+        setIsLoading(false);
       }
-    );
-    if (!response.ok) throw new Error('Error al obtener transacciones');
-    const data = await response.json();
-    setTransactionsData(data);
-  } catch (err) {
-    console.error('❌ Error en fetchFilteredTransactions:', err);
-  } finally {
-    setIsLoading(false);
-  }
-}, [filters, session?.accessToken]);
+    },
+    [filters, session?.accessToken],
+  );
 
   useEffect(() => {
     fetchFilteredTransactions(1);
@@ -128,7 +127,6 @@ const fetchFilteredTransactions = useCallback(async (page = 1) => {
       status: filters.status.includes(status) ? [] : [status],
     });
   };
-
 
   const handleDateChange = (type: 'min' | 'max', value: string) => {
     setFilters({
@@ -250,13 +248,13 @@ const fetchFilteredTransactions = useCallback(async (page = 1) => {
 
   const formatDate = (dateString: string) =>
     new Intl.DateTimeFormat('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(
-      new Date(dateString)
+      new Date(dateString),
     );
 
   return (
     <div className="w-full">
       <div className="overflow-hidden rounded-lg border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800">
-        <div className="overflow-x-auto min-h-[500px]">
+        <div className="min-h-[500px] overflow-x-auto">
           <table className="w-full">
             <thead className="bg-[#012a8d] text-left text-white">
               <tr>
@@ -287,7 +285,10 @@ const fetchFilteredTransactions = useCallback(async (page = 1) => {
                               { key: 'in_transit', label: 'En Transito' },
                               { key: 'canceled', label: 'Cancelada' },
                             ].map((status) => (
-                              <label key={status.key} className="flex items-center text-sm text-gray-700 dark:text-gray-300">
+                              <label
+                                key={status.key}
+                                className="flex items-center text-sm text-gray-700 dark:text-gray-300"
+                              >
                                 <input
                                   type="checkbox"
                                   className="mr-2 h-4 w-4"
@@ -325,7 +326,7 @@ const fetchFilteredTransactions = useCallback(async (page = 1) => {
                           <div className="mb-2 font-medium text-gray-800 dark:text-gray-200">Filtrar por fecha</div>
                           <div className="space-y-2">
                             <div>
-                              <label className="block text-sm text-gray-700 dark:text-gray-300 mb-1">Desde:</label>
+                              <label className="mb-1 block text-sm text-gray-700 dark:text-gray-300">Desde:</label>
                               <input
                                 type="date"
                                 value={filters.min_date || ''}
@@ -334,7 +335,7 @@ const fetchFilteredTransactions = useCallback(async (page = 1) => {
                               />
                             </div>
                             <div>
-                              <label className="block text-sm text-gray-700 dark:text-gray-300 mb-1">Hasta:</label>
+                              <label className="mb-1 block text-sm text-gray-700 dark:text-gray-300">Hasta:</label>
                               <input
                                 type="date"
                                 value={filters.max_date || ''}
@@ -356,10 +357,7 @@ const fetchFilteredTransactions = useCallback(async (page = 1) => {
                 <th className="px-4 py-3 text-sm font-medium">ID</th>
                 {/* REMITENTE */}
                 <th className="px-4 py-3 text-sm font-medium">
-                  <div
-                    className="relative flex cursor-pointer items-center"
-                    onClick={() => togglePopover('sender')}
-                  >
+                  <div className="relative flex cursor-pointer items-center" onClick={() => togglePopover('sender')}>
                     Remitente
                     <ChevronDown size={16} className="ml-1" />
                     {activePopover === 'sender' && (
@@ -377,9 +375,7 @@ const fetchFilteredTransactions = useCallback(async (page = 1) => {
                           <input
                             type="text"
                             value={filters.search}
-                            onChange={(e) =>
-                              setFilters((prev) => ({ ...prev, search: e.target.value }))
-                            }
+                            onChange={(e) => setFilters((prev) => ({ ...prev, search: e.target.value }))}
                             placeholder="Ej: Juan Pérez o referencia..."
                             className="w-full rounded border border-gray-300 p-1 text-sm text-black dark:border-gray-600 dark:bg-gray-700 dark:text-white"
                           />
@@ -399,10 +395,7 @@ const fetchFilteredTransactions = useCallback(async (page = 1) => {
                 <th className="px-4 py-3 text-sm font-medium">Monto</th>
                 {/* PAÍS */}
                 <th className="px-4 py-3 text-sm font-medium">
-                  <div
-                    className="relative flex cursor-pointer items-center"
-                    onClick={() => togglePopover('country')}
-                  >
+                  <div className="relative flex cursor-pointer items-center" onClick={() => togglePopover('country')}>
                     País
                     <ChevronDown size={16} className="ml-1" />
                     {activePopover === 'country' && (
@@ -414,15 +407,11 @@ const fetchFilteredTransactions = useCallback(async (page = 1) => {
                         onClick={(e) => e.stopPropagation()}
                       >
                         <div className="p-2">
-                          <div className="mb-2 font-medium text-gray-800 dark:text-gray-200">
-                            Buscar por país
-                          </div>
+                          <div className="mb-2 font-medium text-gray-800 dark:text-gray-200">Buscar por país</div>
                           <input
                             type="text"
                             value={filters.country}
-                            onChange={(e) =>
-                              setFilters((prev) => ({ ...prev, country: e.target.value }))
-                            }
+                            onChange={(e) => setFilters((prev) => ({ ...prev, country: e.target.value }))}
                             placeholder="Ej: Argentina, Brasil..."
                             className="w-full rounded border border-gray-300 p-1 text-sm text-black dark:border-gray-600 dark:bg-gray-700 dark:text-white"
                           />
@@ -473,9 +462,7 @@ const fetchFilteredTransactions = useCallback(async (page = 1) => {
                     <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-300">
                       {transaction.countryTransaction || '—'}
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-300">
-                      {transaction.message || '—'}
-                    </td>
+                    <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-300">{transaction.message || '—'}</td>
                   </tr>
                 ))
               ) : (

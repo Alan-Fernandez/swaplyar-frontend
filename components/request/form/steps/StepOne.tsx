@@ -34,7 +34,7 @@ const StepOne = ({ blockAll }: { blockAll: boolean }) => {
     setValue,
     watch,
     trigger,
-  } = useForm<FormData>({ mode: 'onChange', reValidateMode: 'onChange', });
+  } = useForm<FormData>({ mode: 'onChange', reValidateMode: 'onChange' });
   const { selectedWallet } = useWalletStore();
   const {
     markStepAsCompleted,
@@ -66,7 +66,8 @@ const StepOne = ({ blockAll }: { blockAll: boolean }) => {
   useEffect(() => {
     const { first_name, last_name, calling_code, phone, email, own_account } = formData.stepOne;
 
-    const defaultCountry = defaultCountryOptions.find(option => option.callingCode === '+54') || defaultCountryOptions[0];
+    const defaultCountry =
+      defaultCountryOptions.find((option) => option.callingCode === '+54') || defaultCountryOptions[0];
     const finalCallingCode = calling_code || defaultCountry;
 
     const newValues = {
@@ -191,7 +192,7 @@ const StepOne = ({ blockAll }: { blockAll: boolean }) => {
           }}
           error={errors.email?.message}
         />
-        <div className="relative order-4 flex flex-col w-full">
+        <div className="relative order-4 flex w-full flex-col">
           <Controller
             name="calling_code"
             control={control}
@@ -231,7 +232,7 @@ const StepOne = ({ blockAll }: { blockAll: boolean }) => {
         </div>
         {!selectedWallet && (
           <>
-            <div className="order-6 flex w-full justify-center items-center flex-col sm-phone:col-span-2">
+            <div className="order-6 flex w-full flex-col items-center justify-center sm-phone:col-span-2">
               <Controller
                 name="own_account"
                 control={control}
@@ -275,21 +276,19 @@ const StepOne = ({ blockAll }: { blockAll: boolean }) => {
               Tratar
               <div
                 className={clsx(
-                  "flex h-5 w-5 sm:h-[30px] sm:w-[30px] items-center justify-center rounded-full border-lightText transition-all duration-300",
+                  'flex h-5 w-5 items-center justify-center rounded-full border-lightText transition-all duration-300 sm:h-[30px] sm:w-[30px]',
                   isDark
-                    ? "group-bg-[#414244]"
-                    : "group-bg-custom-whiteD-900 group-hover:bg-buttonsLigth group-focus:shadow-[0_4px_4px_rgba(1,42,142,0.3)]"
+                    ? 'group-bg-[#414244]'
+                    : 'group-bg-custom-whiteD-900 group-hover:bg-buttonsLigth group-focus:shadow-[0_4px_4px_rgba(1,42,142,0.3)]',
                 )}
               >
                 <ArrowUp
                   className={clsx(
-                    "h-4 w-4 sm:h-6 sm:w-6 transition-colors duration-300",
-                    isDark
-                      ? "group-text-[#414244]"
-                      : "group-text-[#012a8e] group-hover:text-[#FCFBFA]"
+                    'h-4 w-4 transition-colors duration-300 sm:h-6 sm:w-6',
+                    isDark ? 'group-text-[#414244]' : 'group-text-[#012a8e] group-hover:text-[#FCFBFA]',
                   )}
                 />
-              </div>       
+              </div>
             </button>
           )
         ) : (

@@ -37,7 +37,7 @@ export const VerifyCodeModal = ({ show, setShow, fullPhone, onVerificationSucces
     setValue,
     formState: { errors },
     watch,
-    clearErrors
+    clearErrors,
   } = useForm<VerificationCodeForm>();
 
   const onSubmit = async (data: VerificationCodeForm) => {
@@ -87,17 +87,17 @@ export const VerifyCodeModal = ({ show, setShow, fullPhone, onVerificationSucces
       }}
     >
       <DialogContent className="!p-0">
-        <div className="flex h-full flex-col items-center p-3 xs-phone:p-6 gap-8 text-center">
+        <div className="flex h-full flex-col items-center gap-8 p-3 text-center xs-phone:p-6">
           <FontAwesomeIcon
             icon={faWhatsapp}
             className={clsx('text-9xl', isDark ? 'text-green-400' : 'text-green-500')}
           />
-          <h2 className="w-full text-center font-textFont text-custom-blue dark:text-custom-whiteD text-2xl xs-phone:text-4xl font-semibold">
+          <h2 className="w-full text-center font-textFont text-2xl font-semibold text-custom-blue dark:text-custom-whiteD xs-phone:text-4xl">
             WhatsApp
           </h2>
 
           <form onSubmit={handleSubmit(onSubmit)} className="w-full">
-            <div className='flex flex-col items-center'>
+            <div className="flex flex-col items-center">
               <div className="flex h-[46px] justify-between gap-2 xs:h-[57px] xs:gap-1 sm:h-[65.33px]">
                 <VerificationCodeInput
                   register={register}
@@ -111,24 +111,26 @@ export const VerifyCodeModal = ({ show, setShow, fullPhone, onVerificationSucces
                   error={errors.verificationCode ? errors.verificationCode.message : undefined}
                   isDark={isDark}
                   clearErrors={() => clearErrors('verificationCode')}
-                  className="h-[46px] md:h-[56px] lg:h-[58px] gap-[6px] md:gap-[10px] lg:gap-4"
+                  className="h-[46px] gap-[6px] md:h-[56px] md:gap-[10px] lg:h-[58px] lg:gap-4"
                 />
 
-                {errors.verificationCode && <p className="relative w-full text-center my-4 text-sm text-red-500">• {errors.verificationCode.message}</p>}
+                {errors.verificationCode && (
+                  <p className="relative my-4 w-full text-center text-sm text-red-500">
+                    • {errors.verificationCode.message}
+                  </p>
+                )}
               </div>
 
-              <span className="text-start">
-                Ingresa el código que se envio por WhatsApp para verificarlo.
-              </span>
+              <span className="text-start">Ingresa el código que se envio por WhatsApp para verificarlo.</span>
             </div>
 
             <div className="flex justify-between gap-4 pt-5">
               <button
                 type="button"
                 onClick={() => setShow(false)}
-                className="btn-back items-center flex h-[38px] rounded-full hover:bg-transparent dark:text-darkText dark:bg-none"
+                className="btn-back flex h-[38px] items-center rounded-full hover:bg-transparent dark:bg-none dark:text-darkText"
               >
-                <div className="relative size-8 overflow-hidden content-center">
+                <div className="relative size-8 content-center overflow-hidden">
                   <ChevronLeft
                     color={isDark ? '#ebe7e0' : '#252526'}
                     width={32}
@@ -143,9 +145,9 @@ export const VerifyCodeModal = ({ show, setShow, fullPhone, onVerificationSucces
                 loading={loading}
                 type="submit"
                 variant="primary"
-                label='Verificar'
+                label="Verificar"
                 isDark={isDark}
-                className='px-4'
+                className="px-4"
               />
             </div>
           </form>

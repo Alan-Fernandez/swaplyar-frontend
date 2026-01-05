@@ -19,14 +19,14 @@ async function sendWhatsAppMessage(phone: string, code: string) {
     to: formattedPhone,
     type: 'text',
     text: {
-      body: `Tu código de verificación es: ${code}`
-    }
+      body: `Tu código de verificación es: ${code}`,
+    },
   };
 
   const response = await fetch(url, {
     method: 'POST',
     headers: {
-      'Authorization': `Bearer ${ACCESS_TOKEN}`,
+      Authorization: `Bearer ${ACCESS_TOKEN}`,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(body),
@@ -65,7 +65,6 @@ export async function POST(request: NextRequest) {
       message: 'Verification code sent successfully',
       // code: verificationCode // Solo para testing, remover en producción
     });
-
   } catch (error) {
     console.error('Error sending WhatsApp message:', error);
     return NextResponse.json({

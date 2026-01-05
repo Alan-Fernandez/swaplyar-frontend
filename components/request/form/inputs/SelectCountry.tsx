@@ -11,7 +11,7 @@ const SelectCountry: React.FC<SelectCodeCountryProps> = ({
   setSelectedCodeCountry,
   errors,
   classNames,
-  maxHeightModal = false
+  maxHeightModal = false,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const fieldName = 'calling_code';
@@ -48,14 +48,9 @@ const SelectCountry: React.FC<SelectCodeCountryProps> = ({
   }, []);
 
   return (
-    <div ref={dropdownRef} className=''>
+    <div ref={dropdownRef} className="">
       <button
-        className={`
-          ${classNames} 
-          flex items-center justify-between gap-1 rounded-lg w-full bg-transparent py-2 font-textFont focus:outline-none
-          ${isDark ? 'text-custom-whiteD-200' : 'text-custom-dark'}
-        `}
-
+        className={` ${classNames} flex w-full items-center justify-between gap-1 rounded-lg bg-transparent py-2 font-textFont focus:outline-none ${isDark ? 'text-custom-whiteD-200' : 'text-custom-dark'} `}
         onClick={() => setIsOpen(!isOpen)}
         type="button"
         disabled={selectedCodeCountry?.label === undefined}
@@ -69,18 +64,18 @@ const SelectCountry: React.FC<SelectCodeCountryProps> = ({
           initial={{ opacity: 0, y: -5 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -5 }}
-          className={`scrollable-list absolute top-full z-10 mt-2 w-full ${maxHeightModal ? "max-h-32" : "max-h-40"} ${isDark ? 'bg-custom-grayD-800' : 'bg-custom-whiteD'} overflow-y-auto py-4 rounded-[32px]` } 
+          className={`scrollable-list absolute top-full z-10 mt-2 w-full ${maxHeightModal ? 'max-h-32' : 'max-h-40'} ${isDark ? 'bg-custom-grayD-800' : 'bg-custom-whiteD'} overflow-y-auto rounded-[32px] py-4`}
         >
           {countryOptions.map((country, index) => (
             <li
               key={index}
               className={cn(
-                'flex cursor-pointer justify-between px-3 mx-1 my-1 rounded-xl font-textFont leading-5 ',
-                isDark ? 'text-custom-whiteD  hover:bg-custom-grayD-700' : 'text-inputLight hover:bg-custom-whiteD-500',
-                { 
+                'mx-1 my-1 flex cursor-pointer justify-between rounded-xl px-3 font-textFont leading-5',
+                isDark ? 'text-custom-whiteD hover:bg-custom-grayD-700' : 'text-inputLight hover:bg-custom-whiteD-500',
+                {
                   [isDark ? 'bg-custom-grayD-700 text-custom-whiteD' : 'bg-custom-whiteD-500']:
-                  selectedCodeCountry?.callingCode === country.callingCode,
-                }
+                    selectedCodeCountry?.callingCode === country.callingCode,
+                },
               )}
               onClick={() => {
                 setSelectedCodeCountry(country);

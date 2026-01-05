@@ -15,7 +15,9 @@ import { Drawer, Navbar, Sidebar } from 'flowbite-react';
 import { signOut, useSession } from 'next-auth/react';
 import ShortButton from '@/components/ui/NewButtons/ShortButton';
 import { Menu } from 'lucide-react';
-import LogoSwaplyMobile from '@/public/LogoSwaplyMobile.svg'
+import LogoSwaplyMobile from '@/public/LogoSwaplyMobile.svg';
+
+import { usePathname } from 'next/navigation';
 
 // Array de enlaces de navegación
 const NAVIGATION_LINKS = [
@@ -40,6 +42,8 @@ const NavbarLanding = () => {
   const [selectedItem, setSelectedItem] = useState<string | null>(null);
   const [drawerMenu, setDrawerMenu] = useState(false);
   const [shouldRenderDrawer, setShouldRenderDrawer] = useState(false);
+  const pathname = usePathname();
+  const isRegistro = pathname === '/es/registro';
 
   useEffect(() => {
     let timer: NodeJS.Timeout;
@@ -72,8 +76,6 @@ const NavbarLanding = () => {
 
     return () => clearTimeout(timer);
   }, [drawerMenu]);
-
-
 
   const { isDark } = useDarkTheme();
 
@@ -121,16 +123,16 @@ const NavbarLanding = () => {
   const id1 = open ? 'simple-popover' : undefined;
 
   return (
-    <div className="w-full mx-auto px-4 md:px-8 py-1 h-[48.5px] sm-phone:h-[57px] sm-phone:px-[14px] navbar-desktop:h-[68px] navbar-desktop:max-w-screen-desktop navbar-desktop:px-0 navbar-desktop:py-[10px]">
+    <div className="mx-auto h-[48.5px] w-full px-4 py-1 sm-phone:h-[57px] sm-phone:px-[14px] md:px-8 navbar-desktop:h-[68px] navbar-desktop:max-w-screen-desktop navbar-desktop:px-0 navbar-desktop:py-[10px]">
       <Navbar
         fluid
         rounded
-        className="sticky mx-auto w-full h-full bg-custom-whiteD-500 dark:bg-lightText !p-0 navbar-landing"
+        className="navbar-landing sticky mx-auto h-full w-full bg-custom-whiteD-500 !p-0 dark:bg-lightText"
       >
-        <div className="flex w-full h-full flex-row p-0 justify-between items-center">
+        <div className="flex h-full w-full flex-row items-center justify-between p-0">
           {/* Botón para iniciar sesión o cerrar sesión */}
-          <span className="hidden sm-phone:flex sm-phone:max-w-[156px] sm-phone:h-[41px] navbar-desktop:hidden">
-            {status === 'authenticated' ? (
+          <span className="hidden sm-phone:flex sm-phone:h-[41px] sm-phone:max-w-[156px] navbar-desktop:hidden">
+            {status === 'authenticated' && !isRegistro ? (
               <>
                 <Button
                   aria-describedby={id1}
@@ -140,29 +142,39 @@ const NavbarLanding = () => {
                 >
                   <Image src={swaplyArAvatar} alt="profile" width={40} height={40} className="h-11 w-11 rounded-full" />
                 </Button>
+
                 <Popover
-                  id={id1}
-                  open={open1}
-                  anchorEl={anchorEl1}
-                  onClose={handleClose1}
+                  id={id}
+                  open={open}
+                  anchorEl={anchorEl}
+                  onClose={handleClose}
                   anchorOrigin={{
                     vertical: 'bottom',
-                    horizontal: 'left',
+                    horizontal: 'right',
                   }}
                   transformOrigin={{
                     vertical: 'top',
-                    horizontal: 'left',
+                    horizontal: 'right',
                   }}
                   sx={{ mt: 1 }}
                   slotProps={{
                     paper: {
                       className:
-                        'bg-[#FBFCFD] dark:bg-[#424141] p-2 text-lightText dark:text-darkText rounded-2xl flex flex-col gap-1 items-center', // Aplicando el fondo con slotProps
+                        'bg-[#FBFCFD] dark:bg-[#424141] p-2 text-lightText dark:text-darkText rounded-2xl flex flex-col gap-1 items-center',
                     },
                   }}
                 >
                   <p>Bienvenido!</p>
                   <p className="text-sm underline">{session?.user?.email}</p>
+
+                  {session?.user?.role === 'admin' && (
+                    <Link href={'/admin/transactions'}>
+                      <p className="text-blue-600 underline transition-all duration-150 hover:text-blue-800 active:text-blue-900">
+                        Administración
+                      </p>
+                    </Link>
+                  )}
+
                   <button
                     onClick={() => signOut()}
                     className={clsx(
@@ -180,13 +192,13 @@ const NavbarLanding = () => {
                 text="Iniciar sesión"
                 onButtonClick={closeDrawer}
                 fondoOscuro={false}
-                className='!h-full'
+                className="!h-full"
               />
             )}
           </span>
 
           {/* Logo */}
-          <Navbar.Brand href="/" className='h-full navbar-desktop:h-[46px] sm-phone:h-[45px]'>
+          <Navbar.Brand href="/" className="h-full sm-phone:h-[45px] navbar-desktop:h-[46px]">
             <Image
               alt="SwaplyAr Logo"
               src={SwaplyArLogoComplete}
@@ -201,15 +213,14 @@ const NavbarLanding = () => {
               height={40}
               className="h-9 w-auto scale-90 rounded-xl filter dark:brightness-[0%] dark:invert sm-phone:hidden"
             />
-
           </Navbar.Brand>
 
           {/* Navegación */}
-          <nav className="flex flex-row items-center justify-center h-full">
+          <nav className="flex h-full flex-row items-center justify-center">
             <section className="flex items-center justify-end gap-3 navbar-desktop:pr-2">
               <Switch />
               <button onClick={() => setDrawerMenu(true)} className="block navbar-desktop:hidden">
-                <Menu className="size-6 stroke-[2.5px] sm-phone:stroke-[3px] sm-phone:size-9 text-custom-blue dark:text-darkText" />
+                <Menu className="size-6 stroke-[2.5px] text-custom-blue dark:text-darkText sm-phone:size-9 sm-phone:stroke-[3px]" />
               </button>
             </section>
 
@@ -222,7 +233,7 @@ const NavbarLanding = () => {
                   'fixed right-0 top-0 z-[2000] h-[100dvh] w-[320px] xs-mini-phone2:w-[80%]',
                   'transition-all duration-[450ms] ease-[cubic-bezier(0.45,0,0.55,1)]',
                   // estado inicial: fuera del viewport y transparente
-                  'opacity-0 translate-x-[100%]'
+                  'translate-x-[100%] opacity-0',
                 )}
               >
                 <Drawer
@@ -231,9 +242,9 @@ const NavbarLanding = () => {
                   position="right"
                   className={clsx(
                     // el Drawer NO anima su transform; ocupa todo el shell
-                    '!transform-none !translate-x-0 !opacity-100',
+                    '!translate-x-0 !transform-none !opacity-100',
                     'bg-custom-whiteD-500 dark:bg-gray-800',
-                    'flex h-full w-full flex-col overflow-hidden'
+                    'flex h-full w-full flex-col overflow-hidden',
                   )}
                 >
                   <Drawer.Header
@@ -277,10 +288,11 @@ const NavbarLanding = () => {
                             {NAVIGATION_LINKS.map((link) => (
                               <Sidebar.Item
                                 key={link.id}
-                                className={`text-buttonsLigth ${selectedItem === link.id
-                                  ? 'h-10 bg-gray-100 dark:bg-gray-700'
-                                  : 'hover:bg-gray-100 dark:hover:bg-gray-700'
-                                  }`}
+                                className={`text-buttonsLigth ${
+                                  selectedItem === link.id
+                                    ? 'h-10 bg-gray-100 dark:bg-gray-700'
+                                    : 'hover:bg-gray-100 dark:hover:bg-gray-700'
+                                }`}
                                 onClick={() => handleSelect(link.id)}
                                 href={link.href}
                               >
@@ -293,10 +305,11 @@ const NavbarLanding = () => {
                           {NAVIGATION_LINKS.map((link) => (
                             <Sidebar.Item
                               key={link.id}
-                              className={`text-buttonsLigth ${selectedItem === link.id
-                                ? 'h-10 bg-gray-100 dark:bg-gray-700'
-                                : 'hover:bg-gray-100 dark:hover:bg-gray-700'
-                                }`}
+                              className={`text-buttonsLigth ${
+                                selectedItem === link.id
+                                  ? 'h-10 bg-gray-100 dark:bg-gray-700'
+                                  : 'hover:bg-gray-100 dark:hover:bg-gray-700'
+                              }`}
                               onClick={() => handleSelect(link.id)}
                               href={link.href}
                             >
@@ -319,7 +332,7 @@ const NavbarLanding = () => {
                               Salir
                             </button>
                           ) : (
-                            <div className="flex flex-col w-full items-center justify-center gap-2 mt-4 mb-[5svh]">
+                            <div className="mb-[5svh] mt-4 flex w-full flex-col items-center justify-center gap-2">
                               {/* <ShortButton
                                 href="/es/iniciar-sesion"
                                 text="Iniciar sesión"
@@ -347,12 +360,12 @@ const NavbarLanding = () => {
             {/* Navegación completa */}
             <section className="hidden navbar-desktop:flex navbar-desktop:items-center navbar-desktop:gap-2">
               <NavLinks />
-              {status === 'authenticated' ? (
+              {status === 'authenticated' && !isRegistro ? (
                 <>
                   <Button
-                    aria-describedby={id}
+                    aria-describedby={id1}
                     variant="contained"
-                    onClick={handleClick}
+                    onClick={handleClick1}
                     className="h-11 w-11 min-w-[inherit] rounded-full bg-buttonsLigth p-0"
                   >
                     <Image
@@ -363,6 +376,7 @@ const NavbarLanding = () => {
                       className="h-11 w-11 rounded-full"
                     />
                   </Button>
+
                   <Popover
                     id={id}
                     open={open}
@@ -380,19 +394,21 @@ const NavbarLanding = () => {
                     slotProps={{
                       paper: {
                         className:
-                          'bg-[#FBFCFD] dark:bg-[#424141] p-2 text-lightText dark:text-darkText rounded-2xl flex flex-col gap-1 items-center', // Aplicando el fondo con slotProps
+                          'bg-[#FBFCFD] dark:bg-[#424141] p-2 text-lightText dark:text-darkText rounded-2xl flex flex-col gap-1 items-center',
                       },
                     }}
                   >
                     <p>Bienvenido!</p>
                     <p className="text-sm underline">{session?.user?.email}</p>
-                    {session?.user?.role === 'admin' ? (
+
+                    {session?.user?.role === 'admin' && (
                       <Link href={'/admin/transactions'}>
-                        <p className="text-blue-600 underline decoration-white transition-all duration-150 hover:text-blue-800 hover:decoration-blue-800 active:text-blue-900">
+                        <p className="text-blue-600 underline transition-all duration-150 hover:text-blue-800 active:text-blue-900">
                           Administración
                         </p>
                       </Link>
-                    ) : null}
+                    )}
+
                     <button
                       onClick={() => signOut()}
                       className={clsx(
@@ -405,7 +421,7 @@ const NavbarLanding = () => {
                   </Popover>
                 </>
               ) : (
-                <div className="flex gap-2 max-w-[294px]">
+                <div className="flex max-w-[294px] gap-2">
                   {/* <ShortButton
                     href="/es/iniciar-sesion"
                     text="Iniciar sesión"

@@ -23,13 +23,13 @@ type SocialOption = {
 const getSocialIcon = (type: string) => {
   switch (type) {
     case 'facebook':
-      return <IconFacebook className="w-7 h-7" />;
+      return <IconFacebook className="h-7 w-7" />;
     case 'instagram':
-      return <IconInstagram className="w-7 h-7" />;
+      return <IconInstagram className="h-7 w-7" />;
     case 'twitterX':
-      return <IconTwitterX className="w-7 h-7" />;
+      return <IconTwitterX className="h-7 w-7" />;
     case 'Linkedin':
-      return <IconLinkedin className="w-7 h-7" />;
+      return <IconLinkedin className="h-7 w-7" />;
     default:
       return null;
   }
@@ -73,7 +73,7 @@ const RedesSocialesModal = ({ show, setShow }: SocialMediaModalProps) => {
 
   const handleRemoveSocial = async (id: string) => {
     if (!token) return;
-    
+
     try {
       setLoading(true);
       await removeSocial(token, id);
@@ -95,17 +95,19 @@ const RedesSocialesModal = ({ show, setShow }: SocialMediaModalProps) => {
       buttonDisabled={!isFormValid}
       saveButtonLabel="Guardar"
     >
-      <div className="mb-6 mt-4 space-y-5 w-full">
+      <div className="mb-6 mt-4 w-full space-y-5">
         {/* Formulario para agregar red social */}
         <div className="space-y-3">
           <div className="flex flex-col gap-3 text-start font-textFont">
-            <span>Conecta tus redes sociales para enviarte promociones, alertas y beneficios exclusivos por mensaje directo.</span>
-            <span className="italic font-light">
+            <span>
+              Conecta tus redes sociales para enviarte promociones, alertas y beneficios exclusivos por mensaje directo.
+            </span>
+            <span className="font-light italic">
               Usaremos esta cuenta cada vez que te hablemos por mensajes o notificaciones.
             </span>
           </div>
 
-          <AddSocialNetwork 
+          <AddSocialNetwork
             selectedRed={selectedRed}
             onSelectRed={setSelectedRed}
             username={username}
@@ -116,19 +118,19 @@ const RedesSocialesModal = ({ show, setShow }: SocialMediaModalProps) => {
         {/* Redes sociales conectadas */}
         {socialAccounts.length > 0 && (
           <div className="space-y-3">
-            <span className="block text-start font-textFont mb-2">Redes Sociales Conectadas</span>
+            <span className="mb-2 block text-start font-textFont">Redes Sociales Conectadas</span>
             <div className="flex flex-col gap-2">
               {socialAccounts.map((account) => (
                 <div
                   key={account.id}
-                  className="flex gap-3 p-3 border border-inputLightDisabled justify-between rounded-2xl"
+                  className="flex justify-between gap-3 rounded-2xl border border-inputLightDisabled p-3"
                 >
                   <div className="flex items-center gap-3">
                     {getSocialIcon(account.type)}
                     <span>{account.username}</span>
                   </div>
                   <button
-                    className="content-center rounded-full p-1 justify-center text-red-500 hover:underline flex items-center gap-1"
+                    className="flex content-center items-center justify-center gap-1 rounded-full p-1 text-red-500 hover:underline"
                     onClick={() => handleRemoveSocial(account.id)}
                     disabled={loading}
                   >
