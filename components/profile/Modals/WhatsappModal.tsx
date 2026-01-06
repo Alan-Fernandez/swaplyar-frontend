@@ -15,6 +15,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import clsx from 'clsx';
 import { ChevronLeft } from 'lucide-react';
+import Swal from 'sweetalert2';
 import ButtonBack from '@/components/ui/ButtonBack/ButtonBack';
 
 interface WhatsappVerificationProps {
@@ -57,16 +58,24 @@ const WhatsappModal = ({ show, setShow, onVerificationSuccess }: WhatsappVerific
     try {
       const phoneWithPrefix = `${data.calling_code?.callingCode || ''}${' ' + data.phone}`;
 
-      if (!session?.accessToken) {
-        throw new Error('No access token available');
+      const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/whatsapp/send-code`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: phoneWithPrefix }),
+      });
+
+      const responseData = await res.json();
+
+      if (responseData.success) {
+        Swal.fire('Código enviado', 'Revisa tu WhatsApp', 'success');
+        setPhone(phoneWithPrefix);
+        onVerificationSuccess();
+      } else {
+        Swal.fire('Error', responseData.message, 'error');
       }
-
-      // Actualizar store localmente para testing
-      setPhone(phoneWithPrefix);
-
-      onVerificationSuccess();
     } catch (err) {
       console.error('❌ Error:', err);
+      Swal.fire('Error', 'Ocurrió un error al enviar el código', 'error');
     } finally {
       setLoading(false);
     }
