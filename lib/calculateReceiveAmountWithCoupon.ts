@@ -1,4 +1,4 @@
-import { System } from '@/types/data';
+import { System } from '@/data/types/data';
 import { is } from 'date-fns/locale';
 //agregamos combined como instancia de cupon
 interface Params {

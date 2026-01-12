@@ -1,4 +1,4 @@
-import { System } from '@/types/data';
+import { System } from '@/data/types/data';
 import {
   BankDarkImg,
   BankImg,

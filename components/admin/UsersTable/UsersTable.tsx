@@ -15,7 +15,7 @@ import {
   states,
   boardheaders,
 } from '@/lib/utilsUserTable';
-import { VerificationStatus } from '@/types/verifiedUsers';
+import { VerificationStatus } from '@/data/types/verifiedUsers';
 import { useUserVerifyList } from '@/hooks/admin/usersPageHooks/useUserVerifyListState';
 
 const UsersTable: React.FC<UsersTableProps> = ({ currentPage }) => {

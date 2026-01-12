@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Button } from '@/ui/Button';
-import type { TransactionData } from '@/types/transaction';
+import type { TransactionData } from '@/data/types/transaction';
 import { getEstadoEspanol, getPlatformDisplayName } from '../../lib/transactionHelpers';
 import LabelValueRow from './ui/LabelValueRow';
 import ReceiverDetails from './ui/ReceiverDetails';

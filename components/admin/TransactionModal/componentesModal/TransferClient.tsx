@@ -16,7 +16,7 @@ import { useSession } from 'next-auth/react';
 import ModalEditReciever from './ModalEditReciever/ModalEditReciever';
 import { useTransactionStore } from '@/context/store/transactionModalStorage';
 import ServerErrorModal from '../../ModalErrorServidor/ModalErrorSevidor';
-import { TransactionFlowState } from '../../utils/useTransactionHistoryState';
+import { TransactionFlowState } from '@/hooks/admin/useTransactionHistoryState';
 import { convertTransactionToUSD } from '@/lib/convertToUSD';
 import { getExchangeRateStore } from '@/context/store/exchangeRateStore';
 

@@ -6,7 +6,7 @@ import { AlertCircle, Calendar, User, CreditCard, CheckCircle, XCircle } from 'l
 import { Input } from '@/ui/Input';
 import { Label } from '@/ui/Label';
 import { cn } from '@/lib/utils';
-import { DetailedVerificationItem, VerificationResponse, VerificationStatus } from '@/types/verifiedUsers';
+import { DetailedVerificationItem, VerificationResponse, VerificationStatus } from '@/data/types/verifiedUsers';
 
 interface UserVerificationFormProps {
   verification: DetailedVerificationItem;

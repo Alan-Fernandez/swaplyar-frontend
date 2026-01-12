@@ -2,7 +2,7 @@ import { StatusBadge } from './StatusBadge';
 import { plane, comprobanteBienHecho, comprobanteMalHecho } from '@/data/assets/imgDatabaseCloudinary';
 import { ZoomIn } from 'lucide-react';
 import { qrDark, qrLight } from '@/data/assets/imgDatabaseCloudinary';
-import { RedType } from '@/types/request/request';
+import { RedType } from '@/data/types/request/request';
 
 interface ContentComponentProps {
   title?: string;

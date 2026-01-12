@@ -4,7 +4,7 @@ import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useProfileStore } from '@/context/store/useProfileStore';
-import { CountryOption } from '@/types/request/request';
+import { CountryOption } from '@/data/types/request/request';
 import { useSession } from 'next-auth/react';
 import { validatePhoneNumber } from '@/lib/validatePhoneNumber';
 import { Dialog, DialogContent } from '@mui/material';

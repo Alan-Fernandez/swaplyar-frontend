@@ -1,4 +1,4 @@
-import { Size } from '@/types/repentance/repentance';
+import { Size } from '@/data/types/repentance/repentance';
 
 const ErrorIcon: React.FC<Size> = ({ size = 150, isDark }) => {
   return (

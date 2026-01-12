@@ -8,7 +8,7 @@ import Swal from 'sweetalert2';
 import { CheckCircle, XCircle, AlertTriangle, Loader2 } from 'lucide-react';
 import { TransactionService } from './ui/TransactionService';
 import DiscrepancySection from './DiscrepancySection';
-import type { TransactionV2 } from '@/types/transactions/transactionsType';
+import type { TransactionV2 } from '@/data/types/transactions/transactionsType';
 import { Label } from '@/ui/Label';
 import { Input } from '@/ui/Input';
 import { TooltipContent, TooltipTrigger } from '@/ui/Tooltip';
@@ -22,7 +22,7 @@ import { Dialog } from '@radix-ui/react-dialog';
 import { DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/ui/Dialog';
 import clsx from 'clsx';
 import ServerErrorModal from '../../ModalErrorServidor/ModalErrorSevidor';
-import { TransactionFlowState } from '../../utils/useTransactionHistoryState';
+import { TransactionFlowState } from '@/hooks/admin/useTransactionHistoryState';
 import { updateTransactionStatus } from '@/actions/transactions/transaction-status.action';
 
 interface AprobarRechazarProps {

@@ -1,7 +1,7 @@
 'use client';
 
 import { getverificationList } from '@/actions/userVerification/verification.action';
-import { VerificationItem, VerifiedUsersResponse } from '@/types/verifiedUsers';
+import { VerificationItem, VerifiedUsersResponse } from '@/data/types/verifiedUsers';
 import { createContext, useContext, useCallback, useState, ReactNode } from 'react';
 
 interface UserVerifyContextType {

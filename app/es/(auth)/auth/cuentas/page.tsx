@@ -7,11 +7,11 @@ import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { signOut, useSession } from 'next-auth/react';
 import Link from 'next/link';
 import clsx from 'clsx';
-import { normalizeType } from '@/components/admin/utils/normalizeType';
+import { normalizeType } from '@/lib/admin/normalizeType';
 import ShortButton from '@/ui/NewButtons/ShortButton';
 import WalletGroupCard from '@/components/wallets/WalletGroupCard';
 import useWalletStore from '@/context/store/useWalletStore';
-import { MappedWallet } from '@/types/wallets';
+import { MappedWallet } from '@/data/types/wallets';
 import { Plus } from 'lucide-react';
 import { Pagination } from '@/ui/Pagination/pagination';
 

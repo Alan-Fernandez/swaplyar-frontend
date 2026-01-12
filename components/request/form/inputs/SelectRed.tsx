@@ -4,7 +4,7 @@ import IconOptimism from '@/ui/IconsRed/IconOptimism';
 import IconTron from '@/ui/IconsRed/IconTron';
 import React, { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
-import { FieldError, SelectRedProps } from '@/types/request/request';
+import { FieldError, SelectRedProps } from '@/data/types/request/request';
 import { cn } from '@/lib/utils';
 import { ChevronDown } from 'lucide-react';
 import { motion } from 'framer-motion';

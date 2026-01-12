@@ -1,7 +1,7 @@
 import { useEffect, useCallback } from 'react';
 import useBlñogStore from '@/context/store/useBlogStore';
 import { fetchBlogs, filterBlogs } from '@/actions/blogs/blogs.actions';
-import { UseFetchBlogsProps } from '@/types/blogs/blog';
+import { UseFetchBlogsProps } from '@/data/types/blogs/blog';
 import useBlogStore from '@/context/store/useBlogStore';
 
 const useFetchBlogs = ({ currentPage, searchTerm }: UseFetchBlogsProps) => {

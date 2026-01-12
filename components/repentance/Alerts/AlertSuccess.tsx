@@ -1,5 +1,5 @@
 import Arrow from '@/ui/Arrow/Arrow';
-import { AlertsProps } from '@/types/repentance/repentance';
+import { AlertsProps } from '@/data/types/repentance/repentance';
 import { createRoot } from 'react-dom/client';
 import Swal from 'sweetalert2';
 import ReactDOMServer from 'react-dom/server';

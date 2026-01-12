@@ -1,4 +1,4 @@
-import { TransactionData } from '@/types/transaction';
+import { TransactionData } from '@/data/types/transaction';
 import LabelValueRow from './LabelValueRow';
 
 const ReceiverDetails = ({ transaction }: { transaction: TransactionData }) => {

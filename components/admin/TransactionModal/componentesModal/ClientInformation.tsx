@@ -4,7 +4,7 @@ import React from 'react';
 import { useState } from 'react';
 import { Edit, AlertTriangle, ArrowLeftRight } from 'lucide-react';
 import { useTransactionStore } from '@/context/store/transactionModalStorage';
-import type { TransactionTypeSingle } from '@/types/transactions/transactionsType';
+import type { TransactionTypeSingle } from '@/data/types/transactions/transactionsType';
 import RecieverData from '@/components/admin/TransactionModal/componentesModal/RecieverData';
 import TransferClient from './TransferClient';
 import { Button } from '@/ui/Button';
@@ -14,7 +14,7 @@ import { Dialog, DialogContent, DialogTrigger } from '@/ui/Dialog';
 import ModalEditReciever from '@/components/admin/TransactionModal/componentesModal/ModalEditReciever/ModalEditReciever';
 import MessageWpp from './ui/MessageWpp';
 import DiscrepancySection from './DiscrepancySection';
-import { TransactionFlowState } from '../../utils/useTransactionHistoryState';
+import { TransactionFlowState } from '@/hooks/admin/useTransactionHistoryState';
 
 interface ClientInformationProps {
   transactionFlow: TransactionFlowState & { refreshStatus: () => void };

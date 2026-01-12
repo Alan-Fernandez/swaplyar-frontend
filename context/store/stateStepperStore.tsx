@@ -1,6 +1,6 @@
-import { System } from '@/types/data';
-import { StepperState } from '@/types/transactions/stepperStoretypes';
-import { ResponseCreateTransaction } from '@/types/transactionsBackEnd2';
+import { System } from '@/data/types/data';
+import { StepperState } from '@/data/types/transactions/stepperStoretypes';
+import { ResponseCreateTransaction } from '@/data/types/transactionsBackEnd2';
 import { buildPaymentMethod, buildSenderMethod } from '@/lib/buildPaymentMethod';
 import {
   detectarMail,

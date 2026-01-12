@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { Controller, SubmitHandler, useForm } from 'react-hook-form';
 import clsx from 'clsx';
-import { FormData } from '@/types/repentance/repentance';
+import { FormData } from '@/data/types/repentance/repentance';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import SelectCountry from '@/components/request/form/inputs/SelectCountry';
 import { defaultCountryOptions } from '@/data/defaultCountryOptions';

@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { ProfileResponse } from '@/types/profileServices';
+import { ProfileResponse } from '@/data/types/profileServices';
 import {
   getProfile,
   updateProfile as updateProfileService,
@@ -7,7 +7,7 @@ import {
   updatePicture as updatePictureService,
   updateEmail as updateEmailService,
   updateSocialAccounts as updateSocialAccountsService,
-} from '@/components/profile/services/profileServices';
+} from '@/data/services/profile/profileServices';
 import { buildSocialPayload, convertSocialsToArray } from '@/lib/profileStoreHelpers';
 
 export type PlataformSocial =

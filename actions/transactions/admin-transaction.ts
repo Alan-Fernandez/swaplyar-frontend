@@ -1,7 +1,7 @@
 'use server';
 
 import { auth } from '@/auth';
-import { TransactionByUserId } from '@/types/transactionsBackEnd2';
+import { TransactionByUserId } from '@/data/types/transactionsBackEnd2';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 

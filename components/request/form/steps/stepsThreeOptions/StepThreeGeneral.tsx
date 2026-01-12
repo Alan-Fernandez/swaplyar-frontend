@@ -1,7 +1,7 @@
 import React, { Dispatch, SetStateAction, useState } from 'react';
 import { FieldErrors, UseFormGetValues, UseFormRegister, UseFormWatch } from 'react-hook-form';
 import InputCopy from '../../inputs/InputCopy';
-import { System } from '@/types/data';
+import { System } from '@/data/types/data';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { FieldError } from 'react-hook-form';
 import { detectarMail } from '@/lib/validationUtils';

@@ -2,8 +2,8 @@
 
 import { useEffect } from 'react';
 import { useTransactionStore } from '@/context/store/transactionModalStorage';
-import { Note, TransactionV2, emptyNote } from '@/types/transactions/transactionsType';
-import type { RegretTypeSingle } from '@/types/transactions/regretsType';
+import { Note, TransactionV2, emptyNote } from '@/data/types/transactions/transactionsType';
+import type { RegretTypeSingle } from '@/data/types/transactions/regretsType';
 
 interface UseTransactionStoreInitProps {
   initialTransaction: TransactionV2;

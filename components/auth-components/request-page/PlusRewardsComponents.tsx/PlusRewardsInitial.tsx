@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 import { ImagePlusRewards } from '../ImagePlusRewards';
 
 // Types
-import { IDiscountsObject } from '@/types/discounts/discounts';
+import { IDiscountsObject } from '@/data/types/discounts/discounts';
 
 // Components
 import VerifyAccount from './VerifyAccount';
@@ -22,7 +22,7 @@ import { getUserStarsAndAmount } from '@/actions/Discounts/userStarsAndAmount.ac
 // Store
 import { useRewardsStore } from '@/context/store/useRewardsStore';
 import ErrorComponent from '../ErrorComponent';
-import { AdminDiscountsResponse } from '@/types/discounts/adminDiscounts';
+import { AdminDiscountsResponse } from '@/data/types/discounts/adminDiscounts';
 import { useSession } from 'next-auth/react';
 
 interface Props {

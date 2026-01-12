@@ -1,5 +1,5 @@
-import { CountryOption, RedType } from '@/types/request/request';
-import { System } from '@/types/data';
+import { CountryOption, RedType } from '@/data/types/request/request';
+import { System } from '@/data/types/data';
 
 export interface StepOneData {
   first_name: string;

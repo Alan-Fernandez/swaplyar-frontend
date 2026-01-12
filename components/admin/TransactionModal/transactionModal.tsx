@@ -15,7 +15,7 @@ import AprobarRechazar from '@/components/admin/TransactionModal/componentesModa
 import ClientInformation from '@/components/admin/TransactionModal/componentesModal/ClientInformation';
 import FinalSection from '@/components/admin/TransactionModal/componentesModal/FinalSection';
 import { useSession } from 'next-auth/react';
-import { useTransactionFlow } from '../utils/useTransactionHistoryState';
+import { useTransactionFlow } from '@/hooks/admin/useTransactionHistoryState';
 
 const MySwal = withReactContent(Swal);
 

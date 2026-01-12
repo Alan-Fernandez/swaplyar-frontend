@@ -1,4 +1,4 @@
-import type { TransactionV2 } from '@/types/transactions/transactionsType';
+import type { TransactionV2 } from '@/data/types/transactions/transactionsType';
 import { getReceiverLabels } from './ui/RenderLabels';
 import type React from 'react';
 import { ExternalLink } from 'lucide-react';

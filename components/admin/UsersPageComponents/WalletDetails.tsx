@@ -1,6 +1,6 @@
 'use client';
 
-import { Wallet } from '@/types/wallets';
+import { Wallet } from '@/data/types/wallets';
 import { CreditCard, ChevronDown } from 'lucide-react';
 import { WalletLogo, getAccountTypeName } from './walletLogos';
 

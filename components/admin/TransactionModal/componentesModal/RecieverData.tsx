@@ -1,6 +1,6 @@
-import { TransactionTypeSingle } from '@/types/transactions/transactionsType';
+import { TransactionTypeSingle } from '@/data/types/transactions/transactionsType';
 import { getReceiverLabels } from './ui/RenderLabels';
-import type { TransactionV2 } from '@/types/transactions/transactionsType';
+import type { TransactionV2 } from '@/data/types/transactions/transactionsType';
 
 interface ReceiverDataProps {
   trans: TransactionV2;

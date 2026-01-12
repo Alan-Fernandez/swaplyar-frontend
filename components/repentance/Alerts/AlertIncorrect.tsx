@@ -1,4 +1,4 @@
-import { AlertsProps } from '@/types/repentance/repentance';
+import { AlertsProps } from '@/data/types/repentance/repentance';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import Swal from 'sweetalert2';

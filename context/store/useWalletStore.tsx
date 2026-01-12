@@ -6,7 +6,7 @@ import {
 } from '@/actions/virtualWalletAccount/virtualWallets.action';
 import { mapWalletFromApi } from '@/data/mappers/wallet/mapWalletFromApi';
 import { detectarTipoPixKey, getTaxIdentificationType, getTransferIdentificationType } from '@/lib/validationUtils';
-import { MappedWallet } from '@/types/wallets';
+import { MappedWallet } from '@/data/types/wallets';
 
 interface WalletStoreState {
   wallets: MappedWallet[];

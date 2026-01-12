@@ -12,9 +12,9 @@ import { useSession } from 'next-auth/react';
 import { useEffect, useState } from 'react';
 import ServerErrorModal from '../../ModalErrorServidor/ModalErrorSevidor';
 import { TransactionService } from './ui/TransactionService';
-import { TransactionV2 } from '@/types/transactions/transactionsType';
+import { TransactionV2 } from '@/data/types/transactions/transactionsType';
 import ClientInformation from './ClientInformation';
-import { TransactionFlowState } from '../../utils/useTransactionHistoryState';
+import { TransactionFlowState } from '@/hooks/admin/useTransactionHistoryState';
 
 interface DiscrepancySectionProps {
   trans: TransactionV2;

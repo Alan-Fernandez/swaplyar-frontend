@@ -1,5 +1,5 @@
 import { isValidNumber, parsePhoneNumberFromString } from 'libphonenumber-js';
-import { CountryOption } from '@/types/request/request';
+import { CountryOption } from '@/data/types/request/request';
 
 /**
  * Valida un número de teléfono según el país seleccionado

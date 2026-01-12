@@ -1,6 +1,6 @@
 // components/TransactionSection.tsx
 import SystemSelect from '@/components/Transaction/SystemSelect/SystemSelect';
-import { System } from '@/types/data';
+import { System } from '@/data/types/data';
 import { InputTransactionCalculator } from '../InputTransactionCalculator/InputTransactionCalculator';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 

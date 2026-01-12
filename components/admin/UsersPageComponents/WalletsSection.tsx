@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Search, ChevronDown, ChevronUp } from 'lucide-react';
-import { Wallet } from '@/types/wallets';
+import { Wallet } from '@/data/types/wallets';
 import { WalletsList } from './WalletList';
 import { WalletDetail } from './WalletDetails';
 

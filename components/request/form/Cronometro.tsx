@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import useChronometerState from '@/context/store/chronometerStore';
-import { CronometroProps } from '@/types/request/request';
+import { CronometroProps } from '@/data/types/request/request';
 import Image from 'next/image';
 import { Reloj } from '@/data/assets/imgDatabaseCloudinary';
 

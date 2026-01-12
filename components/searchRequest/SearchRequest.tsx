@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import React, { useEffect, useState } from 'react';
 import InputOnlyLine from '@/ui/InputOnlyLine/InputOnlyLine';
-import { RequestSearch } from '@/types/data';
+import { RequestSearch } from '@/data/types/data';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import useStatusManager from '@/hooks/useStatusManager';

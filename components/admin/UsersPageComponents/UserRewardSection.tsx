@@ -1,7 +1,7 @@
 'use client';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { useState } from 'react';
-import { AdminDiscountsResponse } from '@/types/discounts/adminDiscounts';
+import { AdminDiscountsResponse } from '@/data/types/discounts/adminDiscounts';
 
 export function UserRewardsSection({ discounts }: { discounts: AdminDiscountsResponse }) {
   const [isExpanded, setIsExpanded] = useState(true);

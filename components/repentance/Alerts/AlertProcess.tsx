@@ -1,4 +1,4 @@
-import { AlertsProps } from '@/types/repentance/repentance';
+import { AlertsProps } from '@/data/types/repentance/repentance';
 import { createRegret } from '@/actions/repentance/repentanceForm.action';
 import PopUp from '@/ui/PopUp/PopUp';
 

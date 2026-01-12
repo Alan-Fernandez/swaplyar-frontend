@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { System } from '@/types/data';
+import { System } from '@/data/types/data';
 import { BankDarkImg, BankImg, PaypalDarkImg, PaypalImg } from '@/data/assets/imgDatabaseCloudinary';
 
 const defaultSendingSystem: System = {

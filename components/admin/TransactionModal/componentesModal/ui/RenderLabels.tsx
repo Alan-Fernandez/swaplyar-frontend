@@ -1,4 +1,4 @@
-import { TransactionV2 } from '@/types/transactions/transactionsType';
+import { TransactionV2 } from '@/data/types/transactions/transactionsType';
 
 export const getReceiverLabels = (transaction: TransactionV2) => {
   const receiverInfo = transaction.receiverAccount;

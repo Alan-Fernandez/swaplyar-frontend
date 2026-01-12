@@ -1,6 +1,6 @@
 import { getAllTransactions } from '@/actions/transactions/transactions.action';
 import TransactionsTable from '@/components/admin/TransactionsTable/TransactionsTable/TransactionsTable';
-import type { TransactionArrayV2 } from '@/types/transactions/transactionsType';
+import type { TransactionArrayV2 } from '@/data/types/transactions/transactionsType';
 import { auth } from '@/auth';
 
 interface TransactionsLoaderProps {

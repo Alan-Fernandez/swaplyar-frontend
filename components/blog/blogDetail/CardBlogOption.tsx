@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import React from 'react';
-import { BlogPostCardProps } from '@/types/blogs/blog';
+import { BlogPostCardProps } from '@/data/types/blogs/blog';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import Link from 'next/link';
 import clsx from 'clsx';

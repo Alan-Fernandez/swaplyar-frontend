@@ -2,7 +2,7 @@
 
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import type { ProofOfPayment } from '@/types/transaction';
+import type { ProofOfPayment } from '@/data/types/transaction';
 
 interface ProofModalProps {
   isOpen: boolean;

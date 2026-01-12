@@ -1,4 +1,4 @@
-import { Size } from '@/types/repentance/repentance';
+import { Size } from '@/data/types/repentance/repentance';
 import { Open_Sans } from 'next/font/google';
 
 const openSans = Open_Sans({

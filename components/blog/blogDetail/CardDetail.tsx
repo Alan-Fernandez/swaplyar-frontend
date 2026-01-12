@@ -4,7 +4,7 @@ import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import CardContent from './CardContent';
 import { fetchBlogBySlug } from '@/actions/blogs/blogById.action';
-import { BlogPostCardProps } from '@/types/blogs/blog';
+import { BlogPostCardProps } from '@/data/types/blogs/blog';
 import LoadingGif from '@/ui/LoadingGif/LoadingGif';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';

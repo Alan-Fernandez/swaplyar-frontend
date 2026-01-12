@@ -1,5 +1,5 @@
-import { sendNoteType, NoteTypeSingle } from '@/types/transactions/notesType';
-import { Note } from '@/types/transactions/transactionsType';
+import { sendNoteType, NoteTypeSingle } from '@/data/types/transactions/notesType';
+import { Note } from '@/data/types/transactions/transactionsType';
 
 const NEXT_PUBLIC_BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 

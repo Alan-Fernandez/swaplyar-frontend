@@ -1,4 +1,4 @@
-import { System } from '@/types/data';
+import { System } from '@/data/types/data';
 
 export function validateTaxIdentification(input: string): true | string {
   const cleanInput = input.replace(/[-.]/g, '');

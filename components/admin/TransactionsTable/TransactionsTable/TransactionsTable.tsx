@@ -17,7 +17,7 @@ import {
   AlertTriangle,
   ArrowRight,
 } from 'lucide-react';
-import type { TransactionArrayV2, TransactionV2 } from '@/types/transactions/transactionsType';
+import type { TransactionArrayV2, TransactionV2 } from '@/data/types/transactions/transactionsType';
 import PaginationButtons from '@/ui/PaginationButtonsProps/PaginationButtonsProps';
 import TransactionModal from '@/components/admin/TransactionModal/transactionModal';
 import { useRouter } from 'next/navigation';

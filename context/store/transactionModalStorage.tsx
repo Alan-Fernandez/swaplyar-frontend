@@ -6,8 +6,8 @@ import {
   postStatusInAdmin,
 } from '@/actions/transactions/transactions.action';
 import auth from '@/auth';
-import { RegretTypeSingle, emptyRegret } from '@/types/transactions/regretsType';
-import { Note, TransactionV2, emptyTransactionV2, emptyNote } from '@/types/transactions/transactionsType';
+import { RegretTypeSingle, emptyRegret } from '@/data/types/transactions/regretsType';
+import { Note, TransactionV2, emptyTransactionV2, emptyNote } from '@/data/types/transactions/transactionsType';
 import { convertTransactionState, getComponentStatesFromStatus } from '@/data/mappers/transactionStatesConverser';
 import { create } from 'zustand';
 

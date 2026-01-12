@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { BlogPostCardProps, Content } from '@/types/blogs/blog';
+import { BlogPostCardProps, Content } from '@/data/types/blogs/blog';
 import { useEffect, useState } from 'react';
 import { fetchBlogs } from '@/actions/blogs/blogs.actions';
 import CardBlogOption from './CardBlogOption';

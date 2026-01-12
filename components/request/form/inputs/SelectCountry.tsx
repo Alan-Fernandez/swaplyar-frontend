@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
-import { CountryOption, FieldError, SelectCodeCountryProps } from '@/types/request/request';
+import { CountryOption, FieldError, SelectCodeCountryProps } from '@/data/types/request/request';
 import { defaultCountryOptions } from '@/data/defaultCountryOptions';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 

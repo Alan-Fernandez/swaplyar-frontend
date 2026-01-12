@@ -1,5 +1,5 @@
-import { User } from '@/types/user';
-import { VerificationItem, VerificationStatus } from '@/types/verifiedUsers';
+import { User } from '@/data/types/user';
+import { VerificationItem, VerificationStatus } from '@/data/types/verifiedUsers';
 import { formatDate } from '@/lib/utils';
 
 export interface UsersTableProps {

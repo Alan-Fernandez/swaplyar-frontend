@@ -3,7 +3,7 @@ import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { Blog } from '@/types/blogs/blog';
+import { Blog } from '@/data/types/blogs/blog';
 import slugify from 'slugify';
 import Link from 'next/link';
 

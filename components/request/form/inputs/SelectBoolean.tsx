@@ -1,6 +1,6 @@
 import React from 'react';
 import clsx from 'clsx';
-import { FieldError, SelectBooleanProps } from '@/types/request/request';
+import { FieldError, SelectBooleanProps } from '@/data/types/request/request';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 
 const SelectBoolean: React.FC<SelectBooleanProps> = ({ selectedOption, setSelectedOption, errors, blockAll }) => {

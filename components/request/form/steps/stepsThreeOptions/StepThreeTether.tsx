@@ -1,7 +1,7 @@
 import React, { Dispatch, SetStateAction, useState } from 'react';
 import { FieldErrors, UseFormGetValues, UseFormRegister, UseFormWatch, Controller, Control } from 'react-hook-form';
 import InputCopy from '../../inputs/InputCopy';
-import { System } from '@/types/data';
+import { System } from '@/data/types/data';
 import { FieldError } from 'react-hook-form';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { FileUpload } from '@/ui/FileUpload/FileUpload';

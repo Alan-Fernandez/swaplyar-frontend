@@ -5,7 +5,7 @@ import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import Cloud from '@/ui/Cloud/Cloud';
 import { useForm } from 'react-hook-form';
 import clsx from 'clsx';
-import { FormRequestCompleted } from '@/types/repentance/repentance';
+import { FormRequestCompleted } from '@/data/types/repentance/repentance';
 import { useParams, useSearchParams } from 'next/navigation';
 import { applicationCompleted, getApplicationCompleted } from '@/actions/applicationCompleted/applicationCompleted';
 import Swal from 'sweetalert2';

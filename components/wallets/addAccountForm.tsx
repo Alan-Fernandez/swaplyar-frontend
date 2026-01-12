@@ -12,8 +12,8 @@ import PaymentFields from './accountFields/PaymentFields';
 import ButtonAuth from '../auth/AuthButton';
 import ButtonBack from '@/ui/ButtonBack/ButtonBack';
 import WalletTypeSelector from './WalletTypeSelector';
-import { MappedWallet } from '@/types/wallets';
-import { normalizeType } from '@/components/admin/utils/normalizeType';
+import { MappedWallet } from '@/data/types/wallets';
+import { normalizeType } from '@/lib/admin/normalizeType';
 
 interface AccountFormData {
   nombre?: string;

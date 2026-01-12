@@ -1,6 +1,6 @@
 'use client';
 
-import { VerificationStatus } from '@/types/verifiedUsers';
+import { VerificationStatus } from '@/data/types/verifiedUsers';
 import { createContext, useContext, useCallback, useState, ReactNode } from 'react';
 
 interface SelectedStatusFilterContextType {

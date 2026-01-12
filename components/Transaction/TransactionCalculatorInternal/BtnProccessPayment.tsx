@@ -7,7 +7,7 @@ import clsx from 'clsx';
 import LoadingGif from '@/ui/LoadingGif/LoadingGif';
 
 // Types
-import { System } from '@/types/data';
+import { System } from '@/data/types/data';
 
 interface IProps {
   isProccessing: boolean;

@@ -4,7 +4,7 @@ import {
   UpdatePhoneResponse,
   UpdatePictureResponse,
   ProfileResponse,
-} from '@/types/profileServices';
+} from '@/data/types/profileServices';
 
 const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 

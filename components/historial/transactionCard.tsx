@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { Card, CardContent } from '@/ui/Card';
-import type { TransactionData } from '@/types/transaction';
+import type { TransactionData } from '@/data/types/transaction';
 import { isCompleted, formatDate, formatTime, getEstadoEspanol } from '../../lib/transactionHelpers';
 import ExpandedTransactionDetails from './ExpandedTransactionDetails';
 import TransactionBadge from './TransactionBadge';

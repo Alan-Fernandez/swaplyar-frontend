@@ -7,7 +7,7 @@ import Image from 'next/image';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import ReusableWalletCard from './walletCard';
 import { mapWalletDetails } from '@/data/mappers/wallet/mapWalletDetails';
-import { MappedWallet } from '@/types/wallets';
+import { MappedWallet } from '@/data/types/wallets';
 import {
   PaypalImg,
   PaypalDarkImg,

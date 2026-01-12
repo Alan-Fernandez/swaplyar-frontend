@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Wallet } from '@/types/wallets';
+import { Wallet } from '@/data/types/wallets';
 import { getWalletLogos, getAccountTypeName, getNormalizedPaymentType } from '@/lib/wallet';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 

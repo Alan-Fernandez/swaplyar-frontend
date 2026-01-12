@@ -1,4 +1,4 @@
-import { MappedWallet } from '@/types/wallets';
+import { MappedWallet } from '@/data/types/wallets';
 
 export function mapWalletFromApi(apiWallet: any): MappedWallet | null {
   if (!apiWallet?.userAccount?.accountId || !apiWallet?.financialAccount?.paymentMethod) {

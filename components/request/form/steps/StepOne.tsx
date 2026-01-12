@@ -5,7 +5,7 @@ import ArrowUp from '@/ui/ArrowUp/ArrowUp';
 import { useStepperStore } from '@/context/store/stateStepperStore';
 import useWalletStore from '@/context/store/useWalletStore';
 //types
-import { CountryOption } from '@/types/request/request';
+import { CountryOption } from '@/data/types/request/request';
 //comonents y otros
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import SelectBoolean from '../inputs/SelectBoolean';

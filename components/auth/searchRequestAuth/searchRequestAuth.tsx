@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import React, { useState } from 'react';
 import InputOnlyLine from '@/ui/InputOnlyLine/InputOnlyLine';
-import { RequestSearch } from '@/types/data';
+import { RequestSearch } from '@/data/types/data';
 import { SubmitHandler, useForm } from 'react-hook-form';
 
 interface TransactionHistoryItem {

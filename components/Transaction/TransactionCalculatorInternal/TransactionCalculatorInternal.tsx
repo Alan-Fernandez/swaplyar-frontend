@@ -28,10 +28,10 @@ import MinAmountMessage from './MinAmountMessage';
 import WalletSelect from './WalletSelect';
 import { calculateSendAmountFromReceive } from '@/lib/calculateSendAmountFromReceive';
 import { calculateReceiveAmountWithCoupon } from '@/lib/calculateReceiveAmountWithCoupon';
-import { AdminDiscount, AdminDiscountsResponse, UserStarsAndAmount } from '@/types/discounts/adminDiscounts';
+import { AdminDiscount, AdminDiscountsResponse, UserStarsAndAmount } from '@/data/types/discounts/adminDiscounts';
 import { useSession } from 'next-auth/react';
 import { useStepperStore } from '@/context/store/stateStepperStore';
-import { normalizeType } from '@/components/admin/utils/normalizeType';
+import { normalizeType } from '@/lib/admin/normalizeType';
 
 //agregamos combined como instancia de cupon
 export const allowedCouponInstances: CouponInstance[] = [
