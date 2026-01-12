@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useDarkTheme } from '../ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import {
   Enchufe_clear,
   Enchufe_dark,
@@ -10,10 +10,10 @@ import {
   Post2_404,
   tlf_404_clear,
   tlf_404_dark,
-} from '@/utils/assets/imgDatabaseCloudinary';
-import RedirectButton from '../ui/RedirectButton/RedirectButton';
-import { error404Clear, error404Dark } from '@/utils/assets/imgDatabaseCloudinary';
-import AnimatedBlurredCircles from '../ui/animations/AnimatedBlurredCircles';
+} from '@/data/assets/imgDatabaseCloudinary';
+import RedirectButton from '@/ui/RedirectButton/RedirectButton';
+import { error404Clear, error404Dark } from '@/data/assets/imgDatabaseCloudinary';
+import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
 
 const NotFoundComponent = () => {
   const { isDark } = useDarkTheme();

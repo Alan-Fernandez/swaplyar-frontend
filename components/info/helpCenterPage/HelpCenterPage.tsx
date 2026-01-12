@@ -1,14 +1,14 @@
 'use client';
-import ContactForm from '@/components/ui/contact-form/ContactForm';
+import ContactForm from '@/ui/contact-form/ContactForm';
 import Image from 'next/image';
-import AnimatedBlurredCircles from '@/components/ui/animations/AnimatedBlurredCircles';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import Link from 'next/link';
 import { sectionBottomHelpCenter, sectionLinksHelpCenter } from '@/data/sectionHelpCenter';
 import clsx from 'clsx';
 
-import { helpCenter4, helpCenter4Dark, FlyerTrabajoImg, FlyerGif } from '@/utils/assets/imgDatabaseCloudinary';
-import ShortButton from '@/components/ui/NewButtons/ShortButton';
+import { helpCenter4, helpCenter4Dark, FlyerTrabajoImg, FlyerGif } from '@/data/assets/imgDatabaseCloudinary';
+import ShortButton from '@/ui/NewButtons/ShortButton';
 import FlyerTrabajo from '@/components/FlyerTrabajo/FlyerTrabajo';
 
 const HelpCenterPage = () => {

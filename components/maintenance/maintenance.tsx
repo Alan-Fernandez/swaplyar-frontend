@@ -3,9 +3,9 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation'; // Usa next/navigation en lugar de next/router
 import Image from 'next/image';
-import { Mantenimiento } from '@/utils/assets/imgDatabaseCloudinary';
-import RedirectButton from '../ui/RedirectButton/RedirectButton';
-import AnimatedBlurredCircles from '../ui/animations/AnimatedBlurredCircles';
+import { Mantenimiento } from '@/data/assets/imgDatabaseCloudinary';
+import RedirectButton from '@/ui/RedirectButton/RedirectButton';
+import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
 
 interface MaintenanceProps {
   params?: {

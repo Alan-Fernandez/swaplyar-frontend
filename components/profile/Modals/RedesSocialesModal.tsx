@@ -4,9 +4,9 @@ import { Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useSession } from 'next-auth/react';
 import AddSocialNetwork from '../ui/AddSocialNetwork';
-import { useProfileStore, PlataformSocial } from '@/store/useProfileStore';
+import { useProfileStore, PlataformSocial } from '@/context/store/useProfileStore';
 import ProfileModalLayout from './ProfileModalLayout';
-import { IconInstagram, IconFacebook, IconTwitterX, IconLinkedin } from '@/components/ui/IconsRed';
+import { IconInstagram, IconFacebook, IconTwitterX, IconLinkedin } from '@/ui/IconsRed';
 
 type SocialMediaModalProps = {
   show: boolean;

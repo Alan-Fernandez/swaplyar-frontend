@@ -1,8 +1,8 @@
 'use client';
 import FlyerTrabajo from '@/components/FlyerTrabajo/FlyerTrabajo';
 import InfoBlock from '@/components/InfoBlock/InfoBlock';
-import GuaranteeSection from '@/components/ui/warranty-section/WarrantySection';
-import AnimatedBlurredCircles from '@/components/ui/animations/AnimatedBlurredCircles';
+import GuaranteeSection from '@/ui/warranty-section/WarrantySection';
+import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
 import {
   CentroDeAyuda,
   ElegirSwaplyAr,
@@ -10,11 +10,11 @@ import {
   LideresenCambio,
   Porqueelegirnos,
   SeguridadySatisfaccion,
-} from '@/utils/assets/imgDatabaseCloudinary';
+} from '@/data/assets/imgDatabaseCloudinary';
 import { useMargins } from '@/context/MarginProvider';
 import { ResponsiveMarginHook } from '@/hooks/ResponsiveMarginHook';
 import Link from 'next/link';
-import { useDarkTheme } from '../../ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 
 const divStyles = {
   infoBlocksContainer: 'flex flex-col items-center justify-center',

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import clsx from 'clsx';
 import { FieldError, UseFormRegister, UseFormWatch, RegisterOptions } from 'react-hook-form';
-import { formatCpf, formatTaxId } from '@/utils/formatedTaxId';
+import { formatCpf, formatTaxId } from '@/lib/formatedTaxId';
 
 interface InputStepsProps {
   label: string;

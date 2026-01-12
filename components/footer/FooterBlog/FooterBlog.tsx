@@ -1,4 +1,4 @@
-import { SwaplyArLogoSolo } from '@/utils/assets/imgDatabaseCloudinary';
+import { SwaplyArLogoSolo } from '@/data/assets/imgDatabaseCloudinary';
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';

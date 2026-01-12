@@ -2,11 +2,11 @@ import React, { Dispatch, SetStateAction, useState } from 'react';
 import { FieldErrors, UseFormGetValues, UseFormRegister, UseFormWatch } from 'react-hook-form';
 import InputCopy from '../../inputs/InputCopy';
 import { System } from '@/types/data';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { FieldError } from 'react-hook-form';
-import { detectarMail } from '@/utils/validationUtils';
-import FileUpload from '@/components/ui/FileUpload/FileUpload';
-import PopUp from '@/components/ui/PopUp/PopUp';
+import { detectarMail } from '@/lib/validationUtils';
+import FileUpload from '@/ui/FileUpload/FileUpload';
+import PopUp from '@/ui/PopUp/PopUp';
 
 interface StepThreeGeneralProps {
   register: UseFormRegister<any>;

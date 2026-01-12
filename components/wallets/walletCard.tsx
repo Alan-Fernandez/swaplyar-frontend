@@ -1,9 +1,9 @@
 'use client';
 
-import TrashButton from '../ui/TrashButton/TrashButton';
-import LoadingGif from '../ui/LoadingGif/LoadingGif';
+import TrashButton from '@/ui/TrashButton/TrashButton';
+import LoadingGif from '@/ui/LoadingGif/LoadingGif';
 import { useState } from 'react';
-import { useDarkTheme } from '../ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { Pencil, Star } from 'lucide-react';
 
 interface DetailItem {
@@ -22,29 +22,38 @@ interface ReusableWalletCardProps {
   isFavorite?: (walletId: string) => boolean;
 }
 
-export default function ReusableWalletCard({ details, onDelete, onEdit, accountId, type, onToggleFavorite, isFavorite }: ReusableWalletCardProps) {
+export default function ReusableWalletCard({
+  details,
+  onDelete,
+  onEdit,
+  accountId,
+  type,
+  onToggleFavorite,
+  isFavorite,
+}: ReusableWalletCardProps) {
   const [isLoading, setIsLoading] = useState(false);
   const { isDark } = useDarkTheme();
   const isFav = isFavorite ? isFavorite(accountId) : false;
 
   return (
-    <div className="w-full space-y-6 rounded-md py-3 transition-colors hover:bg-custom-whiteD-800 dark:hover:bg-custom-grayD-700/50 group cursor-default">
+    <div className="group w-full cursor-default space-y-6 rounded-md py-3 transition-colors hover:bg-custom-whiteD-800 dark:hover:bg-custom-grayD-700/50">
       {details.map((group, index) => (
         <div key={index} className="grid grid-cols-[1fr_auto] items-center gap-2 sm:gap-6">
           <div
-            className={`grid w-full grid-cols-1 ${group.length === 2
+            className={`grid w-full grid-cols-1 ${
+              group.length === 2
                 ? 'sm:grid-cols-2'
                 : group.length === 3
                   ? 'sm:grid-cols-3'
                   : group.length === 4
                     ? 'sm:grid-cols-4'
                     : ''
-              } gap-y-3 sm:gap-x-4`}
+            } gap-y-3 sm:gap-x-4`}
           >
             {group.map((item, i) => {
               const isTitularField = item.label === 'Titular' || item.label === 'Red';
               return (
-                <div key={i} className={`flex gap-1 text-left max-w-full`}>
+                <div key={i} className={`flex max-w-full gap-1 text-left`}>
                   {isTitularField && onToggleFavorite && (
                     <button
                       onClick={(e) => {
@@ -55,23 +64,22 @@ export default function ReusableWalletCard({ details, onDelete, onEdit, accountI
                       aria-label={isFav ? 'Quitar de favoritos' : 'Agregar a favoritos'}
                     >
                       <Star
-                        className={`size-6 ${isFav
-                            ? 'fill-yellow-400 text-yellow-400'
-                            : 'text-gray-400 dark:text-gray-500'
-                          }`}
+                        className={`size-6 ${
+                          isFav ? 'fill-yellow-400 text-yellow-400' : 'text-gray-400 dark:text-gray-500'
+                        }`}
                         strokeWidth={1.5}
                       />
                     </button>
                   )}
-                  <div className='flex flex-col'>
-                  <p className="text-xs text-[#535862] dark:text-gray-300">{item.label}</p>
-                  <div className="webkit-scrollbar scrollbar-thumb mt-1 max-w-full overflow-x-auto overflow-y-hidden pb-1 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-[#75bfff] dark:scrollbar-thumb-[#232e33]">
-                    <div className="flex items-center gap-1.5">
-                      <p className="text-xs italic font-light whitespace-nowrap text-gray-900 dark:text-[#EBE7E0]">
-                        {item.value}
-                      </p>
+                  <div className="flex flex-col">
+                    <p className="text-xs text-[#535862] dark:text-gray-300">{item.label}</p>
+                    <div className="webkit-scrollbar scrollbar-thumb mt-1 max-w-full overflow-x-auto overflow-y-hidden pb-1 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-[#75bfff] dark:scrollbar-thumb-[#232e33]">
+                      <div className="flex items-center gap-1.5">
+                        <p className="whitespace-nowrap text-xs font-light italic text-gray-900 dark:text-[#EBE7E0]">
+                          {item.value}
+                        </p>
+                      </div>
                     </div>
-                  </div>
                   </div>
                 </div>
               );
@@ -91,7 +99,7 @@ export default function ReusableWalletCard({ details, onDelete, onEdit, accountI
                         e.stopPropagation();
                         onEdit(accountId);
                       }}
-                      className="flex size-10 items-center justify-center rounded-full hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors"
+                      className="flex size-10 items-center justify-center rounded-full transition-colors hover:bg-blue-100 dark:hover:bg-blue-900/30"
                       aria-label="Editar cuenta"
                     >
                       <Pencil className="h-5 w-5 text-blue-600 dark:text-blue-400" />

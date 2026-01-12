@@ -4,14 +4,14 @@ import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import dynamic from 'next/dynamic';
 
-import { useStepperStore } from '@/store/stateStepperStore';
-import { useSystemStore } from '@/store/useSystemStore';
-import useWalletStore from '@/store/useWalletStore';
+import { useStepperStore } from '@/context/store/stateStepperStore';
+import { useSystemStore } from '@/context/store/useSystemStore';
+import useWalletStore from '@/context/store/useWalletStore';
 import { StepTwoData } from '@/types/transactions/stepperStoretypes';
 import clsx from 'clsx';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import AuthButton from '@/components/auth/AuthButton';
-import ArrowUp from '@/components/ui/ArrowUp/ArrowUp';
+import ArrowUp from '@/ui/ArrowUp/ArrowUp';
 
 // Carga diferida de los sub-formularios
 const StepTwoBank = dynamic(() => import('./stepsTwoOptions/StepTwoBank'));

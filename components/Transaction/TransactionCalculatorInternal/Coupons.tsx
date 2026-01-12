@@ -1,10 +1,10 @@
 'use client';
 
-import { useRewardsStore } from '@/store/useRewardsStore';
+import { useRewardsStore } from '@/context/store/useRewardsStore';
 
 import Image from 'next/image';
-import { yellowStar } from '@/utils/assets/imgDatabaseCloudinary';
-import { IconTrophy } from '@/components/ui/IconTrophy/IconTrophy';
+import { yellowStar } from '@/data/assets/imgDatabaseCloudinary';
+import { IconTrophy } from '@/ui/IconTrophy/IconTrophy';
 import CouponCard from './CouponCard';
 import ManualCouponInput from './ManualCouponInput';
 

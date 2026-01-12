@@ -2,7 +2,7 @@ import React from 'react';
 import Image from 'next/image';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Link from 'next/link';
-import { SwaplyArLogoSolo } from '@/utils/assets/imgDatabaseCloudinary';
+import { SwaplyArLogoSolo } from '@/data/assets/imgDatabaseCloudinary';
 import { footerLinks } from './footerLinks';
 
 function Footerblog() {

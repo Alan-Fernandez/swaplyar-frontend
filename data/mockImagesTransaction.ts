@@ -14,7 +14,7 @@ import {
   TetherImg,
   BankImg,
   BankDarkImg,
-} from '@/utils/assets/imgDatabaseCloudinary';
+} from '@/data/assets/imgDatabaseCloudinary';
 
 interface MockImages {
   image: string;

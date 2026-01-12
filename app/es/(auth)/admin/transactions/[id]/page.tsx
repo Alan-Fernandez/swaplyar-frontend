@@ -1,4 +1,4 @@
-import { getComponentStatesFromStatus } from '@/utils/transactionStatesConverser';
+import { getComponentStatesFromStatus } from '@/data/mappers/transactionStatesConverser';
 import TransactionPageClientComponent from '@/components/admin/TransactionPageComponents/TransactionPageClientComponent';
 import { auth } from '@/auth';
 import { getTransactionById } from '@/actions/transactions/transactions.action';

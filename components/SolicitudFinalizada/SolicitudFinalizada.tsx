@@ -1,8 +1,8 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
-import Cloud from '../ui/Cloud/Cloud';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import Cloud from '@/ui/Cloud/Cloud';
 import { useForm } from 'react-hook-form';
 import clsx from 'clsx';
 import { FormRequestCompleted } from '@/types/repentance/repentance';
@@ -25,7 +25,7 @@ import {
   WiseUsdDarkImg,
   TetherImg,
   TetherDarkImg,
-} from '@/utils/assets/imgDatabaseCloudinary';
+} from '@/data/assets/imgDatabaseCloudinary';
 
 const SolicitudFinalizada = ({ children }: { children?: React.ReactNode }) => {
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);

@@ -1,5 +1,5 @@
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
-import { useProfileStore } from '@/store/useProfileStore';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useProfileStore } from '@/context/store/useProfileStore';
 import { InfoRow } from './InfoRow';
 
 type InfoCardProps = {

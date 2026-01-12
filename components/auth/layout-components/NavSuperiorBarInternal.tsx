@@ -1,14 +1,14 @@
-import Switch from '@/components/ui/top-menu/switch';
+import Switch from '@/ui/top-menu/switch';
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import {
   SwaplyArLogoComplete,
   SwaplyArLogoSolo,
   SwaplyArlogoWhite,
   SwaplyArlogoMobileWhite,
-} from '@/utils/assets/imgDatabaseCloudinary';
+} from '@/data/assets/imgDatabaseCloudinary';
 
 export default function NavSuperiorBarInternal() {
   const { isDark } = useDarkTheme();

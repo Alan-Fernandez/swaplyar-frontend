@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import ThemeProvider from '../components/ui/theme-Provider/themeProvider';
+import ThemeProvider from '@/context/theme-Provider/themeProvider';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import { Analytics } from '@vercel/analytics/react';
@@ -7,7 +7,7 @@ import { MarginProvider } from '@/context/MarginProvider';
 import './globals.css';
 import { SessionProvider } from 'next-auth/react';
 import Footerblog from '@/components/footerblog/Footerblog';
-import { iconoMetadata, iconoMetadataDark } from '@/utils/assets/imgDatabaseCloudinary';
+import { iconoMetadata, iconoMetadataDark } from '@/data/assets/imgDatabaseCloudinary';
 
 /**
  * Metadatos globales de la aplicación.

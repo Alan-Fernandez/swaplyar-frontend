@@ -2,18 +2,18 @@
 
 import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
-import { useDarkTheme } from '../../ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { MdOutlineClose } from 'react-icons/md';
-import NavLinks from '@/components/ui/top-menu/nav-links';
+import NavLinks from '@/ui/top-menu/nav-links';
 import Image from 'next/image';
 
-import Switch from '@/components/ui/top-menu/switch';
-import { swaplyArAvatar, SwaplyArLogoComplete, SwaplyArLogoSolo } from '@/utils/assets/imgDatabaseCloudinary';
+import Switch from '@/ui/top-menu/switch';
+import { swaplyArAvatar, SwaplyArLogoComplete, SwaplyArLogoSolo } from '@/data/assets/imgDatabaseCloudinary';
 import { Button, Popover } from '@mui/material';
 import clsx from 'clsx';
 import { Drawer, Navbar, Sidebar } from 'flowbite-react';
 import { signOut, useSession } from 'next-auth/react';
-import ShortButton from '@/components/ui/NewButtons/ShortButton';
+import ShortButton from '@/ui/NewButtons/ShortButton';
 import { Menu } from 'lucide-react';
 import LogoSwaplyMobile from '@/public/LogoSwaplyMobile.svg';
 

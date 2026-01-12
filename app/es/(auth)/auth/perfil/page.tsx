@@ -1,11 +1,9 @@
 import React from 'react';
 import Profile from '@/components/profile/Profile';
-import AnimatedBlurredCircles from '@/components/ui/animations/AnimatedBlurredCircles';
+import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
 
 const ProfilePage = () => {
-  return (
-    <Profile />
-  );
+  return <Profile />;
 };
 
 export default ProfilePage;

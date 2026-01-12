@@ -1,30 +1,28 @@
-export interface ProfileResponse {
-  id: string;
-  user: EditUser;
+export interface UserProfileDTO {
+  userId: string;
+  email: string;
   firstName: string;
   lastName: string;
-  nickName: string;
-  email: string;
-  identification: string | null;
-  phone: string | null;
-  birthday: string | null;
-  age: number | null;
-  gender: string;
-  lastActivity: string | null;
-  socials: {
-    id: string;
-    whatsappNumber: string;
-    facebook: string;
-    instagram: string;
-    tiktok: string;
-    twitterX: string;
-    snapchat: string;
-    linkedin: string;
-    youtube: string;
-    pinterest: string;
+  roles: string[];
+  isActive: boolean;
+  status: string;
+  createdAt: string;
+  country: string | null;
+  ultimaVerificacion: {
+    status: string;
+    updatedAt: string;
   };
-  profilePictureUrl: string | null;
+  // Keeping some legacy fields as optional if they are still needed or returned
+  profilePictureUrl?: string | null;
+  socials?: any;
+  nickName?: string;
+  phone?: string | null;
+  identification?: string | null;
+  birthday?: string | null;
 }
+
+// Alias for backward compatibility if needed, or use UserProfileDTO directly
+export type ProfileResponse = UserProfileDTO;
 
 export interface UpdatePictureResponse {
   message: string;

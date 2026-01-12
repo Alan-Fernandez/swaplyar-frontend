@@ -67,9 +67,12 @@ export async function POST(request: NextRequest) {
     });
   } catch (error) {
     console.error('Error sending WhatsApp message:', error);
-    return NextResponse.json({
-      success: false,
-      message: error instanceof Error ? error.message : 'Failed to send verification code'
-    }, { status: 500 });
+    return NextResponse.json(
+      {
+        success: false,
+        message: error instanceof Error ? error.message : 'Failed to send verification code',
+      },
+      { status: 500 },
+    );
   }
 }

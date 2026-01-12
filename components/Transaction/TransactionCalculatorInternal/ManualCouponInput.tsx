@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { coupon, couponDark } from '@/utils/assets/imgDatabaseCloudinary';
-import { useRewardsStore } from '@/store/useRewardsStore';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { coupon, couponDark } from '@/data/assets/imgDatabaseCloudinary';
+import { useRewardsStore } from '@/context/store/useRewardsStore';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 
 export default function ManualCouponInput() {
   const [inputValue, setInputValue] = useState('');

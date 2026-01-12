@@ -1,6 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
-import { plusRewardsCard } from '@/utils/assets/imgDatabaseCloudinary';
+import { plusRewardsCard } from '@/data/assets/imgDatabaseCloudinary';
 
 const CardBlue = ({ memberCode }: { memberCode: string }) => {
   return (

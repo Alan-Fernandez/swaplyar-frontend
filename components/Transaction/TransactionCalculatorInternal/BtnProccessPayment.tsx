@@ -1,10 +1,10 @@
 // Hooks
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 
 import clsx from 'clsx';
 
 // Components
-import LoadingGif from '@/components/ui/LoadingGif/LoadingGif';
+import LoadingGif from '@/ui/LoadingGif/LoadingGif';
 
 // Types
 import { System } from '@/types/data';

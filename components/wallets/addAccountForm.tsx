@@ -1,7 +1,7 @@
 'use client';
 
 import { useForm } from 'react-hook-form';
-import { useDarkTheme } from '../ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { useEffect, useState, useMemo } from 'react';
 import { DialogContent } from '@mui/material';
 import clsx from 'clsx';
@@ -10,7 +10,7 @@ import CryptoFields from './accountFields/cryptoFields';
 import BankFields from './accountFields/bankFields';
 import PaymentFields from './accountFields/PaymentFields';
 import ButtonAuth from '../auth/AuthButton';
-import ButtonBack from '../ui/ButtonBack/ButtonBack';
+import ButtonBack from '@/ui/ButtonBack/ButtonBack';
 import WalletTypeSelector from './WalletTypeSelector';
 import { MappedWallet } from '@/types/wallets';
 import { normalizeType } from '@/components/admin/utils/normalizeType';
@@ -86,7 +86,7 @@ export default function AddAccountForm({
     reset,
   } = useForm<AccountFormData>({
     mode: 'onChange',
-    defaultValues: formDefaultValues
+    defaultValues: formDefaultValues,
   });
   const [loading, setLoading] = useState(false);
   const [isSelectOpen, setIsSelectOpen] = useState(false);
@@ -103,16 +103,68 @@ export default function AddAccountForm({
   };
 
   // Crear wallets mock para el selector
-  const availableWallets: MappedWallet[] = useMemo(() => [
-    { id: 'bank', type: 'bank', accountName: 'Banco', currency: 'ARS', status: true, details: [{ type: 'bank' } as any] },
-    { id: 'crypto', type: 'receiver_crypto', accountName: 'Crypto (USDT)', currency: 'USDT', status: true, details: [{ type: 'receiver_crypto' } as any] },
-    { id: 'paypal', type: 'paypal', accountName: 'PayPal', currency: 'USD', status: true, details: [{ type: 'virtual_bank' } as any] },
-    { id: 'pix', type: 'pix', accountName: 'PIX', currency: 'BRL', status: true, details: [{ type: 'pix' } as any] },
-    { id: 'payoneerUSD', type: 'payoneer_usd', accountName: 'Payoneer USD', currency: 'USD', status: true, details: [{ type: 'virtual_bank' } as any] },
-    { id: 'payoneerEUR', type: 'payoneer_eur', accountName: 'Payoneer EUR', currency: 'EUR', status: true, details: [{ type: 'virtual_bank' } as any] },
-    { id: 'wiseUSD', type: 'wise_usd', accountName: 'Wise USD', currency: 'USD', status: true, details: [{ type: 'virtual_bank' } as any] },
-    { id: 'wiseEUR', type: 'wise_eur', accountName: 'Wise EUR', currency: 'EUR', status: true, details: [{ type: 'virtual_bank' } as any] },
-  ], []);
+  const availableWallets: MappedWallet[] = useMemo(
+    () => [
+      {
+        id: 'bank',
+        type: 'bank',
+        accountName: 'Banco',
+        currency: 'ARS',
+        status: true,
+        details: [{ type: 'bank' } as any],
+      },
+      {
+        id: 'crypto',
+        type: 'receiver_crypto',
+        accountName: 'Crypto (USDT)',
+        currency: 'USDT',
+        status: true,
+        details: [{ type: 'receiver_crypto' } as any],
+      },
+      {
+        id: 'paypal',
+        type: 'paypal',
+        accountName: 'PayPal',
+        currency: 'USD',
+        status: true,
+        details: [{ type: 'virtual_bank' } as any],
+      },
+      { id: 'pix', type: 'pix', accountName: 'PIX', currency: 'BRL', status: true, details: [{ type: 'pix' } as any] },
+      {
+        id: 'payoneerUSD',
+        type: 'payoneer_usd',
+        accountName: 'Payoneer USD',
+        currency: 'USD',
+        status: true,
+        details: [{ type: 'virtual_bank' } as any],
+      },
+      {
+        id: 'payoneerEUR',
+        type: 'payoneer_eur',
+        accountName: 'Payoneer EUR',
+        currency: 'EUR',
+        status: true,
+        details: [{ type: 'virtual_bank' } as any],
+      },
+      {
+        id: 'wiseUSD',
+        type: 'wise_usd',
+        accountName: 'Wise USD',
+        currency: 'USD',
+        status: true,
+        details: [{ type: 'virtual_bank' } as any],
+      },
+      {
+        id: 'wiseEUR',
+        type: 'wise_eur',
+        accountName: 'Wise EUR',
+        currency: 'EUR',
+        status: true,
+        details: [{ type: 'virtual_bank' } as any],
+      },
+    ],
+    [],
+  );
 
   const handleWalletChange = (walletId: string) => {
     if (walletId === 'none') {
@@ -155,20 +207,48 @@ export default function AddAccountForm({
 
     switch (walletType) {
       case 'paypal':
-        return <PaymentFields register={register} errors={errors} currency="USD" type="paypal" defaultValues={defaultValues} />;
+        return (
+          <PaymentFields
+            register={register}
+            errors={errors}
+            currency="USD"
+            type="paypal"
+            defaultValues={defaultValues}
+          />
+        );
       case 'crypto':
       case 'receiver_crypto':
         return <CryptoFields register={register} errors={errors} control={control} defaultValues={defaultValues} />;
       case 'pix':
         return <PixFields register={register} errors={errors} defaultValues={defaultValues} />;
       case 'payoneerUSD':
-        return <PaymentFields register={register} errors={errors} currency="USD" type="payoneer" defaultValues={defaultValues} />;
+        return (
+          <PaymentFields
+            register={register}
+            errors={errors}
+            currency="USD"
+            type="payoneer"
+            defaultValues={defaultValues}
+          />
+        );
       case 'payoneerEUR':
-        return <PaymentFields register={register} errors={errors} currency="EUR" type="payoneer" defaultValues={defaultValues} />;
+        return (
+          <PaymentFields
+            register={register}
+            errors={errors}
+            currency="EUR"
+            type="payoneer"
+            defaultValues={defaultValues}
+          />
+        );
       case 'wiseUSD':
-        return <PaymentFields register={register} errors={errors} currency="USD" type="wise" defaultValues={defaultValues} />;
+        return (
+          <PaymentFields register={register} errors={errors} currency="USD" type="wise" defaultValues={defaultValues} />
+        );
       case 'wiseEUR':
-        return <PaymentFields register={register} errors={errors} currency="EUR" type="wise" defaultValues={defaultValues} />;
+        return (
+          <PaymentFields register={register} errors={errors} currency="EUR" type="wise" defaultValues={defaultValues} />
+        );
       case 'bank':
         return <BankFields register={register} errors={errors} defaultValues={defaultValues} />;
       default:
@@ -185,15 +265,15 @@ export default function AddAccountForm({
 
       // Mapear el tipo normalizado a los IDs de availableWallets
       const typeMapping: Record<string, string> = {
-        'wise_usd': 'wiseUSD',
-        'wise_eur': 'wiseEUR',
-        'payoneer_usd': 'payoneerUSD',
-        'payoneer_eur': 'payoneerEUR',
-        'tether': 'crypto',
-        'receiver_crypto': 'crypto',
-        'paypal': 'paypal',
-        'pix': 'pix',
-        'bank': 'bank',
+        wise_usd: 'wiseUSD',
+        wise_eur: 'wiseEUR',
+        payoneer_usd: 'payoneerUSD',
+        payoneer_eur: 'payoneerEUR',
+        tether: 'crypto',
+        receiver_crypto: 'crypto',
+        paypal: 'paypal',
+        pix: 'pix',
+        bank: 'bank',
       };
 
       const mappedType = typeMapping[normalizedType] || normalizedType;
@@ -217,12 +297,9 @@ export default function AddAccountForm({
   }, [isOpen, reset, setWalletType]);
 
   return (
-    <DialogContent
-      className={clsx(
-        'mx-auto flex w-full h-min max-w-md flex-col rounded-2xl !p-0 scrollbar-hide')}
-    >
-      <form onSubmit={handleSubmit(onSubmit)} className="flex h-full flex-col gap-6 z-50">
-        <h2 className="w-full text-center font-textFont text-custom-blue dark:text-custom-whiteD text-2xl xs-phone:text-4xl font-semibold">
+    <DialogContent className={clsx('mx-auto flex h-min w-full max-w-md flex-col rounded-2xl !p-0 scrollbar-hide')}>
+      <form onSubmit={handleSubmit(onSubmit)} className="z-50 flex h-full flex-col gap-6">
+        <h2 className="w-full text-center font-textFont text-2xl font-semibold text-custom-blue dark:text-custom-whiteD xs-phone:text-4xl">
           {editMode ? 'Editar cuenta' : 'Añadir cuenta'}
         </h2>
 
@@ -236,30 +313,24 @@ export default function AddAccountForm({
               setIsOpen={setIsSelectOpen}
             />
           )}
-          <span className='text-xs text-gray-500'>Agrega los datos de la cuenta para que sea mas facil en el momento de envio de dinero </span>
-          {!isSelectOpen && walletType &&
-            <div className='flex flex-col p-6 gap-2'>
-              {renderFields()}
-            </div>
-          }
+          <span className="text-xs text-gray-500">
+            Agrega los datos de la cuenta para que sea mas facil en el momento de envio de dinero{' '}
+          </span>
+          {!isSelectOpen && walletType && <div className="flex flex-col gap-2 p-6">{renderFields()}</div>}
         </div>
 
         <div className={`flex w-full ${walletType ? 'justify-between' : 'justify-center'}`}>
-          <ButtonBack
-            onClick={() => setOpen(false)}
-            isDark={isDark}
-            className='!m-0'
-          />
-          {walletType &&
+          <ButtonBack onClick={() => setOpen(false)} isDark={isDark} className="!m-0" />
+          {walletType && (
             <ButtonAuth
               disabled={!isDirty || !isValid}
               loading={loading}
               variant="primary"
               label={editMode ? 'Actualizar' : 'Agregar'}
               isDark={isDark}
-              className='w-full max-w-[270px]'
+              className="w-full max-w-[270px]"
             />
-          }
+          )}
         </div>
       </form>
     </DialogContent>

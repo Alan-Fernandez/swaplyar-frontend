@@ -4,11 +4,11 @@ import type React from 'react';
 import { useState, useEffect, useRef } from 'react';
 import type { TransactionV2 } from '@/types/transactions/transactionsType';
 import { CheckCircle, XCircle, Loader2 } from 'lucide-react';
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/Dialog';
-import { Button } from '@/components/ui/Button';
-import { Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from '@/components/ui/Tooltip';
-import { Label } from '@/components/ui/Label';
-import { Input } from '@/components/ui/Input';
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/ui/Dialog';
+import { Button } from '@/ui/Button';
+import { Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from '@/ui/Tooltip';
+import { Label } from '@/ui/Label';
+import { Input } from '@/ui/Input';
 import type { TransactionFlowState } from '../../utils/useTransactionHistoryState';
 
 interface ConfirmTransButtonProps {

@@ -1,4 +1,4 @@
-import SwaplyArInstructions from '@/components/ui/swaply-arInstructions/SwaplyArInstructions';
+import SwaplyArInstructions from '@/ui/swaply-arInstructions/SwaplyArInstructions';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {

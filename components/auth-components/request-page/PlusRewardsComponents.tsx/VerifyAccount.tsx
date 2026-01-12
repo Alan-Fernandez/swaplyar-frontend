@@ -1,4 +1,4 @@
-import ShortButton from '@/components/ui/NewButtons/ShortButton';
+import ShortButton from '@/ui/NewButtons/ShortButton';
 
 export default function VerifyAccount() {
   return (

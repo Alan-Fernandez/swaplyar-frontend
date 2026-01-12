@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Search, CreditCard, ChevronDown, ChevronUp, Clock } from 'lucide-react';
 import { TransactionByUserId } from '@/types/transactionsBackEnd2';
-import { formatDate } from '@/utils/utils';
+import { formatDate } from '@/lib/utils';
 
 export function TransactionHistorySection({ transactions }: { transactions: TransactionByUserId }) {
   const [isExpanded, setIsExpanded] = useState(true);

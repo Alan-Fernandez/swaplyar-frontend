@@ -1,16 +1,16 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useProfileStore } from '@/store/useProfileStore';
+import { useProfileStore } from '@/context/store/useProfileStore';
 import { useSession } from 'next-auth/react';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { Dialog, DialogContent } from '@mui/material';
 import { ChevronLeft } from 'lucide-react';
 import ButtonAuth from '@/components/auth/AuthButton';
-import ShortButton from '@/components/ui/NewButtons/ShortButton';
-import { deleteAccountImg } from "@/utils/assets/imgDatabaseCloudinary";
-import NextImage from "next/image";
-import ButtonBack from '@/components/ui/ButtonBack/ButtonBack';
+import ShortButton from '@/ui/NewButtons/ShortButton';
+import { deleteAccountImg } from '@/data/assets/imgDatabaseCloudinary';
+import NextImage from 'next/image';
+import ButtonBack from '@/ui/ButtonBack/ButtonBack';
 
 type CloseAccountModalProps = {
   show: boolean;
@@ -90,21 +90,21 @@ const CloseAccountModal = ({ show, setShow }: CloseAccountModalProps) => {
       <DialogContent className="!p-0">
         <div className={`flex flex-col items-center gap-6 p-3 text-center xs-phone:p-6`}>
           {/* Header */}
-          <div className="relative w-full flex gap-3 items-center">
+          <div className="relative flex w-full items-center gap-3">
             <ButtonBack
               onClick={() => setShow(false)}
               isDark={isDark}
-              className='!absolute top-0 left-0 flex h-[38px]'
+              className="!absolute left-0 top-0 flex h-[38px]"
             />
-            <div className='flex flex-col items-center w-full h-full gap-6 pt-8'>
+            <div className="flex h-full w-full flex-col items-center gap-6 pt-8">
               <NextImage
                 src={deleteAccountImg}
                 alt="Eliminar cuenta Imagen"
-                className="!relative object-cover rounded-full "
+                className="!relative rounded-full object-cover"
                 width={290}
                 height={194}
               />
-              <h2 className="w-full text-center font-textFont text-custom-blue dark:text-custom-whiteD text-2xl xs-phone:text-4xl font-semibold">
+              <h2 className="w-full text-center font-textFont text-2xl font-semibold text-custom-blue dark:text-custom-whiteD xs-phone:text-4xl">
                 ¿Estás seguro?
               </h2>
             </div>
@@ -127,7 +127,7 @@ const CloseAccountModal = ({ show, setShow }: CloseAccountModalProps) => {
                 label="Continuar con el cierre de la cuenta"
                 variant="secondary"
                 isDark={isDark}
-                onClick={() => { }}
+                onClick={() => {}}
                 disabled={loading}
                 loading={loading}
                 className="min-w-[320px] !text-base !font-normal"

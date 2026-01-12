@@ -1,14 +1,14 @@
-import ArrowUp from '@/components/ui/ArrowUp/ArrowUp';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
-import { useStepperStore } from '@/store/stateStepperStore';
+import ArrowUp from '@/ui/ArrowUp/ArrowUp';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useStepperStore } from '@/context/store/stateStepperStore';
 import { memo, useEffect, useMemo, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
-import { useSystemStore } from '@/store/useSystemStore';
+import { useSystemStore } from '@/context/store/useSystemStore';
 import dynamic from 'next/dynamic';
 import AuthButton from '@/components/auth/AuthButton';
-import NETWORKS_DATA from '@/components/ui/PopUp/networksData';
+import NETWORKS_DATA from '@/ui/PopUp/networksData';
 import clsx from 'clsx';
-import PopUp from '@/components/ui/PopUp/PopUp';
+import PopUp from '@/ui/PopUp/PopUp';
 
 const StepThreeGeneral = dynamic(() => import('./stepsThreeOptions/StepThreeGeneral'));
 const StepThreeTether = dynamic(() => import('./stepsThreeOptions/StepThreeTether'));

@@ -1,5 +1,5 @@
 'use client';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import clsx from 'clsx';
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';

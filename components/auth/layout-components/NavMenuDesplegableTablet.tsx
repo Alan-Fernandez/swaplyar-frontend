@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
 import { Menu } from 'lucide-react';
-import SolicitudIcon from '@/components/icons-internal/icons-desktop/solicitud/SolicitudIcon';
-import HistorialIcon from '@/components/icons-internal/icons-desktop/historial/HistorialIcon';
-import PlusRewardsIcon from '@/components/icons-internal/icons-desktop/PlusRewards/PlusRewardsIcon';
-import CuentasAsociadasIcon from '@/components/icons-internal/icons-desktop/CuentasAsociadas/CuentasAsociadasIcon';
-import CentroDeAyudaIcon from '@/components/icons-internal/icons-desktop/CentroDeAyuda/CentroDeAyudaIcon';
-import CerrarSesion from '@/components/icons-internal/CerrarSesion/CerrarSesion';
+import SolicitudIcon from '@/ui/icons-internal/icons-desktop/solicitud/SolicitudIcon';
+import HistorialIcon from '@/ui/icons-internal/icons-desktop/historial/HistorialIcon';
+import PlusRewardsIcon from '@/ui/icons-internal/icons-desktop/PlusRewards/PlusRewardsIcon';
+import CuentasAsociadasIcon from '@/ui/icons-internal/icons-desktop/CuentasAsociadas/CuentasAsociadasIcon';
+import CentroDeAyudaIcon from '@/ui/icons-internal/icons-desktop/CentroDeAyuda/CentroDeAyudaIcon';
+import CerrarSesion from '@/ui/icons-internal/CerrarSesion/CerrarSesion';
 import { signOut } from 'next-auth/react';
-import IconsTablet from '@/components/icons-internal/icons-tablet/IconsTablet';
+import IconsTablet from '@/ui/icons-internal/icons-tablet/IconsTablet';
 import { Drawer } from 'flowbite-react';
 import Link from 'next/link';
-import PerfilIcon from '@/components/icons-internal/icons-desktop/perfil/PerfilIcon';
+import PerfilIcon from '@/ui/icons-internal/icons-desktop/perfil/PerfilIcon';
 
 enum ActiveTab {
   PERFIL = 'perfil',

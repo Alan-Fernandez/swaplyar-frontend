@@ -2,30 +2,23 @@
 
 import React, { useState, useEffect } from 'react';
 import { CheckCircle, XCircle, Upload, LinkIcon, Trash2, Edit, Loader2, Check, FileText } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Label } from '@/components/ui/Label';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-} from '@/components/ui/Dialog';
-import { Alert, AlertDescription } from '@/components/ui/Alert';
+import { Button } from '@/ui/Button';
+import { Input } from '@/ui/Input';
+import { Label } from '@/ui/Label';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/ui/Dialog';
+import { Alert, AlertDescription } from '@/ui/Alert';
 import { cn } from '@/lib/utils';
-import { TooltipContent, TooltipProvider, Tooltip, TooltipTrigger } from '@/components/ui/Tooltip';
+import { TooltipContent, TooltipProvider, Tooltip, TooltipTrigger } from '@/ui/Tooltip';
 import { updateTransactionStatus } from '@/actions/transactions/transaction-status.action';
 import { useParams } from 'next/navigation';
 import { uploadTransactionReceipt, updateStars } from '@/actions/transactions/admin-transaction';
 import { useSession } from 'next-auth/react';
 import ModalEditReciever from './ModalEditReciever/ModalEditReciever';
-import { useTransactionStore } from '@/store/transactionModalStorage';
+import { useTransactionStore } from '@/context/store/transactionModalStorage';
 import ServerErrorModal from '../../ModalErrorServidor/ModalErrorSevidor';
 import { TransactionFlowState } from '../../utils/useTransactionHistoryState';
-import { convertTransactionToUSD } from '@/utils/convertToUSD';
-import { getExchangeRateStore } from '@/store/exchangeRateStore';
+import { convertTransactionToUSD } from '@/lib/convertToUSD';
+import { getExchangeRateStore } from '@/context/store/exchangeRateStore';
 
 interface Form {
   transfer_id: string;

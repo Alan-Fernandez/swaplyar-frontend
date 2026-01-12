@@ -182,7 +182,6 @@ export async function getUserWalletAccountById(userId: string, accountId: string
 }
 
 export async function deleteWalletAccount(userAccountId: string, token: string) {
-
   const response = await fetch(`${NEXT_PUBLIC_BACKEND_URL}/users/accounts`, {
     method: 'DELETE',
     headers: {

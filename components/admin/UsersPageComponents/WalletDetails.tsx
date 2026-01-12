@@ -83,12 +83,18 @@ export function WalletDetail({ wallet, onSelectWallet }: WalletDetailProps) {
       {/* Wallet Details */}
       <div className="border-b p-4">
         <h4 className="mb-2 font-medium">
-          Detalles de la {getAccountTypeName(wallet.financialAccount.paymentMethod.method, wallet.financialAccount.paymentMethod.emailAccount)}
+          Detalles de la{' '}
+          {getAccountTypeName(
+            wallet.financialAccount.paymentMethod.method,
+            wallet.financialAccount.paymentMethod.emailAccount,
+          )}
         </h4>
       </div>
       <div className="border-b p-4">
         {wallet.financialAccount.paymentMethod.emailAccount && (
-          <p className="text-gray-600 dark:text-gray-400">Email: {wallet.financialAccount.paymentMethod.emailAccount}</p>
+          <p className="text-gray-600 dark:text-gray-400">
+            Email: {wallet.financialAccount.paymentMethod.emailAccount}
+          </p>
         )}
         {wallet.financialAccount.firstName && (
           <p className="text-gray-600 dark:text-gray-400">Nombre: {wallet.financialAccount.firstName}</p>
@@ -104,7 +110,8 @@ export function WalletDetail({ wallet, onSelectWallet }: WalletDetailProps) {
         )}
         {wallet.financialAccount.paymentMethod.sendMethodKey && (
           <p className="text-gray-600 dark:text-gray-400">
-            {wallet.financialAccount.paymentMethod.sendMethodKey}: {wallet.financialAccount.paymentMethod.sendMethodValue}
+            {wallet.financialAccount.paymentMethod.sendMethodKey}:{' '}
+            {wallet.financialAccount.paymentMethod.sendMethodValue}
           </p>
         )}
         {wallet.financialAccount.paymentMethod.documentType && wallet.financialAccount.paymentMethod.documentValue && (
@@ -113,10 +120,14 @@ export function WalletDetail({ wallet, onSelectWallet }: WalletDetailProps) {
           </p>
         )}
         {wallet.financialAccount.paymentMethod.transferCode && (
-          <p className="text-gray-600 dark:text-gray-400">Código de Transferencia: {wallet.financialAccount.paymentMethod.transferCode}</p>
+          <p className="text-gray-600 dark:text-gray-400">
+            Código de Transferencia: {wallet.financialAccount.paymentMethod.transferCode}
+          </p>
         )}
         {wallet.financialAccount.paymentMethod.wallet && (
-          <p className="text-gray-600 dark:text-gray-400">Receptor Cripto: {wallet.financialAccount.paymentMethod.wallet}</p>
+          <p className="text-gray-600 dark:text-gray-400">
+            Receptor Cripto: {wallet.financialAccount.paymentMethod.wallet}
+          </p>
         )}
         {wallet.financialAccount.paymentMethod.network && (
           <p className="text-gray-600 dark:text-gray-400">Red: {wallet.financialAccount.paymentMethod.network}</p>
@@ -134,7 +145,9 @@ export function WalletDetail({ wallet, onSelectWallet }: WalletDetailProps) {
           <p className="text-gray-600 dark:text-gray-400">Clave PIX: {wallet.financialAccount.paymentMethod.pixKey}</p>
         )}
         {wallet.financialAccount.paymentMethod.pixValue && (
-          <p className="text-gray-600 dark:text-gray-400">Valor PIX: {wallet.financialAccount.paymentMethod.pixValue}</p>
+          <p className="text-gray-600 dark:text-gray-400">
+            Valor PIX: {wallet.financialAccount.paymentMethod.pixValue}
+          </p>
         )}
         {wallet.financialAccount.paymentMethod.cpf && (
           <p className="text-gray-600 dark:text-gray-400">CPF: {wallet.financialAccount.paymentMethod.cpf}</p>

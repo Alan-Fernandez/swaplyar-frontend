@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useTransactionStore } from '@/store/transactionModalStorage';
+import { useTransactionStore } from '@/context/store/transactionModalStorage';
 import { Note, TransactionV2, emptyNote } from '@/types/transactions/transactionsType';
 import type { RegretTypeSingle } from '@/types/transactions/regretsType';
 

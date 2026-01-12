@@ -19,9 +19,9 @@ import {
 } from 'lucide-react';
 import { Avatar, Button, Popover, styled, Typography, Box } from '@mui/material';
 import { signOut, useSession } from 'next-auth/react';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import Image from 'next/image';
-import { SwaplyArlogoWhiteSidebar } from '@/utils/assets/imgDatabaseCloudinary';
+import { SwaplyArlogoWhiteSidebar } from '@/data/assets/imgDatabaseCloudinary';
 
 // Create a custom event to communicate sidebar state
 export const createSidebarEvent = (isCollapsed: boolean) => {

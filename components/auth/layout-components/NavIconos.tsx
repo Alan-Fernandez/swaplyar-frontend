@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import NavIcono from './NavIcono';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { iconos } from '@/data/iconosNavFooterData';
 import { usePathname } from 'next/navigation';
 

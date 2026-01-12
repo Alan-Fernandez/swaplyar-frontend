@@ -2,16 +2,16 @@ import React, { useCallback, useState } from 'react';
 import { Controller, SubmitHandler, useForm } from 'react-hook-form';
 import clsx from 'clsx';
 import { FormData } from '@/types/repentance/repentance';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import SelectCountry from '@/components/request/form/inputs/SelectCountry';
-import { defaultCountryOptions } from '@/utils/defaultCountryOptions';
+import { defaultCountryOptions } from '@/data/defaultCountryOptions';
 import AlertProcess from '../Alerts/AlertProcess';
-import { validatePhoneNumber } from '@/utils/validatePhoneNumber';
+import { validatePhoneNumber } from '@/lib/validatePhoneNumber';
 import ButtonAuth from '@/components/auth/AuthButton';
-import BottomBorderInput from '@/components/ui/Input/BottomBorderInput';
-import TextAreaContact from '@/components/ui/contact-form/TextAreaContact';
-import ButtonBack from '@/components/ui/ButtonBack/ButtonBack';
-import ShortButton from '@/components/ui/NewButtons/ShortButton';
+import BottomBorderInput from '@/ui/Input/BottomBorderInput';
+import TextAreaContact from '@/ui/contact-form/TextAreaContact';
+import ButtonBack from '@/ui/ButtonBack/ButtonBack';
+import ShortButton from '@/ui/NewButtons/ShortButton';
 import AuthButton from '@/components/auth/AuthButton';
 
 const Form = () => {

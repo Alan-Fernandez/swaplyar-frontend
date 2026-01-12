@@ -1,12 +1,12 @@
 // /components/about-us/AboutUs.tsx
 'use client';
 import Image from 'next/image';
-import CardWarranty from '@/components/ui/cards/card-warranty/card-warranty';
+import CardWarranty from '@/ui/cards/card-warranty/card-warranty';
 import { TextWarranty, cardsData } from '@/data/mockWarranty';
 import { useMargins } from '@/context/MarginProvider';
 import { ResponsiveMarginHook } from '@/hooks/ResponsiveMarginHook';
-import AnimatedBlurredCircles from '@/components/ui/animations/AnimatedBlurredCircles';
-import { Garantizamos, Ventajaalelegirswaplyar } from '@/utils/assets/imgDatabaseCloudinary';
+import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
+import { Garantizamos, Ventajaalelegirswaplyar } from '@/data/assets/imgDatabaseCloudinary';
 
 const Warranty = () => {
   const { margins } = useMargins();

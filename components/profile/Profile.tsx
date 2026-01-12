@@ -2,9 +2,9 @@
 
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
-import { avatarUser1 } from '@/utils/assets/imgDatabaseCloudinary';
+import { avatarUser1 } from '@/data/assets/imgDatabaseCloudinary';
 import SocialNetworkModal from './Modals/RedesSocialesModal';
-import { useDarkTheme } from '../ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import WhatsappModal from './Modals/WhatsappModal';
 import { useSession } from 'next-auth/react';
 import InfoPersonalModal from './Modals/InfoPersonalModal';
@@ -13,7 +13,7 @@ import EmailCard from './ui/ProfileCards/EmailCard';
 import WhatsAppCard from './ui/ProfileCards/WhatsAppCard';
 import SocialNetworkCard from './ui/ProfileCards/SocialNetworkCard';
 import ProfilePictureModal from './Modals/ProfilePictureModal';
-import { useProfileStore } from '@/store/useProfileStore';
+import { useProfileStore } from '@/context/store/useProfileStore';
 import { VerifyCodeModal } from './Modals/VerifyCodeModal';
 import ManagementCard from './ui/ProfileCards/ManagementCard';
 import CloseAccountModal from './Modals/CloseAccountModal';
@@ -84,7 +84,9 @@ const Profile = () => {
               className={`flex flex-col items-end px-2 xs:px-10 ${isDark ? 'bg-[#4B4B4B]' : 'bg-nav-blue text-white'}`}
             >
               <p className="text-end text-sm font-semibold capitalize xs:text-xl">{displayName}</p>
-              <p className="text-xs underline">Registrado en {getYearOfRegister(userProfile?.user?.createdAt || new Date().toISOString())}</p>
+              <p className="text-xs underline">
+                Registrado en {getYearOfRegister(userProfile?.createdAt || new Date().toISOString())}
+              </p>
             </div>
             <div
               className="relative z-50 size-20 cursor-pointer md:size-[120px]"

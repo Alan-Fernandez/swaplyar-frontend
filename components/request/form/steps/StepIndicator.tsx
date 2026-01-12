@@ -1,7 +1,7 @@
 // StepIndicator.tsx
-import Tick from '@/components/ui/Tick/Tick';
+import Tick from '@/ui/Tick/Tick';
 import React from 'react';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import clsx from 'clsx';
 
 interface StepIndicatorProps {

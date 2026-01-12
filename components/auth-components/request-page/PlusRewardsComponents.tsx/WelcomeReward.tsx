@@ -1,5 +1,5 @@
 import React from 'react';
-import { solicitudImage } from '@/utils/assets/imgDatabaseCloudinary';
+import { solicitudImage } from '@/data/assets/imgDatabaseCloudinary';
 import Image from 'next/image';
 
 export default function WelcomeReward() {

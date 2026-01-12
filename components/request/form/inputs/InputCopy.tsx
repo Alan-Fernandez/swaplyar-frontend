@@ -1,10 +1,10 @@
 import React, { FC, useState } from 'react';
 import { UseFormRegister, FieldValues, FieldError } from 'react-hook-form';
 import clsx from 'clsx';
-import Copy from '@/components/ui/Copy/Copy';
-import Tick from '@/components/ui/Tick/Tick';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
-import CustomInput from '@/components/ui/Input/CustomInput';
+import Copy from '@/ui/Copy/Copy';
+import Tick from '@/ui/Tick/Tick';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import CustomInput from '@/ui/Input/CustomInput';
 
 interface InputCopyProps {
   id: string;

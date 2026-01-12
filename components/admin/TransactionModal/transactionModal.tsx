@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { useTransactionStore } from '@/store/transactionModalStorage';
+import { useTransactionStore } from '@/context/store/transactionModalStorage';
 import SkeletonModal from '@/components/admin/TransactionModal/componentesModal/SkeletonModal';
 import InfoStatus from '@/components/admin/TransactionModal/componentesModal/InfoStatus';
 import withReactContent from 'sweetalert2-react-content';

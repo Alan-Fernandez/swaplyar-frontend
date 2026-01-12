@@ -2,35 +2,35 @@
 
 // Hooks
 import { useState, useEffect, useMemo, useRef } from 'react';
-import { useSystemStore } from '@/store/useSystemStore';
+import { useSystemStore } from '@/context/store/useSystemStore';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAmountCalculator } from '@/hooks/useAmountCalculator';
 import { useSystemSelection } from '@/hooks/useSystemSelection';
-import useControlRouteRequestStore from '@/store/controlRouteRequestStore';
+import useControlRouteRequestStore from '@/context/store/controlRouteRequestStore';
 
 // Store
-import { getExchangeRateStore } from '@/store/exchangeRateStore';
-import { CouponInstance, useRewardsStore } from '@/store/useRewardsStore';
-import useWalletStore from '@/store/useWalletStore';
+import { getExchangeRateStore } from '@/context/store/exchangeRateStore';
+import { CouponInstance, useRewardsStore } from '@/context/store/useRewardsStore';
+import useWalletStore from '@/context/store/useWalletStore';
 
 // Utils
 // Data de las monedas y sistemas
-import { systems } from '@/utils/dataCoins';
+import { systems } from '@/data/dataCoins';
 
 // Components
 import SystemInfo from '@/components/Transaction/SystemInfo/SystemInfo';
 import InvertSystems from '@/components/Transaction/InvertSystems/InvertSystems';
-import TransactionSection from '@/components/ui/TransactionSection/TransactionSection';
+import TransactionSection from '@/ui/TransactionSection/TransactionSection';
 
 import Coupons from './Coupons';
 import BtnProccessPayment from './BtnProccessPayment';
 import MinAmountMessage from './MinAmountMessage';
 import WalletSelect from './WalletSelect';
-import { calculateSendAmountFromReceive } from '@/utils/calculateSendAmountFromReceive';
-import { calculateReceiveAmountWithCoupon } from '@/utils/calculateReceiveAmountWithCoupon';
+import { calculateSendAmountFromReceive } from '@/lib/calculateSendAmountFromReceive';
+import { calculateReceiveAmountWithCoupon } from '@/lib/calculateReceiveAmountWithCoupon';
 import { AdminDiscount, AdminDiscountsResponse, UserStarsAndAmount } from '@/types/discounts/adminDiscounts';
 import { useSession } from 'next-auth/react';
-import { useStepperStore } from '@/store/stateStepperStore';
+import { useStepperStore } from '@/context/store/stateStepperStore';
 import { normalizeType } from '@/components/admin/utils/normalizeType';
 
 //agregamos combined como instancia de cupon
@@ -226,7 +226,7 @@ export default function InternalTransactionCalculator({
 
   useEffect(() => {
     clearSelectedWallet();
-  }, [selectedReceivingSystem]);
+  }, [selectedReceivingSystem, clearSelectedWallet]);
 
   // En InternalTransactionCalculator.tsx
   const handleWalletChange = (walletId: string) => {

@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { SwaplyArLogoLightTheme, SwaplyArLogoDarkTheme } from '@/utils/assets/imgDatabaseCloudinary';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { SwaplyArLogoLightTheme, SwaplyArLogoDarkTheme } from '@/data/assets/imgDatabaseCloudinary';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { FooterLink } from '@/components/footer/FooterLink/FooterLink';
 import FooterIconos from './FooterIconos';
 

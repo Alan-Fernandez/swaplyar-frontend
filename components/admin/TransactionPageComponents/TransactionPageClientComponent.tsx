@@ -9,7 +9,7 @@ import AprobarRechazar from '../TransactionModal/componentesModal/aprobarRechaza
 import ClientInformation from '../TransactionModal/componentesModal/ClientInformation';
 import TransferImages from '../TransactionModal/componentesModal/TransferImages/TransferImages';
 import TransactionDetail from '../TransactionModal/componentesModal/DetailTransaction';
-import { useTransactionStore } from '@/store/transactionModalStorage';
+import { useTransactionStore } from '@/context/store/transactionModalStorage';
 import { useTransactionStoreInit } from '@/hooks/admin/transactionPageHooks/useTransactionStoreInit';
 import { useTransactionStatusUpdate } from '@/hooks/admin/transactionPageHooks/useTransactionStatusUpdate';
 import { useModalAnimation } from '@/hooks/admin/transactionPageHooks/useModalAnimation';

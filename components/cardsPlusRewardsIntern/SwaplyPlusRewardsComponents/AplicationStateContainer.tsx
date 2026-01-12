@@ -1,6 +1,6 @@
 import React from 'react';
 import AplicationStateCard from './AplicationStateCard';
-import { useVerificationStore } from '../../../store/useVerificationStore';
+import { useVerificationStore } from '../../../context/store/useVerificationStore';
 
 const AplicationStateContainer = ({ showRejectedMessage }: { showRejectedMessage: boolean }) => {
   const { status: verifiedStatus, showApprovedMessage } = useVerificationStore();

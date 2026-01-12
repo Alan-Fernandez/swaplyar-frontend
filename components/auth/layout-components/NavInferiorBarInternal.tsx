@@ -1,9 +1,9 @@
 import React from 'react';
 
-import CerrarSesion from '@/components/icons-internal/CerrarSesion/CerrarSesion';
+import CerrarSesion from '@/ui/icons-internal/CerrarSesion/CerrarSesion';
 import NavIconos from './NavIconos';
 import { signOut, useSession } from 'next-auth/react';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import NavFotoDePerfil from './NavFotoDePerfil';
 import NavMenuDesplegableTablet from './NavMenuDesplegableTablet';
 import NavNombreDeUsuario from './NavNombreDeUsuario';

@@ -2,14 +2,14 @@
 
 import { useForm, SubmitHandler } from 'react-hook-form';
 import { useState } from 'react'; // Importa useEffect
-import { useDarkTheme } from '../ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { useRouter } from 'next/navigation';
-import useEmailVerificationStore from '@/store/emailVerificationStore';
+import useEmailVerificationStore from '@/context/store/emailVerificationStore';
 import AuthTitle from './AuthTitle';
 import AuthButton from './AuthButton';
 import AuthSeparator from './AuthSeparator';
-import CustomInput from '@/components/ui/Input/CustomInput';
-import ShortButton from '../ui/NewButtons/ShortButton';
+import CustomInput from '@/ui/Input/CustomInput';
+import ShortButton from '@/ui/NewButtons/ShortButton';
 const NEXT_PUBLIC_BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 
 type FormInputs = {

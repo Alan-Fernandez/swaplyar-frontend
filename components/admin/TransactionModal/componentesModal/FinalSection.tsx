@@ -4,10 +4,10 @@ import { useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { XCircle, FileText } from 'lucide-react';
 import { TransactionService } from './ui/TransactionService';
-import { Button } from '@/components/ui/Button';
-import { Textarea } from '@/components/ui/Textarea';
-import { Label } from '@/components/ui/Label';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/Tooltip';
+import { Button } from '@/ui/Button';
+import { Textarea } from '@/ui/Textarea';
+import { Label } from '@/ui/Label';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/ui/Tooltip';
 import { cn } from '@/lib/utils';
 
 const FinalSection = ({ transId }: { transId: string }) => {

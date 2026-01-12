@@ -1,17 +1,16 @@
 'use client';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { useForm } from 'react-hook-form';
 import { Dialog, DialogContent } from '@mui/material';
 import { useState } from 'react';
-import { VerificationCodeInput } from '@/components/ui/VerificationCodeInput/VerificationCodeInput';
+import { VerificationCodeInput } from '@/ui/VerificationCodeInput/VerificationCodeInput';
 import { ChevronLeft } from 'lucide-react';
 import ButtonAuth from '@/components/auth/AuthButton';
 import clsx from 'clsx';
 import { useSession } from 'next-auth/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
-import { showSwalAlert, showWhatsAppAlert } from '@/utils/swalConfig';
-
+import { showSwalAlert, showWhatsAppAlert } from '@/config/swalConfig';
 
 interface VerificationCodeForm {
   verificationCode: string[];
@@ -29,7 +28,6 @@ export const VerifyCodeModal = ({ show, setShow, fullPhone, onVerificationSucces
   const { data: session } = useSession();
   const [isLocked, setIsLocked] = useState(false);
   const [loading, setLoading] = useState(false);
-  
 
   const {
     register,
@@ -60,7 +58,11 @@ export const VerifyCodeModal = ({ show, setShow, fullPhone, onVerificationSucces
         onVerificationSuccess();
         setShow(false);
       } else {
-        showWhatsAppAlert('Error', result.message || 'Código inválido. Verifica el código enviado por WhatsApp.', isDark);
+        showWhatsAppAlert(
+          'Error',
+          result.message || 'Código inválido. Verifica el código enviado por WhatsApp.',
+          isDark,
+        );
       }
     } catch (err) {
       console.error('❌ Error:', err);

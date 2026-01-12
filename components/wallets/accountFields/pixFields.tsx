@@ -1,7 +1,7 @@
 'use client';
 
-import CustomInput from '@/components/ui/Input/CustomInput';
-import { detectarTipoPixKey } from '@/utils/validationUtils';
+import CustomInput from '@/ui/Input/CustomInput';
+import { detectarTipoPixKey } from '@/lib/validationUtils';
 
 const PixFields = ({ register, errors, defaultValues }: any) => (
   <>

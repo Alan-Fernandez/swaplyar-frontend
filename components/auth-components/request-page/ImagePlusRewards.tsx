@@ -1,8 +1,8 @@
 'use client';
 
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import Image from 'next/image';
-import { plusRewardsDark, plusRewardsLight } from '@/utils/assets/imgDatabaseCloudinary';
+import { plusRewardsDark, plusRewardsLight } from '@/data/assets/imgDatabaseCloudinary';
 
 export const ImagePlusRewards = () => {
   const { isDark } = useDarkTheme();

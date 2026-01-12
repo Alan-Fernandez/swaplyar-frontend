@@ -1,10 +1,10 @@
 'use client';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { ChevronDown } from 'lucide-react';
-import CustomInput from '@/components/ui/Input/CustomInput';
+import CustomInput from '@/ui/Input/CustomInput';
 import { motion } from 'framer-motion';
 import clsx from 'clsx';
-import { IconInstagram, IconFacebook, IconTwitterX, IconLinkedin } from '@/components/ui/IconsRed';
+import { IconInstagram, IconFacebook, IconTwitterX, IconLinkedin } from '@/ui/IconsRed';
 import { useRef, useState } from 'react';
 
 type SocialOption = {

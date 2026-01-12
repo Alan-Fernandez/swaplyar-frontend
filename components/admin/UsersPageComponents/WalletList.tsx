@@ -29,7 +29,10 @@ export function WalletsList({ wallets, onSelectWallet }: WalletsListProps) {
                     <p className="font-medium">{wallet.accountName}</p>
                   </div>
                   <p className="mt-0.5 text-sm text-gray-500 dark:text-gray-400">
-                    {getAccountTypeName(wallet.financialAccount.paymentMethod.method, wallet.financialAccount.paymentMethod.emailAccount)}
+                    {getAccountTypeName(
+                      wallet.financialAccount.paymentMethod.method,
+                      wallet.financialAccount.paymentMethod.emailAccount,
+                    )}
                   </p>
                   <div className="mt-2 flex items-center gap-2">
                     <span
