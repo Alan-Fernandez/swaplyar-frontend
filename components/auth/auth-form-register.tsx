@@ -3,19 +3,19 @@
 import clsx from 'clsx';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { useState } from 'react';
-import useStore from '@/store/authViewStore';
+import useStore from '@/context/store/authViewStore';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
 import Link from 'next/link';
-import { useDarkTheme } from '../ui/theme-Provider/themeProvider';
-import useEmailVerificationStore from '@/store/emailVerificationStore';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import useEmailVerificationStore from '@/context/store/emailVerificationStore';
 import { useRouter } from 'next/navigation';
-import userInfoStore from '@/store/userInfoStore';
-import LoadingGif from '@/components/ui/LoadingGif/LoadingGif';
+import userInfoStore from '@/context/store/userInfoStore';
+import LoadingGif from '@/ui/LoadingGif/LoadingGif';
 
-import CustomInput from '@/components/ui/Input/CustomInput';
+import CustomInput from '@/ui/Input/CustomInput';
 import AuthButton from './AuthButton';
 import AuthTitle from './AuthTitle';
-import ShortButton from '../ui/NewButtons/ShortButton';
+import ShortButton from '@/ui/NewButtons/ShortButton';
 import AuthSeparator from './AuthSeparator';
 
 type FormInputs = {

@@ -1,6 +1,6 @@
 import NotFoundComponent from '@/components/error/errorComponent';
 import Footer from '@/components/footer/Footer';
-import { TopMenu } from '@/components/ui/top-menu/TopMenu';
+import { TopMenu } from '@/ui/top-menu/TopMenu';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {

@@ -2,7 +2,7 @@
 
 import type React from 'react';
 import { useSelectedStatusFilter } from '@/hooks/admin/usersPageHooks/useSelectedStatusFilter';
-import { VerificationStatus } from '@/types/verifiedUsers';
+import { VerificationStatus } from '@/data/types/verifiedUsers';
 
 // Definir tipos para los estados
 interface StatusItem {

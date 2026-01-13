@@ -3,10 +3,10 @@
 import type React from 'react';
 import { useState, useRef, useEffect, use } from 'react';
 import { AlertCircle, CheckCircle, XCircle, Clock, ChevronDown, ChevronUp } from 'lucide-react';
-import PaginationButtons from '@/components/ui/PaginationButtonsProps/PaginationButtonsProps';
+import PaginationButtons from '@/ui/PaginationButtonsProps/PaginationButtonsProps';
 import { useRouter } from 'next/navigation';
 import { useSelectedStatusFilter } from '@/hooks/admin/usersPageHooks/useSelectedStatusFilter';
-import { formatDate } from '@/utils/utils';
+import { formatDate } from '@/lib/utils';
 import {
   UsersTableProps,
   filterUsers,
@@ -14,8 +14,8 @@ import {
   ordenarCampoDate,
   states,
   boardheaders,
-} from '@/utils/utilsUserTable';
-import { VerificationStatus } from '@/types/verifiedUsers';
+} from '@/lib/utilsUserTable';
+import { VerificationStatus } from '@/data/types/verifiedUsers';
 import { useUserVerifyList } from '@/hooks/admin/usersPageHooks/useUserVerifyListState';
 
 const UsersTable: React.FC<UsersTableProps> = ({ currentPage }) => {

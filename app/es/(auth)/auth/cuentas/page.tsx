@@ -1,19 +1,19 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/Dialog';
+import { Dialog, DialogContent, DialogTrigger } from '@/ui/Dialog';
 import AddAccountForm from '@/components/wallets/addAccountForm';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { signOut, useSession } from 'next-auth/react';
 import Link from 'next/link';
 import clsx from 'clsx';
-import { normalizeType } from '@/components/admin/utils/normalizeType';
-import ShortButton from '@/components/ui/NewButtons/ShortButton';
+import { normalizeType } from '@/lib/admin/normalizeType';
+import ShortButton from '@/ui/NewButtons/ShortButton';
 import WalletGroupCard from '@/components/wallets/WalletGroupCard';
-import useWalletStore from '@/store/useWalletStore';
-import { MappedWallet } from '@/types/wallets';
+import useWalletStore from '@/context/store/useWalletStore';
+import { MappedWallet } from '@/data/types/wallets';
 import { Plus } from 'lucide-react';
-import { Pagination } from '@/components/ui/Pagination/pagination';
+import { Pagination } from '@/ui/Pagination/pagination';
 
 export default function VirtualWallets() {
   const { data: session } = useSession();
@@ -25,7 +25,21 @@ export default function VirtualWallets() {
   const hasInitialized = useRef(false);
 
   // Usar el store en lugar de estado local
-  const { wallets, isLoading, error, fetchAndSetWallets, createWallet, removeWallet, setError, currentPage, setCurrentPage, perPage, loadFavoritesFromStorage, toggleFavorite, isFavorite } = useWalletStore();
+  const {
+    wallets,
+    isLoading,
+    error,
+    fetchAndSetWallets,
+    createWallet,
+    removeWallet,
+    setError,
+    currentPage,
+    setCurrentPage,
+    perPage,
+    loadFavoritesFromStorage,
+    toggleFavorite,
+    isFavorite,
+  } = useWalletStore();
 
   // Cargar favoritos desde localStorage al montar (solo una vez)
   useEffect(() => {
@@ -35,12 +49,12 @@ export default function VirtualWallets() {
   // Fetch initial wallets (solo una vez al montar o cambiar sesión)
   useEffect(() => {
     const token = session?.accessToken;
-    
+
     if ((session as any)?.error === 'RefreshAccessTokenError') {
       signOut({ callbackUrl: '/es/iniciar-sesion' });
       return;
     }
-    
+
     if (!token) {
       return;
     }
@@ -48,7 +62,7 @@ export default function VirtualWallets() {
     // Solo hacer fetch UNA SOLA VEZ al inicio
     if (!hasInitialized.current) {
       hasInitialized.current = true;
-      
+
       fetchAndSetWallets(token).catch((err) => {
         if (err?.message === 'Unauthorized') {
           setError('Tu sesión expiró. Por favor, inicia sesión nuevamente.');
@@ -126,7 +140,7 @@ export default function VirtualWallets() {
 
   const handleEdit = (accountId: string) => {
     console.log('FRONTEND: Editando cuenta:', accountId);
-    const wallet = wallets.find(w => w.id === accountId);
+    const wallet = wallets.find((w) => w.id === accountId);
     if (wallet) {
       setEditingWallet(wallet);
       setEditModalOpen(true);
@@ -134,7 +148,7 @@ export default function VirtualWallets() {
   };
 
   return (
-    <section className="mx-auto mb-24 mt-20 w-full max-w-[1000px] px-4 md-phone:px-8 lg-tablet::px-0">
+    <section className="lg-tablet::px-0 mx-auto mb-24 mt-20 w-full max-w-[1000px] px-4 md-phone:px-8">
       <div className="mb-8 flex flex-col gap-4">
         <div className="mb-4">
           <h1 className="text-start text-4xl font-semibold text-gray-800 dark:text-darkText">
@@ -149,20 +163,20 @@ export default function VirtualWallets() {
                   text="Añadir Cuenta"
                   onButtonClick={() => setOpen(true)}
                   fondoOscuro={true}
-                  className='hidden md-phone:block'
+                  className="hidden md-phone:block"
                 />
                 <button
                   onClick={() => setOpen(true)}
-                  className="md-phone:hidden flex items-center justify-center rounded-full bg-custom-blue dark:bg-custom-whiteD-500 p-3 text-white shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                  className="flex items-center justify-center rounded-full bg-custom-blue p-3 text-white shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:bg-custom-whiteD-500 md-phone:hidden"
                 >
-                  <Plus className='text-custom-whiteD-500 dark:text-black size-4' />
+                  <Plus className="size-4 text-custom-whiteD-500 dark:text-black" />
                 </button>
               </>
             </DialogTrigger>
           </div>
           <DialogContent
             className={clsx(
-              'bg-[#4B4B4B] mx-auto flex w-full max-w-md flex-col rounded-2xl p-6 top-[55%]',
+              'top-[55%] mx-auto flex w-full max-w-md flex-col rounded-2xl bg-[#4B4B4B] p-6',
               isDark ? 'dark:!border-[#373737] dark:!bg-[#4B4B4B]' : '!bg-custom-whiteD-500',
             )}
           >
@@ -176,10 +190,8 @@ export default function VirtualWallets() {
           </DialogContent>
         </Dialog>
       </div>
-      <div className="space-y-6 justify-items-center">
-        {error && (
-          <div className="py-10 text-center text-red-500">{error}</div>
-        )}
+      <div className="justify-items-center space-y-6">
+        {error && <div className="py-10 text-center text-red-500">{error}</div>}
         {wallets.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-4 rounded-3xl border bg-[#FFFFFB] p-8 text-center shadow-lg dark:border-gray-700 dark:bg-[#4B4B4B]">
             <h2 className="text-2xl font-semibold text-gray-800 dark:text-darkText">Aún no tienes billeteras</h2>
@@ -191,13 +203,13 @@ export default function VirtualWallets() {
                 text="Añadir Cuenta"
                 onButtonClick={() => setOpen(true)}
                 fondoOscuro={true}
-                className='hidden md:block'
+                className="hidden md:block"
               />
               <button
                 onClick={() => setOpen(true)}
-                className="md:hidden flex items-center justify-center rounded-full bg-custom-blue p-3 text-white shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                className="flex items-center justify-center rounded-full bg-custom-blue p-3 text-white shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 md:hidden"
               >
-                <Plus className='text-custom-whiteD-500 size-4' />
+                <Plus className="size-4 text-custom-whiteD-500" />
               </button>
             </>
             <p className="mt-2 text-xs text-gray-600 dark:text-custom-grayD-100">
@@ -223,7 +235,7 @@ export default function VirtualWallets() {
 
             {/* Componente de Paginación */}
             {groupEntries.length > perPage && (
-              <div className="w-full mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+              <div className="mt-8 w-full border-t border-gray-200 pt-6 dark:border-gray-700">
                 <Pagination
                   currentPage={currentPage}
                   totalPages={Math.ceil(groupEntries.length / perPage)}
@@ -243,7 +255,7 @@ export default function VirtualWallets() {
       <Dialog open={editModalOpen} onOpenChange={setEditModalOpen}>
         <DialogContent
           className={clsx(
-            'bg-[#4B4B4B] mx-auto flex w-full max-w-md flex-col rounded-2xl p-6 top-[55%]',
+            'top-[55%] mx-auto flex w-full max-w-md flex-col rounded-2xl bg-[#4B4B4B] p-6',
             isDark ? 'dark:!border-[#373737] dark:!bg-[#4B4B4B]' : '!bg-custom-whiteD-500',
           )}
         >

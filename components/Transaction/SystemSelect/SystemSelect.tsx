@@ -2,9 +2,9 @@ import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
-import { useSystemStore } from '@/store/useSystemStore';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
-import { System } from '@/types/data';
+import { useSystemStore } from '@/context/store/useSystemStore';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { System } from '@/data/types/data';
 
 interface SystemSelectProps {
   systems: System[];

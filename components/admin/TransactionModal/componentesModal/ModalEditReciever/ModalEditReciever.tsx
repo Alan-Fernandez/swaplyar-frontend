@@ -2,14 +2,14 @@
 
 import type React from 'react';
 
-import type { TransactionV2 } from '@/types/transactions/transactionsType';
+import type { TransactionV2 } from '@/data/types/transactions/transactionsType';
 import { getReceiverLabels } from '../ui/RenderLabels';
-import { useTransactionStore } from '@/store/transactionModalStorage';
+import { useTransactionStore } from '@/context/store/transactionModalStorage';
 import { useState } from 'react';
 import ClientMessage from '../ui/ClientMessage';
-import { Input } from '@/components/ui/Input';
-import { Button } from '@/components/ui/Button';
-import { Label } from '@/components/ui/Label';
+import { Input } from '@/ui/Input';
+import { Button } from '@/ui/Button';
+import { Label } from '@/ui/Label';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { updateTransaction } from '@/actions/transactions/transaction-status.action';

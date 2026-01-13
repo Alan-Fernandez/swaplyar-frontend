@@ -1,8 +1,8 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { FieldErrors, UseFormGetValues, UseFormRegister, UseFormWatch } from 'react-hook-form';
-import { getTaxIdentificationType, getTransferIdentificationType } from '@/utils/validationUtils';
-import CustomInput from '@/components/ui/Input/CustomInput';
+import { getTaxIdentificationType, getTransferIdentificationType } from '@/lib/validationUtils';
+import CustomInput from '@/ui/Input/CustomInput';
 
 interface StepTwoBankProps {
   register: UseFormRegister<any>;

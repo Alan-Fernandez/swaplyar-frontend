@@ -5,11 +5,11 @@ import Image from 'next/image';
 import { ChevronDown } from 'lucide-react';
 import { motion } from 'framer-motion';
 import clsx from 'clsx';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
-import CustomInput from '@/components/ui/Input/CustomInput';
-import { normalizeType } from '@/components/admin/utils/normalizeType';
-import { getWalletLogos } from '@/utils/wallet';
-import { MappedWallet } from '@/types/wallets';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import CustomInput from '@/ui/Input/CustomInput';
+import { normalizeType } from '@/lib/admin/normalizeType';
+import { getWalletLogos } from '@/lib/wallet';
+import { MappedWallet } from '@/data/types/wallets';
 
 interface WalletSelectProps {
   filteredWallets: MappedWallet[];
@@ -19,14 +19,19 @@ interface WalletSelectProps {
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-export default function WalletTypeSelector({ filteredWallets, selectedWalletId, onChange, isOpen, setIsOpen }: WalletSelectProps) {
+export default function WalletTypeSelector({
+  filteredWallets,
+  selectedWalletId,
+  onChange,
+  isOpen,
+  setIsOpen,
+}: WalletSelectProps) {
   const { isDark } = useDarkTheme();
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Solo buscar wallet si selectedWalletId tiene un valor válido (no vacío)
-  const selectedWallet = selectedWalletId && selectedWalletId.trim() !== '' 
-    ? filteredWallets.find((w) => w.id === selectedWalletId)
-    : null;
+  const selectedWallet =
+    selectedWalletId && selectedWalletId.trim() !== '' ? filteredWallets.find((w) => w.id === selectedWalletId) : null;
 
   // Detect clicks outside the dropdown to close it
   useEffect(() => {
@@ -46,39 +51,44 @@ export default function WalletTypeSelector({ filteredWallets, selectedWalletId, 
 
   return (
     <div ref={dropdownRef} className="relative w-full">
-      <div
-        className="relative w-full cursor-pointer"
-        onClick={() => setIsOpen(!isOpen)}
-      >
+      <div className="relative w-full cursor-pointer" onClick={() => setIsOpen(!isOpen)}>
         <CustomInput
           label="Seleccione una Billetera"
-          value={!isOpen ? selectedWallet?.accountName ?? '' : ''}
+          value={!isOpen ? (selectedWallet?.accountName ?? '') : ''}
           readOnly
           isSelect={true}
           classNameInput={clsx('cursor-pointer', selectedWallet && 'text-transparent')}
         >
           <>
             {selectedWallet && (
-              <div className="absolute left-3 top-1/2 -translate-y-1/2 flex items-center justify-center">
+              <div className="absolute left-3 top-1/2 flex -translate-y-1/2 items-center justify-center">
                 <Image
                   src={
                     isDark
                       ? getWalletLogos(
-                          normalizeType(selectedWallet.type, selectedWallet.details?.[0]?.virtualBankType || selectedWallet.details?.[0]?.type, selectedWallet.currency),
+                          normalizeType(
+                            selectedWallet.type,
+                            selectedWallet.details?.[0]?.virtualBankType || selectedWallet.details?.[0]?.type,
+                            selectedWallet.currency,
+                          ),
                         ).logoDark
                       : getWalletLogos(
-                          normalizeType(selectedWallet.type, selectedWallet.details?.[0]?.virtualBankType || selectedWallet.details?.[0]?.type, selectedWallet.currency),
+                          normalizeType(
+                            selectedWallet.type,
+                            selectedWallet.details?.[0]?.virtualBankType || selectedWallet.details?.[0]?.type,
+                            selectedWallet.currency,
+                          ),
                         ).logo
                   }
                   alt={selectedWallet.accountName}
                   width={120}
                   height={50}
-                  className="h-auto w-[70px] md:w-[80px] object-contain"
+                  className="h-auto w-[70px] object-contain md:w-[80px]"
                 />
               </div>
             )}
             <ChevronDown
-              className={`absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+              className={`absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 transition-transform ${isOpen ? 'rotate-180' : ''}`}
             />
           </>
         </CustomInput>
@@ -90,10 +100,14 @@ export default function WalletTypeSelector({ filteredWallets, selectedWalletId, 
           initial={{ opacity: 0, y: -5 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -5 }}
-          className={`scrollable-list relative top-full mt-1 z-10 w-full max-h-64 overflow-y-auto rounded-[32px] pl-2 ${isDark ? 'bg-custom-grayD-800' : 'bg-custom-whiteD'}`}
+          className={`scrollable-list relative top-full z-10 mt-1 max-h-64 w-full overflow-y-auto rounded-[32px] pl-2 ${isDark ? 'bg-custom-grayD-800' : 'bg-custom-whiteD'}`}
         >
           {filteredWallets.map((wallet) => {
-            const normalizedWalletType = normalizeType(wallet.type, wallet.details?.[0]?.virtualBankType || wallet.details?.[0]?.type, wallet.currency);
+            const normalizedWalletType = normalizeType(
+              wallet.type,
+              wallet.details?.[0]?.virtualBankType || wallet.details?.[0]?.type,
+              wallet.currency,
+            );
             const { logo, logoDark } = getWalletLogos(normalizedWalletType);
 
             return (
@@ -101,8 +115,10 @@ export default function WalletTypeSelector({ filteredWallets, selectedWalletId, 
                 key={wallet.id}
                 onClick={() => handleOptionClick(wallet.id)}
                 className={clsx(
-                  'scrollable-list flex cursor-pointer items-center justify-center gap-2 my-2 mx-2 rounded-full font-textFont px-2 py-2',
-                  isDark ? 'text-custom-whiteD hover:bg-custom-grayD-700' : 'text-inputLight hover:bg-custom-whiteD-500',
+                  'scrollable-list mx-2 my-2 flex cursor-pointer items-center justify-center gap-2 rounded-full px-2 py-2 font-textFont',
+                  isDark
+                    ? 'text-custom-whiteD hover:bg-custom-grayD-700'
+                    : 'text-inputLight hover:bg-custom-whiteD-500',
                   {
                     [isDark ? 'bg-custom-grayD-700 text-custom-whiteD' : 'bg-custom-whiteD-500']:
                       selectedWalletId === wallet.id,

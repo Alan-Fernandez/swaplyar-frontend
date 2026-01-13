@@ -1,4 +1,4 @@
-import { IconTrophy } from '@/components/ui/IconTrophy/IconTrophy';
+import { IconTrophy } from '@/ui/IconTrophy/IconTrophy';
 
 interface Props {
   label?: string;

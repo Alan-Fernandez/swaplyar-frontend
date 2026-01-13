@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import { FieldErrors, UseFormRegister, UseFormSetValue } from 'react-hook-form';
-import { payerOptions } from '@/types/request/request';
+import { payerOptions } from '@/data/types/request/request';
 
 type PayerInfoProps = {
   errors: FieldErrors;

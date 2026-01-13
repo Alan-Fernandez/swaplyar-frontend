@@ -1,11 +1,11 @@
 'use client';
-import CentroDeAyudaIcon from '@/components/icons-internal/icons-desktop/CentroDeAyuda/CentroDeAyudaIcon';
-import CuentasAsociadasIcon from '@/components/icons-internal/icons-desktop/CuentasAsociadas/CuentasAsociadasIcon';
-import HistorialIcon from '@/components/icons-internal/icons-desktop/historial/HistorialIcon';
-import PlusRewardsIcon from '@/components/icons-internal/icons-desktop/PlusRewards/PlusRewardsIcon';
-import SolicitudIcon from '@/components/icons-internal/icons-desktop/solicitud/SolicitudIcon';
-import IconsTablet from '@/components/icons-internal/icons-tablet/IconsTablet';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import CentroDeAyudaIcon from '@/ui/icons-internal/icons-desktop/CentroDeAyuda/CentroDeAyudaIcon';
+import CuentasAsociadasIcon from '@/ui/icons-internal/icons-desktop/CuentasAsociadas/CuentasAsociadasIcon';
+import HistorialIcon from '@/ui/icons-internal/icons-desktop/historial/HistorialIcon';
+import PlusRewardsIcon from '@/ui/icons-internal/icons-desktop/PlusRewards/PlusRewardsIcon';
+import SolicitudIcon from '@/ui/icons-internal/icons-desktop/solicitud/SolicitudIcon';
+import IconsTablet from '@/ui/icons-internal/icons-tablet/IconsTablet';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 

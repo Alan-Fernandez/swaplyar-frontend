@@ -1,6 +1,6 @@
 // hooks/useSystemSelection.ts
-import { useSystemStore } from '@/store/useSystemStore';
-import { System } from '@/types/data';
+import { useSystemStore } from '@/context/store/useSystemStore';
+import { System } from '@/data/types/data';
 
 export const useSystemSelection = () => {
   const {

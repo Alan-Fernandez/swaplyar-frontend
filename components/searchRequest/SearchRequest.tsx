@@ -1,19 +1,19 @@
 'use client';
 import Image from 'next/image';
 import React, { useEffect, useState } from 'react';
-import InputOnlyLine from '../ui/InputOnlyLine/InputOnlyLine';
-import { RequestSearch } from '@/types/data';
+import InputOnlyLine from '@/ui/InputOnlyLine/InputOnlyLine';
+import { RequestSearch } from '@/data/types/data';
 import { SubmitHandler, useForm } from 'react-hook-form';
-import { useDarkTheme } from '../ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import useStatusManager from '@/hooks/useStatusManager';
 import { searchRequest } from '@/actions/request/action.search-request/action.searchRecuest';
 import FlyerTrabajo from '../FlyerTrabajo/FlyerTrabajo';
-import ButtonBack from '../ui/ButtonBack/ButtonBack';
-import { FlyerGif, searchRequestMovile, searchRequestWeb } from '@/utils/assets/imgDatabaseCloudinary';
+import ButtonBack from '@/ui/ButtonBack/ButtonBack';
+import { FlyerGif, searchRequestMovile, searchRequestWeb } from '@/data/assets/imgDatabaseCloudinary';
 import ButtonAuth from '../auth/AuthButton';
-import PopUp from '../ui/PopUp/PopUp';
-import AnimatedBlurredCircles from '../ui/animations/AnimatedBlurredCircles';
-import BottomBorderInput from '../ui/Input/BottomBorderInput';
+import PopUp from '@/ui/PopUp/PopUp';
+import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
+import BottomBorderInput from '@/ui/Input/BottomBorderInput';
 
 interface SearchResponse {
   ok: boolean;

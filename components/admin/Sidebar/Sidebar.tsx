@@ -20,15 +20,15 @@ import {
 import { Button, styled } from '@mui/material';
 import { signOut, useSession } from 'next-auth/react';
 import clsx from 'clsx';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import Image from 'next/image';
 import LogoSidebar from './componentsSidebar/LogoSidebar';
 import InicioGroup from './componentsSidebar/Navigation/InicioGroup';
 import GestionGroup from './componentsSidebar/Navigation/GestionGroup';
 // import AtajosGroup from './componentsSidebar/Navigation/AtajosGroup';
-import AnimatedCerrarSesion from '@/components/icons-internal/CerrarSesion/AnimatedCerrarSesion';
-import CerrarSesionIcon from '@/components/icons-internal/CerrarSesion/CerrarSesionIcon';
-import { SwaplyArLogoSolo, SwaplyArlogoWhite } from '@/utils/assets/imgDatabaseCloudinary';
+import AnimatedCerrarSesion from '@/ui/icons-internal/CerrarSesion/AnimatedCerrarSesion';
+import CerrarSesionIcon from '@/ui/icons-internal/CerrarSesion/CerrarSesionIcon';
+import { SwaplyArLogoSolo, SwaplyArlogoWhite } from '@/data/assets/imgDatabaseCloudinary';
 
 // Create a custom event to communicate sidebar state
 export const createSidebarEvent = (isCollapsed: boolean) => {

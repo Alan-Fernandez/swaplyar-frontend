@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
-import type { RegretTypeSingle } from '@/types/transactions/regretsType';
+import type { RegretTypeSingle } from '@/data/types/transactions/regretsType';
 import SkeletonModal from '../TransactionModal/componentesModal/SkeletonModal';
 import InfoStatus from '../TransactionModal/componentesModal/InfoStatus';
 import ConfirmTransButton from '../TransactionModal/componentesModal/ConfirmTransButton';
@@ -9,7 +9,7 @@ import AprobarRechazar from '../TransactionModal/componentesModal/aprobarRechaza
 import ClientInformation from '../TransactionModal/componentesModal/ClientInformation';
 import TransferImages from '../TransactionModal/componentesModal/TransferImages/TransferImages';
 import TransactionDetail from '../TransactionModal/componentesModal/DetailTransaction';
-import { useTransactionStore } from '@/store/transactionModalStorage';
+import { useTransactionStore } from '@/context/store/transactionModalStorage';
 import { useTransactionStoreInit } from '@/hooks/admin/transactionPageHooks/useTransactionStoreInit';
 import { useTransactionStatusUpdate } from '@/hooks/admin/transactionPageHooks/useTransactionStatusUpdate';
 import { useModalAnimation } from '@/hooks/admin/transactionPageHooks/useModalAnimation';
@@ -18,9 +18,9 @@ import { useComponentStateManagement } from '@/hooks/admin/transactionPageHooks/
 import ClientEditCancelMessage, {
   ClientMessageType,
 } from '../TransactionModal/componentesModal/ui/ClientEditCancelMessage';
-import type { TransactionV2 } from '@/types/transactions/transactionsType';
-import { useTransactionFlow } from '../utils/useTransactionHistoryState';
-import type { Note } from '@/types/transactions/transactionsType';
+import type { TransactionV2 } from '@/data/types/transactions/transactionsType';
+import { useTransactionFlow } from '@/hooks/admin/useTransactionHistoryState';
+import type { Note } from '@/data/types/transactions/transactionsType';
 
 interface TransactionPageClientComponentProps {
   initialTransaction: TransactionV2;

@@ -3,10 +3,10 @@
 import type React from 'react';
 import { useState } from 'react';
 import { AlertCircle, Calendar, User, CreditCard, CheckCircle, XCircle } from 'lucide-react';
-import { Input } from '@/components/ui/Input';
-import { Label } from '@/components/ui/Label';
+import { Input } from '@/ui/Input';
+import { Label } from '@/ui/Label';
 import { cn } from '@/lib/utils';
-import { DetailedVerificationItem, VerificationResponse, VerificationStatus } from '@/types/verifiedUsers';
+import { DetailedVerificationItem, VerificationResponse, VerificationStatus } from '@/data/types/verifiedUsers';
 
 interface UserVerificationFormProps {
   verification: DetailedVerificationItem;

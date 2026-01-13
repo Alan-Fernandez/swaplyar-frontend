@@ -4,10 +4,10 @@ import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import CardContent from './CardContent';
 import { fetchBlogBySlug } from '@/actions/blogs/blogById.action';
-import { BlogPostCardProps } from '@/types/blogs/blog';
-import LoadingGif from '@/components/ui/LoadingGif/LoadingGif';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
-import AnimatedBlurredCircles from '@/components/ui/animations/AnimatedBlurredCircles';
+import { BlogPostCardProps } from '@/data/types/blogs/blog';
+import LoadingGif from '@/ui/LoadingGif/LoadingGif';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
 
 function CardDetail() {
   const { isDark } = useDarkTheme();

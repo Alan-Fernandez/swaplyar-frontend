@@ -2,12 +2,12 @@
 
 import { useState } from 'react';
 import { ChevronDown, ChevronUp, Star } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/Card';
+import { Card, CardContent } from '@/ui/Card';
 import Image from 'next/image';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import ReusableWalletCard from './walletCard';
-import { mapWalletDetails } from '@/utils/wallet/mapWalletDetails';
-import { MappedWallet } from '@/types/wallets';
+import { mapWalletDetails } from '@/data/mappers/wallet/mapWalletDetails';
+import { MappedWallet } from '@/data/types/wallets';
 import {
   PaypalImg,
   PaypalDarkImg,
@@ -25,7 +25,7 @@ import {
   WiseEurDarkImg,
   PayoneerEurImg,
   PayoneerEurDarkImg,
-} from '@/utils/assets/imgDatabaseCloudinary';
+} from '@/data/assets/imgDatabaseCloudinary';
 
 interface WalletGroupCardProps {
   type: string;
@@ -61,7 +61,14 @@ const getWalletLogos = (type: string) => {
   }
 };
 
-export default function WalletGroupCard({ type, wallets, onDelete, onEdit, onToggleFavorite, isFavorite }: WalletGroupCardProps) {
+export default function WalletGroupCard({
+  type,
+  wallets,
+  onDelete,
+  onEdit,
+  onToggleFavorite,
+  isFavorite,
+}: WalletGroupCardProps) {
   const { isDark } = useDarkTheme();
   const [expanded, setExpanded] = useState(false);
   const toggleExpand = () => setExpanded(!expanded);
@@ -73,17 +80,16 @@ export default function WalletGroupCard({ type, wallets, onDelete, onEdit, onTog
   const accountDisplayName = firstWallet?.accountName || 'Sin nombre';
   const isFav = isFavorite ? isFavorite(firstWallet?.id || '') : false;
 
-
   return (
     <Card
-      className="relative w-full max-w-[800px] overflow-hidden rounded-xl bg-custom-whiteD-100 dark:bg-custom-grayD-800 shadow-infoCard border-0 transition-shadow md-phone:cursor-default cursor-pointer"
+      className="relative w-full max-w-[800px] cursor-pointer overflow-hidden rounded-xl border-0 bg-custom-whiteD-100 shadow-infoCard transition-shadow dark:bg-custom-grayD-800 md-phone:cursor-default"
       onClick={toggleExpand}
     >
       <CardContent className="p-2.5">
         <div className="relative">
           {/* Header con logo y botón de expandir (solo en móvil) */}
-          <div className="flex justify-between items-center mb-2">
-            <div className="pt-2 flex w-full md-phone:justify-center items-center gap-3">
+          <div className="mb-2 flex items-center justify-between">
+            <div className="flex w-full items-center gap-3 pt-2 md-phone:justify-center">
               <Image
                 src={isDark ? logoDark : logo}
                 alt={type}
@@ -105,20 +111,17 @@ export default function WalletGroupCard({ type, wallets, onDelete, onEdit, onTog
           </div>
 
           {/* Vista contraída - solo visible en móvil cuando NO está expandido */}
-          <div className={`pt-3 pb-3 md-phone:hidden ${expanded ? 'hidden' : 'block'}`}>
+          <div className={`pb-3 pt-3 md-phone:hidden ${expanded ? 'hidden' : 'block'}`}>
             <div className="flex items-start gap-2">
               <Star
-                className={`size-6 mt-2 flex-shrink-0 ${isFav
-                  ? 'fill-yellow-400 text-yellow-400'
-                  : 'text-gray-400 dark:text-gray-500'
-                  }`}
+                className={`mt-2 size-6 flex-shrink-0 ${
+                  isFav ? 'fill-yellow-400 text-yellow-400' : 'text-gray-400 dark:text-gray-500'
+                }`}
                 strokeWidth={1.5}
               />
               <div className="flex flex-col">
-                <span className="text-xs text-[#535862] dark:text-custom-grayD-100">
-                  Cuenta
-                </span>
-                <span className="text-sm italic font-light text-custom-grayD-800 dark:text-white">
+                <span className="text-xs text-[#535862] dark:text-custom-grayD-100">Cuenta</span>
+                <span className="text-sm font-light italic text-custom-grayD-800 dark:text-white">
                   {accountDisplayName}
                 </span>
               </div>
@@ -133,7 +136,11 @@ export default function WalletGroupCard({ type, wallets, onDelete, onEdit, onTog
               {wallets.map((wallet, index) => (
                 <div
                   key={wallet.id}
-                  className={wallets.length > 1 && index < wallets.length - 1 ? 'border-b border-gray-200 dark:border-gray-700' : ''}
+                  className={
+                    wallets.length > 1 && index < wallets.length - 1
+                      ? 'border-b border-gray-200 dark:border-gray-700'
+                      : ''
+                  }
                 >
                   <ReusableWalletCard
                     accountId={wallet.id}

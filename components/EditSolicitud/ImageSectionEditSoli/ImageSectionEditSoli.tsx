@@ -1,7 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
-import { EditorMobile, EditorPC } from '@/utils/assets/imgDatabaseCloudinary';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { EditorMobile, EditorPC } from '@/data/assets/imgDatabaseCloudinary';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 
 const ImageSectionEditSoli = () => {
   const { isDark } = useDarkTheme();

@@ -1,10 +1,10 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import React from 'react';
-import Switch from '@/components/ui/top-menu/switch';
+import Switch from '@/ui/top-menu/switch';
 import Link from 'next/link';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
-import { SwaplyArLogoSolo, SwaplyArlogoWhite } from '@/utils/assets/imgDatabaseCloudinary';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { SwaplyArLogoSolo, SwaplyArlogoWhite } from '@/data/assets/imgDatabaseCloudinary';
 
 const LogoSidebar = ({ collapsed, toggleSidebar }: { collapsed: boolean; toggleSidebar: () => void }) => {
   const { isDark } = useDarkTheme();

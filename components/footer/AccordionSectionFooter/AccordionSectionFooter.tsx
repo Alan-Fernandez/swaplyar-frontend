@@ -3,8 +3,8 @@
 import { Accordion, AccordionDetails, AccordionSummary, ClickAwayListener } from '@mui/material';
 import { FooterLink } from '../FooterLink/FooterLink';
 import { useState } from 'react';
-import { IconAcordeon } from '@/components/ui/icon-acordeon/IconAcordeon';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { IconAcordeon } from '@/ui/icon-acordeon/IconAcordeon';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 interface FooterLinkProps {
   href: string;
   label: string;

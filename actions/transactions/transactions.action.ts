@@ -1,6 +1,6 @@
 'use server';
-import { TransactionArrayV2, TransactionTypeSingle, TransactionV2 } from '@/types/transactions/transactionsType';
-import { TransactionAdminType } from '@/types/transactions/transAdminType';
+import { TransactionArrayV2, TransactionTypeSingle, TransactionV2 } from '@/data/types/transactions/transactionsType';
+import { TransactionAdminType } from '@/data/types/transactions/transAdminType';
 
 const NEXT_PUBLIC_BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 

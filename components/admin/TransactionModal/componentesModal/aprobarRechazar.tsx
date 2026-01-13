@@ -3,26 +3,26 @@
 import type React from 'react';
 
 import { useState, useEffect } from 'react';
-import { useTransactionStore } from '@/store/transactionModalStorage';
+import { useTransactionStore } from '@/context/store/transactionModalStorage';
 import Swal from 'sweetalert2';
 import { CheckCircle, XCircle, AlertTriangle, Loader2 } from 'lucide-react';
 import { TransactionService } from './ui/TransactionService';
 import DiscrepancySection from './DiscrepancySection';
-import type { TransactionV2 } from '@/types/transactions/transactionsType';
-import { Label } from '@/components/ui/Label';
-import { Input } from '@/components/ui/Input';
-import { TooltipContent, TooltipTrigger } from '@/components/ui/Tooltip';
-import { Tooltip } from '@/components/ui/Tooltip';
-import { TooltipProvider } from '@/components/ui/Tooltip';
-import { Button } from '@/components/ui/Button';
+import type { TransactionV2 } from '@/data/types/transactions/transactionsType';
+import { Label } from '@/ui/Label';
+import { Input } from '@/ui/Input';
+import { TooltipContent, TooltipTrigger } from '@/ui/Tooltip';
+import { Tooltip } from '@/ui/Tooltip';
+import { TooltipProvider } from '@/ui/Tooltip';
+import { Button } from '@/ui/Button';
 import { AlertTitle } from '@mui/material';
-import { Alert, AlertDescription } from '@/components/ui/Alert';
+import { Alert, AlertDescription } from '@/ui/Alert';
 import MessageWpp from './ui/MessageWpp';
 import { Dialog } from '@radix-ui/react-dialog';
-import { DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/Dialog';
+import { DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/ui/Dialog';
 import clsx from 'clsx';
 import ServerErrorModal from '../../ModalErrorServidor/ModalErrorSevidor';
-import { TransactionFlowState } from '../../utils/useTransactionHistoryState';
+import { TransactionFlowState } from '@/hooks/admin/useTransactionHistoryState';
 import { updateTransactionStatus } from '@/actions/transactions/transaction-status.action';
 
 interface AprobarRechazarProps {

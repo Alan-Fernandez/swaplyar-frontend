@@ -2,8 +2,8 @@
 
 const NEXT_PUBLIC_BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 
-import { FormData, OutputFormat } from '@/types/repentance/repentance';
-import { RegretTypeSingle } from '@/types/transactions/regretsType';
+import { FormData, OutputFormat } from '@/data/types/repentance/repentance';
+import { RegretTypeSingle } from '@/data/types/transactions/regretsType';
 
 const transformData = (input: FormData): OutputFormat => {
   return {

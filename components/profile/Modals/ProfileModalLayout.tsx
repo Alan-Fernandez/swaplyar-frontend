@@ -1,10 +1,10 @@
 'use client';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { Dialog, DialogContent } from '@mui/material';
 import { ChevronLeft } from 'lucide-react';
 import { ReactNode } from 'react';
 import ButtonAuth from '@/components/auth/AuthButton';
-import ButtonBack from '@/components/ui/ButtonBack/ButtonBack';
+import ButtonBack from '@/ui/ButtonBack/ButtonBack';
 
 type ProfileModalLayoutProps = {
   show: boolean;
@@ -55,7 +55,7 @@ const ProfileModalLayout = ({
               <ButtonBack
                 onClick={() => setShow(false)}
                 isDark={isDark}
-                className='!absolute top-0 left-0 flex h-[38px]'
+                className="!absolute left-0 top-0 flex h-[38px]"
               />
             )}
             <h2 className="w-full text-center font-textFont text-2xl font-semibold text-custom-blue dark:text-custom-whiteD xs-phone:text-4xl">
@@ -63,13 +63,13 @@ const ProfileModalLayout = ({
             </h2>
           </div>
 
-          <div className='w-full'>
+          <div className="w-full">
             {/* Content */}
             {children}
 
             {/* Footer - Save Button */}
             {onSave && (
-              <div className="flex justify-center gap-4 pt-5 w-full">
+              <div className="flex w-full justify-center gap-4 pt-5">
                 <ButtonAuth
                   label={saveButtonLabel}
                   isDark={isDark}

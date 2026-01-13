@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { UserAdditionalInfo } from './UserAdditionalInfo';
 import { UserVerificationForm } from './UserVerificationForm';
-import { VerificationStatus, VerifyForm } from '@/types/verifiedUsers';
+import { VerificationStatus, VerifyForm } from '@/data/types/verifiedUsers';
 import { sendChangeStatus } from '@/actions/userVerification/verification.action';
 import { useUserVerify } from '@/hooks/admin/usersPageHooks/useUserVerifyState';
 import { DocumentCarouselModal } from '../UserDocumentImage/DocumentCarouselModal';

@@ -4,12 +4,12 @@
 import React, { useEffect, useRef } from 'react';
 import { LoginForm } from './auth-form-login';
 import { RegisterForm } from './auth-form-register';
-import useStore from '@/store/authViewStore';
+import useStore from '@/context/store/authViewStore';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import { Swiper as SwiperType } from 'swiper/types';
-import AnimatedBlurredCircles from '../ui/animations/AnimatedBlurredCircles';
+import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
 
 const AuthForm: React.FC = () => {
   const { view, setView } = useStore();

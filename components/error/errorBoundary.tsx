@@ -1,11 +1,11 @@
-// import { useDarkTheme } from '../ui/theme-Provider/themeProvider';
+// import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 'use client';
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { Error_500_clear, Error_500_dark, Post1_500, Post2_500 } from '@/utils/assets/imgDatabaseCloudinary';
+import { Error_500_clear, Error_500_dark, Post1_500, Post2_500 } from '@/data/assets/imgDatabaseCloudinary';
 import { useRouter } from 'next/navigation';
-import { useDarkTheme } from '../ui/theme-Provider/themeProvider';
-import RedirectButton from '../ui/RedirectButton/RedirectButton';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import RedirectButton from '@/ui/RedirectButton/RedirectButton';
 
 interface ErrorBoundaryProps {
   reset: () => void;

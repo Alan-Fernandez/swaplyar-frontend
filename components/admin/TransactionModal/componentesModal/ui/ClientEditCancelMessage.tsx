@@ -1,4 +1,4 @@
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { CancelIcon, EditIcon } from './MessageIcons';
 import { Dialog, DialogContent } from '@mui/material';
 import Image from 'next/image';

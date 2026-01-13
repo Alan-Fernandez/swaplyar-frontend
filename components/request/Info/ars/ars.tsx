@@ -1,8 +1,8 @@
 'use client';
 
-import RequestInfoBlock from '@/components/ui/RequestInfoBlock/RequestInfoBlock';
+import RequestInfoBlock from '@/ui/RequestInfoBlock/RequestInfoBlock';
 import Image from 'next/image';
-import { ArsToPayPal, ArsToPyEUR, ArsToPyUSD, ArsToWsEUR, ArsToWsUSD } from '@/utils/assets/imgDatabaseCloudinary';
+import { ArsToPayPal, ArsToPyEUR, ArsToPyUSD, ArsToWsEUR, ArsToWsUSD } from '@/data/assets/imgDatabaseCloudinary';
 import { useEffect, useState } from 'react';
 
 export default function Ars() {

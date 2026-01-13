@@ -1,9 +1,9 @@
-import type { ConfigRoutes } from '@/types/routes';
+import type { ConfigRoutes } from '@/data/types/routes';
 import type { NextRequest } from 'next/server';
 
 /**
  * Creates route matchers based on the provided routes configuration and request object.
- * @param {import("@/types/routes").ConfigRoutes} routes - The routes configuration object containing public, protected, auth, and API routes.
+ * @param {import("@/data/types/routes").ConfigRoutes} routes - The routes configuration object containing public, protected, auth, and API routes.
  * @param {import("next/server").NextRequest} req - The Next.js request object.
  * @returns {{
  *  isPublicRoute: boolean,

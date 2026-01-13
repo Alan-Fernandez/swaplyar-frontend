@@ -1,11 +1,11 @@
 'use client';
 import React from 'react';
 import SeachRequest from './form/SeachRequest';
-import AnimatedBlurredCircles from '../ui/animations/AnimatedBlurredCircles';
+import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
 import HeaderSectionEditSoli from './HeaderSectionEditSoli/HeaderSectionEditSoli';
 import Image from 'next/image';
-import { EditorMobile, EditorPC } from '@/utils/assets/imgDatabaseCloudinary';
-import { useDarkTheme } from '../ui/theme-Provider/themeProvider';
+import { EditorMobile, EditorPC } from '@/data/assets/imgDatabaseCloudinary';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 
 const EditSoli = () => {
   const { isDark } = useDarkTheme();

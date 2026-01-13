@@ -1,16 +1,16 @@
 'use client';
 import React, { useState, useMemo, useCallback } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import PaginationButtons from '../ui/PaginationButtonsProps/PaginationButtonsProps';
-import ImageCarousel from '@/components/ui/ImageCarousel/imageCarousel';
-import SkeletonLoader from '@/components/ui/SkeletonLoader/SkeletonLoader';
+import PaginationButtons from '@/ui/PaginationButtonsProps/PaginationButtonsProps';
+import ImageCarousel from '@/ui/ImageCarousel/imageCarousel';
+import SkeletonLoader from '@/ui/SkeletonLoader/SkeletonLoader';
 import BlogPostCard from './BlogPostCard/BlogPostCard';
-import { gifImage } from '@/utils/assets/img-database';
-import useBlogStore from '@/store/useBlogStore';
+import { gifImage } from '@/data/assets/img-database';
+import useBlogStore from '@/context/store/useBlogStore';
 import useFetchBlogs from '@/hooks/useFetchBlogs/useFetchBlogs';
-import SearchInput from '../ui/SearchInput/SearchInput';
-import AnimatedBlurredCircles from '../ui/animations/AnimatedBlurredCircles';
-import { paypalEnArg } from '@/utils/assets/imgDatabaseCloudinary';
+import SearchInput from '@/ui/SearchInput/SearchInput';
+import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
+import { paypalEnArg } from '@/data/assets/imgDatabaseCloudinary';
 
 interface BlogProps {
   currentPage: number;

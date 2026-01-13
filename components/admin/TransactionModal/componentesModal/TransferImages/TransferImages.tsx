@@ -1,10 +1,10 @@
 import type React from 'react';
 import Image from 'next/image';
 import { MockImagesTransDark, MockImagesTransLight } from '@/data/mockImagesTransaction';
-import type { TransactionV2 } from '@/types/transactions/transactionsType';
+import type { TransactionV2 } from '@/data/types/transactions/transactionsType';
 import { AlertTriangle } from 'lucide-react';
-import { SwaplyArLogoSolo } from '@/utils/assets/imgDatabaseCloudinary';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { SwaplyArLogoSolo } from '@/data/assets/imgDatabaseCloudinary';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import Flecha from './utils/Flechas';
 
 interface TransactionProps {

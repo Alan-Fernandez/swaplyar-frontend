@@ -1,7 +1,7 @@
 'use client';
 
 import { Controller } from 'react-hook-form';
-import CustomInput from '@/components/ui/Input/CustomInput';
+import CustomInput from '@/ui/Input/CustomInput';
 import SelectRed from '@/components/request/form/inputs/SelectRed';
 import { useState, useEffect } from 'react';
 
@@ -26,12 +26,12 @@ const CryptoFields = ({ register, errors, control, defaultValues }: CryptoFields
   useEffect(() => {
     if (defaultValues?.network) {
       const networkMap: { [key: string]: { value: string; label: string } } = {
-        'tron': { value: 'tron', label: 'Tron (TRC20)' },
-        'arbitrum': { value: 'arbitrum', label: 'Arbitrum One' },
-        'bnb': { value: 'bnb', label: 'BNB Chain (BEP-20)' },
-        'optimism': { value: 'optimism', label: 'Optimism' }
+        tron: { value: 'tron', label: 'Tron (TRC20)' },
+        arbitrum: { value: 'arbitrum', label: 'Arbitrum One' },
+        bnb: { value: 'bnb', label: 'BNB Chain (BEP-20)' },
+        optimism: { value: 'optimism', label: 'Optimism' },
       };
-      
+
       const network = networkMap[defaultValues.network.toLowerCase()];
       if (network) {
         setSelectedRed({ ...network, image: <></> });

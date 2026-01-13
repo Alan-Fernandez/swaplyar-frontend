@@ -1,9 +1,9 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useProfileStore } from '@/store/useProfileStore';
+import { useProfileStore } from '@/context/store/useProfileStore';
 import { useSession } from 'next-auth/react';
-import CustomInput from '@/components/ui/Input/CustomInput';
+import CustomInput from '@/ui/Input/CustomInput';
 import ProfileModalLayout from './ProfileModalLayout';
 
 type InfoPersonalModalProps = {

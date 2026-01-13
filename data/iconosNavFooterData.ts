@@ -9,7 +9,7 @@ import {
   iconoDark_plus,
   iconoDark_solicitud,
   iconoDark_transacciones,
-} from '@/utils/assets/imgDatabaseCloudinary';
+} from '@/data/assets/imgDatabaseCloudinary';
 
 export const iconos = [
   {

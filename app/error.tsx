@@ -3,7 +3,7 @@
 import React, { useEffect } from 'react';
 import ErrorBoundary from '@/components/error/errorBoundary';
 import Footer from '@/components/footer/Footer';
-import { TopMenu } from '@/components/ui/top-menu/TopMenu';
+import { TopMenu } from '@/ui/top-menu/TopMenu';
 
 export default function ErrorPage({ error, reset }: { error: Error; reset: () => void }) {
   useEffect(() => {

@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import React from 'react';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import Link from 'next/link';
 
 type IconoProps = {

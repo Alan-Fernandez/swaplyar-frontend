@@ -1,12 +1,12 @@
 'use client';
 
-import CustomInput from '@/components/ui/Input/CustomInput';
+import CustomInput from '@/ui/Input/CustomInput';
 
 import {
   getTaxIdentificationType,
   getTransferIdentificationType,
   validateTaxIdentification,
-} from '@/utils/validationUtils';
+} from '@/lib/validationUtils';
 
 interface BankFieldsProps {
   register: any;

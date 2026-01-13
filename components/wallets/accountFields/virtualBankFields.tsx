@@ -1,6 +1,6 @@
 'use client';
 
-import InputField from '@/components/ui/contact-form/InputField';
+import InputField from '@/ui/contact-form/InputField';
 
 const VirtualBankFields = ({ register, errors }: any) => (
   <>

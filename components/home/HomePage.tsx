@@ -3,10 +3,10 @@
 import React, { useEffect } from 'react';
 import InfoBlock from '@/components/InfoBlock/InfoBlock';
 import FlyerTrabajo from '@/components/FlyerTrabajo/FlyerTrabajo';
-import ConversionInstructions from '../ui/Conversion-Instructions/ConversionInstructions';
-import { FlyerGif, RecargaPaypal, UsdArs, homeSearch } from '@/utils/assets/imgDatabaseCloudinary';
-import AnimatedBlurredCircles from '../ui/animations/AnimatedBlurredCircles';
-import { useSystemStore } from '@/store/useSystemStore';
+import ConversionInstructions from '@/ui/Conversion-Instructions/ConversionInstructions';
+import { FlyerGif, RecargaPaypal, UsdArs, homeSearch } from '@/data/assets/imgDatabaseCloudinary';
+import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
+import { useSystemStore } from '@/context/store/useSystemStore';
 import Recommendations from '../Recomendations/Recomendations';
 import Link from 'next/link';
 

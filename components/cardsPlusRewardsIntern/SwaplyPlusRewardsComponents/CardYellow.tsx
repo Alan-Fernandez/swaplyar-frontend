@@ -3,9 +3,9 @@
 import React from 'react';
 import Image from 'next/image';
 import type { ModalProps } from '@/components/cardsPlusRewardsIntern/modals/ModalVerify';
-import { ButtonCustom } from '@/components/ui/ButtonCustom/ButtonCustom';
-import AlertIcon from '@/components/ui/AlertIcon/AlertIcon';
-import { plusRewardsCard } from '@/utils/assets/imgDatabaseCloudinary';
+import { ButtonCustom } from '@/ui/ButtonCustom/ButtonCustom';
+import AlertIcon from '@/ui/AlertIcon/AlertIcon';
+import { plusRewardsCard } from '@/data/assets/imgDatabaseCloudinary';
 
 const CardYellow: React.FC<ModalProps> = ({ showVerify, setShowVerify, verifiedStatus, memberCode }) => {
   const isPending = verifiedStatus.toUpperCase() === 'PENDIENTE';

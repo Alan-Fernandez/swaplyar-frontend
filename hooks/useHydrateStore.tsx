@@ -1,7 +1,7 @@
 // hooks/useHydrateStore.tsx
 'use client';
 
-import useStore from '@/store/authViewStore';
+import useStore from '@/context/store/authViewStore';
 import { useEffect } from 'react'; // Ajusta la ruta según tu estructura de archivos
 
 export function useHydrateStore() {

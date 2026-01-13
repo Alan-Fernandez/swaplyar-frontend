@@ -1,24 +1,24 @@
 'use client';
 //hooks
 import { useState, useEffect } from 'react';
-import { useSystemStore } from '@/store/useSystemStore';
+import { useSystemStore } from '@/context/store/useSystemStore';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAmountCalculator } from '@/hooks/useAmountCalculator';
 import { useSystemSelection } from '@/hooks/useSystemSelection';
-import useControlRouteRequestStore from '@/store/controlRouteRequestStore';
+import useControlRouteRequestStore from '@/context/store/controlRouteRequestStore';
 //store
-import { getExchangeRateStore } from '@/store/exchangeRateStore';
-import { useStepperStore } from '@/store/stateStepperStore';
+import { getExchangeRateStore } from '@/context/store/exchangeRateStore';
+import { useStepperStore } from '@/context/store/stateStepperStore';
 
 //utils
 import SystemInfo from '../SystemInfo/SystemInfo';
-import { systems } from '@/utils/dataCoins';
-import { validSendReceive } from '@/utils/currencyApis';
-import { calculateSendAmountFromReceive } from '@/utils/calculateSendAmountFromReceive';
+import { systems } from '@/data/dataCoins';
+import { validSendReceive } from '@/lib/currencyApis';
+import { calculateSendAmountFromReceive } from '@/lib/calculateSendAmountFromReceive';
 //components y otros
 import InvertSystems from '../InvertSystems/InvertSystems';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
-import TransactionSection from '@/components/ui/TransactionSection/TransactionSection';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import TransactionSection from '@/ui/TransactionSection/TransactionSection';
 import clsx from 'clsx';
 import AuthButton from '@/components/auth/AuthButton';
 

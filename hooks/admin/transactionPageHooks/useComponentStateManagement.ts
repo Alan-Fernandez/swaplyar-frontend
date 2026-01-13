@@ -1,6 +1,6 @@
 'use client';
 
-import { useTransactionStore } from '@/store/transactionModalStorage';
+import { useTransactionStore } from '@/context/store/transactionModalStorage';
 
 /**
  * Hook para manejar los cambios de estado de los componentes

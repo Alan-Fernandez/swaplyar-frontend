@@ -1,5 +1,5 @@
 import { FaInstagram } from 'react-icons/fa';
-import { useProfileStore } from '@/store/useProfileStore';
+import { useProfileStore } from '@/context/store/useProfileStore';
 
 type Props = {
   onEdit: () => void;

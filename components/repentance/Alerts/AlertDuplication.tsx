@@ -1,7 +1,7 @@
-import Arrow from '@/components/ui/Arrow/Arrow';
-import ButtonAlertBack from '@/components/ui/ButtonAlertBack/ButtonAlertBack';
-import WarningIcon from '@/components/ui/WarningIcon/WarningIcon';
-import { AlertsProps } from '@/types/repentance/repentance';
+import Arrow from '@/ui/Arrow/Arrow';
+import ButtonAlertBack from '@/ui/ButtonAlertBack/ButtonAlertBack';
+import WarningIcon from '@/ui/WarningIcon/WarningIcon';
+import { AlertsProps } from '@/data/types/repentance/repentance';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import Swal from 'sweetalert2';

@@ -2,9 +2,9 @@
 'use client';
 
 import SwapVertIcon from '@mui/icons-material/SwapVert';
-import { System } from '@/types/data';
+import { System } from '@/data/types/data';
 import clsx from 'clsx';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 
 interface InvertSystemsProps {
   onInvert: () => void;

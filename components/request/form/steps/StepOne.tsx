@@ -1,18 +1,18 @@
 import { useCallback, useEffect, useMemo, useState, memo } from 'react';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
-import ArrowUp from '@/components/ui/ArrowUp/ArrowUp';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import ArrowUp from '@/ui/ArrowUp/ArrowUp';
 //stores
-import { useStepperStore } from '@/store/stateStepperStore';
-import useWalletStore from '@/store/useWalletStore';
+import { useStepperStore } from '@/context/store/stateStepperStore';
+import useWalletStore from '@/context/store/useWalletStore';
 //types
-import { CountryOption } from '@/types/request/request';
+import { CountryOption } from '@/data/types/request/request';
 //comonents y otros
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import SelectBoolean from '../inputs/SelectBoolean';
 import SelectCountry from '../inputs/SelectCountry';
-import CustomInput from '@/components/ui/Input/CustomInput';
-import { validatePhoneNumber } from '@/utils/validatePhoneNumber';
-import { defaultCountryOptions } from '@/utils/defaultCountryOptions';
+import CustomInput from '@/ui/Input/CustomInput';
+import { validatePhoneNumber } from '@/lib/validatePhoneNumber';
+import { defaultCountryOptions } from '@/data/defaultCountryOptions';
 import AuthButton from '@/components/auth/AuthButton';
 import clsx from 'clsx';
 

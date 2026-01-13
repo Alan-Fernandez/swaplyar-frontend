@@ -2,7 +2,7 @@
 import React from 'react';
 
 import clsx from 'clsx';
-import LoadingGif from '@/components/ui/LoadingGif/LoadingGif';
+import LoadingGif from '@/ui/LoadingGif/LoadingGif';
 
 interface ButtonAuthProps {
   label: string;

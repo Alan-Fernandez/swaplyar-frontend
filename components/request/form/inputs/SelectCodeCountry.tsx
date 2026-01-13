@@ -1,9 +1,9 @@
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import React, { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import Select from 'react-select';
-import { CountryOption, FieldError, SelectCodeCountryProps } from '@/types/request/request';
-import { defaultCountryOptions, defaultCountryValues } from '@/utils/defaultCountryOptions';
+import { CountryOption, FieldError, SelectCodeCountryProps } from '@/data/types/request/request';
+import { defaultCountryOptions, defaultCountryValues } from '@/data/defaultCountryOptions';
 
 const NEXT_PUBLIC_REST_COUNTRIES_API_URL = process.env.NEXT_PUBLIC_REST_COUNTRIES_API_URL;
 

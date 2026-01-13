@@ -1,7 +1,7 @@
 import { RegisterForm } from '@/components/auth/auth-form-register';
 import FlyerTrabajo from '@/components/FlyerTrabajo/FlyerTrabajo';
-import AnimatedBlurredCircles from '@/components/ui/animations/AnimatedBlurredCircles';
-import { FlyerTrabajoImg } from '@/utils/assets/imgDatabaseCloudinary';
+import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
+import { FlyerTrabajoImg } from '@/data/assets/imgDatabaseCloudinary';
 import { Metadata } from 'next';
 
 import { cookies } from 'next/headers';

@@ -1,4 +1,4 @@
-import RequestInfoBlock from '@/components/ui/RequestInfoBlock/RequestInfoBlock';
+import RequestInfoBlock from '@/ui/RequestInfoBlock/RequestInfoBlock';
 import Image from 'next/image';
 import {
   WsUSDtoArs,
@@ -6,7 +6,7 @@ import {
   WsUSDtoPyEUR,
   WsUSDtoPyUSD,
   WsUSDtoWsEUR,
-} from '@/utils/assets/imgDatabaseCloudinary';
+} from '@/data/assets/imgDatabaseCloudinary';
 import { useEffect, useState } from 'react';
 
 export default function WiseUSD() {

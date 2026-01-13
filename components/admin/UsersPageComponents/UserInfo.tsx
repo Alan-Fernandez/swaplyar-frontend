@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import { formatDate } from '@/utils/utils';
+import { formatDate } from '@/lib/utils';
 import { useUserVerify } from '@/hooks/admin/usersPageHooks/useUserVerifyState';
 
 export function UserInfo() {

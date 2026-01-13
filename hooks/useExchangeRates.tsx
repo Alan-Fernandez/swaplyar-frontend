@@ -1,11 +1,11 @@
 import { useState, useCallback } from 'react';
-import { useSystemStore } from '@/store/useSystemStore';
-import { getCurrentValueUSD } from '@/utils/conversion/convArs_Usd';
-import { getCurrentValueEUR } from '@/utils/conversion/convArs_Eur';
-import { updateCurrentValueUSDToEUR } from '@/utils/conversion/convUsd_Eur';
-import { updateCurrentValueUSDToBRL } from '@/utils/conversion/convUsd_Brl';
-import { updateCurrentValueEURToBRL } from '@/utils/conversion/convEur_Brl';
-import { exchangeRates } from '@/utils/exchangeRates';
+import { useSystemStore } from '@/context/store/useSystemStore';
+import { getCurrentValueUSD } from '@/lib/conversion/convArs_Usd';
+import { getCurrentValueEUR } from '@/lib/conversion/convArs_Eur';
+import { updateCurrentValueUSDToEUR } from '@/lib/conversion/convUsd_Eur';
+import { updateCurrentValueUSDToBRL } from '@/lib/conversion/convUsd_Brl';
+import { updateCurrentValueEURToBRL } from '@/lib/conversion/convEur_Brl';
+import { exchangeRates } from '@/lib/exchangeRates';
 
 export const useExchangeRate = () => {
   const { selectedSendingSystem, selectedReceivingSystem } = useSystemStore();

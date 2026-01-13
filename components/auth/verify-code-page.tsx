@@ -2,18 +2,18 @@
 import { useForm, SubmitHandler } from 'react-hook-form';
 import { useState, useEffect } from 'react';
 import { login } from '@/actions/auth/login';
-import { useDarkTheme } from '../ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import clsx from 'clsx';
-import useEmailVerificationStore from '@/store/emailVerificationStore';
+import useEmailVerificationStore from '@/context/store/emailVerificationStore';
 import { useRouter } from 'next/navigation';
-import useCodeVerificationStore from '@/store/codeVerificationStore';
-import useStore from '@/store/authViewStore';
-import userInfoStore from '@/store/userInfoStore';
+import useCodeVerificationStore from '@/context/store/codeVerificationStore';
+import useStore from '@/context/store/authViewStore';
+import userInfoStore from '@/context/store/userInfoStore';
 import { registerUser } from '@/actions/auth/register';
-import ButtonBack from '../ui/ButtonBack/ButtonBack';
+import ButtonBack from '@/ui/ButtonBack/ButtonBack';
 import AuthTitle from './AuthTitle';
 import AuthButton from './AuthButton';
-import { VerificationCodeInput } from '@/components/ui/VerificationCodeInput/VerificationCodeInput';
+import { VerificationCodeInput } from '@/ui/VerificationCodeInput/VerificationCodeInput';
 
 type FormInputs = {
   verificationCode: string[];

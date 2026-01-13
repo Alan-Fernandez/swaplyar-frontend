@@ -5,7 +5,7 @@ import { CheckCircle } from 'lucide-react';
 
 // Actions & hooks
 import { plusRewardsActions } from '@/actions/plusRewards/plusRewards.actions';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 
 // UI Components
 import ModalDni from './ModalDni';
@@ -14,7 +14,7 @@ import SelfieUpload from '../SwaplyPlusRewardsComponents/SelfieUpload';
 
 // 🔹 lucide-react
 import { AlertTriangle, ArrowLeft, Info, ShieldCheck, X as CloseIcon } from 'lucide-react';
-import ButtonBack from '@/components/ui/ButtonBack/ButtonBack';
+import ButtonBack from '@/ui/ButtonBack/ButtonBack';
 import ButtonAuth from '@/components/auth/AuthButton';
 
 /* -------------------------------------------------------------------------- */

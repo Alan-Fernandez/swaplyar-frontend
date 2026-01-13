@@ -1,6 +1,6 @@
 'use server';
 
-import { QuestionResponse } from '@/types/questions/question';
+import { QuestionResponse } from '@/data/types/questions/question';
 
 export const fetchQuestions = async (): Promise<QuestionResponse> => {
   const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;

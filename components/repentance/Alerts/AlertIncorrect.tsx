@@ -1,10 +1,10 @@
-import { AlertsProps } from '@/types/repentance/repentance';
+import { AlertsProps } from '@/data/types/repentance/repentance';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import Swal from 'sweetalert2';
 import ReactDOMServer from 'react-dom/server';
-import { alertaSirena, alertaSirenaDark } from '@/utils/assets/imgDatabaseCloudinary';
-import Arrow from '@/components/ui/Arrow/Arrow';
+import { alertaSirena, alertaSirenaDark } from '@/data/assets/imgDatabaseCloudinary';
+import Arrow from '@/ui/Arrow/Arrow';
 
 const AlertIncorrect = async ({
   isDark,

@@ -1,5 +1,5 @@
 import React from 'react';
-import AnimatedBlurredCircles from '@/components/ui/animations/AnimatedBlurredCircles';
+import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
 import { sectionPrivacyPolicy } from '@/data/sectionPrivacyPolicy';
 const PrivacyPolicy: React.FC = () => {
   return (

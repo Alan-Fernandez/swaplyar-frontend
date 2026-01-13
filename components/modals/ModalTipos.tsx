@@ -2,11 +2,11 @@
 import React, { useState } from 'react';
 import { sendFormData } from '@/actions/editRequest/editRequest.action';
 import clsx from 'clsx';
-import PopUp from '../ui/PopUp/PopUp';
-import { IconWarning } from '../ui/PopUp/Icons';
+import PopUp from '@/ui/PopUp/PopUp';
+import { IconWarning } from '@/ui/PopUp/Icons';
 import { ChevronLeft } from 'lucide-react';
 import ButtonAuth from '../auth/AuthButton';
-import FileUpload from '../ui/FileUpload/FileUpload';
+import FileUpload from '@/ui/FileUpload/FileUpload';
 
 interface ModalProps {
   isDark: boolean;

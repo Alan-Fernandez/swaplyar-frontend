@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
-import Arrow from '@/components/ui/Arrow/Arrow';
-import { useVerificationStore } from '@/store/useVerificationStore';
+import Arrow from '@/ui/Arrow/Arrow';
+import { useVerificationStore } from '@/context/store/useVerificationStore';
 
 type AplicationProps = {
   className: string;

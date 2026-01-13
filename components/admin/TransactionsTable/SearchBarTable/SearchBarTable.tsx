@@ -1,4 +1,4 @@
-// import { TransactionTypeAll, TransactionArray } from '@/types/transactions/transactionsType';
+// import { TransactionTypeAll, TransactionArray } from '@/data/types/transactions/transactionsType';
 // import { useState } from 'react';
 
 // interface SearchBarProps {

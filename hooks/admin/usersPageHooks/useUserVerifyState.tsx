@@ -1,6 +1,6 @@
 'use client';
 
-import { DetailedVerificationItem, VerificationStatus } from '@/types/verifiedUsers';
+import { DetailedVerificationItem, VerificationStatus } from '@/data/types/verifiedUsers';
 import { createContext, useContext, useCallback, useState, ReactNode } from 'react';
 import { useUserVerifyList } from './useUserVerifyListState';
 

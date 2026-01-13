@@ -5,7 +5,7 @@ import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { AlertCircle, AlertTriangle, ArrowRight, CheckCircle, Clock, Edit, Search, Undo2, XCircle } from 'lucide-react';
 import BackButton from '../../Sidebar/componentsSidebar/Navigation/BackButto';
-import { TransactionV2 } from '@/types/transactions/transactionsType';
+import { TransactionV2 } from '@/data/types/transactions/transactionsType';
 
 interface InfoStatusProps {
   trans: TransactionV2;

@@ -11,10 +11,10 @@ const AplicationStateContainer = dynamic(
   () => import('@/components/cardsPlusRewardsIntern/SwaplyPlusRewardsComponents/AplicationStateContainer'),
 );
 import { signOut, useSession } from 'next-auth/react';
-import { useVerificationStore } from '../../store/useVerificationStore';
+import { useVerificationStore } from '../../context/store/useVerificationStore';
 import { shallow } from 'zustand/shallow';
-import { swaplyPlusRewards } from '@/utils/assets/imgDatabaseCloudinary';
-import { fetchAndHandleVerificationStatus } from '@/utils/verificationHandlers';
+import { swaplyPlusRewards } from '@/data/assets/imgDatabaseCloudinary';
+import { fetchAndHandleVerificationStatus } from '@/lib/verificationHandlers';
 import RewardsHistoryAccordion from './SwaplyPlusRewardsComponents/RewardsHistoryAccordion';
 import mockHistory from './utils/mockHistory'; //para probar paginacion de historial
 

@@ -1,22 +1,22 @@
 'use client';
 import SelectCountry from '@/components/request/form/inputs/SelectCountry';
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { useProfileStore } from '@/store/useProfileStore';
-import { CountryOption } from '@/types/request/request';
+import { useProfileStore } from '@/context/store/useProfileStore';
+import { CountryOption } from '@/data/types/request/request';
 import { useSession } from 'next-auth/react';
-import { validatePhoneNumber } from '@/utils/validatePhoneNumber';
+import { validatePhoneNumber } from '@/lib/validatePhoneNumber';
 import { Dialog, DialogContent } from '@mui/material';
-import CustomInput from '@/components/ui/Input/CustomInput';
-import { defaultCountryOptions } from '@/utils/defaultCountryOptions';
+import CustomInput from '@/ui/Input/CustomInput';
+import { defaultCountryOptions } from '@/data/defaultCountryOptions';
 import ButtonAuth from '@/components/auth/AuthButton';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import clsx from 'clsx';
 import { ChevronLeft } from 'lucide-react';
 import Swal from 'sweetalert2';
-import ButtonBack from '@/components/ui/ButtonBack/ButtonBack';
+import ButtonBack from '@/ui/ButtonBack/ButtonBack';
 
 interface WhatsappVerificationProps {
   show: boolean;
@@ -150,11 +150,7 @@ const WhatsappModal = ({ show, setShow, onVerificationSuccess }: WhatsappVerific
             </span>
 
             <div className="flex justify-between gap-4 pt-5">
-              <ButtonBack
-                onClick={() => setShow(false)}
-                isDark={isDark}
-                className='!m-0'
-              />
+              <ButtonBack onClick={() => setShow(false)} isDark={isDark} className="!m-0" />
 
               <ButtonAuth
                 loading={loading}

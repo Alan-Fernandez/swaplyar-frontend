@@ -1,4 +1,4 @@
-import { VerificationItem } from '@/types/verifiedUsers';
+import { VerificationItem } from '@/data/types/verifiedUsers';
 import UsersTable from './UsersTable';
 import { getverificationList } from '@/actions/userVerification/verification.action';
 import { UserVerifyListProvider } from '@/hooks/admin/usersPageHooks/useUserVerifyListState';

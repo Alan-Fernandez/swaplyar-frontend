@@ -2,11 +2,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { MdDownloadForOffline } from 'react-icons/md';
-import { useDarkTheme } from '../../../ui/theme-Provider/themeProvider';
-import LinkWithHover from '@/components/ui/LinkWithHover/LinkWithHover';
-import AnimatedBlurredCircles from '@/components/ui/animations/AnimatedBlurredCircles';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import LinkWithHover from '@/ui/LinkWithHover/LinkWithHover';
+import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
 import { sectionTermsAndConditionsPlus } from '@/data/sectionTermsAndConditions';
-import { tycDark, tycLight } from '@/utils/assets/imgDatabaseCloudinary';
+import { tycDark, tycLight } from '@/data/assets/imgDatabaseCloudinary';
 
 const SaprTermsConditions = () => {
   const { isDark } = useDarkTheme();

@@ -1,4 +1,4 @@
-import { useDarkTheme } from '@/components/ui/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import clsx from 'clsx';
 import { Sun, Moon } from 'lucide-react';
 
