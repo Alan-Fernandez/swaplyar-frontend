@@ -151,7 +151,7 @@ export default function VirtualWallets() {
     <section className="mx-auto mb-24 mt-14 w-full max-w-[1000px] px-4 lg:max-w-[1200px] lg:px-[100px]">
       <div className="mb-8 flex flex-col gap-4">
         <div className=" mx-auto  w-full rounded-xl  ">
-          <h1 className="text-start  text-[40px] font-medium font-titleFont">
+          <h1 className="text-start  text-[40px] font-semibold font-titleFont">
             Cuentas de Billeteras Virtuales
           </h1>
         </div>
