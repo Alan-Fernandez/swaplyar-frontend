@@ -66,7 +66,7 @@ export function HistorialContent() {
 
   return (
     <div className="relative z-0 mx-auto mt-14 flex max-w-[500px] flex-col px-5 lg:max-w-[1200px] lg:px-[100px]">
-      <h1 className="mb-2 font-titleFont text-[40px] font-medium">Historial de Transacciones</h1>
+      <h1 className="mb-2 font-titleFont text-[40px] font-semibold">Historial de Transacciones</h1>
 
       {transactions.length === 0 ? (
         <EmptyState />
