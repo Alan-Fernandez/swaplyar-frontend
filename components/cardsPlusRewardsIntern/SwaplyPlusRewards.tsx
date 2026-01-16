@@ -192,7 +192,7 @@ const SwaplyPlusRewards = ({ RewardsData }: { RewardsData: PlusRewards }) => {
     ({ left, right, bottom }: { left: React.ReactNode; right: React.ReactNode; bottom?: React.ReactNode }) => (
       <div className="relative z-0 mx-auto mt-14 flex max-w-[500px] flex-col px-5 lg:max-w-[1200px] lg:px-[100px]">
         {/* TÍTULO */}
-        <h1 className="mb-2 font-textFont text-[40px] font-medium">SwaplyAr Plus Rewards</h1>
+        <h1 className="mb-2 font-titleFont text-[40px] font-medium">SwaplyAr Plus Rewards</h1>
 
         {/* DESCRIPCIÓN */}
         <p className="mb-2 text-[16px]">
