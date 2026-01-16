@@ -193,32 +193,55 @@ export default function VirtualWallets() {
       <div className="justify-items-center space-y-6">
         {error && <div className="py-10 text-center text-red-500">{error}</div>}
         {wallets.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-4 rounded-3xl border bg-[#FFFFFB] p-8 text-center shadow-lg dark:border-gray-700 dark:bg-[#4B4B4B]">
-            <h2 className="text-2xl font-semibold text-gray-800 dark:text-darkText">Aún no tienes billeteras</h2>
-            <p className="max-w-md text-sm text-gray-600 dark:text-custom-grayD-100">
-              Agrega una cuenta para recibir o enviar fondos y gestionarlas desde aquí.
-            </p>
-            <>
-              <ShortButton
-                text="Añadir Cuenta"
-                onButtonClick={() => setOpen(true)}
-                fondoOscuro={true}
-                className="hidden md:block"
-              />
-              <button
-                onClick={() => setOpen(true)}
-                className="flex items-center justify-center rounded-full bg-custom-blue p-3 text-white shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 md:hidden"
-              >
-                <Plus className="size-4 text-custom-whiteD-500" />
-              </button>
-            </>
-            <p className="mt-2 text-xs text-gray-600 dark:text-custom-grayD-100">
-              ¿Necesitas ayuda?{' '}
-              <Link href="/es/centro-de-ayuda" className="font-medium text-[#012A8E] underline dark:text-[#EBE7E0]">
-                Ver guía para agregar una cuenta
-              </Link>
-            </p>
+              <div
+      className="rounded-2xl bg-custom-whiteD-500 p-4 text-center text-gray-600 dark:bg-custom-grayD-800 dark:text-white w-full
+      h-[331px] justify-center flex items-center shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)]">
+      <div className="w-[366px] h-[80px] justify-center flex items-center gap-[4px]">
+        <i className="justify-center flex items-center rounded-full bg-gray-200 dark:bg-[#3a3a3a] w-[80px] h-[80px]">
+          
+          {/*SVG LIGHT */}
+          <div className="dark:hidden">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+              <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="40" cy="40" r="40" fill="#F5F5F5"/>
+              <path d="M51.5 9L52.7154 12.2846L56 13.5L52.7154 14.7154L51.5 18L50.2846 14.7154L47 13.5L50.2846 12.2846L51.5 9Z" fill="#E0E0E0"/>
+              <path d="M59 16L59.8103 18.1897L62 19L59.8103 19.8103L59 22L58.1897 19.8103L56 19L58.1897 18.1897L59 16Z" fill="#E0E0E0"/>
+              <path d="M23 27.8611C23 26.5719 23.5122 25.3354 24.4238 24.4238C25.3354 23.5122 26.5719 23 27.8611 23H54.6672C55.0561 23 55.2486 23 55.4061 23.0544C55.5437 23.1029 55.6687 23.1818 55.7717 23.2851C55.8747 23.3884 55.9531 23.5136 56.0011 23.6514C56.0556 23.8069 56.0556 24.0014 56.0556 24.3903C56.0556 26.7158 56.0556 27.8806 55.7289 28.8158C55.4392 29.6427 54.967 30.3938 54.3473 31.0132C53.7275 31.6326 52.9762 32.1044 52.1492 32.3936C51.2139 32.7222 50.0472 32.7222 47.7217 32.7222H46.3333M23 27.8611C23 29.1504 23.5122 30.3868 24.4238 31.2984C25.3354 32.2101 26.5719 32.7222 27.8611 32.7222H54.1111C55.9447 32.7222 56.8606 32.7222 57.4303 33.2919C58 33.8617 58 34.7775 58 36.6111V40.5M23 27.8611V48.2778C23 51.945 23 53.7767 24.1394 54.9161C25.2789 56.0556 27.1106 56.0556 30.7778 56.0556H54.1111C55.9447 56.0556 56.8606 56.0556 57.4303 55.4858C58 54.9161 58 54.0003 58 52.1667V48.2778M58 40.5H50.2222C48.3886 40.5 47.4728 40.5 46.9031 41.0697C46.3333 41.6394 46.3333 42.5553 46.3333 44.3889C46.3333 46.2225 46.3333 47.1383 46.9031 47.7081C47.4728 48.2778 48.3886 48.2778 50.2222 48.2778H58M58 40.5V48.2778" stroke="url(#paint0_linear_20785_17851)" stroke-width="2"/>
+              <defs>
+              <linearGradient id="paint0_linear_20785_17851" x1="40.5" y1="23" x2="40.5" y2="56.0556" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#CECECE"/>
+              <stop offset="1" stop-color="#707070"/>
+              </linearGradient>
+              </defs>
+              </svg>
+            </svg>
           </div>
+
+          {/*  SVG DARK */}
+          <div className="hidden dark:block">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+              <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="40" cy="40" r="40" fill="#646464"/>
+                <path d="M51.5 9L52.7154 12.2846L56 13.5L52.7154 14.7154L51.5 18L50.2846 14.7154L47 13.5L50.2846 12.2846L51.5 9Z" fill="#323232"/>
+                <path d="M59 16L59.8103 18.1897L62 19L59.8103 19.8103L59 22L58.1897 19.8103L56 19L58.1897 18.1897L59 16Z" fill="#323232"/>
+                <path d="M23 28.3611C23 27.0719 23.5122 25.8354 24.4238 24.9238C25.3354 24.0122 26.5719 23.5 27.8611 23.5H54.6672C55.0561 23.5 55.2486 23.5 55.4061 23.5544C55.5437 23.6029 55.6687 23.6818 55.7717 23.7851C55.8747 23.8884 55.9531 24.0136 56.0011 24.1514C56.0556 24.3069 56.0556 24.5014 56.0556 24.8903C56.0556 27.2158 56.0556 28.3806 55.7289 29.3158C55.4392 30.1427 54.967 30.8938 54.3473 31.5132C53.7275 32.1326 52.9762 32.6044 52.1492 32.8936C51.2139 33.2222 50.0472 33.2222 47.7217 33.2222H46.3333M23 28.3611C23 29.6504 23.5122 30.8868 24.4238 31.7984C25.3354 32.7101 26.5719 33.2222 27.8611 33.2222H54.1111C55.9447 33.2222 56.8606 33.2222 57.4303 33.7919C58 34.3617 58 35.2775 58 37.1111V41M23 28.3611V48.7778C23 52.445 23 54.2767 24.1394 55.4161C25.2789 56.5556 27.1106 56.5556 30.7778 56.5556H54.1111C55.9447 56.5556 56.8606 56.5556 57.4303 55.9858C58 55.4161 58 54.5003 58 52.6667V48.7778M58 41H50.2222C48.3886 41 47.4728 41 46.9031 41.5697C46.3333 42.1394 46.3333 43.0553 46.3333 44.8889C46.3333 46.7225 46.3333 47.6383 46.9031 48.2081C47.4728 48.7778 48.3886 48.7778 50.2222 48.7778H58M58 41V48.7778" stroke="url(#paint0_linear_20788_17863)" stroke-width="2"/>
+                <defs>
+                <linearGradient id="paint0_linear_20788_17863" x1="40.5" y1="23.5" x2="40.5" y2="56.5556" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#CECECE"/>
+                <stop offset="1" stop-color="#6A6A6A"/>
+                </linearGradient>
+                </defs>
+                </svg>
+            </svg>
+          </div>
+
+        </i>
+          {/*TEXT */}
+        <p className="text-custom-grayD-500 text-[14px] font-inter leading-[16px] flex text-start">
+          Todavía no agregaste ninguna billetera virtual.
+        </p>
+      </div>
+    </div>
         ) : (
           <>
             {Object.entries(groupedWallets).map(([type, group]) => (
