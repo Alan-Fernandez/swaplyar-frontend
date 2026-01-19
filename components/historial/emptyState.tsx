@@ -2,7 +2,7 @@
 export function EmptyState() {
   return (
     <div
-      className="rounded-2xl bg-custom-whiteD-500 p-4 text-center text-gray-600 dark:bg-custom-grayD-800 dark:text-white w-full
+      className="mt-[40px] rounded-2xl bg-custom-whiteD-500 p-4 text-center text-gray-600 dark:bg-custom-grayD-800 dark:text-white w-full
       h-[331px] justify-center flex items-center shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)]">
       <div className="w-[366px] h-[80px] justify-center flex items-center gap-[4px]">
         <i className="justify-center flex items-center rounded-full bg-gray-200 dark:bg-[#3a3a3a] w-[80px] h-[80px]">
