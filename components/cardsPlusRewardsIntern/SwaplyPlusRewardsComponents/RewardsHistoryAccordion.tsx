@@ -2,6 +2,10 @@
 
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { ChevronDown, ArrowLeft, ArrowRight } from 'lucide-react';
+import Image from 'next/image';
+import EmptyStateContainer from '@/ui/EmptyStateContainer/EmptyStateContainer';
+import giftLight from '@/public/icons/giftLight';
+import giftdDark from '@/public/icons/giftDark';
 
 type UserDiscount = {
   id: string;
@@ -107,9 +111,13 @@ const RewardsHistoryAccordion: React.FC<Props> = ({
       >
         <div ref={contentRef}>
           {history.length === 0 ? (
-            <div className="p-6 text-center text-sm text-gray-500 dark:text-[#9CA3AF]">
-              Aún no tienes recompensas registradas
-            </div>
+                    <EmptyStateContainer
+      title="Todavía no canjeaste ningún beneficio."
+      icon={{
+        light: giftLight,
+        dark: giftdDark,
+      }}
+/>
           ) : (
             <>
               {/* ✅ MOBILE VERSION */}

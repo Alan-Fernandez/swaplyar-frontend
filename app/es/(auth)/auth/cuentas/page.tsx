@@ -14,6 +14,9 @@ import useWalletStore from '@/context/store/useWalletStore';
 import { MappedWallet } from '@/data/types/wallets';
 import { Plus } from 'lucide-react';
 import { Pagination } from '@/ui/Pagination/pagination';
+import EmptyStateContainer from '@/ui/EmptyStateContainer/EmptyStateContainer';
+import walletLight from '@/public/icons/walletLight';
+import walletDark from '@/public/icons/walletDark';
 
 export default function VirtualWallets() {
   const { data: session } = useSession();
@@ -148,10 +151,10 @@ export default function VirtualWallets() {
   };
 
   return (
-    <section className="lg-tablet::px-0 mx-auto mb-24 mt-20 w-full max-w-[1000px] px-4 md-phone:px-8">
+    <section className="mx-auto mb-24 mt-14 w-full max-w-[1000px] px-4 lg:max-w-[1200px] lg:px-[100px]">
       <div className="mb-8 flex flex-col gap-4">
-        <div className="mb-4">
-          <h1 className="text-start text-4xl font-semibold text-gray-800 dark:text-darkText">
+        <div className=" mx-auto  w-full rounded-xl  ">
+          <h1 className="text-start  text-[40px] font-semibold font-titleFont">
             Cuentas de Billeteras Virtuales
           </h1>
         </div>
@@ -193,32 +196,13 @@ export default function VirtualWallets() {
       <div className="justify-items-center space-y-6">
         {error && <div className="py-10 text-center text-red-500">{error}</div>}
         {wallets.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-4 rounded-3xl border bg-[#FFFFFB] p-8 text-center shadow-lg dark:border-gray-700 dark:bg-[#4B4B4B]">
-            <h2 className="text-2xl font-semibold text-gray-800 dark:text-darkText">Aún no tienes billeteras</h2>
-            <p className="max-w-md text-sm text-gray-600 dark:text-custom-grayD-100">
-              Agrega una cuenta para recibir o enviar fondos y gestionarlas desde aquí.
-            </p>
-            <>
-              <ShortButton
-                text="Añadir Cuenta"
-                onButtonClick={() => setOpen(true)}
-                fondoOscuro={true}
-                className="hidden md:block"
-              />
-              <button
-                onClick={() => setOpen(true)}
-                className="flex items-center justify-center rounded-full bg-custom-blue p-3 text-white shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 md:hidden"
-              >
-                <Plus className="size-4 text-custom-whiteD-500" />
-              </button>
-            </>
-            <p className="mt-2 text-xs text-gray-600 dark:text-custom-grayD-100">
-              ¿Necesitas ayuda?{' '}
-              <Link href="/es/centro-de-ayuda" className="font-medium text-[#012A8E] underline dark:text-[#EBE7E0]">
-                Ver guía para agregar una cuenta
-              </Link>
-            </p>
-          </div>
+                    <EmptyStateContainer
+      title="Todavía no agregaste ninguna billetera virtual."
+      icon={{
+        light: walletLight,
+        dark: walletDark,
+      }}
+/>
         ) : (
           <>
             {Object.entries(groupedWallets).map(([type, group]) => (
