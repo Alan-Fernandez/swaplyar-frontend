@@ -346,7 +346,8 @@ export const couponDark = 'https://res.cloudinary.com/dwrhturiy/image/upload/v17
 // Auth Profile
 export const deleteAccountImg =
   'https://res.cloudinary.com/dwrhturiy/image/upload/v1764169722/Eliminar_cuenta_twpykh.png';
-
+export const accountDeletedImg =
+  'https://res.cloudinary.com/dwrhturiy/image/upload/v1764170048/cuenta_cerrada_vefnog.png';
 // Avatar Users
 export const avatarUser1 =
   'https://res.cloudinary.com/dwrhturiy/image/upload/v1764169993/swaply-avatar-1-hombre_zx7j1j.png';
