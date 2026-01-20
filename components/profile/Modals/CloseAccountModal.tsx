@@ -11,6 +11,7 @@ import ShortButton from '@/ui/NewButtons/ShortButton';
 import { deleteAccountImg } from '@/data/assets/imgDatabaseCloudinary';
 import NextImage from 'next/image';
 import ButtonBack from '@/ui/ButtonBack/ButtonBack';
+import { useRouter } from 'next/navigation';
 
 type CloseAccountModalProps = {
   show: boolean;
@@ -29,7 +30,7 @@ const CloseAccountModal = ({ show, setShow }: CloseAccountModalProps) => {
   const token = session?.accessToken;
   const { updateNickname, userProfile } = useProfileStore();
   const [loading, setLoading] = useState(false);
-
+  const router = useRouter();
   const {
     register,
     handleSubmit,
@@ -71,6 +72,11 @@ const CloseAccountModal = ({ show, setShow }: CloseAccountModalProps) => {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleContinue = () => {
+    setShow(false);
+    router.push('/es/auth/perfil/eliminar-cuenta/motivo');
   };
 
   return (
@@ -127,10 +133,10 @@ const CloseAccountModal = ({ show, setShow }: CloseAccountModalProps) => {
                 label="Continuar con el cierre de la cuenta"
                 variant="secondary"
                 isDark={isDark}
-                onClick={() => {}}
+                onClick={handleContinue}
                 disabled={loading}
                 loading={loading}
-                className="min-w-[320px] !text-base !font-normal"
+                className="min-w-[340px] !text-base !font-normal"
               />
             </div>
           </div>
