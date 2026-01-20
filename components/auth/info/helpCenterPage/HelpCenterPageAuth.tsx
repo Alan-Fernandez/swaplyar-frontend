@@ -14,9 +14,9 @@ const HelpCenterPageAuth = () => {
     <div className="relative flex w-full flex-col items-center justify-center gap-20 px-4 py-10 md:px-8 lg:px-4">
       <AnimatedBlurredCircles tope="top-[-260px]" />
       <div>
-        <div className="mx-auto max-w-[490px] lg2:max-w-[1204px]">
-          <h1 className="mx-auto max-w-[592px] text-center font-titleFont text-[38px] font-medium lg2:text-[40px]">
-            Bienvenido al Centro de Ayuda de SwaplyAr
+        <div className="mx-auto max-w-[490px] lg2:max-w-[1204px] mb-2 mt-4">
+          <h1 className="text-start font-titleFont text-[40px] font-semibold lg2:text-[40px] mb-2 ">
+            Bienvenido al Centro de Ayuda y Soporte de SwaplyAr
           </h1>
           <div className="mt-10 flex flex-col gap-[31px] lg2:flex-row lg2:px-4">
             {sectionLinksHelpCenter.map((item, i: number) => (
