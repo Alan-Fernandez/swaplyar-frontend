@@ -4,8 +4,8 @@ import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { ChevronDown, ArrowLeft, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import EmptyStateContainer from '@/ui/EmptyStateContainer/EmptyStateContainer';
-import worldLight from '@/public/icons/worldLight';
-import worldDark from '@/public/icons/worldDark';
+import giftLight from '@/public/icons/giftLight';
+import giftdDark from '@/public/icons/giftDark';
 
 type UserDiscount = {
   id: string;
@@ -114,8 +114,8 @@ const RewardsHistoryAccordion: React.FC<Props> = ({
                     <EmptyStateContainer
       title="Todavía no canjeaste ningún beneficio."
       icon={{
-        light: worldLight,
-        dark: worldDark,
+        light: giftLight,
+        dark: giftdDark,
       }}
 />
           ) : (
