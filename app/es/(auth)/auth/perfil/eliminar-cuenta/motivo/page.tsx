@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { CustomButton } from '@/components/admin/TransactionModal/componentesModal/ui/comoponenteboton'; 
+import { ButtonCustom } from '@/ui/ButtonCustom/ButtonCustom';
 import ButtonBack from '@/ui/ButtonBack/ButtonBack'; 
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { Check } from 'lucide-react';
@@ -127,12 +127,11 @@ const MotivoPage = () => {
 
       {/* Botón de Acción */}
       <div className="mt-8 md:mt-10 flex justify-center md:justify-start w-full">
-        <CustomButton
-          text="Cerrar la cuenta"
+        <ButtonCustom
+          title="Cerrar la cuenta"
           onClick={handleNext}
           disabled={isButtonDisabled}
-          className={`w-full md:w-auto md:min-w-[220px] !rounded-full transition-colors duration-200 py-3 ${buttonStyle}`}
-        />
+          className={`w-full md:w-auto md:min-w-[220px] !rounded-full transition-colors duration-200 py-3 ${buttonStyle}`} verifiedStatus={''}        />
       </div>
     </div>
   );

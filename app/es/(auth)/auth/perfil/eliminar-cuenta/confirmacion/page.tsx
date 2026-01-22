@@ -1,10 +1,10 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { CustomButton } from '@/components/admin/TransactionModal/componentesModal/ui/comoponenteboton'; 
 import ButtonBack from '@/ui/ButtonBack/ButtonBack'; 
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { Check } from 'lucide-react'; 
+import { ButtonCustom } from '@/ui/ButtonCustom/ButtonCustom';
 
 export default function ConfirmacionEliminarCuentaPage() {
   const router = useRouter();
@@ -65,8 +65,8 @@ export default function ConfirmacionEliminarCuentaPage() {
 
       {/* 4. Botón Continuar */}
       <div className="flex justify-center md:justify-start mb-8"> 
-        <CustomButton
-          text="Continuar"
+        <ButtonCustom
+          title="Continuar"
           onClick={handleContinue}
           className={`
             w-full md:w-auto min-w-[224px] !rounded-full py-3 text-lg
@@ -77,7 +77,7 @@ export default function ConfirmacionEliminarCuentaPage() {
             
             /* Dark Mode (Estilo Beige + Texto Oscuro) */
             dark:bg-custom-whiteD dark:text-lightText dark:hover:bg-white
-          `}
+          `} verifiedStatus={''}  
         />
       </div>
     </div>
