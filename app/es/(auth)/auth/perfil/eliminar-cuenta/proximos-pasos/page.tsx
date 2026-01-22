@@ -2,9 +2,9 @@
 
 import { useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react'; 
-import { CustomButton } from '@/components/admin/TransactionModal/componentesModal/ui/comoponenteboton'; 
 import ButtonBack from '@/ui/ButtonBack/ButtonBack'; 
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { ButtonCustom } from '@/ui/ButtonCustom/ButtonCustom';
 
 const ProximosPasosPage = () => {
   const router = useRouter();
@@ -81,8 +81,8 @@ const ProximosPasosPage = () => {
 
       {/* Botón de Acción Responsive */}
       <div className="flex justify-center md:justify-start w-full md:w-auto mb-8">
-        <CustomButton
-          text="Comprendo"
+        <ButtonCustom
+          title="Comprendo"
           onClick={() => router.push('/es/auth/perfil/eliminar-cuenta/confirmacion')}
           className={`
             w-full md:w-auto md:min-w-[220px] !rounded-full py-3
@@ -93,8 +93,7 @@ const ProximosPasosPage = () => {
             
             /* Dark Mode */
             dark:bg-custom-whiteD dark:text-lightText dark:hover:bg-white
-          `}
-        />
+          `} verifiedStatus={''}        />
       </div>
     </div>
   );

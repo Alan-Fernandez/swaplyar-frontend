@@ -167,13 +167,7 @@ const NavbarLanding = () => {
                   <p>Bienvenido!</p>
                   <p className="text-sm underline">{session?.user?.email}</p>
 
-                  {session?.user?.role === 'admin' && (
-                    <Link href={'/admin/transactions'}>
-                      <p className="text-blue-600 underline transition-all duration-150 hover:text-blue-800 active:text-blue-900">
-                        Administración
-                      </p>
-                    </Link>
-                  )}
+                  {/* BLOQUE ADMIN ELIMINADO AQUÍ */}
 
                   <button
                     onClick={() => signOut()}
@@ -241,7 +235,6 @@ const NavbarLanding = () => {
                   onClose={() => setDrawerMenu(false)}
                   position="right"
                   className={clsx(
-                    // el Drawer NO anima su transform; ocupa todo el shell
                     '!translate-x-0 !transform-none !opacity-100',
                     'bg-custom-whiteD-500 dark:bg-gray-800',
                     'flex h-full w-full flex-col overflow-hidden',
@@ -274,13 +267,6 @@ const NavbarLanding = () => {
                               <div className="flex flex-col items-start">
                                 <p className="ml-5 text-2xl">Bienvenido!</p>
                                 <p className="ml-5 text-sm underline">{session?.user?.email}</p>
-                                {session?.user?.role === 'admin' ? (
-                                  <Link href={'/admin/transactions'}>
-                                    <p className="text-blue-600 underline decoration-white transition-all duration-150 hover:text-blue-800 hover:decoration-blue-800 active:text-blue-900">
-                                      Administración
-                                    </p>
-                                  </Link>
-                                ) : null}
                               </div>
                             </div>
                           )}
@@ -333,20 +319,6 @@ const NavbarLanding = () => {
                             </button>
                           ) : (
                             <div className="mb-[5svh] mt-4 flex w-full flex-col items-center justify-center gap-2">
-                              {/* <ShortButton
-                                href="/es/iniciar-sesion"
-                                text="Iniciar sesión"
-                                onButtonClick={closeDrawer}
-                                fondoOscuro={false}
-                                className="!w-[90%]"
-                              />
-                              <ShortButton
-                                href="/es/registro"
-                                text="Registrarse"
-                                onButtonClick={closeDrawer}
-                                fondoOscuro={true}
-                                className="!w-[90%] "
-                              /> */}
                             </div>
                           )}
                         </Sidebar.ItemGroup>
@@ -401,14 +373,6 @@ const NavbarLanding = () => {
                     <p>Bienvenido!</p>
                     <p className="text-sm underline">{session?.user?.email}</p>
 
-                    {session?.user?.role === 'admin' && (
-                      <Link href={'/admin/transactions'}>
-                        <p className="text-blue-600 underline transition-all duration-150 hover:text-blue-800 active:text-blue-900">
-                          Administración
-                        </p>
-                      </Link>
-                    )}
-
                     <button
                       onClick={() => signOut()}
                       className={clsx(
@@ -422,18 +386,7 @@ const NavbarLanding = () => {
                 </>
               ) : (
                 <div className="flex max-w-[294px] gap-2">
-                  {/* <ShortButton
-                    href="/es/iniciar-sesion"
-                    text="Iniciar sesión"
-                    onButtonClick={closeDrawer}
-                    fondoOscuro={false}
-                  />
-                  <ShortButton
-                    href="/es/registro"
-                    text="Registrarse"
-                    onButtonClick={closeDrawer}
-                    fondoOscuro={true}
-                  /> */}
+                 {/* Botones comentados originalmente */}
                 </div>
               )}
             </section>

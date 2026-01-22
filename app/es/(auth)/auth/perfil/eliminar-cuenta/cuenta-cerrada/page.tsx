@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { accountDeletedImg } from '@/data/assets/imgDatabaseCloudinary';
-import { CustomButton } from '@/components/admin/TransactionModal/componentesModal/ui/comoponenteboton';
+import { ButtonCustom } from '@/ui/ButtonCustom/ButtonCustom';
 
 const AccountClosedPage = () => {
   const router = useRouter();
@@ -38,10 +38,10 @@ const AccountClosedPage = () => {
         </p>
 
         <div className="mt-4 md:mt-8 w-full flex justify-center">
-          <CustomButton
-            text="Volver a la página de inicio"
+          <ButtonCustom
+            title="Volver a la página de inicio"
             onClick={handleGoHome}
-            className="
+            className= {`
               w-full md:w-[528px] !h-[38px] md:!h-[48px] !rounded-[50px]
               flex items-center justify-center text-base md:text-lg
               transition-all duration-300 shadow-custom-blueBox
@@ -54,7 +54,7 @@ const AccountClosedPage = () => {
               dark:bg-custom-whiteD dark:text-lightText
               dark:hover:bg-white
               dark:shadow-none
-            "
+            `} verifiedStatus={''}  
           />
         </div>
 

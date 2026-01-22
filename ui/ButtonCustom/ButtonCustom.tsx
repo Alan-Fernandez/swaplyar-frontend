@@ -1,31 +1,47 @@
 'use client';
 
 type ButtonCustomProps = {
-  setShowVerify?: (value: boolean) => void;
-  className: string;
   title: string;
+  className?: string;
   onClick?: () => void;
-  verifiedStatus: string;
   disabled?: boolean;
+
+  verifiedStatus?: string; 
+  setShowVerify?: (value: boolean) => void;
 };
 
 export const ButtonCustom: React.FC<ButtonCustomProps> = ({
-  verifiedStatus,
-  setShowVerify,
-  className,
   title,
+  className = '',
   onClick,
   disabled = false,
+  verifiedStatus,
+  setShowVerify,
 }) => {
-  const isDisabled = verifiedStatus === 'PENDIENTE';
+  const isLegacyPending = verifiedStatus === 'PENDIENTE';
+  const isDisabled = disabled || isLegacyPending;
+
+  const handleClick = () => {
+    if (isDisabled) return;
+    if (onClick) {
+      onClick();
+    } else if (setShowVerify) {
+      setShowVerify(true);
+    }
+  };
+
   return (
-    <div
-      className={`${className} ${isDisabled ? 'cursor-no-drop bg-buttonExpandDark' : 'bg-buttonsLigth'}`}
-      onClick={!isDisabled ? (onClick ?? (() => setShowVerify?.(true))) : undefined}
+    <button
+      type="button"
+      disabled={isDisabled}
+      onClick={handleClick}
+      className={`
+        flex items-center justify-center transition-all duration-200
+        ${isDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}
+        ${className} 
+      `}
     >
-      <button type="button" className={` ${isDisabled && 'cursor-no-allowed'}`} disabled={isDisabled}>
-        {title}
-      </button>
-    </div>
+      {title}
+    </button>
   );
 };

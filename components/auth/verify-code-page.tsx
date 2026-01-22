@@ -118,6 +118,7 @@ export const VerifyCodePage = () => {
         result = await registerUser(emailToUse, code);
       }
       console.log('Verification result en verify-code-page:', result);
+      
       if (!result.ok) {
         const errorMessage =
           typeof result.message === 'string' ? result.message : 'El código ingresado es incorrecto o ha expirado.';
@@ -129,16 +130,9 @@ export const VerifyCodePage = () => {
         clearVerificationInputs();
       } else {
         localStorage.removeItem('verificationEmail');
-        try {
-          const res = await fetch('/api/auth/session', { cache: 'no-store' });
-          const session = await res.json();
-          const role = session?.user?.role;
-          const target = role === 'admin' ? '/es/admin/transactions' : '/es/auth/solicitud';
-          window.location.href = target;
-          return;
-        } catch {
-          window.location.href = '/es/auth/solicitud';
-        }
+        
+        window.location.href = '/es/auth/solicitud';
+        return;
       }
     } catch (error) {
       console.error('Error durante la verificación del código:', error);
