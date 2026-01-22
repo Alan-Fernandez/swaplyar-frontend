@@ -126,13 +126,15 @@ const MotivoPage = () => {
       </div>
 
       {/* Botón de Acción */}
-      <div className="mt-8 md:mt-10 flex justify-center md:justify-start w-full">
-        <ButtonCustom
-          title="Cerrar la cuenta"
-          onClick={handleNext}
-          disabled={isButtonDisabled}
-          className={`w-full md:w-auto md:min-w-[220px] !rounded-full transition-colors duration-200 py-3 ${buttonStyle}`} verifiedStatus={''}        />
-      </div>
+        <div className="mt-8 md:mt-10 flex justify-center md:justify-start w-full">
+            <ButtonCustom
+              title="Cerrar la cuenta"
+              onClick={handleNext}
+              disabled={isButtonDisabled}
+              // Ajustes Figma: ancho min 224px, alto fijo 42px, y quitamos padding vertical (py-3) para que respete la altura exacta
+              className={`w-full md:w-auto md:min-w-[224px] !h-[42px] !rounded-[50px] transition-all duration-200 ${buttonStyle}`}
+            />
+          </div>
     </div>
   );
 };
