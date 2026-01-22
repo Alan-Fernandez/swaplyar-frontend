@@ -85,15 +85,16 @@ const ProximosPasosPage = () => {
           title="Comprendo"
           onClick={() => router.push('/es/auth/perfil/eliminar-cuenta/confirmacion')}
           className={`
-            w-full md:w-auto md:min-w-[220px] !rounded-full py-3
-            transition-colors duration-200 
+            w-full md:w-auto md:min-w-[224px] !h-[42px] !rounded-[50px]
+            text-base font-medium transition-all duration-200
             
-            /* Light Mode */
+            /* Light Mode: Azul Oscuro #012A8E */
             bg-custom-blue-800 text-white hover:bg-custom-blue-600
             
-            /* Dark Mode */
+            /* Dark Mode: Beige #EBE7E0 */
             dark:bg-custom-whiteD dark:text-lightText dark:hover:bg-white
-          `} verifiedStatus={''}        />
+          `}
+        />
       </div>
     </div>
   );
