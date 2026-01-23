@@ -1,5 +1,5 @@
 import { FaWhatsapp } from 'react-icons/fa';
-import { useProfileStore } from '@/context/store/useProfileStore';
+import { useProfileStore } from '@/src/modules/user/application/stores/useProfileStore';
 
 type WhatsAppCardProps = {
   setShow: (show: boolean) => void;

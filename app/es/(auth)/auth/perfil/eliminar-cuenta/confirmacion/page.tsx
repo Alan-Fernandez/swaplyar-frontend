@@ -77,7 +77,7 @@ export default function ConfirmacionEliminarCuentaPage() {
             
             /* Dark Mode (Estilo Beige + Texto Oscuro) */
             dark:bg-custom-whiteD dark:text-lightText dark:hover:bg-white
-          `} verifiedStatus={''}  
+          `}
         />
       </div>
     </div>

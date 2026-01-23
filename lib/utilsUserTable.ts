@@ -1,4 +1,4 @@
-import { User } from '@/data/types/user';
+import { User } from '@/src/modules/user/domain/user';
 import { VerificationItem, VerificationStatus } from '@/data/types/verifiedUsers';
 import { formatDate } from '@/lib/utils';
 

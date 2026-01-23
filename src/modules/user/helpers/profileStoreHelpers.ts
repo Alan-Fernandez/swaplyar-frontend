@@ -1,4 +1,4 @@
-import { PlataformSocial, SocialMedia } from '@/context/store/useProfileStore';
+import { PlataformSocial, SocialMedia } from '@/src/modules/user/application/stores/useProfileStore';
 
 // Mapeo de tipos a URLs base
 export const SOCIAL_URL_MAP: Record<PlataformSocial, (username: string) => string> = {

@@ -6,9 +6,9 @@ import NextImage from 'next/image';
 import { avatarUser1, avatarUser2, avatarUser3, avatarUser4 } from '@/data/assets/imgDatabaseCloudinary';
 import Cropper, { Area } from 'react-easy-crop';
 import { getCroppedImg } from '@/lib/canvasUtils';
-import ProfileModalLayout from './ProfileModalLayout';
+import ProfileModalLayout from '../../../../../../components/profile/Modals/ProfileModalLayout';
 import FileUpload from '@/ui/FileUpload/FileUpload';
-import { useProfileStore } from '@/context/store/useProfileStore';
+import { useProfileStore } from '@/src/modules/user/application/stores/useProfileStore';
 import { Trash2Icon } from 'lucide-react';
 
 interface ProfilePictureModalProps {

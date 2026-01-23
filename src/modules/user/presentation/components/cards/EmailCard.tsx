@@ -1,6 +1,6 @@
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { MdOutlineEmail } from 'react-icons/md';
-import { useProfileStore } from '@/context/store/useProfileStore';
+import { useProfileStore } from '@/src/modules/user/application/stores/useProfileStore';
 
 type EmailCardProps = {
   setShow: (show: boolean) => void;

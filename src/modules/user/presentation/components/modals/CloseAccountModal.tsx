@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useProfileStore } from '@/context/store/useProfileStore';
+import { useProfileStore } from '@/src/modules/user/application/stores/useProfileStore';
 import { useSession } from 'next-auth/react';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { Dialog, DialogContent } from '@mui/material';
@@ -136,7 +136,21 @@ const CloseAccountModal = ({ show, setShow }: CloseAccountModalProps) => {
                 onClick={handleContinue}
                 disabled={loading}
                 loading={loading}
-                className="min-w-[340px] !text-base !font-normal"
+                className={`
+                  !w-[380px] !h-[48px]
+                  // Aseguramos que el texto quede centrado
+                  flex items-center justify-center
+                  
+                  // Tipografía
+                  !font-open-sans !text-[16px] !font-semibold
+                  // Estilos Light Mode (Borde azul, fondo blanco)
+                  !border-custom-blue-800 !text-custom-blue-800 bg-white hover:bg-custom-blue-50
+                  
+                  // Estilos Dark Mode
+                  dark:!border-custom-whiteD dark:!text-custom-whiteD dark:bg-transparent dark:hover:bg-gray-800
+                  
+                  disabled:opacity-50 disabled:cursor-not-allowed
+                `}
               />
             </div>
           </div>

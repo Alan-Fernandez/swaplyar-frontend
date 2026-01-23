@@ -7,8 +7,8 @@ import {
   updatePicture as updatePictureService,
   updateEmail as updateEmailService,
   updateSocialAccounts as updateSocialAccountsService,
-} from '@/data/services/profile/profileServices';
-import { buildSocialPayload, convertSocialsToArray } from '@/lib/profileStoreHelpers';
+} from '@/src/modules/user/infrastructure/api/profile';
+import { buildSocialPayload, convertSocialsToArray } from '@/src/modules/user/helpers/profileStoreHelpers';
 
 export type PlataformSocial =
   | 'facebook'

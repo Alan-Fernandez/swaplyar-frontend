@@ -2,7 +2,7 @@ import Link from 'next/link';
 import React from 'react';
 import Image from 'next/image';
 import { avatarUser1 } from '@/data/assets/imgDatabaseCloudinary';
-import { useProfileStore } from '@/context/store/useProfileStore';
+import { useProfileStore } from '@/src/modules/user/application/stores/useProfileStore';
 import { useSession } from 'next-auth/react';
 interface Props {
   isDark: boolean;

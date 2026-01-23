@@ -1,6 +1,6 @@
 'use client';
 
-import { ProfileHeader } from '@/components/profile/ProfileHeader'; // Ajusta la ruta si es necesario
+import { ProfileHeader } from '@/src/modules/user/presentation/components/ProfileHeader'; // Ajusta la ruta si es necesario
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { usePathname } from 'next/navigation';
 
