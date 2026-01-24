@@ -1,10 +1,10 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useProfileStore } from '@/context/store/useProfileStore';
+import { useProfileStore } from '@/src/modules/user/application/stores/useProfileStore';
 import { useSession } from 'next-auth/react';
 import CustomInput from '@/ui/Input/CustomInput';
-import ProfileModalLayout from './ProfileModalLayout';
+import ProfileModalLayout from '../../../../../../components/profile/Modals/ProfileModalLayout';
 
 type InfoPersonalModalProps = {
   show: boolean;

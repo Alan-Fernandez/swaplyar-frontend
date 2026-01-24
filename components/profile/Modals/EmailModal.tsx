@@ -4,7 +4,7 @@ import clsx from 'clsx';
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useSession } from 'next-auth/react';
-import { updateEmail } from '@/data/services/profile/profileServices';
+import { updateEmail } from '@/src/modules/user/infrastructure/api/profile';
 import { Dialog, DialogContent } from '@mui/material';
 import InputSteps from '@/components/inputSteps/InputSteps';
 

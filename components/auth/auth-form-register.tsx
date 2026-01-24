@@ -9,7 +9,7 @@ import Link from 'next/link';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import useEmailVerificationStore from '@/context/store/emailVerificationStore';
 import { useRouter } from 'next/navigation';
-import userInfoStore from '@/context/store/userInfoStore';
+import userInfoStore from '@/src/modules/user/application/stores/userInfoStore';
 import LoadingGif from '@/ui/LoadingGif/LoadingGif';
 
 import CustomInput from '@/ui/Input/CustomInput';

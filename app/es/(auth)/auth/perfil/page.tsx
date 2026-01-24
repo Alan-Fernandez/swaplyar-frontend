@@ -2,19 +2,19 @@
 
 import { useEffect, useState } from 'react';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
-import { useProfileStore } from '@/context/store/useProfileStore';
+import { useProfileStore } from '@/src/modules/user/application/stores/useProfileStore';
 
 import SocialNetworkModal from '@/components/profile/Modals/RedesSocialesModal';
-import WhatsappModal from '@/components/profile/Modals/WhatsappModal';
-import InfoPersonalModal from '@/components/profile/Modals/InfoPersonalModal';
-import { VerifyCodeModal } from '@/components/profile/Modals/VerifyCodeModal';
-import CloseAccountModal from '@/components/profile/Modals/CloseAccountModal';
+import WhatsappModal from '@/src/modules/user/presentation/components/modals/WhatsappModal';
+import InfoPersonalModal from '@/src/modules/user/presentation/components/modals/InfoPersonalModal';
+import { VerifyCodeModal } from '@/src/modules/user/presentation/components/modals/VerifyCodeModal';
+import CloseAccountModal from '@/src/modules/user/presentation/components/modals/CloseAccountModal';
 
-import InfoCard from '@/components/profile/ui/ProfileCards/InfoCard';
-import EmailCard from '@/components/profile/ui/ProfileCards/EmailCard';
-import WhatsAppCard from '@/components/profile/ui/ProfileCards/WhatsAppCard';
-import SocialNetworkCard from '@/components/profile/ui/ProfileCards/SocialNetworkCard';
-import ManagementCard from '@/components/profile/ui/ProfileCards/ManagementCard';
+import InfoCard from '@/src/modules/user/presentation/components/cards/InfoCard';
+import EmailCard from '@/src/modules/user/presentation/components/cards/EmailCard';
+import WhatsAppCard from '@/src/modules/user/presentation/components/cards/WhatsAppCard';
+import SocialNetworkCard from '@/src/modules/user/presentation/components/cards/SocialNetworkCard';
+import ManagementCard from '@/src/modules/user/presentation/components/cards/ManagementCard';
 
 const ProfilePage = () => {
   const { isDark } = useDarkTheme();

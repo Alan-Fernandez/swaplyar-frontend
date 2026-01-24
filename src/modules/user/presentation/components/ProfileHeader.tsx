@@ -4,9 +4,9 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
-import { useProfileStore } from '@/context/store/useProfileStore';
+import { useProfileStore } from '@/src/modules/user/application/stores/useProfileStore';
 import { avatarUser1 } from '@/data/assets/imgDatabaseCloudinary';
-import ProfilePictureModal from './Modals/ProfilePictureModal';
+import ProfilePictureModal from './modals/ProfilePictureModal';
 
 export const ProfileHeader = () => {
   const { isDark } = useDarkTheme();

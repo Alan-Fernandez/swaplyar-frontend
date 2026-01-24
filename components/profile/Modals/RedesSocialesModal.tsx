@@ -4,7 +4,7 @@ import { Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useSession } from 'next-auth/react';
 import AddSocialNetwork from '../ui/AddSocialNetwork';
-import { useProfileStore, PlataformSocial } from '@/context/store/useProfileStore';
+import { useProfileStore, PlataformSocial } from '@/src/modules/user/application/stores/useProfileStore';
 import ProfileModalLayout from './ProfileModalLayout';
 import { IconInstagram, IconFacebook, IconTwitterX, IconLinkedin } from '@/ui/IconsRed';
 

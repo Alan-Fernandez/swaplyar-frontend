@@ -8,7 +8,7 @@ import useEmailVerificationStore from '@/context/store/emailVerificationStore';
 import { useRouter } from 'next/navigation';
 import useCodeVerificationStore from '@/context/store/codeVerificationStore';
 import useStore from '@/context/store/authViewStore';
-import userInfoStore from '@/context/store/userInfoStore';
+import userInfoStore from '@/src/modules/user/application/stores/userInfoStore';
 import { registerUser } from '@/actions/auth/register';
 import ButtonBack from '@/ui/ButtonBack/ButtonBack';
 import AuthTitle from './AuthTitle';
