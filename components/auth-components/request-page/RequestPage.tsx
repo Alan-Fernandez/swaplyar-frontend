@@ -1,4 +1,4 @@
-import auth from '@/auth';
+import auth from '@/src/modules/auth/auth';
 import PlusRewardInitial from './PlusRewardsComponents.tsx/PlusRewardsInitial';
 import TransactionCalculatorInternal from '@/components/Transaction/TransactionCalculatorInternal/TransactionCalculatorInternal';
 import { IDiscountsObject } from '@/data/types/discounts/discounts';

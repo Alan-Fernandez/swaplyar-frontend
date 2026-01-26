@@ -7,7 +7,7 @@ import {
   detectarTipoPixKey,
   getTaxIdentificationType,
   getTransferIdentificationType,
-} from '@/lib/validationUtils';
+} from '@/src/modules/wallet/domain/validators/validationUtils';
 import { create } from 'zustand';
 
 const NEXT_PUBLIC_BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;

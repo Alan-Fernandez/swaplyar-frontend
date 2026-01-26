@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import auth from '@/auth';
+import auth from '@/src/modules/auth/auth';
 import { getTransactionById } from '@/actions/transactions/transactions.action';
 import { getRegretById } from '@/actions/repentance/repentanceForm.action';
 import { TransactionV2, emptyTransactionV2 } from '@/data/types/transactions/transactionsType';

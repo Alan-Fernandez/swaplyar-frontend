@@ -2,7 +2,7 @@
 
 'use server';
 
-import { signOut } from '@/auth';
+import { signOut } from '@/src/modules/auth/auth';
 
 export const logout = async () => {
   await signOut();

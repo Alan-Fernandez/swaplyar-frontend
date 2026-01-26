@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { auth } from './auth';
+import { auth } from './src/modules/auth/auth';
 import { configRoutes } from './config/routes';
 import { createRouteMatchers } from './lib/route';
 

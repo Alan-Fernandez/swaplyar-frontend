@@ -1,4 +1,4 @@
-import { VerifyCodePage } from '@/components/auth/verify-code-page';
+import { VerifyCodePage } from '@/src/modules/auth/presentation/pages/verify-code-page';
 import FlyerTrabajo from '@/components/FlyerTrabajo/FlyerTrabajo';
 
 export default function EmailVerificationPage() {

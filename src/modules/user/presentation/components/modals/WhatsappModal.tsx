@@ -10,13 +10,13 @@ import { validatePhoneNumber } from '@/lib/validatePhoneNumber';
 import { Dialog, DialogContent } from '@mui/material';
 import CustomInput from '@/ui/Input/CustomInput';
 import { defaultCountryOptions } from '@/data/defaultCountryOptions';
-import ButtonAuth from '@/components/auth/AuthButton';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import clsx from 'clsx';
 import { ChevronLeft } from 'lucide-react';
 import Swal from 'sweetalert2';
 import ButtonBack from '@/ui/ButtonBack/ButtonBack';
+import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
 
 interface WhatsappVerificationProps {
   show: boolean;

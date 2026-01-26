@@ -3,10 +3,10 @@ import {
   getMyWalletAccounts,
   createWalletAccount,
   deleteWalletAccount,
-} from '@/actions/virtualWalletAccount/virtualWallets.action';
-import { mapWalletFromApi } from '@/data/mappers/wallet/mapWalletFromApi';
-import { detectarTipoPixKey, getTaxIdentificationType, getTransferIdentificationType } from '@/lib/validationUtils';
-import { MappedWallet } from '@/data/types/wallets';
+} from '@/src/modules/wallet/infrastructure/api/virtualWallets.action';
+import { mapWalletFromApi } from '@/src/modules/wallet/infrastructure/mappers/mapWalletFromApi';
+import { detectarTipoPixKey, getTaxIdentificationType, getTransferIdentificationType } from '@/src/modules/wallet/domain/validators/validationUtils';
+import { MappedWallet } from '@/src/modules/wallet/domain/types/wallets';
 
 interface WalletStoreState {
   wallets: MappedWallet[];

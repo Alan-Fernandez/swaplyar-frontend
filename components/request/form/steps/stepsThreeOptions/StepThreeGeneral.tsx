@@ -4,7 +4,7 @@ import InputCopy from '../../inputs/InputCopy';
 import { System } from '@/data/types/data';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { FieldError } from 'react-hook-form';
-import { detectarMail } from '@/lib/validationUtils';
+import { detectarMail } from '@/src/modules/wallet/domain/validators/validationUtils';
 import FileUpload from '@/ui/FileUpload/FileUpload';
 import PopUp from '@/ui/PopUp/PopUp';
 

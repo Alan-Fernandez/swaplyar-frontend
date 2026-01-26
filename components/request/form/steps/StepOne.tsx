@@ -3,7 +3,7 @@ import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import ArrowUp from '@/ui/ArrowUp/ArrowUp';
 //stores
 import { useStepperStore } from '@/context/store/stateStepperStore';
-import useWalletStore from '@/context/store/useWalletStore';
+import useWalletStore from '@/src/modules/wallet/application/stores/useWalletStore';
 //types
 import { CountryOption } from '@/data/types/request/request';
 //comonents y otros

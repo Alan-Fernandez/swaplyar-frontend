@@ -3,8 +3,8 @@ import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { Dialog, DialogContent } from '@mui/material';
 import { ChevronLeft } from 'lucide-react';
 import { ReactNode } from 'react';
-import ButtonAuth from '@/components/auth/AuthButton';
 import ButtonBack from '@/ui/ButtonBack/ButtonBack';
+import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
 
 type ProfileModalLayoutProps = {
   show: boolean;

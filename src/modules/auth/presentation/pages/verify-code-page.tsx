@@ -1,7 +1,7 @@
 'use client';
 import { useForm, SubmitHandler } from 'react-hook-form';
 import { useState, useEffect } from 'react';
-import { login } from '@/actions/auth/login';
+import { login } from '@/src/modules/auth/infrastructure/actions/login';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import clsx from 'clsx';
 import useEmailVerificationStore from '@/context/store/emailVerificationStore';
@@ -9,11 +9,11 @@ import { useRouter } from 'next/navigation';
 import useCodeVerificationStore from '@/context/store/codeVerificationStore';
 import useStore from '@/context/store/authViewStore';
 import userInfoStore from '@/src/modules/user/application/stores/userInfoStore';
-import { registerUser } from '@/actions/auth/register';
+import { registerUser } from '@/src/modules/auth/infrastructure/actions/register';
 import ButtonBack from '@/ui/ButtonBack/ButtonBack';
-import AuthTitle from './AuthTitle';
-import AuthButton from './AuthButton';
 import { VerificationCodeInput } from '@/ui/VerificationCodeInput/VerificationCodeInput';
+import AuthTitle from '../components/ui/AuthTitle';
+import AuthButton from '../components/ui/AuthButton';
 
 type FormInputs = {
   verificationCode: string[];
