@@ -1,4 +1,4 @@
-import { RegisterForm } from '@/components/auth/auth-form-register';
+import { RegisterForm } from '@/src/modules/auth/presentation/components/forms/auth-form-register';
 import FlyerTrabajo from '@/components/FlyerTrabajo/FlyerTrabajo';
 import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
 import { FlyerTrabajoImg } from '@/data/assets/imgDatabaseCloudinary';

@@ -7,7 +7,7 @@ import LoadingGif from '@/ui/LoadingGif/LoadingGif';
 import { useForm } from 'react-hook-form';
 import ButtonBack from '@/ui/ButtonBack/ButtonBack';
 import { VerificationCodeInput } from '@/ui/VerificationCodeInput/VerificationCodeInput';
-import AuthButton from '@/components/auth/AuthButton';
+import AuthButton from '@/src/modules/auth/presentation/components/ui/AuthButton';
 import PopUp from '@/ui/PopUp/PopUp';
 
 interface FormInputs {

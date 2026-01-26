@@ -5,7 +5,7 @@ import clsx from 'clsx';
 import PopUp from '@/ui/PopUp/PopUp';
 import { IconWarning } from '@/ui/PopUp/Icons';
 import { ChevronLeft } from 'lucide-react';
-import ButtonAuth from '../auth/AuthButton';
+import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
 import FileUpload from '@/ui/FileUpload/FileUpload';
 
 interface ModalProps {

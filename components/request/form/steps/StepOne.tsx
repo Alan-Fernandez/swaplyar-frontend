@@ -13,7 +13,7 @@ import SelectCountry from '../inputs/SelectCountry';
 import CustomInput from '@/ui/Input/CustomInput';
 import { validatePhoneNumber } from '@/lib/validatePhoneNumber';
 import { defaultCountryOptions } from '@/data/defaultCountryOptions';
-import AuthButton from '@/components/auth/AuthButton';
+import AuthButton from '@/src/modules/auth/presentation/components/ui/AuthButton';
 import clsx from 'clsx';
 
 interface FormData {

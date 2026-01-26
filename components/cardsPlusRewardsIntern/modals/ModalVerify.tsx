@@ -15,7 +15,7 @@ import SelfieUpload from '../SwaplyPlusRewardsComponents/SelfieUpload';
 // 🔹 lucide-react
 import { AlertTriangle, ArrowLeft, Info, ShieldCheck, X as CloseIcon } from 'lucide-react';
 import ButtonBack from '@/ui/ButtonBack/ButtonBack';
-import ButtonAuth from '@/components/auth/AuthButton';
+import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
 
 /* -------------------------------------------------------------------------- */
 /*                                    TYPES                                   */

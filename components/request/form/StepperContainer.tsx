@@ -14,7 +14,7 @@ import { useRewardsStore } from '@/context/store/useRewardsStore';
 import useControlRouteRequestStore from '@/context/store/controlRouteRequestStore';
 import { shallow } from 'zustand/shallow';
 import type { Session } from 'next-auth';
-import AuthButton from '@/components/auth/AuthButton';
+import AuthButton from '@/src/modules/auth/presentation/components/ui/AuthButton';
 import { useRouter } from 'next/navigation';
 import InfoStep from '@/ui/InfoStep/InfoStep';
 import PopUp from '@/ui/PopUp/PopUp';

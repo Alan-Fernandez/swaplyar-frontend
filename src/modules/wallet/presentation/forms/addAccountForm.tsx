@@ -9,7 +9,7 @@ import PixFields from './accountFields/pixFields';
 import CryptoFields from './accountFields/cryptoFields';
 import BankFields from './accountFields/bankFields';
 import PaymentFields from './accountFields/PaymentFields';
-import ButtonAuth from '../auth/AuthButton';
+import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
 import ButtonBack from '@/ui/ButtonBack/ButtonBack';
 import WalletTypeSelector from '../../src/modules/wallet/presentation/components/WalletTypeSelector';
 import { MappedWallet } from '@/src/modules/wallet/domain/types/wallets';
