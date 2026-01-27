@@ -3,7 +3,6 @@
 import { useForm } from 'react-hook-form';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { useEffect, useState, useMemo } from 'react';
-// import { DialogContent } from '@mui/material'; // <--- ELIMINADO: No mezclar MUI con Radix/shadcn
 import clsx from 'clsx';
 import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
 import ButtonBack from '@/ui/ButtonBack/ButtonBack';

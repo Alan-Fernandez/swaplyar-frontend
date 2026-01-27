@@ -17,7 +17,7 @@ import EmptyStateContainer from '@/ui/EmptyStateContainer/EmptyStateContainer';
 import walletLight from '@/public/icons/walletLight';
 import walletDark from '@/public/icons/walletDark';
 
-import AddAccountForm from '../forms/AddAccountForm';
+import AddAccountForm from '@/src/modules/wallet/presentation/forms/AddAccountForm';
 
 
 export default function WalletPage() {
