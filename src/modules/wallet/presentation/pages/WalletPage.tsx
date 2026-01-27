@@ -16,7 +16,9 @@ import { Pagination } from '@/ui/Pagination/pagination';
 import EmptyStateContainer from '@/ui/EmptyStateContainer/EmptyStateContainer';
 import walletLight from '@/public/icons/walletLight';
 import walletDark from '@/public/icons/walletDark';
-import AddAccountForm from '../forms/addAccountForm';
+
+import AddAccountForm from '../forms/AddAccountForm';
+
 
 export default function WalletPage() {
   const { data: session } = useSession();
@@ -158,26 +160,26 @@ export default function WalletPage() {
             Cuentas de Billeteras Virtuales
           </h1>
         </div>
+        {/* Botones de acción fuera del Dialog para control manual */}
+        <div className="flex w-full justify-end px-2 sm:justify-end sm:px-0">
+            <ShortButton
+                text="Añadir Cuenta"
+                onButtonClick={() => setOpen(true)}
+                fondoOscuro={true}
+                className="hidden md-phone:block"
+            />
+            <button
+                onClick={() => setOpen(true)}
+                className="flex items-center justify-center rounded-full bg-custom-blue p-3 text-white shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:bg-custom-whiteD-500 md-phone:hidden"
+            >
+                <Plus className="size-4 text-custom-whiteD-500 dark:text-black" />
+            </button>
+        </div>
+
+        {/* Dialog controlado únicamente por el estado 'open' */}
         <Dialog open={open} onOpenChange={setOpen}>
-          <div className="flex w-full justify-end px-2 sm:justify-end sm:px-0">
-            <DialogTrigger asChild>
-              <>
-                <ShortButton
-                  text="Añadir Cuenta"
-                  onButtonClick={() => setOpen(true)}
-                  fondoOscuro={true}
-                  className="hidden md-phone:block"
-                />
-                <button
-                  onClick={() => setOpen(true)}
-                  className="flex items-center justify-center rounded-full bg-custom-blue p-3 text-white shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:bg-custom-whiteD-500 md-phone:hidden"
-                >
-                  <Plus className="size-4 text-custom-whiteD-500 dark:text-black" />
-                </button>
-              </>
-            </DialogTrigger>
-          </div>
           <DialogContent
+
             className={clsx(
               'top-[55%] mx-auto flex w-full max-w-md flex-col rounded-2xl bg-[#4B4B4B] p-6',
               isDark ? 'dark:!border-[#373737] dark:!bg-[#4B4B4B]' : '!bg-custom-whiteD-500',
