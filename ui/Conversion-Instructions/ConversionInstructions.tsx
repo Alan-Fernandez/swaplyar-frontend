@@ -1,5 +1,5 @@
 import Counter from '@/components/Counter/Counter';
-import TransactionCalculator from '@/components/Transaction/TransactionCalculator/TransactionCalculator';
+import TransactionCalculator from '@/src/modules/transactions/presentation/components/calculator/TransactionCalculator';
 
 const ConversionInstructions = () => {
   return (

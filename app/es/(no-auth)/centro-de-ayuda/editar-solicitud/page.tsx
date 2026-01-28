@@ -1,4 +1,4 @@
-import EditSoli from '@/components/EditSolicitud/EditSoli';
+import EditSoli from '@/src/modules/transactions/presentation/features/edit-request/EditSoli';
 import NewSwaply from '@/components/NewSwaplyAR/newSwaply';
 import { Metadata } from 'next';
 

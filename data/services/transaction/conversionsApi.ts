@@ -3,27 +3,27 @@ export interface TotalRequest {
   amount: number;
   from: 'USD' | 'EUR' | 'ARS' | 'BRL';
   to: 'USD' | 'EUR' | 'ARS' | 'BRL';
-  fromPlatform: string; // p.ej. "PayPal USD", "Banco ARS"
-  toPlatform: string; // p.ej. "Banco BRL", "Payoneer EUR"
+  fromPlatformId: string; 
+  toPlatformId: string; 
 }
 
 export interface TotalResponse {
   from: string;
   to: string;
-  amount: number; // monto origen
-  convertedAmount: number; // monto convertido ANTES de comisión
-  rateUsed: number; // tipo de cambio usado
+  amount: number; 
+  convertedAmount: number; 
+  rateUsed: number; 
   message: string;
   commission?: {
     fromPlatform: string;
     toPlatform: string;
-    amount: number; // = convertedAmount
-    commissionRate: number; // 0.05 => 5%
+    amount: number; 
+    commissionRate: number; 
     commissionValue: number;
-    finalAmount: number; // convertido - comisión
+    finalAmount: number; 
     message: string;
   };
-  totalReceived: number; // finalAmount
+  totalReceived: number; 
   fromPlatform: string;
   toPlatform: string;
 }
@@ -41,7 +41,10 @@ export async function postTotal(payload: TotalRequest): Promise<TotalResponse> {
     try {
       const errorData = await res.json();
       if (errorData.message) {
-        errorMessage = errorData.message;
+        // A veces el mensaje es un array de errores
+        errorMessage = Array.isArray(errorData.message) 
+            ? errorData.message.join(', ') 
+            : errorData.message;
       }
     } catch {
       const text = await res.text().catch(() => '');

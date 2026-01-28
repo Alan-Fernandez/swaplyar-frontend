@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { HistorialContent } from '@/components/historial/HistorialContent';
+import { HistorialContent } from '@/src/modules/transactions/presentation/features/history/HistorialContent';
 
 export default function HistorialTransacciones() {
   return (

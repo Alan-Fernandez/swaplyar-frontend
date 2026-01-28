@@ -1,12 +1,5 @@
-export type EstadoGrupo = 'completada' | 'pendiente' | 'rechazada';
+import { mapStatusToGroup } from '@/src/modules/transactions/infrastructure/mappers/transaction-status.mapper';
+import { TransactionGroupState } from '@/src/modules/transactions/domain/enums/transaction-status.enum';
 
-export const mapEstadoToGrupo = (finalStatus: string): EstadoGrupo => {
-  const estadoNormalizado = finalStatus.toLowerCase();
-
-  const completadas = ['completed', 'approved'];
-  const pendientes = ['pending', 'review_payment', 'modified', 'discrepancy', 'refund_in_transit', 'in_transit'];
-
-  if (completadas.includes(estadoNormalizado)) return 'completada';
-  if (pendientes.includes(estadoNormalizado)) return 'pendiente';
-  return 'rechazada';
-};
+export type EstadoGrupo = TransactionGroupState;
+export const mapEstadoToGrupo = mapStatusToGroup;

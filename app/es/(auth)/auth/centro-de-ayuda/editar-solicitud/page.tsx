@@ -1,4 +1,4 @@
-import EditSoli from '@/components/EditSolicitud/EditSoli';
+import EditSoli from '@/src/modules/transactions/presentation/features/edit-request/EditSoli';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {

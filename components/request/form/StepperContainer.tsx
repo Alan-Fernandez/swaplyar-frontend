@@ -1,6 +1,6 @@
 'use client';
 import { useMemo, useState, useCallback, useEffect } from 'react';
-import { useStepperStore } from '@/context/store/stateStepperStore';
+import { useStepperStore } from '@/src/modules/transactions/application/stores/stateStepperStore';
 import dynamic from 'next/dynamic';
 import ArrowDown from '@/ui/ArrowDown/ArrowDown';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
@@ -19,9 +19,9 @@ import { useRouter } from 'next/navigation';
 import InfoStep from '@/ui/InfoStep/InfoStep';
 import PopUp from '@/ui/PopUp/PopUp';
 
-const StepOne = dynamic(() => import('./steps/StepOne'));
-const StepTwo = dynamic(() => import('./steps/StepTwo'));
-const StepThree = dynamic(() => import('./steps/StepThree'));
+const StepOne = dynamic(() => import('../../../src/modules/transactions/presentation/features/send-money/steps/StepOne'));
+const StepTwo = dynamic(() => import('../../../src/modules/transactions/presentation/features/send-money/steps/StepTwo'));
+const StepThree = dynamic(() => import('../../../src/modules/transactions/presentation/features/send-money/steps/StepThree'));
 const StepIndicator = dynamic(() => import('./steps/StepIndicator'));
 const Cronometro = dynamic(() => import('./Cronometro'), { ssr: false });
 

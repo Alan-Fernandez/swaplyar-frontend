@@ -6,14 +6,14 @@ import { RequestSearch } from '@/data/types/data';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import useStatusManager from '@/hooks/useStatusManager';
-import { searchRequest } from '@/actions/request/action.search-request/action.searchRecuest';
+import { searchRequest } from '@/src/modules/transactions/infrastructure/actions/action.searchRecuest';
 import FlyerTrabajo from '../FlyerTrabajo/FlyerTrabajo';
 import ButtonBack from '@/ui/ButtonBack/ButtonBack';
 import { FlyerGif, searchRequestMovile, searchRequestWeb } from '@/data/assets/imgDatabaseCloudinary';
-import ButtonAuth from '../auth/AuthButton';
 import PopUp from '@/ui/PopUp/PopUp';
 import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
 import BottomBorderInput from '@/ui/Input/BottomBorderInput';
+import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
 
 interface SearchResponse {
   ok: boolean;

@@ -1,4 +1,5 @@
-// utils/systemBackendMapper.ts
+import { TotalRequest } from "./conversionsApi";
+
 export type SystemBackendId =
   | 'bank'
   | 'paypal'
@@ -20,7 +21,7 @@ export const systemToBackend: Record<SystemBackendId, { currency: 'USD' | 'EUR' 
   pix: { currency: 'BRL', platform: 'pix BRL' },
 };
 
-export function mapSystemsToTotalPayload(fromId: SystemBackendId, toId: SystemBackendId, amount: number) {
+export function mapSystemsToTotalPayload(fromId: SystemBackendId, toId: SystemBackendId, amount: number): TotalRequest {
   const from = systemToBackend[fromId];
   const to = systemToBackend[toId];
   if (!from || !to) throw new Error(`Mapeo no definido: ${fromId} -> ${toId}`);
@@ -28,7 +29,7 @@ export function mapSystemsToTotalPayload(fromId: SystemBackendId, toId: SystemBa
     amount,
     from: from.currency,
     to: to.currency,
-    fromPlatform: from.platform,
-    toPlatform: to.platform,
-  } as const;
+    fromPlatformId: from.platform, 
+    toPlatformId: to.platform,
+  } as TotalRequest;
 }

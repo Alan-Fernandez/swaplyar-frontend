@@ -17,7 +17,7 @@ import AmountTransactions from '../AmountTransactions';
 import UncompleteRewardText from './UncompleteRewardText';
 
 // Actions
-import { getUserStarsAndAmount } from '@/actions/Discounts/userStarsAndAmount.action';
+import { getUserStarsAndAmount } from '@/src/modules/transactions/infrastructure/actions/discounts/userStarsAndAmount.action';
 
 // Store
 import { useRewardsStore } from '@/context/store/useRewardsStore';

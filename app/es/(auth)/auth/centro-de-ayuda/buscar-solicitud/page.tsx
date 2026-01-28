@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import SearchRequestAuth from '@/components/auth/searchRequestAuth/searchRequestAuth';
+import SearchRequestAuth from '@/src/modules/transactions/presentation/features/search-request/SearchRequestAuth';
 
 export const metadata: Metadata = {
   title: 'Estado de tu Solicitud - Swaplyar',
