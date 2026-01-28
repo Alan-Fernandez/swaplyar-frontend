@@ -12,8 +12,8 @@ interface ConversionRequest {
   from: string;
   to: string;
   amount: number;
-  fromPlatform: string;
-  toPlatform: string;
+  fromPlatformId: string;
+  toPlatformId: string;
 }
 
 export const useRealtimeRates = () => {

@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react';
-import SolicitudFinalizada from '@/components/SolicitudFinalizada/SolicitudFinalizada';
+import SolicitudFinalizada from '@/src/modules/transactions/presentation/features/request-finalized/request-finalized';
 
 const page = () => {
   return (

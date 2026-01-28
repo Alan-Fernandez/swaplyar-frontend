@@ -1,6 +1,6 @@
 'use client';
 import React, { useState } from 'react';
-import { sendFormData } from '@/actions/editRequest/editRequest.action';
+import { sendFormData } from '@/src/modules/transactions/infrastructure/actions/editRequest.action';
 import clsx from 'clsx';
 import PopUp from '@/ui/PopUp/PopUp';
 import { IconWarning } from '@/ui/PopUp/Icons';

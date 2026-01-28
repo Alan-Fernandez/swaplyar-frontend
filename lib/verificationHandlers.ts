@@ -2,7 +2,7 @@ import {
   getPlusRewards,
   resendVerificationAfterRejection,
   updateVerificationStatus,
-} from '@/actions/plusRewards/plusRewards.actions';
+} from '@/src/modules/transactions/infrastructure/actions/plusRewards/plusRewards.actions';
 import { Session } from 'next-auth';
 
 import { UpdateSession } from 'next-auth/react';

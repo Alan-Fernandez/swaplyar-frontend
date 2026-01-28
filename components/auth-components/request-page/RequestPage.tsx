@@ -1,12 +1,12 @@
 import auth from '@/src/modules/auth/auth';
 import PlusRewardInitial from './PlusRewardsComponents.tsx/PlusRewardsInitial';
-import TransactionCalculatorInternal from '@/components/Transaction/TransactionCalculatorInternal/TransactionCalculatorInternal';
+import TransactionCalculatorInternal from '@/src/modules/transactions/presentation/components/calculator/TransactionCalculatorInternal';
 import { IDiscountsObject } from '@/data/types/discounts/discounts';
-import { getDiscounts } from '@/actions/Discounts/discounts.action';
+import { getDiscounts } from '@/src/modules/transactions/infrastructure/actions/discounts/discounts.action';
 import { Suspense } from 'react';
 import { AdminDiscountsResponse, UserStarsAndAmount } from '@/data/types/discounts/adminDiscounts';
 import { star } from '@/data/assets/imgDatabaseCloudinary';
-import { getUserStarsAndAmount } from '@/actions/Discounts/userStarsAndAmount.action';
+import { getUserStarsAndAmount } from '@/src/modules/transactions/infrastructure/actions/discounts/userStarsAndAmount.action';
 
 export default async function RequestPage() {
   const session = await auth();

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { useSession } from 'next-auth/react';
-import { useStepperStore } from '@/context/store/stateStepperStore';
+import { useStepperStore } from '@/src/modules/transactions/application/stores/stateStepperStore';
 import StepperContainer from './StepperContainer';
 import LoadingGif from '@/ui/LoadingGif/LoadingGif';
 

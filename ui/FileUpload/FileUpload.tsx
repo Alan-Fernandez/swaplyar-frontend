@@ -3,7 +3,7 @@
 import { CloudUpload, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { UseFormWatch } from 'react-hook-form';
-import { useStepperStore } from '@/context/store/stateStepperStore';
+import { useStepperStore } from '@/src/modules/transactions/application/stores/stateStepperStore';
 
 export interface FileUploadProps {
   label?: string;
