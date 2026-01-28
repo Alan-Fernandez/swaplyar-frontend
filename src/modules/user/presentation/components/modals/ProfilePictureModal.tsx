@@ -3,11 +3,11 @@
 import { useState, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import NextImage from 'next/image';
-import { avatarUser1, avatarUser2, avatarUser3, avatarUser4 } from '@/data/assets/imgDatabaseCloudinary';
+import { avatarUser1, avatarUser2, avatarUser3, avatarUser4 } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import Cropper, { Area } from 'react-easy-crop';
-import { getCroppedImg } from '@/lib/canvasUtils';
+import { getCroppedImg } from '@/src/modules/shared/infrastructure/utils/canvasUtils';
 import ProfileModalLayout from '../../../../../../components/profile/Modals/ProfileModalLayout';
-import FileUpload from '@/ui/FileUpload/FileUpload';
+import FileUpload from '@/src/modules/shared/presentation/components/ui/FileUpload/FileUpload';
 import { useProfileStore } from '@/src/modules/user/application/stores/useProfileStore';
 import { Trash2Icon } from 'lucide-react';
 

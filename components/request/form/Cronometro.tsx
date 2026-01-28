@@ -1,9 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import useChronometerState from '@/context/store/chronometerStore';
 import { CronometroProps } from '@/data/types/request/request';
 import Image from 'next/image';
-import { Reloj } from '@/data/assets/imgDatabaseCloudinary';
+import { Reloj } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 
 const Cronometro: React.FC<CronometroProps> = ({ setBlockAll }) => {
   const [segundos, setSegundos] = useState<number>(30 * 60);

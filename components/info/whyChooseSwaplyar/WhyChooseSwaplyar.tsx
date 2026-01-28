@@ -2,7 +2,7 @@
 import FlyerTrabajo from '@/components/FlyerTrabajo/FlyerTrabajo';
 import InfoBlock from '@/components/InfoBlock/InfoBlock';
 import GuaranteeSection from '@/ui/warranty-section/WarrantySection';
-import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
+import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
 import {
   CentroDeAyuda,
   ElegirSwaplyAr,
@@ -10,11 +10,11 @@ import {
   LideresenCambio,
   Porqueelegirnos,
   SeguridadySatisfaccion,
-} from '@/data/assets/imgDatabaseCloudinary';
-import { useMargins } from '@/context/MarginProvider';
-import { ResponsiveMarginHook } from '@/hooks/ResponsiveMarginHook';
+} from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import { useMargins } from '@/src/modules/shared/infrastructure/providers/MarginProvider';
+import { ResponsiveMarginHook } from '@/src/modules/shared/application/hooks/ResponsiveMarginHook';
 import Link from 'next/link';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 
 const divStyles = {
   infoBlocksContainer: 'flex flex-col items-center justify-center',

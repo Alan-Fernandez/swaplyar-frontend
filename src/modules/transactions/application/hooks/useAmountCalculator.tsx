@@ -6,7 +6,7 @@ import {
   systemToBackend,
   type SystemBackendId,
 } from '@/data/services/transaction/systemBackendMapper';
-import { useRealtimeRates } from '@/hooks/useRealtimeRates'; //hook con websocket
+import { useRealtimeRates } from '@/src/modules/shared/application/hooks/useRealtimeRates'; //hook con websocket
 
 const isSystemBackendId = (id: string): id is SystemBackendId => id in systemToBackend;
 

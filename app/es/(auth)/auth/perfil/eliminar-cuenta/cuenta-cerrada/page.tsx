@@ -2,8 +2,8 @@
 
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { accountDeletedImg } from '@/data/assets/imgDatabaseCloudinary';
-import { ButtonCustom } from '@/ui/ButtonCustom/ButtonCustom';
+import { accountDeletedImg } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import { ButtonCustom } from '@/src/modules/shared/presentation/components/ui/ButtonCustom';
 
 const AccountClosedPage = () => {
   const router = useRouter();

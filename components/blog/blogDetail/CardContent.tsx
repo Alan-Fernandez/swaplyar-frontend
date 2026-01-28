@@ -5,13 +5,13 @@ import { BlogPostCardProps, Content } from '@/data/types/blogs/blog';
 import { useEffect, useState } from 'react';
 import { fetchBlogs } from '@/actions/blogs/blogs.actions';
 import CardBlogOption from './CardBlogOption';
-import { cardInfoBlog, paypalEnArg } from '@/data/assets/imgDatabaseCloudinary';
-import { footerLinks } from '@/components/footer/footerLinks';
+import { cardInfoBlog, paypalEnArg } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import { footerLinks } from '@/src/modules/shared/presentation/components/layouts/footer/footerLinks';
 import Link from 'next/link';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import ProgressBar from '@/ui/ProgressBar/ProgressBar';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
-import { gifImage } from '@/data/assets/img-database';
+import ProgressBar from '@/src/modules/shared/presentation/feedback/ProgressBar/ProgressBar';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
+import { gifImage } from '@/src/modules/shared/infrastructure/assets/img-database';
 import slugify from 'slugify';
 import ButtonBack from '../ButtonBack/ButtonBack';
 

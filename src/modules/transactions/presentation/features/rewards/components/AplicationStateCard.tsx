@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import Arrow from '@/ui/Arrow/Arrow';
+import Arrow from '@/src/modules/shared/presentation/components/icons/Arrow/Arrow';
 import { useVerificationStore } from '@/src/modules/transactions/application/stores/useVerificationStore';
 
 type AplicationProps = {

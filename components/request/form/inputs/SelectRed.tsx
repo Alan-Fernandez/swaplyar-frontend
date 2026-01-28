@@ -1,15 +1,15 @@
-import IconArbitrum from '@/ui/IconsRed/IconArbitrum';
-import IconBnb from '@/ui/IconsRed/IconBnb';
-import IconOptimism from '@/ui/IconsRed/IconOptimism';
-import IconTron from '@/ui/IconsRed/IconTron';
+import IconArbitrum from '@/src/modules/shared/presentation/components/icons/IconsRed/IconArbitrum';
+import IconBnb from '@/src/modules/shared/presentation/components/icons/IconsRed/IconBnb';
+import IconOptimism from '@/src/modules/shared/presentation/components/icons/IconsRed/IconOptimism';
+import IconTron from '@/src/modules/shared/presentation/components/icons/IconsRed/IconTron';
 import React, { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 import { FieldError, SelectRedProps } from '@/data/types/request/request';
-import { cn } from '@/lib/utils';
+import { cn } from '@/src/modules/shared/infrastructure/utils/utils';
 import { ChevronDown } from 'lucide-react';
 import { motion } from 'framer-motion';
-import CustomInput from '@/ui/Input/CustomInput';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import CustomInput from '@/src/modules/shared/presentation/components/ui/Input/CustomInput';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 
 const options = [
   { value: 'arbitrum', label: 'Arbitrum One', image: <IconArbitrum className="h-7 w-7" /> },

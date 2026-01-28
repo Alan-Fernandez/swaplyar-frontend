@@ -2,13 +2,13 @@
 import { useMemo, useState, useCallback, useEffect } from 'react';
 import { useStepperStore } from '@/src/modules/transactions/application/stores/stateStepperStore';
 import dynamic from 'next/dynamic';
-import ArrowDown from '@/ui/ArrowDown/ArrowDown';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
-import Arrow from '@/ui/Arrow/Arrow';
+import ArrowDown from '@/src/modules/shared/presentation/components/icons/ArrowDown/ArrowDown';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
+import Arrow from '@/src/modules/shared/presentation/components/icons/Arrow/Arrow';
 import clsx from 'clsx';
 import Link from 'next/link';
 import { useSystemStore } from '@/context/store/useSystemStore';
-import Tick from '@/ui/Tick/Tick';
+import Tick from '@/src/modules/shared/presentation/components/icons/Tick/Tick';
 import useChronometerState from '@/context/store/chronometerStore';
 import { useRewardsStore } from '@/context/store/useRewardsStore';
 import useControlRouteRequestStore from '@/context/store/controlRouteRequestStore';
@@ -16,8 +16,8 @@ import { shallow } from 'zustand/shallow';
 import type { Session } from 'next-auth';
 import AuthButton from '@/src/modules/auth/presentation/components/ui/AuthButton';
 import { useRouter } from 'next/navigation';
-import InfoStep from '@/ui/InfoStep/InfoStep';
-import PopUp from '@/ui/PopUp/PopUp';
+import InfoStep from '@/src/modules/shared/presentation/components/ui/InfoStep/InfoStep';
+import PopUp from '@/src/modules/shared/presentation/components/ui/PopUp/PopUp';
 
 const StepOne = dynamic(() => import('../../../src/modules/transactions/presentation/features/send-money/steps/StepOne'));
 const StepTwo = dynamic(() => import('../../../src/modules/transactions/presentation/features/send-money/steps/StepTwo'));

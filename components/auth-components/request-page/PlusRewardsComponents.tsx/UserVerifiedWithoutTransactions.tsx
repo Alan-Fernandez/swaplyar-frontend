@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { solicitudImage } from '@/data/assets/imgDatabaseCloudinary';
+import { solicitudImage } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 
 interface IProps {
   userHave3Discount: undefined | boolean;

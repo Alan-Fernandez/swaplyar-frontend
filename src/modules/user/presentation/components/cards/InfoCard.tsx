@@ -1,4 +1,4 @@
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { useProfileStore } from '@/src/modules/user/application/stores/useProfileStore';
 import { InfoRow } from './InfoRow';
 

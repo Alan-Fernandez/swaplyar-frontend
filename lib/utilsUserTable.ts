@@ -1,6 +1,6 @@
 import { User } from '@/src/modules/user/domain/user';
 import { VerificationItem, VerificationStatus } from '@/data/types/verifiedUsers';
-import { formatDate } from '@/lib/utils';
+import { formatDate } from '@/src/modules/shared/infrastructure/utils/utils';
 
 export interface UsersTableProps {
   currentPage: number;

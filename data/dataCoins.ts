@@ -12,8 +12,8 @@ import {
   WiseEurImg,
   WiseUsdDarkImg,
   WiseUsdImg,
-} from '@/data/assets/imgDatabaseCloudinary';
-import { PixImg, TetherDarkImg, TetherImg } from './assets/imgDatabaseCloudinary';
+} from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import { PixImg, TetherDarkImg, TetherImg } from '../src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 
 export const systems: System[] = [
   {

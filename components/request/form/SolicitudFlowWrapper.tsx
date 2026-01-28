@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import { useSession } from 'next-auth/react';
 import { useStepperStore } from '@/src/modules/transactions/application/stores/stateStepperStore';
 import StepperContainer from './StepperContainer';
-import LoadingGif from '@/ui/LoadingGif/LoadingGif';
+import LoadingGif from '@/src/modules/shared/presentation/feedback/LoadingGif/LoadingGif';
 
 const SolicitudFlowWrapper = () => {
   const { data: session, status } = useSession();

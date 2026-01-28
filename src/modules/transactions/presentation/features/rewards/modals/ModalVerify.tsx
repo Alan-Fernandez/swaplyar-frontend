@@ -4,13 +4,13 @@ import { CheckCircle } from 'lucide-react';
 
 // Actions & hooks
 import { plusRewardsActions } from '@/src/modules/transactions/infrastructure/actions/plusRewards/plusRewards.actions';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 
 // UI Components
 import ModalDni from './ModalDni';
 // 🔹 lucide-react
 import { AlertTriangle, ArrowLeft, Info, ShieldCheck, X as CloseIcon } from 'lucide-react';
-import ButtonBack from '@/ui/ButtonBack/ButtonBack';
+import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
 import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
 
 /* -------------------------------------------------------------------------- */

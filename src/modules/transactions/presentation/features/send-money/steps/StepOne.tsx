@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, memo } from 'react';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
-import ArrowUp from '@/ui/ArrowUp/ArrowUp';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
+import ArrowUp from '@/src/modules/shared/presentation/components/icons/ArrowUp/ArrowUp';
 //stores
 import { useStepperStore } from '@/src/modules/transactions/application/stores/stateStepperStore';
 import useWalletStore from '@/src/modules/wallet/application/stores/useWalletStore';
@@ -10,9 +10,9 @@ import { CountryOption } from '@/data/types/request/request';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import SelectBoolean from '../../../../../../../components/request/form/inputs/SelectBoolean';
 import SelectCountry from '../../../../../../../components/request/form/inputs/SelectCountry';
-import CustomInput from '@/ui/Input/CustomInput';
-import { validatePhoneNumber } from '@/lib/validatePhoneNumber';
-import { defaultCountryOptions } from '@/data/defaultCountryOptions';
+import CustomInput from '@/src/modules/shared/presentation/components/ui/Input/CustomInput';
+import { validatePhoneNumber } from '@/src/modules/shared/infrastructure/utils/validatePhoneNumber';
+import { defaultCountryOptions } from '@/src/modules/shared/infrastructure/constants/defaultCountryOptions';
 import AuthButton from '@/src/modules/auth/presentation/components/ui/AuthButton';
 import clsx from 'clsx';
 

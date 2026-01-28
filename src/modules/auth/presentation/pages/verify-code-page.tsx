@@ -2,7 +2,7 @@
 import { useForm, SubmitHandler } from 'react-hook-form';
 import { useState, useEffect } from 'react';
 import { login } from '@/src/modules/auth/infrastructure/actions/login';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import clsx from 'clsx';
 import useEmailVerificationStore from '@/context/store/emailVerificationStore';
 import { useRouter } from 'next/navigation';
@@ -10,8 +10,8 @@ import useCodeVerificationStore from '@/context/store/codeVerificationStore';
 import useStore from '@/context/store/authViewStore';
 import userInfoStore from '@/src/modules/user/application/stores/userInfoStore';
 import { registerUser } from '@/src/modules/auth/infrastructure/actions/register';
-import ButtonBack from '@/ui/ButtonBack/ButtonBack';
-import { VerificationCodeInput } from '@/ui/VerificationCodeInput/VerificationCodeInput';
+import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
+import { VerificationCodeInput } from '@/src/modules/shared/presentation/components/ui/VerificationCodeInput/VerificationCodeInput';
 import AuthTitle from '../components/ui/AuthTitle';
 import AuthButton from '../components/ui/AuthButton';
 

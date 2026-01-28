@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
-import ThemeProvider from '@/context/theme-Provider/themeProvider';
+import ThemeProvider from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import { Analytics } from '@vercel/analytics/react';
-import { MarginProvider } from '@/context/MarginProvider';
+import { MarginProvider } from '@/src/modules/shared/infrastructure/providers/MarginProvider';
 import './globals.css';
 import { SessionProvider } from 'next-auth/react';
-import Footerblog from '@/components/footerblog/Footerblog';
-import { iconoMetadata, iconoMetadataDark } from '@/data/assets/imgDatabaseCloudinary';
+import Footerblog from '@/src/modules/shared/presentation/components/layouts/footerblog/Footerblog';
+import { iconoMetadata, iconoMetadataDark } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 
 /**
  * Metadatos globales de la aplicación.

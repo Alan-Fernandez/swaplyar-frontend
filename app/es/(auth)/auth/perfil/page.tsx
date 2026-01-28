@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { useProfileStore } from '@/src/modules/user/application/stores/useProfileStore';
 
 import SocialNetworkModal from '@/components/profile/Modals/RedesSocialesModal';

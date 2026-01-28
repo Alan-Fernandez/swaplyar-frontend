@@ -1,19 +1,19 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { Dialog, DialogContent, DialogTrigger } from '@/ui/Dialog';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { Dialog, DialogContent, DialogTrigger } from '@/src/modules/shared/presentation/components/ui/Dialog';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { signOut, useSession } from 'next-auth/react';
 import Link from 'next/link';
 import clsx from 'clsx';
 import { normalizeType } from '@/lib/admin/normalizeType';
-import ShortButton from '@/ui/NewButtons/ShortButton';
+import ShortButton from '@/src/modules/shared/presentation/components/ui/NewButtons/ShortButton';
 import WalletGroupCard from '@/src/modules/wallet/presentation/components/WalletGroupCard';
 import useWalletStore from '@/src/modules/wallet/application/stores/useWalletStore';
 import { MappedWallet } from '@/src/modules/wallet/domain/types/wallets';
 import { Plus } from 'lucide-react';
-import { Pagination } from '@/ui/Pagination/pagination';
-import EmptyStateContainer from '@/ui/EmptyStateContainer/EmptyStateContainer';
+import { Pagination } from '@/src/modules/shared/presentation/components/layouts/Pagination/pagination';
+import EmptyStateContainer from '@/src/modules/shared/presentation/components/layouts/EmptyStateContainer/EmptyStateContainer';
 import walletLight from '@/public/icons/walletLight';
 import walletDark from '@/public/icons/walletDark';
 

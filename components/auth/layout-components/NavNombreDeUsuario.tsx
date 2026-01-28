@@ -1,4 +1,4 @@
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { useSession } from 'next-auth/react';
 import React from 'react';
 

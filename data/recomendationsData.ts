@@ -1,4 +1,4 @@
-import { userRecomend1, userRecomend2, userRecomend3 } from '@/data/assets/imgDatabaseCloudinary';
+import { userRecomend1, userRecomend2, userRecomend3 } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 
 const recomendationsData = [
   {

@@ -1,6 +1,6 @@
-import Arrow from '@/ui/Arrow/Arrow';
-import ButtonAlertBack from '@/ui/ButtonAlertBack/ButtonAlertBack';
-import WarningIcon from '@/ui/WarningIcon/WarningIcon';
+import Arrow from '@/src/modules/shared/presentation/components/icons/Arrow/Arrow';
+import ButtonAlertBack from '@/src/modules/shared/presentation/components/ui/ButtonAlertBack';
+import WarningIcon from '@/src/modules/shared/presentation/components/icons/WarningIcon/WarningIcon';
 import { AlertsProps } from '@/data/types/repentance/repentance';
 import React from 'react';
 import { createRoot } from 'react-dom/client';

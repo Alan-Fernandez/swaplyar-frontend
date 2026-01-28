@@ -5,7 +5,7 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import { useSystemStore } from '@/context/store/useSystemStore';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAmountCalculator } from '@/src/modules/transactions/application/hooks/useAmountCalculator';
-import { useSystemSelection } from '@/hooks/useSystemSelection';
+import { useSystemSelection } from '@/src/modules/shared/application/hooks/useSystemSelection';
 import useControlRouteRequestStore from '@/context/store/controlRouteRequestStore';
 
 // Store

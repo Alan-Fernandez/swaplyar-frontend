@@ -1,6 +1,6 @@
 'use client';
 
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { useRouter } from 'next/navigation';
 
 export function VerifyButton() {

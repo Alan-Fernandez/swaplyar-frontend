@@ -2,11 +2,11 @@
 
 import { getExchangeRateStore } from '@/context/store/exchangeRateStore';
 
-import { updateCurrentValueUSDToEUR } from './conversion/convUsd_Eur';
-import { getCurrentValueUSD } from './conversion/convArs_Usd';
-import { getCurrentValueEUR } from './conversion/convArs_Eur';
-import { updateCurrentValueEURToBRL } from './conversion/convEur_Brl';
-import { updateCurrentValueUSDToBRL } from './conversion/convUsd_Brl';
+import { updateCurrentValueUSDToEUR } from '../src/modules/transactions/infrastructure/conversion/convUsd_Eur';
+import { getCurrentValueUSD } from '../src/modules/transactions/infrastructure/conversion/convArs_Usd';
+import { getCurrentValueEUR } from '../src/modules/transactions/infrastructure/conversion/convArs_Eur';
+import { updateCurrentValueEURToBRL } from '../src/modules/transactions/infrastructure/conversion/convEur_Brl';
+import { updateCurrentValueUSDToBRL } from '../src/modules/transactions/infrastructure/conversion/convUsd_Brl';
 import { exchangeRates } from './exchangeRates';
 
 //* Función para obtener todas las tasas de cambio

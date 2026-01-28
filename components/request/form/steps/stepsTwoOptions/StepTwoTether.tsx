@@ -1,8 +1,8 @@
 import React from 'react';
 import { Control, FieldErrors, UseFormRegister, UseFormGetValues, UseFormWatch, Controller } from 'react-hook-form';
 import SelectRed from '../../inputs/SelectRed';
-import CustomInput from '@/ui/Input/CustomInput';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import CustomInput from '@/src/modules/shared/presentation/components/ui/Input/CustomInput';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 
 interface StepTwoTetherProps {
   register: UseFormRegister<any>;

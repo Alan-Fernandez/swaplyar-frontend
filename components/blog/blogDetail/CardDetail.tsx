@@ -5,9 +5,9 @@ import { useEffect, useState } from 'react';
 import CardContent from './CardContent';
 import { fetchBlogBySlug } from '@/actions/blogs/blogById.action';
 import { BlogPostCardProps } from '@/data/types/blogs/blog';
-import LoadingGif from '@/ui/LoadingGif/LoadingGif';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
-import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
+import LoadingGif from '@/src/modules/shared/presentation/feedback/LoadingGif/LoadingGif';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
+import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
 
 function CardDetail() {
   const { isDark } = useDarkTheme();

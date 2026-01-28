@@ -1,6 +1,6 @@
 import FlyerTrabajo from '@/components/FlyerTrabajo/FlyerTrabajo';
 import RepentanceForm from '@/components/repentance/Repentance';
-import { FlyerGif } from '@/data/assets/imgDatabaseCloudinary';
+import { FlyerGif } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {

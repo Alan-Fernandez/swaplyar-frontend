@@ -1,6 +1,6 @@
 import React from 'react';
 import CardVerify from './CardVerify';
-import InfoIcon from '@/ui/InfoIcon/InfoIcon';
+import InfoIcon from '@/src/modules/shared/presentation/components/icons/InfoIcon/InfoIcon';
 
 type Props = {
   selfieFile: File | null;

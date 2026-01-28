@@ -1,6 +1,6 @@
 import FlyerTrabajo from '@/components/FlyerTrabajo/FlyerTrabajo';
 import Warranty from '@/components/info/Warranty/Warranty';
-import { FlyerTrabajoImg } from '@/data/assets/imgDatabaseCloudinary';
+import { FlyerTrabajoImg } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {

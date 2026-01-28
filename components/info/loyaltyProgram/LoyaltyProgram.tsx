@@ -1,9 +1,9 @@
 'use client';
 import FlyerTrabajo from '@/components/FlyerTrabajo/FlyerTrabajo';
-import RewardCard from '@/ui/reward-card/RewardCard';
+import RewardCard from '@/src/modules/transactions/presentation/components/reward-card/RewardCard';
 import useStore from '@/context/store/authViewStore';
-import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
-import LinkWithHover from '@/ui/LinkWithHover/LinkWithHover';
+import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
+import LinkWithHover from '@/src/modules/shared/presentation/components/ui/LinkWithHover/LinkWithHover';
 import {
   Rewards1,
   Rewards1Dark,
@@ -12,9 +12,9 @@ import {
   Rewards3,
   Rewards3Dark,
   FlyerGif,
-} from '@/data/assets/imgDatabaseCloudinary';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
-import ShortButton from '@/ui/NewButtons/ShortButton';
+} from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
+import ShortButton from '@/src/modules/shared/presentation/components/ui/NewButtons/ShortButton';
 
 function LoyaltyProgram() {
   const { setView } = useStore();

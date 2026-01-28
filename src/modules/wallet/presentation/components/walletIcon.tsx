@@ -17,7 +17,7 @@ import {
   BankImg,
   BankDarkImg,
   PixImg,
-} from '@/data/assets/imgDatabaseCloudinary';
+} from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 
 interface WalletIconProps {
   accountType: string;

@@ -7,12 +7,12 @@ import MuiAccordion, { AccordionProps } from '@mui/material/Accordion';
 import MuiAccordionSummary, { AccordionSummaryProps, accordionSummaryClasses } from '@mui/material/AccordionSummary';
 import MuiAccordionDetails from '@mui/material/AccordionDetails';
 import Typography from '@mui/material/Typography';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
-import useQuestion from '@/hooks/UseQuestion/useQuestion';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
+import useQuestion from '@/src/modules/shared/application/hooks/useQuestion';
 import FlyerTrabajo from '@/components/FlyerTrabajo/FlyerTrabajo';
-import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
-import SkeletonQuestions from '@/ui/SkeletonQuestions/SkeletonQuestions';
-import { BannerQuestions } from '@/data/assets/imgDatabaseCloudinary';
+import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
+import SkeletonQuestions from '@/src/modules/shared/presentation/feedback/SkeletonQuestions/SkeletonQuestions';
+import { BannerQuestions } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 
 const Accordion = styled((props: AccordionProps & { isDark: boolean }) => {
   const { expanded, ...accordionProps } = props;

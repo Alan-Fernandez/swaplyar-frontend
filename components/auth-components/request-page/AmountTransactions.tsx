@@ -1,6 +1,6 @@
 import React from 'react';
 import Slider from '@mui/material/Slider';
-import { star, yellowStar } from '@/data/assets/imgDatabaseCloudinary';
+import { star, yellowStar } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import Image from 'next/image';
 
 function AmountTransactions({ amountTotal, totalTransactions }: { amountTotal: number; totalTransactions: number }) {

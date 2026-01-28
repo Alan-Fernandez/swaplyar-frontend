@@ -20,7 +20,7 @@ import {
   PayoneerEurImg,
   PayoneerEurDarkImg,
   PixDarkImg,
-} from '@/data/assets/imgDatabaseCloudinary';
+} from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 
 export interface WalletLogosPair {
   logo: string;

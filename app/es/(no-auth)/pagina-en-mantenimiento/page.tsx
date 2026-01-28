@@ -1,5 +1,5 @@
 import React from 'react';
-import MaintenancePage from '@/components/maintenance/maintenance';
+import MaintenancePage from '@/src/modules/shared/presentation/features/maintenance/maintenance';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {

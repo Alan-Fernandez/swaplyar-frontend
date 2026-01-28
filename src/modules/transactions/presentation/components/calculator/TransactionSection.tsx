@@ -1,7 +1,7 @@
 import SystemSelect from './SystemSelect';
 import { System } from '@/data/types/data';
 import { InputTransactionCalculator } from './InputTransactionCalculator';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 
 interface TransactionSectionProps {
   systems: System[];

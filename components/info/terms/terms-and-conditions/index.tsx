@@ -1,9 +1,9 @@
 'use client';
 import React from 'react';
-import LinkWithHover from '@/ui/LinkWithHover/LinkWithHover';
-import { TerminosCondiciones } from '@/data/assets/imgDatabaseCloudinary';
+import LinkWithHover from '@/src/modules/shared/presentation/components/ui/LinkWithHover/LinkWithHover';
+import { TerminosCondiciones } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import Image from 'next/image';
-import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
+import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
 import { sectionTermsAndConditions } from '@/data/sectionTermsAndConditions';
 
 const TermsAndConditions: React.FC = () => {

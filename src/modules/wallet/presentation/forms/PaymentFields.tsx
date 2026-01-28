@@ -1,6 +1,6 @@
 'use client';
 
-import CustomInput from '@/ui/Input/CustomInput';
+import CustomInput from '@/src/modules/shared/presentation/components/ui/Input/CustomInput';
 
 interface PaymentFieldsProps {
   register: any;

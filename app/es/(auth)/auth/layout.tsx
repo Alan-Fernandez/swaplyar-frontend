@@ -1,6 +1,6 @@
 import { FooterInternal } from '@/components/auth/layout-components/FooterInternal';
 import NavbarInternal from '@/components/auth/layout-components/NavbarInternal';
-import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
+import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
 
 export default function layout({ children }: { children: React.ReactNode }) {
   return (

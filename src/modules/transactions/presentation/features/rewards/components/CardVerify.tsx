@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ButtonCustom } from '@/ui/ButtonCustom/ButtonCustom';
+import { ButtonCustom } from '@/src/modules/shared/presentation/components/ui/ButtonCustom';
 
 const CardVerify = ({
   text,

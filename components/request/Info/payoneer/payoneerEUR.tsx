@@ -6,7 +6,7 @@ import {
   PyEURtoPyUSD,
   PyEURtoWsEUR,
   PyEURtoWsUSD,
-} from '@/data/assets/imgDatabaseCloudinary';
+} from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import { useEffect, useState } from 'react';
 
 export default function PayoneerEUR() {

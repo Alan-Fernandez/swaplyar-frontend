@@ -1,7 +1,7 @@
 'use client';
 
 import { Controller } from 'react-hook-form';
-import CustomInput from '@/ui/Input/CustomInput';
+import CustomInput from '@/src/modules/shared/presentation/components/ui/Input/CustomInput';
 import SelectRed from '@/components/request/form/inputs/SelectRed';
 import { useState, useEffect } from 'react';
 

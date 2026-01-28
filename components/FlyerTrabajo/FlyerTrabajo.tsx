@@ -1,11 +1,11 @@
 // app/components/FlyerTrabajo.tsx
 'use client';
 import Link from 'next/link';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { motion } from 'motion/react';
 import clsx from 'clsx';
-import { useSize } from '@/hooks/useSize';
-import ShortButton from '@/ui/NewButtons/ShortButton';
+import { useSize } from '@/src/modules/shared/application/hooks/useSize';
+import ShortButton from '@/src/modules/shared/presentation/components/ui/NewButtons/ShortButton';
 
 interface FlyerTrabajoProps {
   title?: string;

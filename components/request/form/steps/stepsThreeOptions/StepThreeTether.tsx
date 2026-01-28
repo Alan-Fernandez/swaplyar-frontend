@@ -3,12 +3,12 @@ import { FieldErrors, UseFormGetValues, UseFormRegister, UseFormWatch, Controlle
 import InputCopy from '../../inputs/InputCopy';
 import { System } from '@/data/types/data';
 import { FieldError } from 'react-hook-form';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
-import { FileUpload } from '@/ui/FileUpload/FileUpload';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
+import { FileUpload } from '@/src/modules/shared/presentation/components/ui/FileUpload/FileUpload';
 import SelectRed from '../../inputs/SelectRed';
 import { QrCode } from 'lucide-react';
-import { PopUp } from '@/ui/PopUp/PopUp';
-import NETWORKS_DATA from '@/ui/PopUp/networksData';
+import { PopUp } from '@/src/modules/shared/presentation/components/ui/PopUp/PopUp';
+import NETWORKS_DATA from '@/src/modules/shared/presentation/components/ui/PopUp/networksData';
 
 interface StepThreeTetherProps {
   register: UseFormRegister<any>;

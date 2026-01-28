@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import ButtonBack from '@/ui/ButtonBack/ButtonBack';
+import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
 
 interface ShowModalDniProps {
   ShowModalDni: number;

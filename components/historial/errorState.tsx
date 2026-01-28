@@ -1,6 +1,6 @@
 'use client';
 
-import { Button } from '@/ui/Button';
+import { Button } from '@/src/modules/shared/presentation/components/ui/Button';
 
 interface ErrorStateProps {
   message: string;

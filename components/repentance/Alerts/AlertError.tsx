@@ -1,10 +1,10 @@
-import Arrow from '@/ui/Arrow/Arrow';
+import Arrow from '@/src/modules/shared/presentation/components/icons/Arrow/Arrow';
 import { AlertsProps } from '@/data/types/repentance/repentance';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import Swal from 'sweetalert2';
 import ReactDOMServer from 'react-dom/server';
-import { alertSign, alertSignDark } from '@/data/assets/imgDatabaseCloudinary';
+import { alertSign, alertSignDark } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 
 const AlertError = async ({ isDark, toggleTooltip, setIsTooltipVisible, setIsLoading }: AlertsProps): Promise<void> => {
   Swal.fire({

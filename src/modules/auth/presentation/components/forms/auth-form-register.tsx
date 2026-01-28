@@ -6,16 +6,16 @@ import { useState } from 'react';
 import useStore from '@/context/store/authViewStore';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
 import Link from 'next/link';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import useEmailVerificationStore from '@/context/store/emailVerificationStore';
 import { useRouter } from 'next/navigation';
 import userInfoStore from '@/src/modules/user/application/stores/userInfoStore';
-import LoadingGif from '@/ui/LoadingGif/LoadingGif';
+import LoadingGif from '@/src/modules/shared/presentation/feedback/LoadingGif/LoadingGif';
 
-import CustomInput from '@/ui/Input/CustomInput';
+import CustomInput from '@/src/modules/shared/presentation/components/ui/Input/CustomInput';
 import AuthButton from '../ui/AuthButton';
 import AuthTitle from '../ui/AuthTitle';
-import ShortButton from '@/ui/NewButtons/ShortButton';
+import ShortButton from '@/src/modules/shared/presentation/components/ui/NewButtons/ShortButton';
 import AuthSeparator from '../ui/AuthSeparator';
 
 type FormInputs = {

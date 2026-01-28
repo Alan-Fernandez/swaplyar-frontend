@@ -1,14 +1,14 @@
 'use client';
 import { useState, useEffect } from 'react';
 import useCodeVerificationStore from '@/context/store/codeVerificationStore';
-import Modal1 from '@/components/modals/ModalTipos';
+import Modal1 from '@/src/modules/shared/presentation/components/ui/ModalTipos';
 import { fetchCode, resendCodeAction } from '@/src/modules/transactions/infrastructure/actions/editRequest.action';
-import LoadingGif from '@/ui/LoadingGif/LoadingGif';
+import LoadingGif from '@/src/modules/shared/presentation/feedback/LoadingGif/LoadingGif';
 import { useForm } from 'react-hook-form';
-import ButtonBack from '@/ui/ButtonBack/ButtonBack';
-import { VerificationCodeInput } from '@/ui/VerificationCodeInput/VerificationCodeInput';
+import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
+import { VerificationCodeInput } from '@/src/modules/shared/presentation/components/ui/VerificationCodeInput/VerificationCodeInput';
 import AuthButton from '@/src/modules/auth/presentation/components/ui/AuthButton';
-import PopUp from '@/ui/PopUp/PopUp';
+import PopUp from '@/src/modules/shared/presentation/components/ui/PopUp/PopUp';
 
 interface FormInputs {
   verificationCode: string[];

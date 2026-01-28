@@ -3,12 +3,12 @@ import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useProfileStore } from '@/src/modules/user/application/stores/useProfileStore';
 import { useSession } from 'next-auth/react';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { Dialog, DialogContent } from '@mui/material';
-import ShortButton from '@/ui/NewButtons/ShortButton';
-import { deleteAccountImg } from '@/data/assets/imgDatabaseCloudinary';
+import ShortButton from '@/src/modules/shared/presentation/components/ui/NewButtons/ShortButton';
+import { deleteAccountImg } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import NextImage from 'next/image';
-import ButtonBack from '@/ui/ButtonBack/ButtonBack';
+import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
 import { useRouter } from 'next/navigation';
 import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
 

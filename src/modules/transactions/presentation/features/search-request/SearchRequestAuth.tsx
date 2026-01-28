@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
 import React, { useState } from 'react';
-import InputOnlyLine from '@/ui/InputOnlyLine/InputOnlyLine';
+import InputOnlyLine from '@/src/modules/shared/presentation/components/ui/InputOnlyLine/InputOnlyLine';
 import { RequestSearch } from '@/data/types/data';
 import { SubmitHandler, useForm } from 'react-hook-form';
 
@@ -17,8 +17,8 @@ interface SearchResponse {
   message?: string;
   error?: any;
 }
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
-import useStatusManager from '@/hooks/useStatusManager';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
+import useStatusManager from '@/src/modules/shared/application/hooks/useStatusManager';
 import { searchRequest } from '@/src/modules/transactions/infrastructure/actions/action.searchRecuest';
 import { showStatusAlert } from '@/components/searchRequest/swalConfig';
 import ReactDOMServer from 'react-dom/server';
@@ -32,13 +32,13 @@ import {
   DineroEnCamino,
   Finalizada,
 } from '@/components/searchRequest/icons';
-import LoadingGif from '@/ui/LoadingGif/LoadingGif';
-import ButtonBack from '@/ui/ButtonBack/ButtonBack';
+import LoadingGif from '@/src/modules/shared/presentation/feedback/LoadingGif/LoadingGif';
+import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
 import { useSession } from 'next-auth/react';
-import { searchRequestMovile, searchRequestWeb } from '@/data/assets/imgDatabaseCloudinary';
+import { searchRequestMovile, searchRequestWeb } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 //importamos alert para mostrar los errores.
 import Swal from 'sweetalert2';
-import BottomBorderInput from '@/ui/Input/BottomBorderInput';
+import BottomBorderInput from '@/src/modules/shared/presentation/components/ui/Input/BottomBorderInput';
 
 const SearchRequestAuth = () => {
   const { data: session } = useSession();

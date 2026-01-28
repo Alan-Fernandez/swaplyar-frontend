@@ -3,9 +3,9 @@ import { useSession } from 'next-auth/react';
 import { Controller, SubmitHandler, useForm } from 'react-hook-form';
 import clsx from 'clsx';
 import { FormData } from '@/data/types/repentance/repentance';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import SelectCountry from '@/components/request/form/inputs/SelectCountry';
-import { defaultCountryOptions } from '@/data/defaultCountryOptions';
+import { defaultCountryOptions } from '@/src/modules/shared/infrastructure/constants/defaultCountryOptions';
 import AlertProcess from '@/components/repentance/Alerts/AlertProcess';
 const FormAuth = () => {
   const { isDark } = useDarkTheme();

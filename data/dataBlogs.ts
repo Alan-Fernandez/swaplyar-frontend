@@ -1,4 +1,4 @@
-import { billeterasVirtuales, payonerArg, paypalEnArg } from '@/data/assets/imgDatabaseCloudinary';
+import { billeterasVirtuales, payonerArg, paypalEnArg } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 
 export const dataBlogs = [
   {

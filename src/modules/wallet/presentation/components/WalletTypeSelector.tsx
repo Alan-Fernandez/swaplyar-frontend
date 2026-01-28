@@ -5,10 +5,10 @@ import Image from 'next/image';
 import { ChevronDown } from 'lucide-react';
 import { motion } from 'framer-motion';
 import clsx from 'clsx';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
-import CustomInput from '@/ui/Input/CustomInput';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
+import CustomInput from '@/src/modules/shared/presentation/components/ui/Input/CustomInput';
 import { normalizeType } from '@/lib/admin/normalizeType';
-import { getWalletLogos } from '@/lib/wallet';
+import { getWalletLogos } from '@/src/modules/wallet/infrastructure/utils';
 import { MappedWallet } from '@/src/modules/wallet/domain/types/wallets';
 
 interface WalletSelectProps {

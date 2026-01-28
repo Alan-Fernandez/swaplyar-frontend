@@ -3,8 +3,8 @@
 import Image from 'next/image';
 import * as React from 'react';
 import * as SelectPrimitive from '@radix-ui/react-select';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/ui/Select';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/src/modules/shared/presentation/components/ui/Select';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import {
   PaypalDarkImg,
   PayoneerUsdImg,
@@ -22,8 +22,8 @@ import {
   PayoneerEurImg,
   PayoneerEurDarkImg,
   PixDarkImg,
-} from '@/data/assets/imgDatabaseCloudinary';
-import { cn } from '@/lib/utils';
+} from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import { cn } from '@/src/modules/shared/infrastructure/utils/utils';
 import { normalizeType } from '@/lib/admin/normalizeType';
 import { MappedWallet } from '@/src/modules/wallet/domain/types/wallets';
 

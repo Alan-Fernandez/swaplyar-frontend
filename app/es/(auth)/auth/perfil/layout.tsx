@@ -1,7 +1,7 @@
 'use client';
 
 import { ProfileHeader } from '@/src/modules/user/presentation/components/ProfileHeader'; // Ajusta la ruta si es necesario
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { usePathname } from 'next/navigation';
 
 export default function ProfileLayout({ children }: { children: React.ReactNode }) {

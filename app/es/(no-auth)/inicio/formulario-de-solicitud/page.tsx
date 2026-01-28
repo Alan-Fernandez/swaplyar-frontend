@@ -2,7 +2,7 @@
 import FlyerTrabajo from '@/components/FlyerTrabajo/FlyerTrabajo';
 import RequestAccessGuard from '@/components/request/form/RequestAccessGuard';
 import SolicitudFlowWrapper from '@/components/request/form/SolicitudFlowWrapper';
-import { FlyerGif } from '@/data/assets/imgDatabaseCloudinary';
+import { FlyerGif } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {

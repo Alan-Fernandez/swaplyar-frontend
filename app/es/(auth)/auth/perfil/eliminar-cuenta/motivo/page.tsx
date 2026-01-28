@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ButtonCustom } from '@/ui/ButtonCustom/ButtonCustom';
-import ButtonBack from '@/ui/ButtonBack/ButtonBack'; 
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { ButtonCustom } from '@/src/modules/shared/presentation/components/ui/ButtonCustom';
+import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack'; 
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { Check } from 'lucide-react';
 
 const MotivoPage = () => {

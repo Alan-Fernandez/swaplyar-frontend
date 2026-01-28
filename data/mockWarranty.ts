@@ -1,4 +1,4 @@
-import { Aumeno, Caida, Transacciones } from '@/data/assets/imgDatabaseCloudinary';
+import { Aumeno, Caida, Transacciones } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 
 interface linkType {
   name: string;
