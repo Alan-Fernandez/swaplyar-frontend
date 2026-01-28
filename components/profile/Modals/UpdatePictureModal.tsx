@@ -1,8 +1,8 @@
 'use client';
 
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { useRef } from 'react';
-import LoadingGif from '@/ui/LoadingGif/LoadingGif';
+import LoadingGif from '@/src/modules/shared/presentation/feedback/LoadingGif/LoadingGif';
 
 import clsx from 'clsx';
 

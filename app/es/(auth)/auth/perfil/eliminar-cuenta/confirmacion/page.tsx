@@ -1,10 +1,10 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import ButtonBack from '@/ui/ButtonBack/ButtonBack'; 
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack'; 
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { Check } from 'lucide-react'; 
-import { ButtonCustom } from '@/ui/ButtonCustom/ButtonCustom';
+import { ButtonCustom } from '@/src/modules/shared/presentation/components/ui/ButtonCustom';
 
 export default function ConfirmacionEliminarCuentaPage() {
   const router = useRouter();

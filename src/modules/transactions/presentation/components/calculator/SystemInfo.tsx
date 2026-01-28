@@ -1,7 +1,7 @@
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { useState, useCallback } from 'react';
-import PopUp from '@/ui/PopUp/PopUp';
+import PopUp from '@/src/modules/shared/presentation/components/ui/PopUp/PopUp';
 
 interface SystemInfoProps {
   pointBorder: 'fill' | 'border';

@@ -1,9 +1,9 @@
 'use client';
 import FlyerTrabajo from '@/components/FlyerTrabajo/FlyerTrabajo';
-import { fraudPrevention } from '@/data/assets/imgDatabaseCloudinary';
+import { fraudPrevention } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import FraudDesktop from './desktop/FrausDesktop';
 import FraudMobile from './mobile/FraudMobile';
-import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
+import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
 import { useState } from 'react';
 
 const FraudPrevention = () => {

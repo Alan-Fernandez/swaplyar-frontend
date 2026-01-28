@@ -4,7 +4,7 @@
 import SwapVertIcon from '@mui/icons-material/SwapVert';
 import { System } from '@/data/types/data';
 import clsx from 'clsx';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 
 interface InvertSystemsProps {
   onInvert: () => void;

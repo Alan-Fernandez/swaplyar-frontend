@@ -4,11 +4,11 @@ import {
   SwaplyArLogoSolo,
   SwaplyArlogoWhite,
   SwaplyArlogoMobileWhite,
-} from '@/data/assets/imgDatabaseCloudinary';
+} from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import Image from 'next/image';
-import Switch from '@/ui/top-menu/switch';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
-import CerrarSesion from '@/ui/icons-internal/CerrarSesion/CerrarSesion';
+import Switch from '@/src/modules/shared/presentation/components/navigation/top-menu/switch';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
+import CerrarSesion from '@/src/modules/shared/presentation/components/icons/icons-internal/CerrarSesion/CerrarSesion';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { signOut } from 'next-auth/react';

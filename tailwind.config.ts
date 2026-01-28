@@ -10,6 +10,7 @@ const config: Config = {
     './components/**/*.{js,ts,jsx,tsx,mdx}',
     './ui/**/*.{js,ts,jsx,tsx,mdx}',
     './app/**/*.{js,ts,jsx,tsx,mdx}',
+    "./src/modules/**/*.{js,ts,jsx,tsx,mdx}",
 
     flowbite.content(),
   ],

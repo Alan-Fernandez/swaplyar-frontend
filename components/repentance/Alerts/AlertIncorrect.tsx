@@ -3,8 +3,8 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import Swal from 'sweetalert2';
 import ReactDOMServer from 'react-dom/server';
-import { alertaSirena, alertaSirenaDark } from '@/data/assets/imgDatabaseCloudinary';
-import Arrow from '@/ui/Arrow/Arrow';
+import { alertaSirena, alertaSirenaDark } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import Arrow from '@/src/modules/shared/presentation/components/icons/Arrow/Arrow';
 
 const AlertIncorrect = async ({
   isDark,

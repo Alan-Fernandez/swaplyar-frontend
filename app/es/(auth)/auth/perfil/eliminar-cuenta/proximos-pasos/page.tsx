@@ -2,9 +2,9 @@
 
 import { useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react'; 
-import ButtonBack from '@/ui/ButtonBack/ButtonBack'; 
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
-import { ButtonCustom } from '@/ui/ButtonCustom/ButtonCustom';
+import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack'; 
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
+import { ButtonCustom } from '@/src/modules/shared/presentation/components/ui/ButtonCustom';
 
 const ProximosPasosPage = () => {
   const router = useRouter();

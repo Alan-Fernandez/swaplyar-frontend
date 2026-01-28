@@ -58,7 +58,7 @@ export function buildPaymentMethod(selectedSystem: string, details: Record<strin
   }
 }
 
-export function buildSenderMethod(selectedSystem: string) {
+export function BuildSenderMethod(selectedSystem: string) {
   switch (selectedSystem) {
     case 'paypal':
       return {

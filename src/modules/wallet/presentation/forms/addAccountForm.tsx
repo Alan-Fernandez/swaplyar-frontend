@@ -1,11 +1,11 @@
 'use client';
 
 import { useForm } from 'react-hook-form';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { useEffect, useState, useMemo } from 'react';
 import clsx from 'clsx';
 import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
-import ButtonBack from '@/ui/ButtonBack/ButtonBack';
+import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
 import { MappedWallet } from '@/src/modules/wallet/domain/types/wallets';
 import { normalizeType } from '@/lib/admin/normalizeType';
 import PaymentFields from './PaymentFields';

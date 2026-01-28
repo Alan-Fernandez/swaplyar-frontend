@@ -1,6 +1,6 @@
 'use client';
 
-import CustomInput from '@/ui/Input/CustomInput';
+import CustomInput from '@/src/modules/shared/presentation/components/ui/Input/CustomInput';
 import { detectarTipoPixKey } from '@/src/modules/wallet/domain/validators/validationUtils';
 
 const PixFields = ({ register, errors, defaultValues }: any) => (

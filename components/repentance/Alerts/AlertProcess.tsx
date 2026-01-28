@@ -1,6 +1,6 @@
 import { AlertsProps } from '@/data/types/repentance/repentance';
 import { createRegret } from '@/src/modules/transactions/infrastructure/actions/repentanceForm.action';
-import PopUp from '@/ui/PopUp/PopUp';
+import PopUp from '@/src/modules/shared/presentation/components/ui/PopUp/PopUp';
 
 const AlertProcess = async ({ isDark, transaction_id, dataToSend, setIsLoading }: AlertsProps): Promise<void> => {
   const handleStatusChange = async () => {

@@ -5,7 +5,7 @@ import {
   howToUseDark1,
   howToUseDark2,
   howToUseDark3,
-} from '@/data/assets/imgDatabaseCloudinary';
+} from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 
 export interface IHowToUseListItem {
   item: string;

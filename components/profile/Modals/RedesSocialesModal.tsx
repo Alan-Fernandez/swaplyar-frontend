@@ -6,7 +6,7 @@ import { useSession } from 'next-auth/react';
 import AddSocialNetwork from '../ui/AddSocialNetwork';
 import { useProfileStore, PlataformSocial } from '@/src/modules/user/application/stores/useProfileStore';
 import ProfileModalLayout from './ProfileModalLayout';
-import { IconInstagram, IconFacebook, IconTwitterX, IconLinkedin } from '@/ui/IconsRed';
+import { IconInstagram, IconFacebook, IconTwitterX, IconLinkedin } from '@/src/modules/shared/presentation/components/icons/IconsRed';
 
 type SocialMediaModalProps = {
   show: boolean;

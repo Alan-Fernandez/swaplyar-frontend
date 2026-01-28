@@ -1,9 +1,9 @@
 'use client';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { useForm } from 'react-hook-form';
 import { Dialog, DialogContent } from '@mui/material';
 import { useState } from 'react';
-import { VerificationCodeInput } from '@/ui/VerificationCodeInput/VerificationCodeInput';
+import { VerificationCodeInput } from '@/src/modules/shared/presentation/components/ui/VerificationCodeInput/VerificationCodeInput';
 import { ChevronLeft } from 'lucide-react';
 import clsx from 'clsx';
 import { useSession } from 'next-auth/react';

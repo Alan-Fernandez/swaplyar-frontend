@@ -1,7 +1,7 @@
 import { System } from '@/data/types/data';
 import { StepperState } from '@/data/types/transactions/stepperStoretypes';
 import { ResponseCreateTransaction } from '@/data/types/transactionsBackEnd2';
-import { buildPaymentMethod, buildSenderMethod } from '@/lib/buildPaymentMethod';
+import { buildPaymentMethod, BuildSenderMethod } from '@/lib/BuildPaymentMethod';
 import {
   detectarMail,
   detectarTipoPixKey,
@@ -174,7 +174,7 @@ export const useStepperStore = create<StepperState>((set, get) => ({
         receiver_last_name: stepTwo.receiver_last_name,
       },
       payment_method: {
-        sender: buildSenderMethod(selectedSendingSystem?.id || ''),
+        sender: BuildSenderMethod(selectedSendingSystem?.id || ''),
         receiver: buildPaymentMethod(selectedReceivingSystem?.id || '', receiverDetails),
       },
       amounts: {

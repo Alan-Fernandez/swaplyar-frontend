@@ -1,13 +1,13 @@
 'use client';
 
 import { TransactionCard } from '@/src/modules/transactions/presentation/components/cards/TransactionCard';
-import { Pagination } from '@/ui/Pagination/pagination';
+import { Pagination } from '@/src/modules/shared/presentation/components/layouts/Pagination/pagination';
 import { LoadingState } from '@/components/historial/loadingState';
 import { ErrorState } from '@/components/historial/errorState';
 
 import { useSearchParams, useRouter } from 'next/navigation';
 import { useEffect } from 'react';
-import EmptyStateContainer from '@/ui/EmptyStateContainer/EmptyStateContainer';
+import EmptyStateContainer from '@/src/modules/shared/presentation/components/layouts/EmptyStateContainer/EmptyStateContainer';
 import worldDark from '@/public/icons/worldDark';
 import worldLight from '@/public/icons/worldLight';
 import { useTransactions } from '../../../application/hooks/useTransactions';

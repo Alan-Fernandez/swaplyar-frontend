@@ -1,14 +1,14 @@
 'use client';
 import React from 'react';
 import Form from './form/Form';
-import { regretsPc } from '@/data/assets/imgDatabaseCloudinary';
+import { regretsPc } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import Image from 'next/image';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
-import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
-import { regretsPhone } from '@/data/assets/imgDatabaseCloudinary';
-import ButtonBack from '@/ui/ButtonBack/ButtonBack';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
+import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
+import { regretsPhone } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
 import clsx from 'clsx';
-import ShortButton from '@/ui/NewButtons/ShortButton';
+import ShortButton from '@/src/modules/shared/presentation/components/ui/NewButtons/ShortButton';
 
 const RepentanceForm = () => {
   const { isDark } = useDarkTheme();

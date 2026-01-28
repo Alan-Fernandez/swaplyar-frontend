@@ -3,7 +3,7 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { ChevronDown, ArrowLeft, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
-import EmptyStateContainer from '@/ui/EmptyStateContainer/EmptyStateContainer';
+import EmptyStateContainer from '@/src/modules/shared/presentation/components/layouts/EmptyStateContainer/EmptyStateContainer';
 import giftLight from '@/public/icons/giftLight';
 import giftdDark from '@/public/icons/giftDark';
 

@@ -1,16 +1,16 @@
 'use client';
 import React, { useState, useMemo, useCallback } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import PaginationButtons from '@/ui/PaginationButtonsProps/PaginationButtonsProps';
-import ImageCarousel from '@/ui/ImageCarousel/imageCarousel';
-import SkeletonLoader from '@/ui/SkeletonLoader/SkeletonLoader';
+import PaginationButtons from '@/src/modules/shared/presentation/components/layouts/PaginationButtonsProps/PaginationButtonsProps';
+import ImageCarousel from '@/src/modules/shared/presentation/components/ui/ImageCarousel/imageCarousel';
+import SkeletonLoader from '@/src/modules/shared/presentation/components/layouts/SkeletonLoader/SkeletonLoader';
 import BlogPostCard from './BlogPostCard/BlogPostCard';
-import { gifImage } from '@/data/assets/img-database';
+import { gifImage } from '@/src/modules/shared/infrastructure/assets/img-database';
 import useBlogStore from '@/context/store/useBlogStore';
-import useFetchBlogs from '@/hooks/useFetchBlogs/useFetchBlogs';
-import SearchInput from '@/ui/SearchInput/SearchInput';
-import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
-import { paypalEnArg } from '@/data/assets/imgDatabaseCloudinary';
+import useFetchBlogs from '@/src/modules/shared/application/hooks/useFetchBlogs';
+import SearchInput from '@/src/modules/shared/presentation/components/ui/SearchInput/SearchInput';
+import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
+import { paypalEnArg } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 
 interface BlogProps {
   currentPage: number;

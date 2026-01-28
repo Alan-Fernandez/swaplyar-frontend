@@ -9,7 +9,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import { Swiper as SwiperType } from 'swiper/types';
-import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
+import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
 
 const AuthForm: React.FC = () => {
   const { view, setView } = useStore();

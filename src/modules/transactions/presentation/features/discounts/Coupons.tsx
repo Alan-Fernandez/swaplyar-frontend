@@ -3,8 +3,8 @@
 import { useRewardsStore } from '@/context/store/useRewardsStore';
 
 import Image from 'next/image';
-import { yellowStar } from '@/data/assets/imgDatabaseCloudinary';
-import { IconTrophy } from '@/ui/IconTrophy/IconTrophy';
+import { yellowStar } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import { IconTrophy } from '@/src/modules/shared/presentation/components/icons/IconTrophy/IconTrophy';
 import CouponCard from './CouponCard';
 import ManualCouponInput from './ManualCouponInput';
 

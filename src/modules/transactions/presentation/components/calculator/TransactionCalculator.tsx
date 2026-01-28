@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useSystemStore } from '@/context/store/useSystemStore';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAmountCalculator } from '@/src/modules/transactions/application/hooks/useAmountCalculator';
-import { useSystemSelection } from '@/hooks/useSystemSelection';
+import { useSystemSelection } from '@/src/modules/shared/application/hooks/useSystemSelection';
 import useControlRouteRequestStore from '@/context/store/controlRouteRequestStore';
 //store
 import { getExchangeRateStore } from '@/context/store/exchangeRateStore';
@@ -17,7 +17,7 @@ import { validSendReceive } from '@/lib/currencyApis';
 import { calculateSendAmountFromReceive } from '@/lib/calculateSendAmountFromReceive';
 //components y otros
 import InvertSystems from './InvertSystems';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import TransactionSection from '@/src/modules/transactions/presentation/components/calculator/TransactionSection';
 import clsx from 'clsx';
 import AuthButton from '@/src/modules/auth/presentation/components/ui/AuthButton';

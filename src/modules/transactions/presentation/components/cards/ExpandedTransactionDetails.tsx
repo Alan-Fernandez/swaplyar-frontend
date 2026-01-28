@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Button } from '@/ui/Button';
+import { Button } from '@/src/modules/shared/presentation/components/ui/Button';
 import type { TransactionData } from '@/data/types/transaction';
 import { getEstadoEspanol, getPlatformDisplayName } from '../../../../../../lib/transactionHelpers';
 import LabelValueRow from '../../../../../../components/historial/ui/LabelValueRow';

@@ -13,10 +13,9 @@ const AplicationStateContainer = dynamic(
 import { signOut, useSession } from 'next-auth/react';
 import { useVerificationStore } from '../../../application/stores/useVerificationStore';
 import { shallow } from 'zustand/shallow';
-import { swaplyPlusRewards } from '@/data/assets/imgDatabaseCloudinary';
-import { fetchAndHandleVerificationStatus } from '@/lib/verificationHandlers';
+import { swaplyPlusRewards } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import { fetchAndHandleVerificationStatus } from '@/src/modules/shared/infrastructure/utils/verificationHandlers';
 import RewardsHistoryAccordion from './components/RewardsHistoryAccordion';
-import mockHistory from '../../../infrastructure/mocks/mockHistory'; //para probar paginacion de historial
 
 declare module 'next-auth' {
   interface Session {
@@ -98,7 +97,7 @@ const SwaplyPlusRewards = ({ RewardsData }: { RewardsData: PlusRewards }) => {
         setStatus,
         setShowRejectedMessage,
         setShowApprovedMessage,
-        update: safeUpdate, // safeUpdate sigue pasando, pero no se usa dentro del handler
+        update: safeUpdate,
         session,
       });
 
@@ -142,7 +141,6 @@ const SwaplyPlusRewards = ({ RewardsData }: { RewardsData: PlusRewards }) => {
           console.log('Length:', dataHistory?.length);
           setHistory(Array.isArray(dataHistory) ? dataHistory : []);
         } else if (resHistory.status === 404) {
-          // Usuario sin verificación - inicializar con array vacío
           setHistory([]);
           console.log('Usuario sin historial de recompensas (verificación no encontrada)');
         } else {

@@ -3,12 +3,12 @@
 import { useEffect, useState } from 'react';
 import { useForm, SubmitHandler } from 'react-hook-form';
 import { FormValues } from '@/data/types/data';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import clsx from 'clsx';
 import { useSession } from 'next-auth/react';
-import LoadingGif from '@/ui/LoadingGif/LoadingGif';
-import { PopUp } from '../PopUp/PopUp';
-import CustomInput from '@/ui/Input/CustomInput';
+import LoadingGif from '@/src/modules/shared/presentation/feedback/LoadingGif/LoadingGif';
+import { PopUp } from '../../src/modules/shared/presentation/components/ui/PopUp/PopUp';
+import CustomInput from '@/src/modules/shared/presentation/components/ui/Input/CustomInput';
 import TextAreaContact from './TextAreaContact';
 import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
 

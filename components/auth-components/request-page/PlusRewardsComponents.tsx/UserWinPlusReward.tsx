@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { userWinReward } from '@/data/assets/imgDatabaseCloudinary';
+import { userWinReward } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 
 export default function UserWinPlusReward() {
   return (

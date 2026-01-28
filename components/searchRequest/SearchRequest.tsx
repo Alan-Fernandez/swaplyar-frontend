@@ -1,18 +1,18 @@
 'use client';
 import Image from 'next/image';
 import React, { useEffect, useState } from 'react';
-import InputOnlyLine from '@/ui/InputOnlyLine/InputOnlyLine';
+import InputOnlyLine from '@/src/modules/shared/presentation/components/ui/InputOnlyLine/InputOnlyLine';
 import { RequestSearch } from '@/data/types/data';
 import { SubmitHandler, useForm } from 'react-hook-form';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
-import useStatusManager from '@/hooks/useStatusManager';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
+import useStatusManager from '@/src/modules/shared/application/hooks/useStatusManager';
 import { searchRequest } from '@/src/modules/transactions/infrastructure/actions/action.searchRecuest';
 import FlyerTrabajo from '../FlyerTrabajo/FlyerTrabajo';
-import ButtonBack from '@/ui/ButtonBack/ButtonBack';
-import { FlyerGif, searchRequestMovile, searchRequestWeb } from '@/data/assets/imgDatabaseCloudinary';
-import PopUp from '@/ui/PopUp/PopUp';
-import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
-import BottomBorderInput from '@/ui/Input/BottomBorderInput';
+import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
+import { FlyerGif, searchRequestMovile, searchRequestWeb } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import PopUp from '@/src/modules/shared/presentation/components/ui/PopUp/PopUp';
+import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
+import BottomBorderInput from '@/src/modules/shared/presentation/components/ui/Input/BottomBorderInput';
 import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
 
 interface SearchResponse {

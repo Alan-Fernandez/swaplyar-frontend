@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { ChevronDown, ChevronUp, Star } from 'lucide-react';
-import { Card, CardContent } from '@/ui/Card';
+import { Card, CardContent } from '@/src/modules/shared/presentation/components/ui/Card';
 import Image from 'next/image';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import ReusableWalletCard from './walletCard';
 import { mapWalletDetails } from '@/src/modules/wallet/infrastructure/mappers/mapWalletDetails';
 import { MappedWallet } from '@/src/modules/wallet/domain/types/wallets';
@@ -25,7 +25,7 @@ import {
   WiseEurDarkImg,
   PayoneerEurImg,
   PayoneerEurDarkImg,
-} from '@/data/assets/imgDatabaseCloudinary';
+} from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 
 interface WalletGroupCardProps {
   type: string;

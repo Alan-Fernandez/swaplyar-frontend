@@ -1,6 +1,6 @@
 import React from 'react';
 import { FieldErrors, UseFormGetValues, UseFormRegister, UseFormWatch } from 'react-hook-form';
-import CustomInput from '@/ui/Input/CustomInput';
+import CustomInput from '@/src/modules/shared/presentation/components/ui/Input/CustomInput';
 
 interface StepTwoWiseProps {
   register: UseFormRegister<any>;

@@ -1,13 +1,13 @@
 'use client';
 import clsx from 'clsx';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import Image from 'next/image';
 import { howToUseData, IHowToUse, IHowToUseListItem } from '@/data/howToUseData';
-import AnimatedBlurredCircles from '../animations/AnimatedBlurredCircles';
+import AnimatedBlurredCircles from '../../src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
 import FlyerTrabajo from '@/components/FlyerTrabajo/FlyerTrabajo';
-import QuestionHowToUse from '../QuestionHowToUse/QuestionHowToUse';
-import { FlyerGif, howToUseDark, howToUse } from '@/data/assets/imgDatabaseCloudinary';
-import ShortButton from '../NewButtons/ShortButton';
+import QuestionHowToUse from '../../src/modules/shared/presentation/components/ui/QuestionHowToUse/QuestionHowToUse';
+import { FlyerGif, howToUseDark, howToUse } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import ShortButton from '../../src/modules/shared/presentation/components/ui/NewButtons/ShortButton';
 
 export default function SwaplyArInstructions() {
   const { isDark } = useDarkTheme();

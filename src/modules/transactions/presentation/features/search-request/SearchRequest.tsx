@@ -1,13 +1,13 @@
 'use client';
 import { fetchTransactionById, TransactionRequestData } from '@/src/modules/transactions/infrastructure/actions/editRequest.action';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import VerifycodeEditRequest from '../edit-request/VerifyCodeEditRequest';
-import ButtonBack from '@/ui/ButtonBack/ButtonBack';
+import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
 import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
-import BottomBorderInput from '@/ui/Input/BottomBorderInput';
-import PopUp from '@/ui/PopUp/PopUp';
+import BottomBorderInput from '@/src/modules/shared/presentation/components/ui/Input/BottomBorderInput';
+import PopUp from '@/src/modules/shared/presentation/components/ui/PopUp/PopUp';
 
 interface FormValues {
   transaccionId: string;

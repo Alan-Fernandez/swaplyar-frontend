@@ -7,7 +7,7 @@ import clsx from 'clsx';
 import { ICardRecomendationProps } from './types';
 import Link from 'next/link';
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, SquareArrowOutUpRight } from 'lucide-react';
-import { nube2, plane } from '@/data/assets/imgDatabaseCloudinary';
+import { nube2, plane } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 
 export const CardRecomendation: React.FC<ICardRecomendationProps> = ({ items }) => {
   const [currentIndex, setCurrentIndex] = useState(0);

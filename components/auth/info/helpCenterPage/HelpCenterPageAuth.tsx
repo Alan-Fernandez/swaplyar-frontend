@@ -1,8 +1,8 @@
 'use client';
 import ContactForm from '@/ui/contact-form/ContactForm';
 import Image from 'next/image';
-import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import Link from 'next/link';
 import { sectionBottomHelpCenter, sectionLinksHelpCenter } from '@/data/sectionHelpCenter';
 import clsx from 'clsx';

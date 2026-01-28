@@ -1,9 +1,9 @@
 'use client';
 
-import TrashButton from '@/ui/TrashButton/TrashButton';
-import LoadingGif from '@/ui/LoadingGif/LoadingGif';
+import TrashButton from '@/src/modules/shared/presentation/components/ui/TrashButton/TrashButton';
+import LoadingGif from '@/src/modules/shared/presentation/feedback/LoadingGif/LoadingGif';
 import { useState } from 'react';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { Pencil, Star } from 'lucide-react';
 
 interface DetailItem {

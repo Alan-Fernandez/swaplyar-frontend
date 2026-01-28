@@ -1,6 +1,6 @@
-import NotFoundComponent from '@/components/error/errorComponent';
-import Footer from '@/components/footer/Footer';
-import { TopMenu } from '@/ui/top-menu/TopMenu';
+import NotFoundComponent from '@/src/modules/shared/presentation/feedback/error/errorComponent';
+import Footer from '@/src/modules/shared/presentation/components/layouts/footer/Footer';
+import { TopMenu } from '@/src/modules/shared/presentation/components/navigation/top-menu/TopMenu';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {

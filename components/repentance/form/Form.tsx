@@ -2,16 +2,16 @@ import React, { useCallback, useState } from 'react';
 import { Controller, SubmitHandler, useForm } from 'react-hook-form';
 import clsx from 'clsx';
 import { FormData } from '@/data/types/repentance/repentance';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import SelectCountry from '@/components/request/form/inputs/SelectCountry';
-import { defaultCountryOptions } from '@/data/defaultCountryOptions';
+import { defaultCountryOptions } from '@/src/modules/shared/infrastructure/constants/defaultCountryOptions';
 import AlertProcess from '../Alerts/AlertProcess';
-import { validatePhoneNumber } from '@/lib/validatePhoneNumber';
+import { validatePhoneNumber } from '@/src/modules/shared/infrastructure/utils/validatePhoneNumber';
 import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
-import BottomBorderInput from '@/ui/Input/BottomBorderInput';
+import BottomBorderInput from '@/src/modules/shared/presentation/components/ui/Input/BottomBorderInput';
 import TextAreaContact from '@/ui/contact-form/TextAreaContact';
-import ButtonBack from '@/ui/ButtonBack/ButtonBack';
-import ShortButton from '@/ui/NewButtons/ShortButton';
+import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
+import ShortButton from '@/src/modules/shared/presentation/components/ui/NewButtons/ShortButton';
 import AuthButton from '@/src/modules/auth/presentation/components/ui/AuthButton';
 
 const Form = () => {

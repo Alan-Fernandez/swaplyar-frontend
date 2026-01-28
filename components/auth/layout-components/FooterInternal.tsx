@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { SwaplyArLogoLightTheme, SwaplyArLogoDarkTheme } from '@/data/assets/imgDatabaseCloudinary';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
-import { FooterLink } from '@/components/footer/FooterLink/FooterLink';
+import { SwaplyArLogoLightTheme, SwaplyArLogoDarkTheme } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
+import { FooterLink } from '@/src/modules/shared/presentation/components/layouts/footer/FooterLink/FooterLink';
 import FooterIconos from './FooterIconos';
 
 export const FooterInternal = () => {

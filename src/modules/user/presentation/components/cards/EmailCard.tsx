@@ -1,4 +1,4 @@
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { MdOutlineEmail } from 'react-icons/md';
 import { useProfileStore } from '@/src/modules/user/application/stores/useProfileStore';
 

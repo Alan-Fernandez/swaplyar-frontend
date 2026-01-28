@@ -1,5 +1,5 @@
-import LoadingGif from '@/ui/LoadingGif/LoadingGif';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import LoadingGif from '@/src/modules/shared/presentation/feedback/LoadingGif/LoadingGif';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import clsx from 'clsx';
 import { MdOutlineClose } from 'react-icons/md';
 interface DeletePictureModalProps {

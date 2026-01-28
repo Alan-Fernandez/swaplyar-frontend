@@ -1,7 +1,7 @@
 // AboutUs.tsx
 'use client';
 import Image from 'next/image';
-import CaedAboutUs from '@/ui/cards/caed-about-us/caed-about-us';
+import CaedAboutUs from '@/src/modules/shared/presentation/components/ui/cards/caed-about-us/caed-about-us';
 import FlyerTrabajo from '../FlyerTrabajo/FlyerTrabajo';
 import Link from 'next/link';
 import {
@@ -11,9 +11,9 @@ import {
   Eficiencia,
   FlyerGif,
   swaplyArCEO,
-} from '@/data/assets/imgDatabaseCloudinary';
-import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+} from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import './about.css';
 
 const cardsData = [

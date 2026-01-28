@@ -3,9 +3,9 @@
 import React, { useEffect } from 'react';
 import InfoBlock from '@/components/InfoBlock/InfoBlock';
 import FlyerTrabajo from '@/components/FlyerTrabajo/FlyerTrabajo';
-import ConversionInstructions from '@/ui/Conversion-Instructions/ConversionInstructions';
-import { FlyerGif, RecargaPaypal, UsdArs, homeSearch } from '@/data/assets/imgDatabaseCloudinary';
-import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
+import ConversionInstructions from '@/src/modules/transactions/presentation/components/Conversion-Instructions/ConversionInstructions';
+import { FlyerGif, RecargaPaypal, UsdArs, homeSearch } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
 import { useSystemStore } from '@/context/store/useSystemStore';
 import Recommendations from '../Recomendations/Recomendations';
 import Link from 'next/link';

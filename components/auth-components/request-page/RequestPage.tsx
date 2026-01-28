@@ -5,7 +5,7 @@ import { IDiscountsObject } from '@/data/types/discounts/discounts';
 import { getDiscounts } from '@/src/modules/transactions/infrastructure/actions/discounts/discounts.action';
 import { Suspense } from 'react';
 import { AdminDiscountsResponse, UserStarsAndAmount } from '@/data/types/discounts/adminDiscounts';
-import { star } from '@/data/assets/imgDatabaseCloudinary';
+import { star } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import { getUserStarsAndAmount } from '@/src/modules/transactions/infrastructure/actions/discounts/userStarsAndAmount.action';
 
 export default async function RequestPage() {

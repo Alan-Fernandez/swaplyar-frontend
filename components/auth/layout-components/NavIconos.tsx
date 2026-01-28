@@ -1,8 +1,8 @@
 'use client';
 import { useState } from 'react';
 import NavIcono from './NavIcono';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
-import { iconos } from '@/data/iconosNavFooterData';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
+import { iconos } from '@/src/modules/shared/presentation/components/navigation/iconosNavFooterData';
 import { usePathname } from 'next/navigation';
 
 export default function NavIconos() {

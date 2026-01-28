@@ -4,13 +4,13 @@ import { useForm, SubmitHandler } from 'react-hook-form';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import useEmailVerificationStore from '@/context/store/emailVerificationStore';
 
 import { requestLoginCode } from '@/src/modules/auth/infrastructure/actions/login.action';
 
-import CustomInput from '@/ui/Input/CustomInput';
-import ShortButton from '@/ui/NewButtons/ShortButton';
+import CustomInput from '@/src/modules/shared/presentation/components/ui/Input/CustomInput';
+import ShortButton from '@/src/modules/shared/presentation/components/ui/NewButtons/ShortButton';
 import AuthTitle from '../ui/AuthTitle';
 import AuthSeparator from '../ui/AuthSeparator';
 import AuthButton from '../ui/AuthButton';

@@ -1,21 +1,21 @@
 'use client';
 import SelectCountry from '@/components/request/form/inputs/SelectCountry';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useProfileStore } from '@/src/modules/user/application/stores/useProfileStore';
 import { CountryOption } from '@/data/types/request/request';
 import { useSession } from 'next-auth/react';
-import { validatePhoneNumber } from '@/lib/validatePhoneNumber';
+import { validatePhoneNumber } from '@/src/modules/shared/infrastructure/utils/validatePhoneNumber';
 import { Dialog, DialogContent } from '@mui/material';
-import CustomInput from '@/ui/Input/CustomInput';
-import { defaultCountryOptions } from '@/data/defaultCountryOptions';
+import CustomInput from '@/src/modules/shared/presentation/components/ui/Input/CustomInput';
+import { defaultCountryOptions } from '@/src/modules/shared/infrastructure/constants/defaultCountryOptions';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import clsx from 'clsx';
 import { ChevronLeft } from 'lucide-react';
 import Swal from 'sweetalert2';
-import ButtonBack from '@/ui/ButtonBack/ButtonBack';
+import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
 import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
 
 interface WhatsappVerificationProps {

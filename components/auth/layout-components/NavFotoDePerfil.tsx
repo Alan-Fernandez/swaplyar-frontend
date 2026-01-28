@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import React from 'react';
 import Image from 'next/image';
-import { avatarUser1 } from '@/data/assets/imgDatabaseCloudinary';
+import { avatarUser1 } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import { useProfileStore } from '@/src/modules/user/application/stores/useProfileStore';
 import { useSession } from 'next-auth/react';
 interface Props {

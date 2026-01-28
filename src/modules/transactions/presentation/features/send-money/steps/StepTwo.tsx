@@ -9,9 +9,9 @@ import { useSystemStore } from '@/context/store/useSystemStore';
 import useWalletStore from '@/src/modules/wallet/application/stores/useWalletStore';
 import { StepTwoData } from '@/data/types/transactions/stepperStoretypes';
 import clsx from 'clsx';
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import AuthButton from '@/src/modules/auth/presentation/components/ui/AuthButton';
-import ArrowUp from '@/ui/ArrowUp/ArrowUp';
+import ArrowUp from '@/src/modules/shared/presentation/components/icons/ArrowUp/ArrowUp';
 
 // Carga diferida de los sub-formularios
 const StepTwoBank = dynamic(() => import('../../../../../../../components/request/form/steps/stepsTwoOptions/StepTwoBank'));
