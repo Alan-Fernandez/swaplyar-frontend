@@ -2,7 +2,7 @@
 
 'use server';
 
-import { signIn } from '@/auth';
+import { signIn } from '@/src/modules/auth/auth';
 
 export const registerUser = async (email: string, verificationCode: string) => {
   try {

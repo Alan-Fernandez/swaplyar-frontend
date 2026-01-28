@@ -25,7 +25,7 @@ import {
 } from '@/data/assets/imgDatabaseCloudinary';
 import { cn } from '@/lib/utils';
 import { normalizeType } from '@/lib/admin/normalizeType';
-import { MappedWallet } from '@/data/types/wallets';
+import { MappedWallet } from '@/src/modules/wallet/domain/types/wallets';
 
 interface WalletSelectProps {
   filteredWallets: MappedWallet[];

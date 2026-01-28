@@ -1,5 +1,5 @@
 'use server';
-import auth from '@/auth';
+import auth from '@/src/modules/auth/auth';
 import {
   VerifyForm,
   VerificationResponse,

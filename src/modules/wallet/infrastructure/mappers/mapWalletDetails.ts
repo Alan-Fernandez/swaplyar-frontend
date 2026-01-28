@@ -1,4 +1,4 @@
-import { MappedWallet } from '@/data/types/wallets';
+import { MappedWallet } from '@/src/modules/wallet/domain/types/wallets';
 
 interface DetailItem {
   label: string;

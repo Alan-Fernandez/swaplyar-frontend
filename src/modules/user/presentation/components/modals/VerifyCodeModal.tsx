@@ -5,12 +5,12 @@ import { Dialog, DialogContent } from '@mui/material';
 import { useState } from 'react';
 import { VerificationCodeInput } from '@/ui/VerificationCodeInput/VerificationCodeInput';
 import { ChevronLeft } from 'lucide-react';
-import ButtonAuth from '@/components/auth/AuthButton';
 import clsx from 'clsx';
 import { useSession } from 'next-auth/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import { showSwalAlert, showWhatsAppAlert } from '@/config/swalConfig';
+import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
 
 interface VerificationCodeForm {
   verificationCode: string[];

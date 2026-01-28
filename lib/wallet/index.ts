@@ -3,12 +3,12 @@
  */
 
 // Logos y estilos
-export { getWalletLogos, getWalletLogoForTheme } from '@/data/mappers/wallet/getWalletLogos';
-export type { WalletLogosPair } from '@/data/mappers/wallet/getWalletLogos';
+export { getWalletLogos, getWalletLogoForTheme } from '@/src/modules/wallet/infrastructure/mappers/getWalletLogos';
+export type { WalletLogosPair } from '@/src/modules/wallet/infrastructure/mappers/getWalletLogos';
 
 // Tipos de pago y utilidades
-export { getAccountTypeName, getNormalizedPaymentType } from './paymentTypeUtils';
+export { getAccountTypeName, getNormalizedPaymentType } from '../../src/modules/wallet/infrastructure/utils/paymentTypeUtils';
 
 // Mapeo de wallets desde API
-export { mapWalletFromApi } from '@/data/mappers/wallet/mapWalletFromApi';
-export { mapWalletDetails } from '@/data/mappers/wallet/mapWalletDetails';
+export { mapWalletFromApi } from '@/src/modules/wallet/infrastructure/mappers/mapWalletFromApi';
+export { mapWalletDetails } from '@/src/modules/wallet/infrastructure/mappers/mapWalletDetails';

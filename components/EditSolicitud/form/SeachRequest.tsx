@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import VerifycodeEditRequest from '../VerifyCodeEditRequest/VerifyCodeEditRequest';
 import ButtonBack from '@/ui/ButtonBack/ButtonBack';
-import ButtonAuth from '@/components/auth/AuthButton';
+import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
 import BottomBorderInput from '@/ui/Input/BottomBorderInput';
 import PopUp from '@/ui/PopUp/PopUp';
 

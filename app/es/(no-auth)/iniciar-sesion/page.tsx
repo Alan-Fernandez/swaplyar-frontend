@@ -1,8 +1,8 @@
-import { LoginForm } from '@/components/auth/auth-form-login';
 import FlyerTrabajo from '@/components/FlyerTrabajo/FlyerTrabajo';
 import AnimatedBlurredCircles from '@/ui/animations/AnimatedBlurredCircles';
 import { FlyerTrabajoImg } from '@/data/assets/imgDatabaseCloudinary';
 import { Metadata } from 'next';
+import { LoginForm } from '@/src/modules/auth/presentation/components/forms/auth-form-login';
 
 export const metadata: Metadata = {
   title: 'Inicia Sesión | Accede a Beneficios',

@@ -7,12 +7,12 @@ import SelectCountry from '@/components/request/form/inputs/SelectCountry';
 import { defaultCountryOptions } from '@/data/defaultCountryOptions';
 import AlertProcess from '../Alerts/AlertProcess';
 import { validatePhoneNumber } from '@/lib/validatePhoneNumber';
-import ButtonAuth from '@/components/auth/AuthButton';
+import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
 import BottomBorderInput from '@/ui/Input/BottomBorderInput';
 import TextAreaContact from '@/ui/contact-form/TextAreaContact';
 import ButtonBack from '@/ui/ButtonBack/ButtonBack';
 import ShortButton from '@/ui/NewButtons/ShortButton';
-import AuthButton from '@/components/auth/AuthButton';
+import AuthButton from '@/src/modules/auth/presentation/components/ui/AuthButton';
 
 const Form = () => {
   const [isFocused, setIsFocused] = useState(false);

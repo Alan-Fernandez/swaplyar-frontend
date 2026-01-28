@@ -5,7 +5,7 @@ import { memo, useEffect, useMemo, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { useSystemStore } from '@/context/store/useSystemStore';
 import dynamic from 'next/dynamic';
-import AuthButton from '@/components/auth/AuthButton';
+import AuthButton from '@/src/modules/auth/presentation/components/ui/AuthButton';
 import NETWORKS_DATA from '@/ui/PopUp/networksData';
 import clsx from 'clsx';
 import PopUp from '@/ui/PopUp/PopUp';

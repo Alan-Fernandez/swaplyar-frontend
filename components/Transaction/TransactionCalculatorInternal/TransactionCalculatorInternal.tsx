@@ -11,7 +11,7 @@ import useControlRouteRequestStore from '@/context/store/controlRouteRequestStor
 // Store
 import { getExchangeRateStore } from '@/context/store/exchangeRateStore';
 import { CouponInstance, useRewardsStore } from '@/context/store/useRewardsStore';
-import useWalletStore from '@/context/store/useWalletStore';
+import useWalletStore from '@/src/modules/wallet/application/stores/useWalletStore';
 
 // Utils
 // Data de las monedas y sistemas

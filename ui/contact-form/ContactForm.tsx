@@ -10,7 +10,7 @@ import LoadingGif from '@/ui/LoadingGif/LoadingGif';
 import { PopUp } from '../PopUp/PopUp';
 import CustomInput from '@/ui/Input/CustomInput';
 import TextAreaContact from './TextAreaContact';
-import ButtonAuth from '@/components/auth/AuthButton';
+import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
 
 const NEXT_PUBLIC_BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 

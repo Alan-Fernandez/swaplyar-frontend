@@ -5,13 +5,12 @@ import { useProfileStore } from '@/src/modules/user/application/stores/useProfil
 import { useSession } from 'next-auth/react';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import { Dialog, DialogContent } from '@mui/material';
-import { ChevronLeft } from 'lucide-react';
-import ButtonAuth from '@/components/auth/AuthButton';
 import ShortButton from '@/ui/NewButtons/ShortButton';
 import { deleteAccountImg } from '@/data/assets/imgDatabaseCloudinary';
 import NextImage from 'next/image';
 import ButtonBack from '@/ui/ButtonBack/ButtonBack';
 import { useRouter } from 'next/navigation';
+import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
 
 type CloseAccountModalProps = {
   show: boolean;

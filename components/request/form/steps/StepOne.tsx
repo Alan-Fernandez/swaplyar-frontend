@@ -3,7 +3,7 @@ import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import ArrowUp from '@/ui/ArrowUp/ArrowUp';
 //stores
 import { useStepperStore } from '@/context/store/stateStepperStore';
-import useWalletStore from '@/context/store/useWalletStore';
+import useWalletStore from '@/src/modules/wallet/application/stores/useWalletStore';
 //types
 import { CountryOption } from '@/data/types/request/request';
 //comonents y otros
@@ -13,7 +13,7 @@ import SelectCountry from '../inputs/SelectCountry';
 import CustomInput from '@/ui/Input/CustomInput';
 import { validatePhoneNumber } from '@/lib/validatePhoneNumber';
 import { defaultCountryOptions } from '@/data/defaultCountryOptions';
-import AuthButton from '@/components/auth/AuthButton';
+import AuthButton from '@/src/modules/auth/presentation/components/ui/AuthButton';
 import clsx from 'clsx';
 
 interface FormData {

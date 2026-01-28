@@ -13,10 +13,10 @@ import userInfoStore from '@/src/modules/user/application/stores/userInfoStore';
 import LoadingGif from '@/ui/LoadingGif/LoadingGif';
 
 import CustomInput from '@/ui/Input/CustomInput';
-import AuthButton from './AuthButton';
-import AuthTitle from './AuthTitle';
+import AuthButton from '../ui/AuthButton';
+import AuthTitle from '../ui/AuthTitle';
 import ShortButton from '@/ui/NewButtons/ShortButton';
-import AuthSeparator from './AuthSeparator';
+import AuthSeparator from '../ui/AuthSeparator';
 
 type FormInputs = {
   firstName: string;

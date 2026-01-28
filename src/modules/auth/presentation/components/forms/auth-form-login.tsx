@@ -1,16 +1,19 @@
 'use client';
 
 import { useForm, SubmitHandler } from 'react-hook-form';
-import { useState } from 'react'; // Importa useEffect
-import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+
+import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import useEmailVerificationStore from '@/context/store/emailVerificationStore';
-import AuthTitle from './AuthTitle';
-import AuthButton from './AuthButton';
-import AuthSeparator from './AuthSeparator';
+
+import { requestLoginCode } from '@/src/modules/auth/infrastructure/actions/login.action';
+
 import CustomInput from '@/ui/Input/CustomInput';
 import ShortButton from '@/ui/NewButtons/ShortButton';
-const NEXT_PUBLIC_BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
+import AuthTitle from '../ui/AuthTitle';
+import AuthSeparator from '../ui/AuthSeparator';
+import AuthButton from '../ui/AuthButton';
 
 type FormInputs = {
   email: string;
@@ -22,35 +25,40 @@ export const LoginForm = () => {
     handleSubmit,
     watch,
     formState: { errors },
-    clearErrors,
-  } = useForm<FormInputs>({});
+  } = useForm<FormInputs>({
+    mode: 'onChange' // Valida mientras escribes
+  });
+  
   const [loading, setLoading] = useState(false);
-  const { setEmail } = useEmailVerificationStore(); // Zustand action para guardar el email
-  const { isDark } = useDarkTheme();
-  const router = useRouter(); // Utiliza useRouter para redirigir después de ingresar el email
   const [errorMessage, setErrorMessage] = useState<string>('');
+  
+  const { setEmail } = useEmailVerificationStore();
+  const { isDark } = useDarkTheme();
+  const router = useRouter();
 
   const submitEmail: SubmitHandler<FormInputs> = async ({ email }) => {
     setLoading(true);
-    try {
-      // Llamar a la API que envía el código al email
-      const response = await fetch(`${NEXT_PUBLIC_BACKEND_URL}/login/email/send`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email }),
-      });
+    setErrorMessage(''); // Limpiamos errores viejos
 
-      setEmail(email); // Guardar el email en Zustand
-      setTimeout(() => {
-        setLoading(false);
+    try {
+      // 1. Llamamos al Action (El fetch ya no está aquí)
+      const result = await requestLoginCode(email);
+
+      if (result.ok) {
+        // 2. Éxito: Guardamos en el store
+        setEmail(email);
+        
+        // 3. Redirección INMEDIATA (Sin setTimeout)
         router.push('/es/iniciar-sesion/verificacion-email');
-      }, 3000); // Redirigir a la página de verificación
+      } else {
+        // 4. Error Lógico: El backend dijo que no (ej: Usuario no encontrado)
+        setErrorMessage(result.message);
+        setLoading(false); // Paramos el loading para que pueda intentar de nuevo
+      }
     } catch (error) {
+      console.error('Error crítico:', error);
+      setErrorMessage('Hubo un error inesperado. Inténtalo más tarde.');
       setLoading(false);
-      console.error('Error al enviar el código:', error);
-      setErrorMessage('Hubo un error inesperado, vuelve a intentarlo más tarde.');
     }
   };
 
@@ -80,7 +88,7 @@ export const LoginForm = () => {
         />
 
         <AuthButton
-          label="Ingresar"
+          label={loading ? "Enviando..." : "Ingresar"}
           disabled={loading || !watch('email') || !!errors.email}
           loading={loading}
           isDark={isDark}
@@ -89,9 +97,18 @@ export const LoginForm = () => {
 
         <AuthSeparator />
 
-        <ShortButton href="/es/registro" text="Registrate aquí" className="max-h-[42px] !w-full md:text-lg" />
+        <ShortButton 
+          href="/es/registro" 
+          text="Registrate aquí" 
+          className="max-h-[42px] !w-full md:text-lg" 
+        />
 
-        {errorMessage && <p className="mt-5 text-center text-errorColor">{errorMessage}</p>}
+        {/* Mensaje de error mejorado */}
+        {errorMessage && (
+          <p className="mt-4 text-center text-sm font-medium text-errorColor animate-pulse">
+            {errorMessage}
+          </p>
+        )}
       </form>
     </div>
   );

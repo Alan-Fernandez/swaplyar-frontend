@@ -9,7 +9,7 @@ import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import CustomInput from '@/ui/Input/CustomInput';
 import { normalizeType } from '@/lib/admin/normalizeType';
 import { getWalletLogos } from '@/lib/wallet';
-import { MappedWallet } from '@/data/types/wallets';
+import { MappedWallet } from '@/src/modules/wallet/domain/types/wallets';
 
 interface WalletSelectProps {
   filteredWallets: MappedWallet[];

@@ -20,7 +20,7 @@ import InvertSystems from '../InvertSystems/InvertSystems';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
 import TransactionSection from '@/ui/TransactionSection/TransactionSection';
 import clsx from 'clsx';
-import AuthButton from '@/components/auth/AuthButton';
+import AuthButton from '@/src/modules/auth/presentation/components/ui/AuthButton';
 
 export default function TransactionCalculator() {
   const [isProcessing, setIsProcessing] = useState(false);

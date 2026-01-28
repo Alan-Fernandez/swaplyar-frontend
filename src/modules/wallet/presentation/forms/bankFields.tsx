@@ -6,7 +6,7 @@ import {
   getTaxIdentificationType,
   getTransferIdentificationType,
   validateTaxIdentification,
-} from '@/lib/validationUtils';
+} from '@/src/modules/wallet/domain/validators/validationUtils';
 
 interface BankFieldsProps {
   register: any;

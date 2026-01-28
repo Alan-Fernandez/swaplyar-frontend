@@ -6,11 +6,11 @@ import dynamic from 'next/dynamic';
 
 import { useStepperStore } from '@/context/store/stateStepperStore';
 import { useSystemStore } from '@/context/store/useSystemStore';
-import useWalletStore from '@/context/store/useWalletStore';
+import useWalletStore from '@/src/modules/wallet/application/stores/useWalletStore';
 import { StepTwoData } from '@/data/types/transactions/stepperStoretypes';
 import clsx from 'clsx';
 import { useDarkTheme } from '@/context/theme-Provider/themeProvider';
-import AuthButton from '@/components/auth/AuthButton';
+import AuthButton from '@/src/modules/auth/presentation/components/ui/AuthButton';
 import ArrowUp from '@/ui/ArrowUp/ArrowUp';
 
 // Carga diferida de los sub-formularios
