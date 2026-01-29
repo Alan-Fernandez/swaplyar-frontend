@@ -2,7 +2,6 @@
 'use client';
 import Image from 'next/image';
 import CaedAboutUs from '@/src/modules/shared/presentation/components/ui/cards/caed-about-us/caed-about-us';
-import FlyerTrabajo from '../FlyerTrabajo/FlyerTrabajo';
 import Link from 'next/link';
 import {
   Apoyo,
@@ -14,7 +13,7 @@ import {
 } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
-import './about.css';
+import FlyerTrabajo from '../../recommendations/FlyerTrabajo/FlyerTrabajo';
 
 const cardsData = [
   {

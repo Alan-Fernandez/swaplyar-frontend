@@ -1,4 +1,4 @@
-import LoyaltyProgram from '@/src/modules/marketing/presentation/features/landing/info/loyaltyProgram/LoyaltyProgram';
+import LoyaltyProgram from '@/src/modules/marketing/presentation/features/support/loyaltyProgram/LoyaltyProgram';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {

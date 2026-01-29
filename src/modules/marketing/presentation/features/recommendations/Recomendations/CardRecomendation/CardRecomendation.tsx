@@ -2,7 +2,6 @@
 import { useState, useEffect, useRef, useCallback, use } from 'react';
 import { useSwipeable } from 'react-swipeable';
 import Image from 'next/image';
-import '@/ui/cards/CardsCss.css';
 import clsx from 'clsx';
 import { ICardRecomendationProps } from './types';
 import Link from 'next/link';

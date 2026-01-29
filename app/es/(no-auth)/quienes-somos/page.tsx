@@ -1,4 +1,4 @@
-import AboutUs from '@/components/about-us/AboutUs';
+import AboutUs from '@/src/modules/marketing/presentation/features/about/about-us/AboutUs';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {

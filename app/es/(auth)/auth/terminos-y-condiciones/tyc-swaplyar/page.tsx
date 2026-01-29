@@ -1,4 +1,4 @@
-import TermsAndConditions from '@/src/modules/marketing/presentation/features/landing/info/terms/terms-and-conditions';
+import TermsAndConditions from '@/src/modules/marketing/presentation/features/legal/terms/terms-and-conditions';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {

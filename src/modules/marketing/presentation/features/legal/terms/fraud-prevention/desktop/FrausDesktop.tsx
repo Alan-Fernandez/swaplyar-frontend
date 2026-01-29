@@ -1,4 +1,5 @@
-import { mockTexts } from '../../../../../../../../../../data/mockFraudPrev';
+import { mockTexts } from "@/src/modules/marketing/infrastructure/data/mockFraudPrev";
+
 
 interface FraudDesktopProps {
   handleButtonClick: (arg: number) => void;

@@ -1,4 +1,4 @@
-import Questions from '@/src/modules/marketing/presentation/features/landing/info/questions/Questions';
+import Questions from '@/src/modules/marketing/presentation/features/support/questions/Questions';
 import React, { Suspense } from 'react';
 import { Metadata } from 'next';
 
