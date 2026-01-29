@@ -1,4 +1,4 @@
-import HelpCenterPage from '@/components/info/helpCenterPage/HelpCenterPage';
+import HelpCenterPage from '@/src/modules/marketing/presentation/features/landing/info/helpCenterPage/HelpCenterPage';
 import React from 'react';
 import { Metadata } from 'next';
 

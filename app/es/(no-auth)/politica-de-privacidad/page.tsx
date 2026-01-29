@@ -1,4 +1,4 @@
-import PrivacyPolicy from '@/components/info/privacy-policy/PrivacyPolicy';
+import PrivacyPolicy from '@/src/modules/marketing/presentation/features/landing/info/privacy-policy/PrivacyPolicy';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {

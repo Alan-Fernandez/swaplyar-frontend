@@ -1,4 +1,4 @@
-import HomePage from '@/components/home/HomePage';
+import HomePage from '@/src/modules/marketing/presentation/features/landing/home/HomePage';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {

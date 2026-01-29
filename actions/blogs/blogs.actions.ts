@@ -1,6 +1,6 @@
 'use server';
 
-import { BlogResponse } from '@/data/types/blogs/blog';
+import { BlogResponse } from '@/src/modules/marketing/domain/types/blog';
 
 export const fetchBlogs = async (page: number, searchTerm: string): Promise<BlogResponse> => {
   let url = `${process.env.NEXT_PUBLIC_BLOG_BACKEND_URL}/blogs?page=${page}`;

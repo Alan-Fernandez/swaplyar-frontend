@@ -1,5 +1,5 @@
-import FlyerTrabajo from '@/components/FlyerTrabajo/FlyerTrabajo';
-import RepentanceForm from '@/components/repentance/Repentance';
+import FlyerTrabajo from '@/src/modules/marketing/presentation/features/recommendations/FlyerTrabajo/FlyerTrabajo';
+import RepentanceForm from '@/src/modules/marketing/presentation/features/legal/repentance/Repentance';
 import { FlyerGif } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import { Metadata } from 'next';
 

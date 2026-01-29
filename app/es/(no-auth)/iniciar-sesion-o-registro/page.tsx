@@ -1,6 +1,6 @@
 // /es/iniciar-sesion-o-registro
 import AuthForm from '@/src/modules/auth/presentation/components/forms/auth-form';
-import FlyerTrabajo from '@/components/FlyerTrabajo/FlyerTrabajo';
+import FlyerTrabajo from '@/src/modules/marketing/presentation/features/recommendations/FlyerTrabajo/FlyerTrabajo';
 import { FlyerTrabajoImg } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import { Metadata } from 'next';
 

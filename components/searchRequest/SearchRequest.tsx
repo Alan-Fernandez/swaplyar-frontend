@@ -7,7 +7,7 @@ import { SubmitHandler, useForm } from 'react-hook-form';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import useStatusManager from '@/src/modules/shared/application/hooks/useStatusManager';
 import { searchRequest } from '@/src/modules/transactions/infrastructure/actions/action.searchRecuest';
-import FlyerTrabajo from '../FlyerTrabajo/FlyerTrabajo';
+import FlyerTrabajo from '../../src/modules/marketing/presentation/features/recommendations/FlyerTrabajo/FlyerTrabajo';
 import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
 import { FlyerGif, searchRequestMovile, searchRequestWeb } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import PopUp from '@/src/modules/shared/presentation/components/ui/PopUp/PopUp';

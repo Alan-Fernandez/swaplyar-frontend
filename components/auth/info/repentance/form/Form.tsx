@@ -2,11 +2,11 @@ import React, { useCallback, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { Controller, SubmitHandler, useForm } from 'react-hook-form';
 import clsx from 'clsx';
-import { FormData } from '@/data/types/repentance/repentance';
+import { FormData } from '@/src/modules/marketing/domain/types/repentance';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import SelectCountry from '@/components/request/form/inputs/SelectCountry';
 import { defaultCountryOptions } from '@/src/modules/shared/infrastructure/constants/defaultCountryOptions';
-import AlertProcess from '@/components/repentance/Alerts/AlertProcess';
+import AlertProcess from '@/src/modules/marketing/presentation/features/legal/repentance/Alerts/AlertProcess';
 const FormAuth = () => {
   const { isDark } = useDarkTheme();
   const { data: session } = useSession();

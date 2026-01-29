@@ -1,4 +1,4 @@
-import FraudPreventionAuth from '@/components/info/terms/fraud-prevention/FraudPreventionAuth';
+import FraudPreventionAuth from '@/src/modules/marketing/presentation/features/landing/info/terms/fraud-prevention/FraudPreventionAuth';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {

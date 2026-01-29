@@ -1,5 +1,5 @@
 import { RegisterForm } from '@/src/modules/auth/presentation/components/forms/auth-form-register';
-import FlyerTrabajo from '@/components/FlyerTrabajo/FlyerTrabajo';
+import FlyerTrabajo from '@/src/modules/marketing/presentation/features/recommendations/FlyerTrabajo/FlyerTrabajo';
 import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
 import { FlyerTrabajoImg } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import { Metadata } from 'next';

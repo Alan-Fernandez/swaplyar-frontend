@@ -1,4 +1,4 @@
-import RequestInfoBlock from '@/ui/RequestInfoBlock/RequestInfoBlock';
+import RequestInfoBlock from '@/src/modules/marketing/presentation/components/RequestInfoBlock/RequestInfoBlock';
 import Image from 'next/image';
 import {
   WsEURtoArs,

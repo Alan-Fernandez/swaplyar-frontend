@@ -1,4 +1,4 @@
-import { FormRequestCompleted } from '@/data/types/repentance/repentance';
+import { FormRequestCompleted } from '@/src/modules/marketing/domain/types/repentance';
 import Swal from 'sweetalert2';
 
 const API_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
