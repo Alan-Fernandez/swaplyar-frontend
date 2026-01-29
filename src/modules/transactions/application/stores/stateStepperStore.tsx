@@ -1,7 +1,7 @@
 import { System } from '@/data/types/data';
 import { StepperState } from '@/data/types/transactions/stepperStoretypes';
-import { ResponseCreateTransaction } from '@/data/types/transactionsBackEnd2';
-import { buildPaymentMethod, BuildSenderMethod } from '@/lib/BuildPaymentMethod';
+import { ResponseCreateTransaction } from '@/data/types/transactionsBackEnd2';import { buildPaymentMethod, BuildSenderMethod } from '@/lib/buildPaymentMethod';
+;
 import {
   detectarMail,
   detectarTipoPixKey,

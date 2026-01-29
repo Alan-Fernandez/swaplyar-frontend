@@ -1,10 +1,9 @@
-import Arrow from '@/src/modules/shared/presentation/components/icons/Arrow/Arrow';
-import ButtonAlertBack from '@/src/modules/shared/presentation/components/ui/ButtonAlertBack';
-import WarningIcon from '@/src/modules/shared/presentation/components/icons/WarningIcon/WarningIcon';
+
 import { AlertsProps } from '@/src/modules/marketing/domain/types/repentance';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import Swal from 'sweetalert2';
+import ButtonAlertBack from '@/src/modules/shared/presentation/components/ui/ButtonAlertBack';
 
 const AlertDuplication = async ({ isDark, toggleTooltip, setIsTooltipVisible }: AlertsProps): Promise<void> => {
   Swal.fire({
