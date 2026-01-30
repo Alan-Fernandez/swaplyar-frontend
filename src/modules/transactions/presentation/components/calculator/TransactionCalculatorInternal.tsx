@@ -2,20 +2,20 @@
 
 // Hooks
 import { useState, useEffect, useMemo, useRef } from 'react';
-import { useSystemStore } from '@/context/store/useSystemStore';
+import { useSystemStore } from '@/src/modules/transactions/application/stores/useSystemStore';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAmountCalculator } from '@/src/modules/transactions/application/hooks/useAmountCalculator';
 import { useSystemSelection } from '@/src/modules/shared/application/hooks/useSystemSelection';
-import useControlRouteRequestStore from '@/context/store/controlRouteRequestStore';
+import useControlRouteRequestStore from '@/src/modules/transactions/application/stores/controlRouteRequestStore';
 
 // Store
-import { getExchangeRateStore } from '@/context/store/exchangeRateStore';
-import { CouponInstance, useRewardsStore } from '@/context/store/useRewardsStore';
+import { getExchangeRateStore } from '@/src/modules/transactions/application/stores/exchangeRateStore';
+import { CouponInstance, useRewardsStore } from '@/src/modules/transactions/application/stores/useRewardsStore';
 import useWalletStore from '@/src/modules/wallet/application/stores/useWalletStore';
 
 // Utils
 // Data de las monedas y sistemas
-import { systems } from '@/data/dataCoins';
+import { systems } from '@/src/modules/transactions/domain/constants/dataCoins';
 
 // Components
 import SystemInfo from '@/src/modules/transactions/presentation/components/calculator/SystemInfo';
@@ -26,12 +26,12 @@ import Coupons from '../../features/discounts/Coupons';
 import BtnProccessPayment from './BtnProcessPayment';
 import MinAmountMessage from './MinAmountMessage';
 import WalletSelect from './WalletSelect';
-import { calculateSendAmountFromReceive } from '@/lib/calculateSendAmountFromReceive';
-import { calculateReceiveAmountWithCoupon } from '@/lib/calculateReceiveAmountWithCoupon';
-import { AdminDiscount, AdminDiscountsResponse, UserStarsAndAmount } from '@/data/types/discounts/adminDiscounts';
+import { calculateSendAmountFromReceive } from '@/src/modules/transactions/application/utils/calculateSendAmountFromReceive';
+import { calculateReceiveAmountWithCoupon } from '@/src/modules/transactions/application/utils/calculateReceiveAmountWithCoupon';
+import { AdminDiscount, AdminDiscountsResponse, UserStarsAndAmount } from '@/src/modules/transactions/domain/discounts/adminDiscounts';
 import { useSession } from 'next-auth/react';
 import { useStepperStore } from '@/src/modules/transactions/application/stores/stateStepperStore';
-import { normalizeType } from '@/lib/admin/normalizeType';
+import { normalizeType } from '@/src/modules/user/application/utils/normalizeType';
 
 //agregamos combined como instancia de cupon
 export const allowedCouponInstances: CouponInstance[] = [

@@ -6,7 +6,7 @@ import FlyerTrabajo from '@/src/modules/marketing/presentation/features/recommen
 import ConversionInstructions from '@/src/modules/transactions/presentation/components/Conversion-Instructions/ConversionInstructions';
 import { FlyerGif, RecargaPaypal, UsdArs, homeSearch } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
-import { useSystemStore } from '@/context/store/useSystemStore';
+import { useSystemStore } from '@/src/modules/transactions/application/stores/useSystemStore';
 import Recommendations from '../../recommendations/Recomendations/Recomendations';
 import Link from 'next/link';
 

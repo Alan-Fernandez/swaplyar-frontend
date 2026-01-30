@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 
 // Types
-import { System } from '@/data/types/data';
+import { System } from '@/src/modules/shared/domain/types/data';
 
 interface IProps {
   sendAmount: string;

@@ -1,20 +1,20 @@
 'use client';
 //hooks
 import { useState, useEffect } from 'react';
-import { useSystemStore } from '@/context/store/useSystemStore';
+import { useSystemStore } from '@/src/modules/transactions/application/stores/useSystemStore';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAmountCalculator } from '@/src/modules/transactions/application/hooks/useAmountCalculator';
 import { useSystemSelection } from '@/src/modules/shared/application/hooks/useSystemSelection';
-import useControlRouteRequestStore from '@/context/store/controlRouteRequestStore';
+import useControlRouteRequestStore from '@/src/modules/transactions/application/stores/controlRouteRequestStore';
 //store
-import { getExchangeRateStore } from '@/context/store/exchangeRateStore';
+import { getExchangeRateStore } from '@/src/modules/transactions/application/stores/exchangeRateStore';
 import { useStepperStore } from '@/src/modules/transactions/application/stores/stateStepperStore';
 
 //utils
 import SystemInfo from './SystemInfo';
-import { systems } from '@/data/dataCoins';
-import { validSendReceive } from '@/lib/currencyApis';
-import { calculateSendAmountFromReceive } from '@/lib/calculateSendAmountFromReceive';
+import { systems } from '@/src/modules/transactions/domain/constants/dataCoins';
+import { validSendReceive } from '@/src/modules/transactions/domain/services/currencyApis';
+import { calculateSendAmountFromReceive } from '@/src/modules/transactions/application/utils/calculateSendAmountFromReceive';
 //components y otros
 import InvertSystems from './InvertSystems';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';

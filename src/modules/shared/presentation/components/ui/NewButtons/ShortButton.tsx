@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
-import useStore from '@/context/store/authViewStore';
+import useStore from '@/src/modules/auth/application/store/authViewStore';
 import clsx from 'clsx';
 
 interface ShortButtonProps {

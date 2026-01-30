@@ -7,7 +7,7 @@ import clsx from 'clsx';
 import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
 import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
 import { MappedWallet } from '@/src/modules/wallet/domain/types/wallets';
-import { normalizeType } from '@/lib/admin/normalizeType';
+import { normalizeType } from '@/src/modules/user/application/utils/normalizeType';
 import PaymentFields from './PaymentFields';
 import CryptoFields from './cryptoFields';
 import PixFields from './pixFields';

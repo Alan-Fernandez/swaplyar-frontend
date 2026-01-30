@@ -1,5 +1,5 @@
 'use client';
-import useStore from '@/context/store/authViewStore';
+import useStore from '@/src/modules/auth/application/store/authViewStore';
 import Link from 'next/link';
 
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';

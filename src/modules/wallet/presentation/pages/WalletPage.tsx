@@ -6,7 +6,7 @@ import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/them
 import { signOut, useSession } from 'next-auth/react';
 import Link from 'next/link';
 import clsx from 'clsx';
-import { normalizeType } from '@/lib/admin/normalizeType';
+import { normalizeType } from '@/src/modules/user/application/utils/normalizeType';
 import ShortButton from '@/src/modules/shared/presentation/components/ui/NewButtons/ShortButton';
 import WalletGroupCard from '@/src/modules/wallet/presentation/components/WalletGroupCard';
 import useWalletStore from '@/src/modules/wallet/application/stores/useWalletStore';

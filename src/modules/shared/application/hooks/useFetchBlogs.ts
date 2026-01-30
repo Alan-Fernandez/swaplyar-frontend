@@ -1,8 +1,8 @@
 import { useEffect, useCallback } from 'react';
-import useBlñogStore from '@/context/store/useBlogStore';
-import { fetchBlogs, filterBlogs } from '@/actions/blogs/blogs.actions';
+import useBlñogStore from '@/src/modules/marketing/application/store/useBlogStore';
+import { fetchBlogs, filterBlogs } from '@/src/modules/marketing/infrastructure/actions/blogs/blogs.actions';
 import { UseFetchBlogsProps } from '@/src/modules/marketing/domain/types/blog';
-import useBlogStore from '@/context/store/useBlogStore';
+import useBlogStore from '@/src/modules/marketing/application/store/useBlogStore';
 
 const useFetchBlogs = ({ currentPage, searchTerm }: UseFetchBlogsProps) => {
   const { setBlogs, setIsLoading, setTotalPages } = useBlogStore();

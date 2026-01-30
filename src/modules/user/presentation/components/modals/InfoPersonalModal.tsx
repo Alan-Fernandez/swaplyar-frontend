@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import { useProfileStore } from '@/src/modules/user/application/stores/useProfileStore';
 import { useSession } from 'next-auth/react';
 import CustomInput from '@/src/modules/shared/presentation/components/ui/Input/CustomInput';
-import ProfileModalLayout from '../../../../../../components/profile/Modals/ProfileModalLayout';
+import ProfileModalLayout from '../profile/Modals/ProfileModalLayout';
 
 type InfoPersonalModalProps = {
   show: boolean;

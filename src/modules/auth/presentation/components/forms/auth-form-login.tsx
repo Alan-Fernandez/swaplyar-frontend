@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
-import useEmailVerificationStore from '@/context/store/emailVerificationStore';
+import useEmailVerificationStore from '@/src/modules/auth/application/store/emailVerificationStore';
 
 import { requestLoginCode } from '@/src/modules/auth/infrastructure/actions/login.action';
 

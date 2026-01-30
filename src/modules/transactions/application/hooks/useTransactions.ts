@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { getSession } from 'next-auth/react';
-import type { TransactionData } from '@/data/types/transaction';
+import type { TransactionData } from '@/src/modules/transactions/application/stores/transaction';
 
 interface Pagination {
   currentPage: number;

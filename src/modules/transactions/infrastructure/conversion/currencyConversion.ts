@@ -1,6 +1,6 @@
 // /utils/conversion/currencyConversion.ts
 
-import { getExchangeRateStore } from '@/context/store/exchangeRateStore';
+import { getExchangeRateStore } from '@/src/modules/transactions/application/stores/exchangeRateStore';
 
 /**
  * Este archivo contiene una función reutilizable para obtener datos de conversión de moneda

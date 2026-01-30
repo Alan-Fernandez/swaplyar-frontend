@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import React, { useState } from 'react';
 import InputOnlyLine from '@/src/modules/shared/presentation/components/ui/InputOnlyLine/InputOnlyLine';
-import { RequestSearch } from '@/data/types/data';
+import { RequestSearch } from '@/src/modules/shared/domain/types/data';
 import { SubmitHandler, useForm } from 'react-hook-form';
 
 interface TransactionHistoryItem {
@@ -20,18 +20,7 @@ interface SearchResponse {
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import useStatusManager from '@/src/modules/shared/application/hooks/useStatusManager';
 import { searchRequest } from '@/src/modules/transactions/infrastructure/actions/action.searchRecuest';
-import { showStatusAlert } from '@/components/searchRequest/swalConfig';
 import ReactDOMServer from 'react-dom/server';
-import {
-  Modificada,
-  Cancelada,
-  Discrepancia,
-  Reembolso,
-  Enviada,
-  Revision,
-  DineroEnCamino,
-  Finalizada,
-} from '@/components/searchRequest/icons';
 import LoadingGif from '@/src/modules/shared/presentation/feedback/LoadingGif/LoadingGif';
 import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
 import { useSession } from 'next-auth/react';
@@ -39,6 +28,8 @@ import { searchRequestMovile, searchRequestWeb } from '@/src/modules/shared/infr
 //importamos alert para mostrar los errores.
 import Swal from 'sweetalert2';
 import BottomBorderInput from '@/src/modules/shared/presentation/components/ui/Input/BottomBorderInput';
+import { Cancelada, DineroEnCamino, Discrepancia, Enviada, Finalizada, Modificada, Reembolso, Revision } from './components/icons';
+import { showStatusAlert } from './components/swalConfig';
 
 const SearchRequestAuth = () => {
   const { data: session } = useSession();

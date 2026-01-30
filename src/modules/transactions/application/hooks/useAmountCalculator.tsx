@@ -1,11 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
-import { useSystemStore } from '@/context/store/useSystemStore';
-import { postTotal } from '@/data/services/transaction/conversionsApi';
+import { useSystemStore } from '@/src/modules/transactions/application/stores/useSystemStore';
+import { postTotal } from '@/src/modules/transactions/domain/services/conversionsApi';
 import {
   mapSystemsToTotalPayload,
   systemToBackend,
   type SystemBackendId,
-} from '@/data/services/transaction/systemBackendMapper';
+} from '@/src/modules/transactions/domain/services/systemBackendMapper';
 import { useRealtimeRates } from '@/src/modules/shared/application/hooks/useRealtimeRates'; //hook con websocket
 
 const isSystemBackendId = (id: string): id is SystemBackendId => id in systemToBackend;

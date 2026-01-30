@@ -2,11 +2,11 @@
 
 import { useState } from 'react';
 import { Button } from '@/src/modules/shared/presentation/components/ui/Button';
-import type { TransactionData } from '@/data/types/transaction';
-import { getEstadoEspanol, getPlatformDisplayName } from '../../../../../../lib/transactionHelpers';
-import LabelValueRow from '../../../../../../components/historial/ui/LabelValueRow';
-import ReceiverDetails from '../../../../../../components/historial/ui/ReceiverDetails';
-import ProofModal from '../../../../../../components/historial/ui/ProofModal';
+import type { TransactionData } from '@/src/modules/transactions/application/stores/transaction';
+import { getEstadoEspanol, getPlatformDisplayName } from '../../../application/utils/helpers';
+import LabelValueRow from '../../features/history/ui/LabelValueRow';
+import ReceiverDetails from '../../features/history/ui/ReceiverDetails';
+import ProofModal from '../../features/history/ui/ProofModal';
 
 const capitalizar = (texto: string) => texto.charAt(0).toUpperCase() + texto.slice(1);
 

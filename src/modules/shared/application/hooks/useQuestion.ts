@@ -1,4 +1,4 @@
-import useQuestionStore from '@/context/store/useQuestion.store';
+import useQuestionStore from '@/src/modules/marketing/application/store/useQuestion.store';
 import { useEffect, useState } from 'react';
 
 const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;

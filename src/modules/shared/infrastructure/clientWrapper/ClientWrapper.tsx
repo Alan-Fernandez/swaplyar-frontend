@@ -3,7 +3,7 @@
 
 import { useHydrateStore } from '@/src/modules/shared/application/hooks/useHydrateStore';
 import { useState, useEffect } from 'react';
-import useStore from '@/context/store/authViewStore';
+import useStore from '@/src/modules/auth/application/store/authViewStore';
 import SkeletonManager from '@/src/modules/shared/presentation/components/layouts/skeleton/SkeletonManager';
 
 interface ClientWrapperProps {

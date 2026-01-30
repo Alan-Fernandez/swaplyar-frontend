@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import useBlogStore from '@/context/store/useBlogStore';
+import useBlogStore from '@/src/modules/marketing/application/store/useBlogStore';
 
 const NEXT_PUBLIC_BLOG_BACKEND_URL = process.env.NEXT_PUBLIC_BLOG_BACKEND_URL;
 

@@ -1,10 +1,10 @@
-import { logout } from '@/actions/auth/logout';
+import { logout } from '@/src/modules/auth/infrastructure/actions/logout';
 import {
   UpdateProfileResponse,
   UpdatePhoneResponse,
   UpdatePictureResponse,
   ProfileResponse,
-} from '@/data/types/profileServices';
+} from '@/src/modules/user/domain/types/profileServices';
 
 const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 

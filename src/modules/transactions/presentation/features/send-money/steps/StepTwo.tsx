@@ -5,21 +5,21 @@ import { useForm } from 'react-hook-form';
 import dynamic from 'next/dynamic';
 
 import { useStepperStore } from '@/src/modules/transactions/application/stores/stateStepperStore';
-import { useSystemStore } from '@/context/store/useSystemStore';
+import { useSystemStore } from '@/src/modules/transactions/application/stores/useSystemStore';
 import useWalletStore from '@/src/modules/wallet/application/stores/useWalletStore';
-import { StepTwoData } from '@/data/types/transactions/stepperStoretypes';
+import { StepTwoData } from '@/src/modules/transactions/domain/types/stepperStoretypes';
 import clsx from 'clsx';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import AuthButton from '@/src/modules/auth/presentation/components/ui/AuthButton';
 import ArrowUp from '@/src/modules/shared/presentation/components/icons/ArrowUp/ArrowUp';
 
 // Carga diferida de los sub-formularios
-const StepTwoBank = dynamic(() => import('../../../../../../../components/request/form/steps/stepsTwoOptions/StepTwoBank'));
-const StepTwoPayoneer = dynamic(() => import('../../../../../../../components/request/form/steps/stepsTwoOptions/StepTwoPayoneer'));
-const StepTwoPaypal = dynamic(() => import('../../../../../../../components/request/form/steps/stepsTwoOptions/StepTwoPaypal'));
-const StepTwoWise = dynamic(() => import('../../../../../../../components/request/form/steps/stepsTwoOptions/StepTwoWise'));
-const StepTwoTether = dynamic(() => import('../../../../../../../components/request/form/steps/stepsTwoOptions/StepTwoTether'));
-const StepTwoPix = dynamic(() => import('../../../../../../../components/request/form/steps/stepsTwoOptions/StepTwoPix'));
+const StepTwoBank = dynamic(() => import('../../search-request/form/steps/stepsTwoOptions/StepTwoBank'));
+const StepTwoPayoneer = dynamic(() => import('../../search-request/form/steps/stepsTwoOptions/StepTwoPayoneer'));
+const StepTwoPaypal = dynamic(() => import('../../search-request/form/steps/stepsTwoOptions/StepTwoPaypal'));
+const StepTwoWise = dynamic(() => import('../../search-request/form/steps/stepsTwoOptions/StepTwoWise'));
+const StepTwoTether = dynamic(() => import('../../search-request/form/steps/stepsTwoOptions/StepTwoTether'));
+const StepTwoPix = dynamic(() => import('../../search-request/form/steps/stepsTwoOptions/StepTwoPix'));
 
 const StepTwo = ({ blockAll }: { blockAll: boolean }) => {
   const {

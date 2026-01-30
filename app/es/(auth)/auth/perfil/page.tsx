@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { useProfileStore } from '@/src/modules/user/application/stores/useProfileStore';
 
-import SocialNetworkModal from '@/components/profile/Modals/RedesSocialesModal';
+import SocialNetworkModal from '@/src/modules/user/presentation/components/profile/Modals/RedesSocialesModal';
 import WhatsappModal from '@/src/modules/user/presentation/components/modals/WhatsappModal';
 import InfoPersonalModal from '@/src/modules/user/presentation/components/modals/InfoPersonalModal';
 import { VerifyCodeModal } from '@/src/modules/user/presentation/components/modals/VerifyCodeModal';

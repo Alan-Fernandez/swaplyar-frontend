@@ -2,7 +2,7 @@
 
 'use server';
 
-import { TransactionRequest } from '@/data/types/request/request';
+import { TransactionRequest } from '@/src/modules/transactions/domain/types/request/request';
 
 export const requestRegister = async (transaction: TransactionRequest) => {
   try {

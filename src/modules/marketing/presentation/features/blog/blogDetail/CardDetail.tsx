@@ -3,7 +3,7 @@
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import CardContent from './CardContent';
-import { fetchBlogBySlug } from '@/actions/blogs/blogById.action';
+import { fetchBlogBySlug } from '@/src/modules/marketing/infrastructure/actions/blogs/blogById.action';
 import { BlogPostCardProps } from '@/src/modules/marketing/domain/types/blog';
 import LoadingGif from '@/src/modules/shared/presentation/feedback/LoadingGif/LoadingGif';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';

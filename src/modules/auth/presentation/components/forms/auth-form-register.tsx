@@ -3,11 +3,11 @@
 import clsx from 'clsx';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { useState } from 'react';
-import useStore from '@/context/store/authViewStore';
+import useStore from '@/src/modules/auth/application/store/authViewStore';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
 import Link from 'next/link';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
-import useEmailVerificationStore from '@/context/store/emailVerificationStore';
+import useEmailVerificationStore from '@/src/modules/auth/application/store/emailVerificationStore';
 import { useRouter } from 'next/navigation';
 import userInfoStore from '@/src/modules/user/application/stores/userInfoStore';
 import LoadingGif from '@/src/modules/shared/presentation/feedback/LoadingGif/LoadingGif';

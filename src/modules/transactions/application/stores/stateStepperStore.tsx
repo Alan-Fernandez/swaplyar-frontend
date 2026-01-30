@@ -1,6 +1,6 @@
-import { System } from '@/data/types/data';
-import { StepperState } from '@/data/types/transactions/stepperStoretypes';
-import { ResponseCreateTransaction } from '@/data/types/transactionsBackEnd2';import { buildPaymentMethod, BuildSenderMethod } from '@/lib/buildPaymentMethod';
+import { System } from '@/src/modules/shared/domain/types/data';
+import { StepperState } from '@/src/modules/transactions/domain/types/stepperStoretypes';
+import { ResponseCreateTransaction } from '@/src/modules/transactions/domain/types/transactionsBackEnd2';import { buildPaymentMethod, BuildSenderMethod } from '@/src/modules/transactions/application/builders/payment-method';
 ;
 import {
   detectarMail,

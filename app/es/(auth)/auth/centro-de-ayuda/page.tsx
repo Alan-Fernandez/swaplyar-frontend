@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import HelpCenterPageAuth from '@/components/auth/info/helpCenterPage/HelpCenterPageAuth';
+import HelpCenterPageAuth from '@/src/modules/auth/presentation/features/auth/info/helpCenterPage/HelpCenterPageAuth';
 
 export const metadata: Metadata = {
   title: 'Centro de Ayuda SwaplyAr | Soluciones y Respuestas Rápidas',

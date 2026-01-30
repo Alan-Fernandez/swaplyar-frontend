@@ -1,4 +1,4 @@
-import { getEstadoEspanol } from '@/lib/transactionHelpers';
+import { getEstadoEspanol } from '@/src/modules/transactions/application/utils/helpers';
 
 interface TransactionBadgeProps {
   status:

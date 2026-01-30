@@ -2,7 +2,7 @@
 'use client';
 
 import SwapVertIcon from '@mui/icons-material/SwapVert';
-import { System } from '@/data/types/data';
+import { System } from '@/src/modules/shared/domain/types/data';
 import clsx from 'clsx';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 

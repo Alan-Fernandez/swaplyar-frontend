@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { auth } from './src/modules/auth/auth';
-import { configRoutes } from './config/routes';
+import { configRoutes } from './src/modules/shared/infrastructure/constants';
 import { createRouteMatchers } from './src/modules/shared/infrastructure/constants/route';
 
 export default auth((req) => {

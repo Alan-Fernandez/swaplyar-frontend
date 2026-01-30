@@ -1,5 +1,5 @@
 import SystemSelect from './SystemSelect';
-import { System } from '@/data/types/data';
+import { System } from '@/src/modules/shared/domain/types/data';
 import { InputTransactionCalculator } from './InputTransactionCalculator';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 

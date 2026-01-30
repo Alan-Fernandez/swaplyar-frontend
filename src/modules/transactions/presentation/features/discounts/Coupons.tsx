@@ -1,6 +1,6 @@
 'use client';
 
-import { useRewardsStore } from '@/context/store/useRewardsStore';
+import { useRewardsStore } from '@/src/modules/transactions/application/stores/useRewardsStore';
 
 import Image from 'next/image';
 import { yellowStar } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';

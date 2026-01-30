@@ -1,4 +1,4 @@
-import type { ConfigRoutes } from '@/data/types/routes';
+import type { ConfigRoutes } from '@/src/modules/shared/domain/types/routes';
 import type { NextRequest } from 'next/server';
 
 /**

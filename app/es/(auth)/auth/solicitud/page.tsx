@@ -1,4 +1,4 @@
-import RequestPage from '@/components/auth-components/request-page/RequestPage';
+import RequestPage from '@/src/modules/auth/presentation/components/request-page/RequestPage';
 
 const Page = () => {
   return (

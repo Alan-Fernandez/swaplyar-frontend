@@ -1,10 +1,10 @@
 'use client';
-import SelectCountry from '@/components/request/form/inputs/SelectCountry';
+import SelectCountry from '@/src/modules/transactions/presentation/features/search-request/form/inputs/SelectCountry';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useProfileStore } from '@/src/modules/user/application/stores/useProfileStore';
-import { CountryOption } from '@/data/types/request/request';
+import { CountryOption } from '@/src/modules/transactions/domain/types/request/request';
 import { useSession } from 'next-auth/react';
 import { validatePhoneNumber } from '@/src/modules/shared/infrastructure/utils/validatePhoneNumber';
 import { Dialog, DialogContent } from '@mui/material';
