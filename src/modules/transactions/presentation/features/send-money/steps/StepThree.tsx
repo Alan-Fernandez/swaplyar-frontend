@@ -3,15 +3,15 @@ import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/them
 import { useStepperStore } from '@/src/modules/transactions/application/stores/stateStepperStore';
 import { memo, useEffect, useMemo, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
-import { useSystemStore } from '@/context/store/useSystemStore';
+import { useSystemStore } from '@/src/modules/transactions/application/stores/useSystemStore';
 import dynamic from 'next/dynamic';
 import AuthButton from '@/src/modules/auth/presentation/components/ui/AuthButton';
 import NETWORKS_DATA from '@/src/modules/shared/presentation/components/ui/PopUp/networksData';
 import clsx from 'clsx';
 import PopUp from '@/src/modules/shared/presentation/components/ui/PopUp/PopUp';
 
-const StepThreeGeneral = dynamic(() => import('../../../../../../../components/request/form/steps/stepsThreeOptions/StepThreeGeneral'));
-const StepThreeTether = dynamic(() => import('../../../../../../../components/request/form/steps/stepsThreeOptions/StepThreeTether'));
+const StepThreeGeneral = dynamic(() => import('../../search-request/form/steps/stepsThreeOptions/StepThreeGeneral'));
+const StepThreeTether = dynamic(() => import('../../search-request/form/steps/stepsThreeOptions/StepThreeTether'));
 
 interface FormData {
   send_amount: string;

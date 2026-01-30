@@ -5,11 +5,11 @@ import ArrowUp from '@/src/modules/shared/presentation/components/icons/ArrowUp/
 import { useStepperStore } from '@/src/modules/transactions/application/stores/stateStepperStore';
 import useWalletStore from '@/src/modules/wallet/application/stores/useWalletStore';
 //types
-import { CountryOption } from '@/data/types/request/request';
+import { CountryOption } from '@/src/modules/transactions/domain/types/request/request';
 //comonents y otros
 import { Controller, useForm, useWatch } from 'react-hook-form';
-import SelectBoolean from '../../../../../../../components/request/form/inputs/SelectBoolean';
-import SelectCountry from '../../../../../../../components/request/form/inputs/SelectCountry';
+import SelectBoolean from '../../search-request/form/inputs/SelectBoolean';
+import SelectCountry from '../../search-request/form/inputs/SelectCountry';
 import CustomInput from '@/src/modules/shared/presentation/components/ui/Input/CustomInput';
 import { validatePhoneNumber } from '@/src/modules/shared/infrastructure/utils/validatePhoneNumber';
 import { defaultCountryOptions } from '@/src/modules/shared/infrastructure/constants/defaultCountryOptions';

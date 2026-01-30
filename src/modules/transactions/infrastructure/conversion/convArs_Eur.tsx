@@ -1,4 +1,4 @@
-import { getExchangeRateStore } from '@/context/store/exchangeRateStore';
+import { getExchangeRateStore } from '@/src/modules/transactions/application/stores/exchangeRateStore';
 
 export function getCurrentValueEUR() {
   const { ratesOfAPi } = getExchangeRateStore.getState();

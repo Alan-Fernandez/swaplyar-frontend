@@ -1,4 +1,4 @@
-import RepentanceFormAuth from '@/components/auth/info/repentance/RepentanceAuth';
+import RepentanceFormAuth from '@/src/modules/auth/presentation/features/auth/info/repentance/RepentanceAuth';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {

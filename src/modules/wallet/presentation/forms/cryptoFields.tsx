@@ -2,7 +2,7 @@
 
 import { Controller } from 'react-hook-form';
 import CustomInput from '@/src/modules/shared/presentation/components/ui/Input/CustomInput';
-import SelectRed from '@/components/request/form/inputs/SelectRed';
+import SelectRed from '@/src/modules/transactions/presentation/features/search-request/form/inputs/SelectRed';
 import { useState, useEffect } from 'react';
 
 interface CryptoFieldsProps {

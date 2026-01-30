@@ -7,7 +7,7 @@ import clsx from 'clsx';
 import LoadingGif from '@/src/modules/shared/presentation/feedback/LoadingGif/LoadingGif';
 
 // Types
-import { System } from '@/data/types/data';
+import { System } from '@/src/modules/shared/domain/types/data';
 
 interface IProps {
   isProccessing: boolean;

@@ -1,6 +1,6 @@
 import React from 'react';
 import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
-import { sectionPrivacyPolicy } from '@/data/sectionPrivacyPolicy';
+import { sectionPrivacyPolicy } from '@/src/modules/transactions/domain/sectionPrivacyPolicy';
 const PrivacyPolicy: React.FC = () => {
   return (
     <div className="relative mx-auto flex max-w-[1000px] flex-col items-center px-4 py-10 text-custom-grayD dark:text-darkText md:px-8 lg:mt-[55px] lg:px-4">

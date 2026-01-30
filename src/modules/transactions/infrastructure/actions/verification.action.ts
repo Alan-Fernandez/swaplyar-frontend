@@ -6,7 +6,7 @@ import {
   SingleVerificationResponse,
   VerifiedUsersResponse,
   DetailedVerificationItem,
-} from '@/data/types/verifiedUsers';
+} from '@/src/modules/user/domain/types/verifiedUsers';
 
 const NEXT_PUBLIC_BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 

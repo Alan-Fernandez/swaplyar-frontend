@@ -1,4 +1,4 @@
-import Counter from '@/components/Counter/Counter';
+import Counter from '@/src/modules/marketing/presentation/components/Counter/Counter';
 import TransactionCalculator from '@/src/modules/transactions/presentation/components/calculator/TransactionCalculator';
 
 const ConversionInstructions = () => {

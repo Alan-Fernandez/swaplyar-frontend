@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
 import Link from 'next/link';
-import useStore from '@/context/store/authViewStore';
+import useStore from '@/src/modules/auth/application/store/authViewStore';
 
 export const Links = [
   { name: 'Quienes Somos', href: '/es/quienes-somos' },

@@ -1,4 +1,4 @@
-import { CountryOption } from '../../../../../data/types/request/request';
+import { CountryOption } from '../../../transactions/domain/types/request/request';
 
 export type FormRepentance = {
   transaction_id: string;

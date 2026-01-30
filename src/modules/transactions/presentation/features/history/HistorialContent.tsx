@@ -2,8 +2,8 @@
 
 import { TransactionCard } from '@/src/modules/transactions/presentation/components/cards/TransactionCard';
 import { Pagination } from '@/src/modules/shared/presentation/components/layouts/Pagination/pagination';
-import { LoadingState } from '@/components/historial/loadingState';
-import { ErrorState } from '@/components/historial/errorState';
+import { LoadingState } from '@/src/modules/transactions/presentation/features/history/loadingState';
+import { ErrorState } from '@/src/modules/transactions/presentation/features/history/errorState';
 
 import { useSearchParams, useRouter } from 'next/navigation';
 import { useEffect } from 'react';

@@ -1,4 +1,4 @@
-import SearchRequest from '@/components/searchRequest/SearchRequest';
+import SearchRequest from '@/src/modules/transactions/presentation/features/search-request/SearchRequest';
 import { Metadata } from 'next';
 import React from 'react';
 

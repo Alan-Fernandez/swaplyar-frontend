@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { BlogPostCardProps, Content } from '@/src/modules/marketing/domain/types/blog';
 import { useEffect, useState } from 'react';
-import { fetchBlogs } from '@/actions/blogs/blogs.actions';
+import { fetchBlogs } from '@/src/modules/marketing/infrastructure/actions/blogs/blogs.actions';
 import CardBlogOption from './CardBlogOption';
 import { cardInfoBlog, paypalEnArg } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import { footerLinks } from '@/src/modules/shared/presentation/components/layouts/footer/footerLinks';

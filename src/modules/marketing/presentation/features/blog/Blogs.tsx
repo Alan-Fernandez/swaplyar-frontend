@@ -6,7 +6,7 @@ import ImageCarousel from '@/src/modules/shared/presentation/components/ui/Image
 import SkeletonLoader from '@/src/modules/shared/presentation/components/layouts/SkeletonLoader/SkeletonLoader';
 import BlogPostCard from './BlogPostCard/BlogPostCard';
 import { gifImage } from '@/src/modules/shared/infrastructure/assets/img-database';
-import useBlogStore from '@/context/store/useBlogStore';
+import useBlogStore from '@/src/modules/marketing/application/store/useBlogStore';
 import useFetchBlogs from '@/src/modules/shared/application/hooks/useFetchBlogs';
 import SearchInput from '@/src/modules/shared/presentation/components/ui/SearchInput/SearchInput';
 import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';

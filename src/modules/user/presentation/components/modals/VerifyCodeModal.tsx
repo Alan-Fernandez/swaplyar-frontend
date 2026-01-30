@@ -9,7 +9,7 @@ import clsx from 'clsx';
 import { useSession } from 'next-auth/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
-import { showSwalAlert, showWhatsAppAlert } from '@/config/swalConfig';
+import { showSwalAlert, showWhatsAppAlert } from '@/src/modules/shared/infrastructure/config/swalConfig';
 import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
 
 interface VerificationCodeForm {

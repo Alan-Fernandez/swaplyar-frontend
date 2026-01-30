@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { ProfileResponse } from '@/data/types/profileServices';
+import { ProfileResponse } from '@/src/modules/user/domain/types/profileServices';
 import {
   getProfile,
   updateProfile as updateProfileService,

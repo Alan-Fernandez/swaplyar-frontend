@@ -1,5 +1,5 @@
-import RequestAccessGuard from '@/components/request/form/RequestAccessGuard';
-import SolicitudFlowWrapper from '@/components/request/form/SolicitudFlowWrapper';
+import RequestAccessGuard from '@/src/modules/transactions/presentation/features/search-request/form/RequestAccessGuard';
+import SolicitudFlowWrapper from '@/src/modules/transactions/presentation/features/search-request/form/SolicitudFlowWrapper';
 
 const Page = () => {
   return (

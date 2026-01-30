@@ -1,6 +1,6 @@
 'use client';
 import { PayPalScriptProvider, PayPalButtons } from '@paypal/react-paypal-js';
-import { paypalPaymentStore } from '@/context/store/paypalPaymetStore';
+import { paypalPaymentStore } from '@/src/modules/transactions/application/stores/paypalPaymetStore';
 import { useEffect, useState } from 'react';
 
 const client = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;

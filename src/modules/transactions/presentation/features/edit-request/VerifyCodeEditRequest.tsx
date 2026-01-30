@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
-import useCodeVerificationStore from '@/context/store/codeVerificationStore';
+import useCodeVerificationStore from '@/src/modules/auth/application/store/codeVerificationStore';
 import Modal1 from '@/src/modules/shared/presentation/components/ui/ModalTipos';
 import { fetchCode, resendCodeAction } from '@/src/modules/transactions/infrastructure/actions/editRequest.action';
 import LoadingGif from '@/src/modules/shared/presentation/feedback/LoadingGif/LoadingGif';

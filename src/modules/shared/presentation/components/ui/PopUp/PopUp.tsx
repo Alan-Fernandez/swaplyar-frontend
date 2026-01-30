@@ -6,7 +6,7 @@ import { POPUP_VARIANTS } from './PopUpVariants';
 import { ActionButtons } from './PopUpComponents/ActionButtons';
 import { ReceiptGallery } from './PopUpComponents/ReceiptGallery';
 import { ReceiptHeader } from './PopUpComponents/ReceiptHeader';
-import SelectRed from '@/components/request/form/inputs/SelectRed';
+import SelectRed from '@/src/modules/transactions/presentation/features/search-request/form/inputs/SelectRed';
 import ThemeProvider from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { Copy } from 'lucide-react';
 import CustomInput from '../Input/CustomInput';

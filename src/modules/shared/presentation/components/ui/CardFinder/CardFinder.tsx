@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import useBlogStore from '@/context/store/useBlogStore';
+import useBlogStore from '@/src/modules/marketing/application/store/useBlogStore';
 import BlogPostCard from '@/src/modules/marketing/presentation/features/blog/BlogPostCard/BlogPostCard';
 
 function CardFinder() {

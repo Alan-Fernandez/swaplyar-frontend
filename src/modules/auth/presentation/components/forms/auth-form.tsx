@@ -4,7 +4,7 @@
 import React, { useEffect, useRef } from 'react';
 import { LoginForm } from './auth-form-login';
 import { RegisterForm } from './auth-form-register';
-import useStore from '@/context/store/authViewStore';
+import useStore from '@/src/modules/auth/application/store/authViewStore';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/pagination';

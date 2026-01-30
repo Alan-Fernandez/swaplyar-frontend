@@ -1,4 +1,4 @@
-import useStore from '@/context/store/authViewStore';
+import useStore from '@/src/modules/auth/application/store/authViewStore';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 

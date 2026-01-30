@@ -24,7 +24,7 @@ import {
   PixDarkImg,
 } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import { cn } from '@/src/modules/shared/infrastructure/utils/utils';
-import { normalizeType } from '@/lib/admin/normalizeType';
+import { normalizeType } from '@/src/modules/user/application/utils/normalizeType';
 import { MappedWallet } from '@/src/modules/wallet/domain/types/wallets';
 
 interface WalletSelectProps {
