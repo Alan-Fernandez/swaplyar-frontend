@@ -1,6 +1,6 @@
 import React from 'react';
 import { EB_Garamond } from 'next/font/google';
-import { AlertsProps } from '@/data/types/repentance/repentance';
+import { AlertsProps } from '@/src/modules/marketing/domain/types/repentance';
 
 const ebGaramond = EB_Garamond({
   subsets: ['latin'],

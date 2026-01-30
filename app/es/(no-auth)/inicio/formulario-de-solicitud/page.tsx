@@ -1,5 +1,5 @@
 // /app/request/page.tsx
-import FlyerTrabajo from '@/components/FlyerTrabajo/FlyerTrabajo';
+import FlyerTrabajo from '@/src/modules/marketing/presentation/features/recommendations/FlyerTrabajo/FlyerTrabajo';
 import RequestAccessGuard from '@/components/request/form/RequestAccessGuard';
 import SolicitudFlowWrapper from '@/components/request/form/SolicitudFlowWrapper';
 import { FlyerGif } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';

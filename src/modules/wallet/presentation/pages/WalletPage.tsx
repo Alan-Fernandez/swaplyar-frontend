@@ -16,8 +16,7 @@ import { Pagination } from '@/src/modules/shared/presentation/components/layouts
 import EmptyStateContainer from '@/src/modules/shared/presentation/components/layouts/EmptyStateContainer/EmptyStateContainer';
 import walletLight from '@/public/icons/walletLight';
 import walletDark from '@/public/icons/walletDark';
-
-import AddAccountForm from '@/src/modules/wallet/presentation/forms/AddAccountForm';
+import AddAccountForm from '../forms/addAccountForm';
 
 
 export default function WalletPage() {

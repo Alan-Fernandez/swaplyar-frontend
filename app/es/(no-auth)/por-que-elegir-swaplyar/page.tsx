@@ -1,4 +1,4 @@
-import WhyChooseSwaplyar from '@/components/info/whyChooseSwaplyar/WhyChooseSwaplyar';
+import WhyChooseSwaplyar from '@/src/modules/marketing/presentation/features/landing/info/whyChooseSwaplyar/WhyChooseSwaplyar';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import useBlogStore from '@/context/store/useBlogStore';
-import BlogPostCard from '@/components/blog/BlogPostCard/BlogPostCard';
+import BlogPostCard from '@/src/modules/marketing/presentation/features/blog/BlogPostCard/BlogPostCard';
 
 function CardFinder() {
   const [searchTerm, setSearchTerm] = useState('');

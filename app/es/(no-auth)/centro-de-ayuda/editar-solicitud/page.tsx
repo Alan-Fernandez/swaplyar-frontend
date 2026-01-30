@@ -1,5 +1,5 @@
 import EditSoli from '@/src/modules/transactions/presentation/features/edit-request/EditSoli';
-import NewSwaply from '@/components/NewSwaplyAR/newSwaply';
+import NewSwaply from '@/src/modules/marketing/presentation/features/landing/NewSwaplyAR/newSwaply';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {

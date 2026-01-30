@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
-import { Blog } from '@/data/types/blogs/blog';
+import { Blog } from '@/src/modules/marketing/domain/types/blog';
 import Link from 'next/link';
 import slugify from 'slugify';
 

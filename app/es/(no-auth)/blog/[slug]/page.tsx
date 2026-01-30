@@ -1,6 +1,5 @@
-// /app/info/blog/[slug]-[id]
+import CardDetail from "@/src/modules/marketing/presentation/features/blog/blogDetail/CardDetail";
 
-import CardDetail from '@/components/blog/blogDetail/CardDetail';
 
 export default function BlogDetailPage() {
   return (

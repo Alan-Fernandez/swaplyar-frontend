@@ -1,5 +1,5 @@
 'use server';
-import { BlogPostCardProps } from '@/data/types/blogs/blog';
+import { BlogPostCardProps } from '@/src/modules/marketing/domain/types/blog';
 
 export async function fetchBlogBySlug(slug: string): Promise<BlogPostCardProps | null> {
   try {

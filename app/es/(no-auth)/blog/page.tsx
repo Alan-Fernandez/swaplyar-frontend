@@ -1,4 +1,4 @@
-import Blog from '@/components/blog/Blogs';
+import Blog from '@/src/modules/marketing/presentation/features/blog/Blogs';
 import React, { Suspense } from 'react';
 import { Metadata } from 'next';
 
