@@ -1,6 +1,6 @@
 'use client';
 import { useForm, SubmitHandler } from 'react-hook-form';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { login } from '@/src/modules/auth/infrastructure/actions/login';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import clsx from 'clsx';
@@ -38,6 +38,7 @@ export const VerifyCodePage = () => {
 
   const [loading, setLoading] = useState(false);
   const [reLoading, setReLoading] = useState(false);
+  const isSubmittingRef = useRef(false);
   const { email } = useEmailVerificationStore();
   const { isDark } = useDarkTheme();
   const router = useRouter();
@@ -69,7 +70,6 @@ export const VerifyCodePage = () => {
     }
   }, [email, router, isLocked, lockUntil, setLockUntil, resetAttempts]);
 
-  //el useEffect inicia el temporizador cuando startTimer cambia
   useEffect(() => {
     if (startTimer && timer > 0) {
       const interval = setInterval(() => {
@@ -81,8 +81,11 @@ export const VerifyCodePage = () => {
   }, [timer, startTimer]);
 
   const verifyCode: SubmitHandler<FormInputs> = async ({ verificationCode }) => {
+    if (loading || isSubmittingRef.current) return;
+    
     setLoading(true);
-    // Inicia el contador al confirmar
+    isSubmittingRef.current = true;
+
     if (!startTimer) {
       setTimer(60);
       setStartTimer(true);
@@ -95,6 +98,7 @@ export const VerifyCodePage = () => {
         message: 'El código debe ser un número de 6 dígitos.',
       });
       setLoading(false);
+      isSubmittingRef.current = false;
       return;
     }
 
@@ -106,6 +110,7 @@ export const VerifyCodePage = () => {
         message: 'Falta el correo electrónico. No se puede verificar el código.',
       });
       setLoading(false);
+      isSubmittingRef.current = false;
       return;
     }
 
@@ -117,6 +122,7 @@ export const VerifyCodePage = () => {
       } else if (view === 'register') {
         result = await registerUser(emailToUse, code);
       }
+      
       console.log('Verification result en verify-code-page:', result);
       
       if (!result.ok) {
@@ -128,16 +134,17 @@ export const VerifyCodePage = () => {
           message: cleanMessage,
         });
         clearVerificationInputs();
+      
+        setLoading(false);
+        isSubmittingRef.current = false;
       } else {
         localStorage.removeItem('verificationEmail');
-        
         window.location.href = '/es/auth/solicitud';
-        return;
       }
     } catch (error) {
       console.error('Error durante la verificación del código:', error);
-    } finally {
       setLoading(false);
+      isSubmittingRef.current = false;
     }
   };
 
@@ -152,14 +159,6 @@ export const VerifyCodePage = () => {
           email: email,
         };
       }
-      // Lógica comentada original
-      // if (userVerification?.email) {
-      //   URL_VERIFICATION = 'users/email-validation/send';
-      //   bodyData = {
-      //     email: email,
-      //     ...(userVerification?.email && { email: userVerification.email }),
-      //   };
-      // }
       try {
         await fetch(`${BASE_URL}/${URL_VERIFICATION}`, {
           method: 'POST',
@@ -192,7 +191,7 @@ export const VerifyCodePage = () => {
     <div className="my-[60px] flex h-full flex-col items-center justify-start md:mb-[80px] md:mt-[120px] lg:mb-[250px] lg:mt-[150px]">
       <form
         onSubmit={handleSubmit(verifyCode)}
-        className="flex w-[356px] flex-col gap-2 rounded-2xl bg-custom-whiteD-500 px-2 py-5 font-textFont shadow-md dark:bg-calculatorDark md:w-[430px] lg:w-[484px]"
+        className=" subpixel-antialiased transform-gpu flex w-[356px] flex-col gap-2 rounded-2xl bg-custom-whiteD-500 px-2 py-5 font-textFont shadow-md dark:bg-calculatorDark md:w-[430px] lg:w-[484px]"
       >
         <AuthTitle>Iniciar Sesión</AuthTitle>
 
@@ -229,7 +228,7 @@ export const VerifyCodePage = () => {
         <div className="mr-1 mt-4 flex justify-end">
           <p
             onClick={timer === 0 && !reLoading && !isLocked ? resendCode : undefined}
-            className={clsx('text-buttonsLigth dark:text-darkText', {
+            className={clsx('tabular-nums text-buttonsLigth dark:text-darkText', {
               'cursor-pointer hover:underline': timer === 0 && !reLoading && !isLocked,
               'cursor-not-allowed text-gray-500 dark:text-gray-400': timer > 0 || reLoading || isLocked,
             })}
