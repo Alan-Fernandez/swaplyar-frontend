@@ -4,7 +4,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import { Analytics } from '@vercel/analytics/react';
 import { MarginProvider } from '@/src/modules/shared/infrastructure/providers/MarginProvider';
-import './globals.css';
+import '../src/modules/shared/presentation/styles/globals.css';
 import { SessionProvider } from 'next-auth/react';
 import Footerblog from '@/src/modules/shared/presentation/components/layouts/footerblog/Footerblog';
 import { iconoMetadata, iconoMetadataDark } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
