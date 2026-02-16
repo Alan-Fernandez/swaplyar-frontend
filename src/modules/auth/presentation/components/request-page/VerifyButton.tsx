@@ -1,23 +1,26 @@
 'use client';
 
-import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { Button } from '@/src/modules/shared/presentation/components/ui/Button';
 
 export function VerifyButton() {
-  const { isDark } = useDarkTheme();
   const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleVerify = () => {
+    setIsLoading(true);
+    router.push('/es/auth/plus-rewards');
+  };
 
   return (
-    <button
-      //boton de redireccion a es/auth/plus-rewards
-      onClick={() => {
-        router.push('/es/auth/plus-rewards');
-      }}
-      className={`relative max-w-[280px] items-center justify-center rounded-3xl border ${
-        isDark ? 'border-darkText bg-darkText text-lightText' : 'border-buttonsLigth bg-buttonsLigth text-white'
-      } px-[34px] py-2 font-titleFont font-semibold transition-opacity hover:opacity-90`}
+    <Button
+      variant="action"
+      onClick={handleVerify}
+      loading={isLoading}
+      className="w-full max-w-[280px] rounded-3xl"
     >
       Verificar ahora
-    </button>
+    </Button>
   );
 }

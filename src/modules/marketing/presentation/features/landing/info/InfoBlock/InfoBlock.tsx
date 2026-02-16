@@ -65,13 +65,13 @@ export default function InfoBlock({
       <div
         className={`info-content-container flex ${customContentWidth ? `max-w-[${customContentWidth}px] sm:max-w-[${customContentWidth}px] lg:max-w-[692px]` : customImageSpacing ? 'max-w-[742px]' : ''} flex-col gap-4`}
       >
-        <h2 className="text-start font-textFont text-4xl text-custom-grayD dark:text-custom-whiteD">{title}</h2>
-        <div className="info-content text-left text-base text-custom-grayD dark:text-custom-whiteD">
+        <h2 className="text-start font-titleFont text-[28px] font-normal text-atracita-900 dark:text-marfil-50">{title}</h2>
+        <div className="info-content text-left text-base text-atracita-800 dark:text-marfil-100">
           {contentNode ? (
             contentNode
           ) : (
             <p
-              className="font-textFont text-base font-light text-custom-grayD dark:text-custom-whiteD"
+              className="font-textFont text-base font-light leading-relaxed text-atracita-800 dark:text-marfil-100"
               dangerouslySetInnerHTML={{ __html: content || '' }}
             ></p>
           )}

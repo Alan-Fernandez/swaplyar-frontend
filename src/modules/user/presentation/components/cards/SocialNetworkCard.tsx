@@ -9,12 +9,12 @@ const SocialNetworkCard = ({ onEdit }: Props) => {
   const socialNetworks = useProfileStore((state) => state.socialAccounts);
 
   return (
-    <section>
-      <div className="flex items-center justify-between text-custom-grayD-800 dark:text-custom-whiteD">
-        <h2 className="text-[24px] font-normal">Red Social</h2>
+    <section className="font-textFont">
+      <div className="flex items-center justify-between text-custom-grayD-900 dark:text-marfil">
+        <h2 className="text-2xl font-medium font-titleFont">Red Social</h2>
         <FaInstagram className="h-[27px] w-[27px]" />
       </div>
-      <div className="flex w-full items-center justify-between p-3">
+      <div className="mt-3 flex w-full items-center justify-between rounded-xl bg-white/50 p-4 dark:bg-black/20">
         {socialNetworks.length > 0 ? (
           <>
             <div className="flex w-full flex-col gap-2">
@@ -45,7 +45,7 @@ const SocialNetworkCard = ({ onEdit }: Props) => {
         )}
         <div className="flex justify-end">
           <button
-            className="ms-2 font-light transition-all hover:font-semibold hover:text-[#2A68FE] hover:underline dark:text-[#C8C8C8] dark:hover:text-[#E1E1E1]"
+            className="ms-2 font-regular text-azul-m-500 transition-all hover:text-azul-m-600 hover:underline dark:text-azul-m-500 dark:hover:text-azul-m-400"
             onClick={onEdit}
           >
             {socialNetworks.length > 0 ? 'Editar' : 'Agregar'}

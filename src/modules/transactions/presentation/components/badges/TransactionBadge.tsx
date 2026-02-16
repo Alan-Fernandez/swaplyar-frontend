@@ -2,18 +2,18 @@ import { getEstadoEspanol } from '@/src/modules/transactions/application/utils/h
 
 interface TransactionBadgeProps {
   status:
-    | 'completed'
-    | 'approved'
-    | 'in_transit'
-    | 'refund_in_transit'
-    | 'pending'
-    | 'review_payment'
-    | 'modified'
-    | 'discrepancy'
-    | 'rejected'
-    | 'cancelled'
-    | 'canceled'
-    | 'refunded';
+  | 'completed'
+  | 'approved'
+  | 'in_transit'
+  | 'refund_in_transit'
+  | 'pending'
+  | 'review_payment'
+  | 'modified'
+  | 'discrepancy'
+  | 'rejected'
+  | 'cancelled'
+  | 'canceled'
+  | 'refunded';
 }
 
 const TransactionBadge = ({ status }: TransactionBadgeProps) => {

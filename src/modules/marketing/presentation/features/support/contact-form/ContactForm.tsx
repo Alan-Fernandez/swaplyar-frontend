@@ -6,9 +6,10 @@ import { FormValues } from '@/src/modules/shared/domain/types/data';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import clsx from 'clsx';
 import { useSession } from 'next-auth/react';
+import Link from 'next/link';
 import CustomInput from '@/src/modules/shared/presentation/components/ui/Input/CustomInput';
 import TextAreaContact from './TextAreaContact';
-import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
+import { Button } from '@/src/modules/shared/presentation/components/ui/Button';
 import PopUp from '@/src/modules/shared/presentation/components/ui/PopUp/PopUp';
 
 const NEXT_PUBLIC_BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
@@ -97,78 +98,80 @@ const ContactForm = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex w-full flex-col gap-4 rounded-2xl bg-custom-whiteD-100 dark:bg-custom-grayD-900"
+      className="liquid-glass relative flex w-full flex-col gap-4 px-5 py-10"
     >
-      <div className="flex flex-col gap-4 rounded-2xl px-[15px] py-[13px] shadow-md dark:bg-[#323232] dark:shadow-dark-form">
-        <h4 className="font-textFont text-[32px] font-medium leading-[150%] text-buttonsLigth dark:text-darkText md:text-4xl">
-          Contáctanos
-        </h4>
-        <div className="flex w-full flex-col items-center gap-3 md:flex-row">
-          <div className="flex w-full flex-col gap-3">
-            <CustomInput
-              label="Nombre"
-              name="Nombre"
-              placeholder="Nombre"
-              register={register}
-              validation={{
-                required: 'El Nombre es obligatorio',
-                pattern: {
-                  value: /^[A-Za-zÀ-ÿ\s]{1,100}$/i,
-                  message: 'El Nombre solo puede contener letras y espacios',
-                },
-              }}
-              error={errors.Nombre?.message}
-            />
-            <CustomInput
-              label="Apellido"
-              name="Apellido"
-              placeholder="Apellido"
-              register={register}
-              validation={{
-                required: 'El Apellido es obligatorio',
-                pattern: {
-                  value: /^[A-Za-zÀ-ÿ\s]{1,100}$/i,
-                  message: 'El Apellido solo puede contener letras y espacios',
-                },
-              }}
-              error={errors.Apellido?.message}
-            />
-            <CustomInput
-              label="Correo Electrónico"
-              type="email"
-              name="email"
-              placeholder="Correo Electrónico"
-              register={register}
-              validation={{
-                required: 'El Email es obligatorio',
-                pattern: {
-                  value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/i,
-                  message: 'El formato del Email es inválido',
-                },
-              }}
-              error={errors.email?.message}
-            />
-          </div>
+      <h4 className="font-titleFont text-[32px] font-semibold leading-[150%] text-atracita-900 dark:text-marfil-50 md:text-4xl">
+        Contáctanos
+      </h4>
+      <div className="flex w-full flex-col gap-4 md:flex-row">
+        <div className="flex w-full flex-col gap-4 md:w-1/2">
+          <CustomInput
+            label="Nombre"
+            name="Nombre"
+            placeholder="Nombre"
+            register={register}
+            validation={{
+              required: 'El Nombre es obligatorio',
+              pattern: {
+                value: /^[A-Za-zÀ-ÿ\s]{1,100}$/i,
+                message: 'El Nombre solo puede contener letras y espacios',
+              },
+            }}
+            error={errors.Nombre?.message}
+          />
+          <CustomInput
+            label="Apellido"
+            name="Apellido"
+            placeholder="Apellido"
+            register={register}
+            validation={{
+              required: 'El Apellido es obligatorio',
+              pattern: {
+                value: /^[A-Za-zÀ-ÿ\s]{1,100}$/i,
+                message: 'El Apellido solo puede contener letras y espacios',
+              },
+            }}
+            error={errors.Apellido?.message}
+          />
+          <CustomInput
+            label="Correo Electrónico"
+            type="email"
+            name="email"
+            placeholder="Correo Electrónico"
+            register={register}
+            validation={{
+              required: 'El Email es obligatorio',
+              pattern: {
+                value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/i,
+                message: 'El formato del Email es inválido',
+              },
+            }}
+            error={errors.email?.message}
+          />
+        </div>
+        <div className="w-full md:w-1/2">
           <TextAreaContact
             label="Mensaje"
             name="message"
             register={register}
             validation={{ required: 'El mensaje es obligatorio' }}
             error={errors.message?.message}
-            rows={6}
+            className="h-full"
+            rows={4}
           />
         </div>
-        <div className="flex justify-center">
-          <ButtonAuth
-            label="Enviar Mensaje"
-            type="submit"
-            isDark={isDark}
-            loading={loading}
-            disabled={!isValid || loading}
-            className="w-full md:max-w-[300px]"
-            variant="primary"
-          />
-        </div>
+      </div>
+      <div className="flex justify-center">
+        <Button
+          type="submit"
+          variant="action"
+          size="responsive"
+          loading={loading}
+          disabled={!isValid || loading}
+          className="w-full rounded-full md:max-w-[300px]"
+        >
+          Enviar Mensaje
+        </Button>
       </div>
     </form>
   );

@@ -36,14 +36,25 @@ const ButtonBack: React.FC<ButtonBackProps> = ({
       type="button"
       onClick={handleClick}
       aria-label="Volver"
-      className={`btn-back ${isDark ? 'dark' : ''} flex cursor-pointer items-center justify-center overflow-visible rounded-full border-none bg-transparent outline-none transition-all duration-200 ease-in-out ${absolute ? 'absolute left-[18.31px] top-[19.02px]' : 'mx-auto'} ${className} h-[38px] w-[38px] sm:h-[45px] sm:w-[45px] lg:h-[48px] lg:w-[48px]`}
+      className={`
+        btn-back group flex cursor-pointer items-center justify-center overflow-visible rounded-full border outline-none transition-all duration-300 ease-in-out
+        ${absolute ? 'absolute left-[18.31px] top-[19.02px]' : 'mx-auto'}
+        ${className}
+        h-[38px] w-[38px] sm:h-[45px] sm:w-[45px] lg:h-[48px] lg:w-[48px]
+        /* Liquid Glass Effect (Light) */
+        backdrop-blur-md border-white/40 shadow-sm
+        hover:border-white/60 hover:shadow-md
+        /* Text Colors */
+        text-azul-m dark:text-marfil
+        /* Dark Mode Liquid Glass */
+        dark:border-atracita/50 dark:shadow-md
+        dark:hover:border-white/20
+        active:scale-95 
+      `}
     >
-      <span className="flex h-full w-full transform items-center justify-center transition-transform duration-200 ease-in-out">
+      <span className="flex h-full w-full transform items-center justify-center transition-transform duration-200 ease-in-out group-hover:-translate-x-0.5">
         <ChevronLeft
-          className="rounded-full"
-          style={{ stroke: isDark ? '#EBE7E0' : '#012c8a' }}
-          width={24}
-          height={24}
+          className="size-[28px]"
           strokeWidth={2}
         />
       </span>

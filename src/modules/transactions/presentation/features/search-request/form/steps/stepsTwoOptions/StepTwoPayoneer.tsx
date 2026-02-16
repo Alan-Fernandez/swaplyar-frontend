@@ -20,7 +20,7 @@ const StepTwoPayoneer: React.FC<StepTwoPayoneerProps> = ({
   watch,
 }) => {
   return (
-    <div className="z-50 mx-0 grid grid-cols-1 gap-2 sm:mx-0 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-2">
+    <div className="z-50 mx-0 grid grid-cols-1 gap-4 sm:mx-0 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-4">
       <CustomInput
         label="Nombre"
         name="receiver_first_name"

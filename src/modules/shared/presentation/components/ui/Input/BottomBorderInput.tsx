@@ -2,72 +2,82 @@
 import React from 'react';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 
-interface BottomBorderInputProps {
+interface BottomBorderInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label: string;
-  type?: string;
-  value?: string;
-  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   error?: string;
-  name?: string;
   register?: any;
   validation?: any;
-  disabled?: boolean;
-  children?: React.ReactNode;
-  className?: string;
-  maxLength?: number;
 }
 
 const BottomBorderInput: React.FC<BottomBorderInputProps> = ({
   label,
-  type = 'text',
-  value,
-  onChange,
   error,
   name,
   register,
   validation,
-  disabled = false,
   children,
   className = '',
-  maxLength,
+  ...props // Capture remaining props (aria-label, type, value, etc.)
 }) => {
   const [isFocused, setIsFocused] = React.useState(false);
   const inputProps = register ? register(name, validation) : {};
   const { isDark } = useDarkTheme();
 
-  const hasValue = !!value || (inputProps?.value && inputProps.value !== '');
+  // Use props.value if controlled, or check inputProps
+  const hasValue = !!props.value || (inputProps?.value && inputProps.value !== '');
   const isLabelFloating = isFocused || hasValue;
 
   return (
-    <div className={`relative h-[50px] w-full ${className}`}>
+    <div className={`relative h-[38px] w-full md:h-[45px] lg:h-[48px] ${className}`}>
       <div
-        className={`flex h-full w-full items-center border-0 border-b transition-colors duration-150 ${error ? '!border-b-errorColor' : ''} ${isDark ? 'border-b-custom-whiteD-200 focus-within:border-b-custom-whiteD-200 hover:border-b-custom-whiteD-200' : 'border-b-inputLightDisabled focus-within:border-b-inputLight hover:border-b-inputLight'} `}
+        className={`flex h-full w-full items-center border-0 border-b transition-colors duration-150
+          ${error ? '!border-b-errorColor' : ''}
+          ${isDark
+            ? 'border-b-azul-m-200/40 focus-within:border-b-azul-m-200 hover:border-b-azul-m-200'
+            : 'border-b-azul-m-500/40 focus-within:border-b-azul-m-500 hover:border-b-azul-m-500'
+          }
+        `}
       >
         {children && <div className="flex items-center pr-2">{children}</div>}
         <input
-          type={type}
-          value={value}
           name={name}
-          disabled={disabled}
-          maxLength={maxLength}
-          {...inputProps}
+          id={name} // Ensure ID matches htmlFor
+          aria-invalid={!!error}
+          aria-describedby={error ? `${name}-error` : undefined}
+          {...props} // Spread standard HTML attributes
+          {...inputProps} // Spread react-hook-form props
           onChange={(e) => {
-            onChange?.(e);
-            if (inputProps.onChange) inputProps.onChange(e);
+            props.onChange?.(e); // User handler
+            if (inputProps.onChange) inputProps.onChange(e); // RHF handler
           }}
-          onFocus={() => setIsFocused(true)}
-          onBlur={(e) => setIsFocused(e.target.value !== '')}
-          className={`peer h-full flex-1 border-0 bg-transparent px-2 font-textFont focus:outline-none focus:ring-0 ${isDark ? 'text-custom-whiteD-200 placeholder:text-placeholderDark' : 'text-custom-dark placeholder:text-inputLightDisabled'} `}
+          onFocus={(e) => {
+            props.onFocus?.(e);
+            setIsFocused(true);
+          }}
+          onBlur={(e) => {
+            props.onBlur?.(e);
+            setIsFocused(e.target.value !== '');
+          }}
+          className={`peer h-full flex-1 border-0 bg-transparent px-2 font-textFont focus:outline-none focus:ring-0
+            ${isDark
+              ? 'text-custom-whiteD-200 placeholder:text-placeholderDark'
+              : 'text-custom-dark placeholder:text-inputLightDisabled'
+            }
+          `}
         />
         <label
           htmlFor={name}
-          className={`pointer-events-none absolute px-1 font-textFont transition-all duration-200 ease-in-out ${isLabelFloating ? 'left-3' : children ? 'left-[108px]' : 'left-3'} ${
-            isLabelFloating ? `-top-2 text-[12px] opacity-100` : 'top-1/2 -translate-y-1/2 text-[14px]'
-          } text-inputLightDisabled ${error && (isDark ? '!text-errorColorDark' : '!text-errorColor')} ${
-            isDark
-              ? 'peer-hover:text-custom-whiteD-200 peer-focus:text-custom-whiteD-200'
-              : 'peer-hover:text-inputLight peer-focus:text-inputLight'
-          } `}
+          id={error ? `${name}-error` : undefined}
+          className={`pointer-events-none absolute px-1 font-textFont transition-all duration-200 ease-in-out
+            ${isLabelFloating ? 'left-3 -top-2 text-[12px] opacity-100' : children ? 'left-[108px] top-1/2 -translate-y-1/2 text-[14px]' : 'left-3 top-1/2 -translate-y-1/2 text-[14px]'}
+            ${error
+              ? (isDark ? '!text-errorColorDark' : '!text-errorColor')
+              : (isLabelFloating
+                ? (isDark ? 'text-azul-m-200' : 'text-azul-m-500')
+                : 'text-inputLightDisabled'
+              )
+            }
+          `}
         >
           {error ? (
             <span className={`font-textFont text-xs ${isDark ? 'text-errorTextColorDark' : 'text-errorColor'} `}>

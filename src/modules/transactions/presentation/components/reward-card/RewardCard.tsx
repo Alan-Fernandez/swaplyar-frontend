@@ -46,7 +46,7 @@ function RewardCard({
       )}
     >
       <Image
-        className="h-[276px] !w-auto flex-shrink-0 object-cover drop-shadow-light dark:drop-shadow-darkmode md:mb-0 lg:mb-0"
+        className="h-[276px] !w-auto flex-shrink-0 object-contain drop-shadow-light dark:drop-shadow-darkmode md:mb-0 lg:mb-0"
         src={imageSrc}
         alt={imageAlt}
         width={350}
@@ -54,12 +54,12 @@ function RewardCard({
         style={{ width: customImageWidth ? `${customImageWidth}px` : '303px' }}
       />
       <div className="mt-4 flex w-full flex-col gap-3 text-center md:ml-4 md:mt-0">
-        <h3 className="text-3xl">{title}</h3>
-        <p className={`font-light ${textWidthClasses}`}>
+        <h3 className="font-titleFont text-3xl font-semibold text-atracita dark:text-marfil">{title}</h3>
+        <p className={`font-textFont font-light text-atracita dark:text-marfil ${textWidthClasses}`}>
           {description}
           <Link
             href={linkHref}
-            className="text-buttonsLigth transition duration-300 ease-in-out hover:text-blue-700 dark:text-sky-500 dark:hover:text-sky-600"
+            className="text-azul-m-500 transition duration-300 ease-in-out hover:text-azul-m-600 dark:text-azul-m-400 dark:hover:text-azul-m-300"
           >
             {linkText}
           </Link>

@@ -6,7 +6,6 @@ import Image from 'next/image';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
 import { regretsPhone } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
-import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
 
 const RepentanceFormAuth = () => {
   const { isDark } = useDarkTheme();
@@ -27,7 +26,7 @@ const RepentanceFormAuth = () => {
             de forma segura y devolveremos el dinero a la cuenta de origen de manera eficiente y sin complicaciones.
           </p>
         </div>
-        <div className="flex w-full flex-col lg2:max-w-[1004px] lg2:flex-row">
+        <div className="flex w-full flex-col lg2:max-w-[1004px] lg2:flex-row lg2:items-center">
           <div className="mt-10 hidden min-h-full flex-1 flex-wrap justify-center lg2:block">
             <Image
               src={regretsPc}
@@ -51,11 +50,8 @@ const RepentanceFormAuth = () => {
             ></div>
           </div>
 
-          <div
-            className={`relative mt-10 flex h-full w-full flex-col items-center justify-center gap-4 border-0 lg2:mr-3 lg2:flex-1 lg2:after:absolute lg2:after:-left-3 lg2:after:top-5 lg2:after:h-[75%] lg2:after:w-[1px] lg2:after:bg-buttonsLigth lg2:after:content-[''] ${isDark ? 'lg2:after:bg-darkText' : ''}`}
-          >
+          <div className="relative flex h-full w-full flex-col items-center justify-center gap-4 lg2:mr-3 lg2:flex-1">
             <FormAuth />
-            <ButtonBack route="/es/auth/centro-de-ayuda" isDark={isDark} />
           </div>
         </div>
       </section>

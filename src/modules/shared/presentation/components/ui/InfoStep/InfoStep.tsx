@@ -16,7 +16,7 @@ const InfoStep: FC<InfoStepProps> = ({ step }) => {
       <div className="relative h-5 w-5 rounded-full sm:h-[30px] sm:w-[30px]">
         <InfoIcon className="relative z-0 h-full w-full" />
         <div
-          className={`{ absolute inset-0 ${isDark ? '' : 'bg-[#FAFAFA]'} pointer-events-none} z-10 -translate-x-2 skew-x-[50deg] scale-[1.6] transition-transform duration-500 ease-in-out group-hover:translate-x-[-150%] group-hover:translate-y-[150%] sm:scale-[1.3]`}
+          className={`{ absolute inset-0 ${isDark ? 'bg-[#252526]' : 'bg-[#FAFAFA]'} pointer-events-none} z-10 -translate-x-2 skew-x-[50deg] scale-[1.6] transition-transform duration-500 ease-in-out group-hover:translate-x-[-150%] group-hover:translate-y-[150%] sm:scale-[1.3]`}
           style={{
             filter: 'blur(2px)',
             maskImage: 'radial-gradient(ellipse at center, black 70%, black 85%, transparent 100%)',

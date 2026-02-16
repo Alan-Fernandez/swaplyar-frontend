@@ -3,11 +3,13 @@ import React from 'react';
 interface AuthTitleProps {
   children: React.ReactNode;
   className?: string;
+  id?: string;
 }
 
-const AuthTitle: React.FC<AuthTitleProps> = ({ children, className }) => (
+const AuthTitle: React.FC<AuthTitleProps> = ({ children, className, id }) => (
   <h1
-    className={`text-center font-textFont text-[28px] font-medium leading-normal text-lightText dark:text-darkText md:text-[30px] lg:text-3.5xl ${className}`}
+    id={id}
+    className={`text-center font-titleFont text-3xl font-normal text-atracita dark:text-marfil md:text-[38px] ${className}`}
   >
     {children}
   </h1>

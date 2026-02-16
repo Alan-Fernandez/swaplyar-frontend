@@ -1,4 +1,5 @@
 import HomePage from '@/src/modules/marketing/presentation/features/landing/home/HomePage';
+import JsonLdWebSite from '@/src/modules/shared/infrastructure/seo/JsonLdWebSite';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -27,11 +28,23 @@ export const metadata: Metadata = {
     images: ['https://res.cloudinary.com/dwrhturiy/image/upload/v1740148885/1_g79hkd.png'],
     site: '@Swaplyar',
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
+  alternates: {
+    canonical: 'https://swaplyar.com/es/inicio',
+  },
 };
 
 export default function Home() {
   return (
-    <main className="relative">
+    <main className="relative z-0">
+      <JsonLdWebSite />
       <HomePage />
     </main>
   );

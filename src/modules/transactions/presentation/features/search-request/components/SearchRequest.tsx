@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
 import React, { useEffect, useState } from 'react';
-import InputOnlyLine from '@/src/modules/shared/presentation/components/ui/InputOnlyLine/InputOnlyLine';
+
 import { RequestSearch } from '@/src/modules/shared/domain/types/data';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
@@ -12,7 +12,7 @@ import { FlyerGif, searchRequestMovile, searchRequestWeb } from '@/src/modules/s
 import PopUp from '@/src/modules/shared/presentation/components/ui/PopUp/PopUp';
 import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
 import BottomBorderInput from '@/src/modules/shared/presentation/components/ui/Input/BottomBorderInput';
-import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
+import { Button } from '@/src/modules/shared/presentation/components/ui/Button';
 import FlyerTrabajo from '@/src/modules/marketing/presentation/features/recommendations/FlyerTrabajo/FlyerTrabajo';
 
 interface SearchResponse {
@@ -218,15 +218,17 @@ const SearchRequest = () => {
 
               <div className="flex w-full flex-row items-center justify-between gap-4 md:mt-4 md:justify-center">
                 <ButtonBack route="/es/centro-de-ayuda" isDark={isDark} className="!mx-0" />
-                <ButtonAuth
-                  label="Buscar Solicitud"
+                <Button
                   type="submit"
-                  isDark={isDark}
+                  variant="action"
+                  size="lg"
                   loading={loading}
                   disabled={!isValid || loading}
-                  className="w-[272px] md:w-[394px]"
-                  variant="primary"
-                />
+                  className="w-[272px] rounded-full text-lg md:w-[394px] lg:text-xl"
+                  aria-label="Buscar estado de la solicitud"
+                >
+                  Buscar Solicitud
+                </Button>
               </div>
             </form>
           </section>

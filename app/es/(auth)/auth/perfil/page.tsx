@@ -35,9 +35,8 @@ const ProfilePage = () => {
   const ProfileSectionCard = ({ children }: { children: React.ReactNode }) => {
     return (
       <div
-        className={`z-30 w-full max-w-[796px] rounded-2xl p-3 shadow-infoCard sm:px-6 sm:py-2.5 md-tablet:w-full ${
-          isDark ? 'bg-[#4B4B4B]' : 'bg-white text-black'
-        }`}
+        className={`z-30 w-full max-w-[1000px] rounded-2xl p-3 shadow-infoCard sm:px-6 sm:py-2.5 md-tablet:w-full liquid-glass ${isDark ? 'text-custom-whiteD' : 'text-black'
+          }`}
       >
         {children}
       </div>
@@ -59,7 +58,7 @@ const ProfilePage = () => {
       <ProfileSectionCard>
         <InfoCard setShow={setShowProfileModal} />
         {showProfileModal && (
-           <InfoPersonalModal show={showProfileModal} setShow={setShowProfileModal} />
+          <InfoPersonalModal show={showProfileModal} setShow={setShowProfileModal} />
         )}
       </ProfileSectionCard>
 
@@ -94,11 +93,11 @@ const ProfilePage = () => {
         )}
       </ProfileSectionCard>
 
-    <ProfileSectionCard>
+      <ProfileSectionCard>
         <ManagementCard setShow={setShowManagementModal} />
-      </ProfileSectionCard> 
+      </ProfileSectionCard>
       {showManagementModal && (
-         <CloseAccountModal show={showManagementModal} setShow={setShowManagementModal} />
+        <CloseAccountModal show={showManagementModal} setShow={setShowManagementModal} />
       )}
     </>
   );

@@ -6,12 +6,13 @@ import { CountryOption, FieldError, SelectCodeCountryProps } from '@/src/modules
 import { defaultCountryOptions } from '@/src/modules/shared/infrastructure/constants/defaultCountryOptions';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 
-const SelectCountry: React.FC<SelectCodeCountryProps> = ({
+const SelectCountry: React.FC<SelectCodeCountryProps & { disabled?: boolean }> = ({
   selectedCodeCountry,
   setSelectedCodeCountry,
   errors,
   classNames,
   maxHeightModal = false,
+  disabled = false,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const fieldName = 'calling_code';
@@ -50,10 +51,10 @@ const SelectCountry: React.FC<SelectCodeCountryProps> = ({
   return (
     <div ref={dropdownRef} className="">
       <button
-        className={` ${classNames} flex w-full items-center justify-between gap-1 rounded-lg bg-transparent py-2 font-textFont focus:outline-none ${isDark ? 'text-custom-whiteD-200' : 'text-custom-dark'} `}
-        onClick={() => setIsOpen(!isOpen)}
+        className={` ${classNames} flex w-full items-center justify-between gap-1 rounded-lg bg-transparent py-2 font-textFont font-light focus:outline-none ${isDark ? 'text-marfil-200' : 'text-azul-m-500'} `}
+        onClick={() => !disabled && setIsOpen(!isOpen)}
         type="button"
-        disabled={selectedCodeCountry?.label === undefined}
+        disabled={selectedCodeCountry?.label === undefined || disabled}
       >
         <span>{`${selectedCodeCountry?.label === undefined ? 'Cargando...' : selectedCodeCountry?.value}`}</span>
         <ChevronDown className={cn('h-5 w-5 transition-transform', { 'rotate-180': isOpen })} />
@@ -64,16 +65,16 @@ const SelectCountry: React.FC<SelectCodeCountryProps> = ({
           initial={{ opacity: 0, y: -5 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -5 }}
-          className={`scrollable-list absolute top-full z-10 mt-2 w-full ${maxHeightModal ? 'max-h-32' : 'max-h-40'} ${isDark ? 'bg-custom-grayD-800' : 'bg-custom-whiteD'} overflow-y-auto rounded-[32px] py-4`}
+          className={`scrollable-list absolute top-full z-50 mt-2 w-full ${maxHeightModal ? 'max-h-32' : 'max-h-40'} ${isDark ? 'bg-atracita-900 border border-atracita-700' : 'bg-marfil-50 border border-marfil-200'} overflow-y-auto rounded-[32px] py-4 shadow-lg`}
         >
           {countryOptions.map((country, index) => (
             <li
               key={index}
               className={cn(
                 'mx-1 my-1 flex cursor-pointer justify-between rounded-xl px-3 font-textFont leading-5',
-                isDark ? 'text-custom-whiteD hover:bg-custom-grayD-700' : 'text-inputLight hover:bg-custom-whiteD-500',
+                isDark ? 'text-marfil-100 hover:bg-atracita-800' : 'text-atracita-700 hover:bg-marfil-200',
                 {
-                  [isDark ? 'bg-custom-grayD-700 text-custom-whiteD' : 'bg-custom-whiteD-500']:
+                  [isDark ? 'bg-atracita-800 text-marfil-50' : 'bg-marfil-200 text-atracita-900']:
                     selectedCodeCountry?.callingCode === country.callingCode,
                 },
               )}
@@ -88,7 +89,7 @@ const SelectCountry: React.FC<SelectCodeCountryProps> = ({
           ))}
         </motion.ul>
       )}
-      {errorMessage && <p className="mt-1 text-sm text-errorColor">{errorMessage}</p>}
+      {errorMessage && <p className="mt-1 text-sm text-red-500 dark:text-red-500">{errorMessage}</p>}
     </div>
   );
 };

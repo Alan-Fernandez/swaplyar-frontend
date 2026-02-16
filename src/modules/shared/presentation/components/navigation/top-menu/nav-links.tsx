@@ -38,11 +38,10 @@ export default function NavLinks() {
           key={link.name}
           href={link.href}
           onClick={() => handleLogView(link.name)}
-          className={`relative m-1 flex h-[48px] items-center gap-2 font-textFont text-buttonsExtraLigth transition-transform duration-300 ease-in-out hover:scale-105 hover:text-buttonsLigth dark:text-buttonsExtraLigthDark dark:hover:text-buttonsLigthDark ${
-            pathname === link.href && pathname !== '/es/iniciar-sesion' && pathname !== '/es/registro'
-              ? 'font-bold text-buttonsLigth after:absolute after:bottom-3 after:left-0 after:h-[1px] after:w-full after:bg-buttonsLigth after:content-[""] dark:text-buttonsLigthDark dark:after:bg-buttonsLigthDark'
-              : 'font-light'
-          } `}
+          className={`relative flex h-[48px] items-center gap-2 font-secondary text-[16px] text-azul-m-500 transition-all duration-300 ease-in-out hover:[text-shadow:0_0_0.9px_currentcolor] dark:text-azul-m-200 ${pathname === link.href && pathname !== '/es/iniciar-sesion' && pathname !== '/es/registro'
+            ? '[text-shadow:0_0_0.9px_currentcolor] after:absolute after:bottom-3 after:left-0 after:h-[1px] after:w-full after:bg-azul-m-500 after:content-[""] dark:after:bg-azul-m-200'
+            : 'font-light'
+            } `}
         >
           <p className={`hidden md:block ${link.name === 'Login' || link.name === 'Register' ? 'font-bold' : ''}`}>
             {link.name}

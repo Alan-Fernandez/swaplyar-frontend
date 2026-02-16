@@ -74,8 +74,8 @@ const PixFields = ({ register, errors, defaultValues }: any) => (
       placeholder="PIX KEY / Correo, Teléfono, CPF, CNPJ o Clave Aleatoria"
     />
 
-    <input type="hidden" {...register('currency')} value="BRL" />
-    <input type="hidden" {...register('accountType')} value="pix" />
+    <input type="hidden" {...register('currency')} defaultValue="BRL" />
+    <input type="hidden" {...register('accountType')} defaultValue="pix" />
   </>
 );
 

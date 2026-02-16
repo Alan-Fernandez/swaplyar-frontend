@@ -3,7 +3,7 @@
 
 Esta es la estructura principal del proyecto **SwaplyAr Frontend**, diseñada para mantener el código organizado y modular. A continuación, se detalla cada carpeta y su propósito.
 ---
-
+ 
 ```plaintext
 swaplyar-frontend/
 ├── app/                         # Rutas principales bajo App Router
@@ -78,7 +78,7 @@ swaplyar-frontend/
 │   └── unit/                    # Tests unitarios
 ├── next.config.js               # Configuración de Next.js
 ├── tailwind.config.js           # Configuración de Tailwind
-└── package.json                 # Dependencias y scripts
+└── package.json                # Dependencias y scripts
 ```
 
 ---

@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useProfileStore } from '@/src/modules/user/application/stores/useProfileStore';
+import { Trash2 } from 'lucide-react';
 import { useSession } from 'next-auth/react';
 import CustomInput from '@/src/modules/shared/presentation/components/ui/Input/CustomInput';
 import ProfileModalLayout from '../profile/Modals/ProfileModalLayout';
@@ -65,6 +66,11 @@ const InfoPersonalModal = ({ show, setShow }: InfoPersonalModalProps) => {
     }
   };
 
+  const currentAlias = watch('alias');
+  const initialAlias = userProfile?.nickName || '';
+  const hasChanges = currentAlias !== initialAlias;
+  const saveLabel = hasChanges ? 'Guardar Cambios' : 'Guardar';
+
   return (
     <ProfileModalLayout
       show={show}
@@ -72,22 +78,37 @@ const InfoPersonalModal = ({ show, setShow }: InfoPersonalModalProps) => {
       title="Editar Apodo"
       onSave={handleSubmit(onSubmit)}
       loading={loading}
-      saveButtonLabel="Guardar"
+      saveButtonLabel={saveLabel}
+      buttonDisabled={!hasChanges}
+      customMaxWidth="660px"
     >
       <div className="flex flex-col gap-4 text-start font-textFont">
         <span>Decinos cómo te gusta que te llamen</span>
         <span className="font-light italic">
           Usaremos este apodo cada vez que te hablemos por mensajes o notificaciones.
         </span>
-        <form onSubmit={handleSubmit(onSubmit)} className="w-full">
+        <form onSubmit={handleSubmit(onSubmit)} className="relative w-full">
           <CustomInput
             label="Apodo"
-            register={register}
             name="alias"
+            register={register}
+            error={errors.alias?.message}
             type="text"
             placeholder="Apodo"
             value={watch('alias')}
+            classNameInput="font-textFont pr-10"
+            autoComplete="nickname"
           />
+          {watch('alias') && (
+            <button
+              type="button"
+              className="absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-full border border-white bg-errorColor p-1.5 text-white transition-colors hover:bg-red-700"
+              aria-label="Eliminar apodo"
+              onClick={() => setValue('alias', '')}
+            >
+              <Trash2 className="size-3.5" />
+            </button>
+          )}
         </form>
         {errors.alias && <p className="text-sm text-red-500">{errors.alias.message}</p>}
       </div>

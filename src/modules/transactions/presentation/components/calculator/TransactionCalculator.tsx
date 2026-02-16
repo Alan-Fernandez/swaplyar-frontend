@@ -20,7 +20,7 @@ import InvertSystems from './InvertSystems';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import TransactionSection from '@/src/modules/transactions/presentation/components/calculator/TransactionSection';
 import clsx from 'clsx';
-import AuthButton from '@/src/modules/auth/presentation/components/ui/AuthButton';
+import { Button } from '@/src/modules/shared/presentation/components/ui/Button';
 
 export default function TransactionCalculator() {
   const [isProcessing, setIsProcessing] = useState(false);
@@ -90,7 +90,7 @@ export default function TransactionCalculator() {
     sessionStorage.setItem('accesoPermitido', 'true');
     try {
       document.cookie = 'requestPass=1; Max-Age=120; Path=/; SameSite=Lax';
-    } catch {}
+    } catch { }
     setPassTrue();
 
     router.push('/es/inicio/formulario-de-solicitud');
@@ -111,7 +111,7 @@ export default function TransactionCalculator() {
 
   return (
     <div className={`not-design-system flex w-full flex-col items-center`}>
-      <div className="mat-card calculator-container flex h-full w-full flex-col items-center justify-center rounded-2xl bg-custom-whiteD-500 px-1 py-2.5 dark:bg-calculatorDark dark:text-white sm:h-[460px] sm:shadow-md md:px-5 md:py-8 lg-tablet:min-w-[590px]">
+      <div className="mat-card calculator-container liquid-glass border border-white/20 bg-marfil-50/60 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/5 flex h-full w-full flex-col items-center justify-center rounded-2xl px-1 py-2.5 dark:text-white sm:h-[460px] md:px-5 md:py-8 lg-tablet:min-w-[590px]">
         <div className="relative flex w-full flex-col items-center text-[#012c8a] dark:text-darkText">
           <p className="mb-1 flex w-full items-center gap-[7px] font-textFont text-custom-grayD dark:text-darkText max-sm:pl-1 sm:mb-3">
             {selectedSendingSystem?.coin === 'ARS' ? (
@@ -192,7 +192,7 @@ export default function TransactionCalculator() {
                   selectedReceivingSystem?.id ?? '',
                 ) &&
                   selectedReceivingSystem?.id === 'payoneer_usd') ||
-                selectedReceivingSystem?.id === 'payoneer_eur' ? (
+                  selectedReceivingSystem?.id === 'payoneer_eur' ? (
                   <p className={`p-1 text-xs sm:text-sm ${colorError}`}>
                     El monto minimo a recibir en Payoneer es de 50 {selectedReceivingSystem.coin}
                   </p>
@@ -206,10 +206,9 @@ export default function TransactionCalculator() {
               </div>
             )}
           </div>
-          <AuthButton
-            label="Procesar pago"
+          <Button
+            variant="action"
             onClick={handleSubmit}
-            isDark={isDark}
             loading={isProcessing}
             disabled={
               sendAmount === '' ||
@@ -222,8 +221,11 @@ export default function TransactionCalculator() {
                 selectedReceivingSystem?.id ?? '',
               )
             }
-            className="!w-full"
-          />
+            className="w-full rounded-full text-lg h-[45px] md:h-[48px] md:text-lg lg:text-xl"
+            size="lg"
+          >
+            Procesar pago
+          </Button>
         </div>
       </div>
     </div>

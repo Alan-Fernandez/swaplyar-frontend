@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { useEffect, useState, useMemo } from 'react';
 import clsx from 'clsx';
-import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
+import { Button, LoaderSvg } from '@/src/modules/shared/presentation/components/ui/Button';
 import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
 import { MappedWallet } from '@/src/modules/wallet/domain/types/wallets';
 import { normalizeType } from '@/src/modules/user/application/utils/normalizeType';
@@ -27,8 +27,10 @@ interface AccountFormData {
   numeroCuenta?: string;
   pais?: string;
   tipoCuenta?: string;
-  pix_key?: string;
+  pix_value?: string;
   cpf?: string;
+  accountType?: string;
+  type?: string;
 }
 
 export default function AddAccountForm({
@@ -198,7 +200,7 @@ export default function AddAccountForm({
 
   // ✅ CAMBIO CLAVE: Eliminado DialogContent envolvente
   return (
-    <div className={clsx('mx-auto flex h-min w-full max-w-md flex-col rounded-2xl p-0 scrollbar-hide')}>
+    <div className={clsx('mx-auto flex h-min w-full flex-col rounded-2xl p-0 scrollbar-hide')}>
       <form onSubmit={handleSubmit(onSubmit)} className="z-50 flex h-full flex-col gap-6">
         <h2 className="w-full text-center font-textFont text-2xl font-semibold text-custom-blue dark:text-custom-whiteD xs-phone:text-4xl">
           {editMode ? 'Editar cuenta' : 'Añadir cuenta'}
@@ -217,20 +219,22 @@ export default function AddAccountForm({
           <span className="text-xs text-gray-500">
             Agrega los datos de la cuenta para que sea mas facil en el momento de envio de dinero
           </span>
-          {!isSelectOpen && walletType && <div className="flex flex-col gap-2 p-6">{renderFields()}</div>}
+          {!isSelectOpen && walletType && <div className="flex flex-col gap-4 p-0">{renderFields()}</div>}
         </div>
 
         <div className={`flex w-full ${walletType ? 'justify-between' : 'justify-center'}`}>
           <ButtonBack onClick={() => setOpen(false)} isDark={isDark} className="!m-0" />
           {walletType && (
-            <ButtonAuth
-              disabled={!isDirty || !isValid}
+            <Button
+              type="submit"
+              disabled={!isValid || loading}
+              variant="action"
+              size="responsive"
+              className="w-full max-w-[300px]"
               loading={loading}
-              variant="primary"
-              label={editMode ? 'Actualizar' : 'Agregar'}
-              isDark={isDark}
-              className="w-full max-w-[270px]"
-            />
+            >
+              {editMode ? 'Actualizar' : 'Agregar'}
+            </Button>
           )}
         </div>
       </form>

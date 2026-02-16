@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { FooterLink } from '../FooterLink/FooterLink';
-import Image from 'next/image';
-import LogoSwaplySVG from '@/public/LogoSwaplySVG.svg';
+import { SwaplyIsotype } from '@/src/modules/shared/presentation/components/ui/Logos/SwaplyIsotype';
 
 interface FooterLinkProps {
   href: string;
@@ -33,11 +32,10 @@ export function Section({
         </section>
       ) : (
         <section
-          className={`flex flex-col items-center pb-12 text-left sm:mb-0 ${
-            align === 'start' ? 'sm:items-start' : align === 'end' ? 'sm:items-end' : 'sm:items-center'
-          }`}
+          className={`flex flex-col items-center pb-12 text-left sm:mb-0 ${align === 'start' ? 'sm:items-start' : align === 'end' ? 'sm:items-end' : 'sm:items-center'
+            }`}
         >
-          <span className="mb-2 font-textFont text-[18px]">{title}</span>
+          <span className="mb-2 font-primary font-semibold text-[18px] text-atracita dark:text-marfil-50">{title}</span>
 
           {links.map(({ href, label, view }) => (
             <div key={href} className="mb-3">
@@ -46,9 +44,9 @@ export function Section({
           ))}
           {/* Conditional Rendering for the view image */}
           {title == 'Normativa' && (
-            <section className="absolute bottom-5 flex flex-grow justify-center filter dark:brightness-[0%] dark:invert sm:mb-0 sm:w-1/3 sm:justify-center">
+            <section className="absolute bottom-5 flex flex-grow justify-center sm:mb-0 sm:w-1/3 sm:justify-center">
               <Link href="/">
-                <Image src={LogoSwaplySVG} alt="Cambiar saldo online" width={60} height={60} />
+                <SwaplyIsotype className="h-[60px] w-[60px] text-azul-m-500 dark:text-marfil-50" />
               </Link>
             </section>
           )}

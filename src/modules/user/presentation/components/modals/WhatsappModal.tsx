@@ -16,7 +16,7 @@ import clsx from 'clsx';
 import { ChevronLeft } from 'lucide-react';
 import Swal from 'sweetalert2';
 import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
-import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
+import { Button } from '@/src/modules/shared/presentation/components/ui/Button';
 
 interface WhatsappVerificationProps {
   show: boolean;
@@ -38,7 +38,7 @@ const WhatsappModal = ({ show, setShow, onVerificationSuccess }: WhatsappVerific
     register,
     handleSubmit,
     control,
-    formState: { errors },
+    formState: { errors, isValid },
     setValue,
     watch,
     trigger,
@@ -84,22 +84,27 @@ const WhatsappModal = ({ show, setShow, onVerificationSuccess }: WhatsappVerific
   return (
     <Dialog
       open={show}
+      maxWidth={false}
       onClose={() => setShow(false)}
       PaperProps={{
         sx: {
           borderRadius: '16px',
           backgroundColor: isDark ? '#323232' : '#fffffb',
           color: isDark ? '#fff' : '#000',
-          maxWidth: 556,
+          maxWidth: 660,
           minWidth: 358,
         },
       }}
     >
       <DialogContent className="!p-0">
-        <div className="flex h-full flex-col items-center gap-8 p-3 text-center xs-phone:p-6">
+        <div className="relative flex h-full flex-col items-center gap-8 p-3 text-center xs-phone:p-6">
+          <div className="absolute left-4 top-4">
+            <ButtonBack onClick={() => setShow(false)} isDark={isDark} className="!m-0" />
+          </div>
+
           <FontAwesomeIcon
             icon={faWhatsapp}
-            className={clsx('text-9xl', isDark ? 'text-green-400' : 'text-green-500')}
+            className={clsx('mt-8 text-9xl', isDark ? 'text-green-400' : 'text-green-500')}
           />
           <h2 className="w-full text-center font-textFont text-2xl font-semibold text-custom-blue dark:text-custom-whiteD xs-phone:text-4xl">
             WhatsApp
@@ -127,6 +132,7 @@ const WhatsappModal = ({ show, setShow, onVerificationSuccess }: WhatsappVerific
                     },
                   }}
                   error={errors.phone?.message}
+                  autoComplete="tel"
                 >
                   <SelectCountry
                     selectedCodeCountry={field.value}
@@ -141,25 +147,21 @@ const WhatsappModal = ({ show, setShow, onVerificationSuccess }: WhatsappVerific
                 </CustomInput>
               )}
             />
-            {errors.phone && (
-              <p className="w-full text-center font-textFont text-sm text-errorColor">{errors.phone.message}</p>
-            )}
 
             <span className="text-start">
               Mantén actualizado tu número de WhatsApp para no perderte nuestras novedades y promociones.
             </span>
 
-            <div className="flex justify-between gap-4 pt-5">
-              <ButtonBack onClick={() => setShow(false)} isDark={isDark} className="!m-0" />
-
-              <ButtonAuth
+            <div className="flex justify-center pt-5">
+              <Button
                 loading={loading}
                 type="submit"
-                variant="primary"
-                label={loading ? 'Procesando...' : 'Enviar Código'}
-                isDark={isDark}
-                className="px-4"
-              />
+                variant="action"
+                className="w-full max-w-[200px]"
+                disabled={!isValid || loading}
+              >
+                {loading ? 'Procesando...' : 'Enviar Código'}
+              </Button>
             </div>
           </form>
         </div>

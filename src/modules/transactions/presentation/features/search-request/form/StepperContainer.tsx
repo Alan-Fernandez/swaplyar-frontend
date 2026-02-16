@@ -14,10 +14,11 @@ import { useRewardsStore } from '@/src/modules/transactions/application/stores/u
 import useControlRouteRequestStore from '@/src/modules/transactions/application/stores/controlRouteRequestStore';
 import { shallow } from 'zustand/shallow';
 import type { Session } from 'next-auth';
-import AuthButton from '@/src/modules/auth/presentation/components/ui/AuthButton';
+import { Button, LoaderSvg } from '@/src/modules/shared/presentation/components/ui/Button';
 import { useRouter } from 'next/navigation';
 import InfoStep from '@/src/modules/shared/presentation/components/ui/InfoStep/InfoStep';
 import PopUp from '@/src/modules/shared/presentation/components/ui/PopUp/PopUp';
+import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
 
 const StepOne = dynamic(() => import('../../send-money/steps/StepOne'));
 const StepTwo = dynamic(() => import('../../send-money/steps/StepTwo'));
@@ -29,7 +30,7 @@ type StepperContainerProps = {
   session: Session | null;
 };
 const StepperContainer = ({ session }: StepperContainerProps) => {
-  const { activeStep, completedSteps, setActiveStep, submitAllData, resetToDefault, formData } = useStepperStore(
+  const { activeStep, completedSteps, setActiveStep, submitAllData, resetToDefault, formData, isSubmitting } = useStepperStore(
     (s) => ({
       activeStep: s.activeStep,
       completedSteps: s.completedSteps,
@@ -37,6 +38,7 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
       submitAllData: s.submitAllData,
       resetToDefault: s.resetToDefault,
       formData: s.formData,
+      isSubmitting: s.isSubmitting,
     }),
     shallow,
   );
@@ -59,11 +61,11 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
 
   const steps = useMemo(
     () => [
-      { title: 'Mis Datos', render: () => <StepOne blockAll={blockAll} /> },
-      { title: 'Información del Destinatario', render: () => <StepTwo blockAll={blockAll} /> },
-      { title: 'Pago', render: () => <StepThree blockAll={blockAll} /> },
+      { title: 'Mis Datos', render: () => <StepOne blockAll={blockAll || isStopped} /> },
+      { title: 'Información del Destinatario', render: () => <StepTwo blockAll={blockAll || isStopped} /> },
+      { title: 'Pago', render: () => <StepThree blockAll={blockAll || isStopped} /> },
     ],
-    [blockAll],
+    [blockAll, isStopped],
   );
 
   const handleStepClick = useCallback(
@@ -76,13 +78,20 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
   );
 
   useEffect(() => {
+    if (isStopped) {
+      setBlockAll(true);
+    }
+  }, [isStopped]);
+
+  useEffect(() => {
     return () => {
       setPassFalse();
+      resetToDefault();
       try {
         document.cookie = 'requestPass=; Max-Age=0; Path=/; SameSite=Lax';
-      } catch {}
+      } catch { }
     };
-  }, [setPassFalse]);
+  }, [setPassFalse, resetToDefault]);
 
   const handleCancelRequest = useCallback(async () => {
     PopUp({
@@ -101,7 +110,9 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
           setCorrectSend(false);
           console.log('Solicitud cancelada por el usuario.');
 
-          router.push('/es/inicio/');
+          setTimeout(() => {
+            router.push('/es/inicio/');
+          }, 30000); // 30 seconds delay
         },
       },
     });
@@ -161,7 +172,7 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
   return (
     <div
       className={clsx(
-        'flex w-full max-w-[800px] flex-col gap-5',
+        'flex w-full max-w-[1000px] flex-col gap-5',
         correctSend && 'mt-48 xs:mt-32',
         blockAll && 'mt-72 xs:mt-52',
       )}
@@ -174,13 +185,13 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
               ? correctSend
                 ? 'bg-[#00a72e]'
                 : isStopped
-                  ? 'bg-[#bb8a04]'
-                  : 'bg-[#a31c01]'
+                  ? 'bg-warning'
+                  : 'bg-error'
               : correctSend
                 ? 'bg-[#00a73c]'
                 : isStopped
-                  ? 'bg-[#f0b232]'
-                  : 'bg-[#d50102]',
+                  ? 'bg-warning'
+                  : 'bg-error',
           )}
         >
           <div className="flex w-full max-w-[1000px] flex-col gap-2 px-5 py-5 xs-phone:px-10">
@@ -194,43 +205,31 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
               <>
                 {isStopped ? (
                   <h2
-                    className={clsx(
-                      'w-full text-center font-textFont text-3xl font-bold sm-phone:text-end',
-                      isDark ? 'text-darkText' : 'text-[#252526]',
-                    )}
+                    className="w-full text-center font-textFont text-3xl font-bold text-marfil sm:text-end"
                   >
                     Tiempo agotado
                   </h2>
                 ) : (
-                  <h2 className="w-full text-center font-textFont text-3xl font-bold text-darkText sm-phone:text-end">
+                  <h2 className="w-full text-center font-textFont text-3xl font-bold text-marfil sm:text-end">
                     Solicitud cancelada
                   </h2>
                 )}
                 {isStopped ? (
                   <>
                     <p
-                      className={clsx(
-                        'w-full text-center font-textFont sm-phone:hidden',
-                        isDark ? 'text-darkText' : 'text-[#252526]',
-                      )}
+                      className="w-full text-center font-textFont text-marfil sm-phone:hidden"
                     >
                       Tu tiempo se agoto pero puedes crear una nueva, y si tienes alguna pregunta o necesitas ayuda,
                       estamos aquí para ti.
                     </p>
                     <div className="w-full">
                       <p
-                        className={clsx(
-                          'hidden w-full text-end font-textFont sm-phone:block',
-                          isDark ? 'text-darkText' : 'text-[#252526]',
-                        )}
+                        className="hidden w-full text-end font-textFont text-marfil sm-phone:block"
                       >
                         Tu tiempo se agoto pero puedes crear una nueva, y si tienes alguna pregunta
                       </p>
                       <p
-                        className={clsx(
-                          'hidden w-full text-end font-textFont sm-phone:block',
-                          isDark ? 'text-darkText' : 'text-[#252526]',
-                        )}
+                        className="hidden w-full text-end font-textFont text-marfil sm-phone:block"
                       >
                         o necesitas ayuda, estamos aquí para ti.
                       </p>
@@ -238,14 +237,14 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
                   </>
                 ) : (
                   <>
-                    <p className="w-full text-center font-textFont text-darkText sm-phone:hidden">
+                    <p className="w-full text-center font-textFont text-marfil sm:text-end sm-phone:hidden">
                       Puedes crear una nueva, y si tienes alguna pregunta o necesitas ayuda, estamos aquí para ti.
                     </p>
                     <div className="w-full">
-                      <p className="hidden w-full text-end font-textFont text-darkText sm-phone:block">
+                      <p className="hidden w-full text-end font-textFont text-marfil sm:text-end sm-phone:block">
                         Puedes crear una nueva, y si tienes alguna pregunta
                       </p>
-                      <p className="hidden w-full text-end font-textFont text-darkText sm-phone:block">
+                      <p className="hidden w-full text-end font-textFont text-marfil sm:text-end sm-phone:block">
                         o necesitas ayuda, estamos aquí para ti.
                       </p>
                     </div>
@@ -256,22 +255,20 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
             <div className="flex w-full flex-col-reverse items-center justify-between gap-2 xs:flex-row">
               <Link
                 className={clsx(
-                  'group flex items-center gap-1 text-center sm-phone:text-start',
-                  isStopped ? (isDark ? 'text-darkText' : 'text-[#252526]') : 'text-darkText',
+                  'group flex items-center gap-1 text-center sm-phone:text-start text-marfil',
                 )}
                 href="/"
               >
                 <div className="relative h-[15px] w-[15px] overflow-hidden">
                   <div className="absolute left-0 top-0 transition-all duration-200 group-hover:left-1">
-                    <Arrow color={isStopped ? (isDark ? '#ebe7e0' : '#252526') : '#ebe7e0'} backRequest={true} />
+                    <Arrow color="#ebe7e0" backRequest={true} />
                   </div>
                 </div>
                 Volver al home
               </Link>
               <Link
                 className={clsx(
-                  'text-center font-textFont underline sm-phone:text-start',
-                  isStopped ? (isDark ? 'text-darkText' : 'text-[#252526]') : 'text-darkText',
+                  'text-center font-textFont underline sm-phone:text-start text-marfil',
                 )}
                 href="/es/centro-de-ayuda"
               >
@@ -281,37 +278,48 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
           </div>
         </div>
       )}
-      <h1 className="w-full text-center font-titleFont text-[40px]/[120%] font-medium text-lightText dark:text-darkText">
-        Formulario de Solicitud
-      </h1>
-      <div className="flex flex-col items-center justify-end px-2 sm-phone:flex-row sm-phone:gap-0">
+      <div className="flex w-full items-center justify-center">
+        <h1 className="w-full text-center font-titleFont text-[38px] font-medium text-atracita-800 dark:text-marfil-100">
+          Formulario de Solicitud
+        </h1>
+      </div>
+      <div className="flex w-full flex-col items-center justify-end px-2 sm-phone:flex-row sm-phone:gap-0">
         <Cronometro setBlockAll={setBlockAll} />
       </div>
       {steps.map((step, index) => {
-        const isClickable = !blockAll && index < activeStep;
+        // Navigation logic:
+        // 1. Can always go back to a step that was already completed.
+        // 2. Can only go forward to a completed step if the current active step is also valid.
+        const canNavigate = !blockAll && !isStopped && (
+          (index < activeStep && completedSteps[index]) ||
+          (index > activeStep && completedSteps[index] && completedSteps[activeStep])
+        );
+
         return (
           <section
             key={index}
-            onClick={() => isClickable && handleStepClick(index)}
+            onClick={() => canNavigate && handleStepClick(index)}
             className={clsx(
               completedSteps[index] || index == activeStep ? 'flex-col' : 'flex-row',
-              'relative flex min-h-20 w-full gap-2 rounded-2xl bg-custom-whiteD-500 p-3 dark:bg-calculatorLight sm:p-4 md:p-5',
-              isClickable && 'cursor-pointer transition-colors duration-200 hover:bg-opacity-90',
+              'relative flex min-h-20 w-full gap-2 rounded-2xl p-3 transition-colors sm:p-4 md:p-5',
+              // Standard Liquid Glass Effect (Matches ContactForm)
+              'liquid-glass',
+              canNavigate && 'cursor-pointer hover:bg-marfil-50 dark:hover:bg-atracita-800',
+              !canNavigate && index < activeStep && 'opacity-70',
             )}
           >
             <div
-              className={`relative flex w-full justify-between ${
-                !completedSteps[index] && index !== activeStep ? 'opacity-50' : ''
-              }`}
+              className={`relative flex w-full justify-between ${!completedSteps[index] && index !== activeStep ? 'opacity-50' : ''
+                }`}
             >
               <div className="flex w-full justify-start">
-                <h2 className="flex w-full max-w-[260px] flex-col items-start justify-end font-textFont text-2xl sm:text-left sm:text-3xl">
+                <h2 className="flex w-full max-w-[260px] flex-col items-start justify-end font-titleFont text-2xl font-medium text-atracita-800 dark:text-marfil-100 sm:text-left">
                   {activeStep === 1 && !completedSteps[1]
                     ? step.title.split('del').map((part, index) => (
-                        <span key={index} className={index === 1 ? 'block' : ''}>
-                          {index === 1 ? 'del' + part : part}
-                        </span>
-                      ))
+                      <span key={index} className={index === 1 ? 'block' : ''}>
+                        {index === 1 ? 'del' + part : part}
+                      </span>
+                    ))
                     : step.title}
                 </h2>
               </div>
@@ -340,10 +348,13 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
                     </div>
                     {index != activeStep && (
                       <button
-                        disabled={blockAll}
+                        disabled={!canNavigate}
                         onClick={() => handleStepClick(index)}
                         type="button"
-                        className="group flex items-center justify-center gap-1 font-textFont text-base text-lightText underline dark:text-darkText"
+                        className={clsx(
+                          "group flex items-center justify-center gap-1 font-textFont text-base text-lightText underline dark:text-darkText",
+                          !canNavigate && "opacity-50 cursor-not-allowed no-underline"
+                        )}
                       >
                         Tratar
                         <div
@@ -375,18 +386,21 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
         <button
           className="font-textFont text-sm transition-all hover:text-buttonsLigth dark:hover:text-darkText dark:hover:underline max-sm:order-2 sm:text-base"
           onClick={handleCancelRequest}
-          disabled={blockAll}
+          disabled={blockAll || isStopped}
         >
           Cancelar esta Solicitud
         </button>
-        <AuthButton
-          label="Enviar"
+        <Button
+          variant="action"
+          size="responsive"
           onClick={onSendClick}
-          isDark={isDark}
-          loading={loading}
-          disabled={!completedSteps[2] || blockAll || loading || formData.stepThree?.proof_of_payment?.length === 0}
-          className="w-full sm:max-w-[300px]"
-        />
+          disabled={!completedSteps.every(Boolean) || blockAll || isStopped || loading || isSubmitting || formData.stepThree?.proof_of_payment?.length === 0}
+          loading={loading || isSubmitting}
+          className="w-full rounded-full text-lg md:text-lg lg:text-xl sm:max-w-[300px]"
+          title="Finalizar y enviar mi solicitud de cambio de divisas"
+        >
+          Enviar
+        </Button>
       </div>
     </div>
   );

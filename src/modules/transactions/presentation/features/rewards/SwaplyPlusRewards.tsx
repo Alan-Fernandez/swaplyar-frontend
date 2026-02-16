@@ -67,10 +67,10 @@ const SwaplyPlusRewards = ({ RewardsData }: { RewardsData: PlusRewards }) => {
 
   const rewardsPerMonth = Array.isArray(history)
     ? history.filter((reward) => {
-        if (!reward?.createdAt) return false;
-        const date = new Date(reward.createdAt);
-        return date.getFullYear() === currentYear && date.getMonth() === currentMonth;
-      }).length
+      if (!reward?.createdAt) return false;
+      const date = new Date(reward.createdAt);
+      return date.getFullYear() === currentYear && date.getMonth() === currentMonth;
+    }).length
     : 0;
 
   const safeUpdate = useCallback(async () => {
@@ -190,7 +190,7 @@ const SwaplyPlusRewards = ({ RewardsData }: { RewardsData: PlusRewards }) => {
     ({ left, right, bottom }: { left: React.ReactNode; right: React.ReactNode; bottom?: React.ReactNode }) => (
       <div className="relative z-0 mx-auto mt-14 flex max-w-[500px] flex-col px-5 lg:max-w-[1200px] lg:px-[100px]">
         {/* TÍTULO */}
-        <h1 className="mb-2 font-titleFont text-[40px] font-semibold">SwaplyAr Plus Rewards</h1>
+        <h1 className="mb-2 font-titleFont text-[38px] font-semibold text-custom-grayD-900 dark:text-marfil">Tus Beneficios Plus</h1>
 
         {/* DESCRIPCIÓN */}
         <p className="mb-2 text-[16px]">
@@ -220,7 +220,7 @@ const SwaplyPlusRewards = ({ RewardsData }: { RewardsData: PlusRewards }) => {
       <div className="flex h-[300px] w-full items-center justify-center overflow-hidden lg:w-[361.5px]">
         <Image
           src={swaplyPlusRewards}
-          alt="swaplyPlusRewards"
+          alt="Gráfico de beneficios y recompensas del nivel Plus"
           width={486}
           height={404}
           className="h-full w-full object-contain"

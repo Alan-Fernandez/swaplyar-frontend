@@ -13,7 +13,7 @@ export const requestLoginCode = async (email: string) => {
     console.log("🚀 [Action] Solicitando código para:", email);
 
     // Ajusta '/auth/login' al endpoint exacto de tu NestJS que envía el email
-    const response = await fetch(`${BACKEND_URL}/auth/login`, { 
+    const response = await fetch(`${BACKEND_URL}/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email }),
@@ -40,7 +40,7 @@ export const requestLoginCode = async (email: string) => {
 export const login = async (email: string, verificationCode: string) => {
   try {
     console.log("🔐 [Action] Verificando código en NextAuth...");
-    
+
     // Aquí llamamos a NextAuth que internamente llamará a tu backend para validar
     const result = await signIn('credentials', {
       email,
@@ -57,7 +57,7 @@ export const login = async (email: string, verificationCode: string) => {
     // NextAuth lanza un error cuando es exitoso a veces si redirect es true, 
     // pero con redirect: false suele lanzar AuthError si falla.
     if (error.type === 'CredentialsSignin') {
-        return { ok: false, message: 'Código inválido.' };
+      return { ok: false, message: 'Código inválido.' };
     }
     return { ok: false, message: error.message || 'Error al verificar credenciales.' };
   }

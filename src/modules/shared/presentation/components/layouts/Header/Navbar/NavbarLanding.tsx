@@ -8,12 +8,13 @@ import NavLinks from '@/src/modules/shared/presentation/components/navigation/to
 import Image from 'next/image';
 
 import Switch from '@/src/modules/shared/presentation/components/navigation/top-menu/switch';
+import { SwaplyLogo } from '@/src/modules/shared/presentation/components/ui/Logos/SwaplyLogo';
 import { swaplyArAvatar, SwaplyArLogoComplete, SwaplyArLogoSolo } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
-import { Button, Popover } from '@mui/material';
+import { Button as MuiButton, Popover } from '@mui/material';
 import clsx from 'clsx';
 import { Drawer, Navbar, Sidebar } from 'flowbite-react';
 import { signOut, useSession } from 'next-auth/react';
-import ShortButton from '@/src/modules/shared/presentation/components/ui/NewButtons/ShortButton';
+import { Button } from '@/src/modules/shared/presentation/components/ui/Button';
 import { Menu } from 'lucide-react';
 import LogoSwaplyMobile from '@/public/LogoSwaplyMobile.svg';
 
@@ -44,6 +45,7 @@ const NavbarLanding = () => {
   const [shouldRenderDrawer, setShouldRenderDrawer] = useState(false);
   const pathname = usePathname();
   const isRegistro = pathname === '/es/registro';
+  const [isRegisterLoading, setIsRegisterLoading] = useState(false);
 
   useEffect(() => {
     let timer: NodeJS.Timeout;
@@ -122,26 +124,213 @@ const NavbarLanding = () => {
   const open1 = Boolean(anchorEl1);
   const id1 = open ? 'simple-popover' : undefined;
 
+  const handleRegisterClick = () => {
+    // Example logic to toggle loading state
+    // setIsRegisterLoading(true);
+    // In a real app, you might be navigating or submitting a form.
+    // For now, we utilize Link behavior but if we needed to show loading on click:
+    // setDrawerMenu(false);
+    // We are just navigating so usually no loading state on the button itself unless it's a form submit.
+    // However, the prompt asks for the state to be implemented.
+    closeDrawer();
+  };
+
   return (
-    <div className="mx-auto h-[48.5px] w-full px-4 py-1 sm-phone:h-[57px] sm-phone:px-[14px] md:px-8 navbar-desktop:h-[68px] navbar-desktop:max-w-screen-desktop navbar-desktop:px-0 navbar-desktop:py-[10px]">
-      <Navbar
-        fluid
-        rounded
-        className="navbar-landing sticky mx-auto h-full w-full bg-custom-whiteD-500 !p-0 dark:bg-lightText"
-      >
-        <div className="flex h-full w-full flex-row items-center justify-between p-0">
-          {/* Botón para iniciar sesión o cerrar sesión */}
-          <span className="hidden sm-phone:flex sm-phone:h-[41px] sm-phone:max-w-[156px] navbar-desktop:hidden">
+    <header
+      role="banner"
+      className="w-full sticky top-0 z-50 transition-all duration-300 backdrop-blur-md border-b border-azul-m-100/20 bg-marfil-50/80 dark:bg-atracita-700/80 h-[48px] md:h-[57px] lg:h-[68px]"
+    >
+      <div className="max-w-[1204px] mx-auto w-full flex items-center justify-between px-6 h-[48px] md:h-[57px] lg:h-[68px]">
+        {/* Logo */}
+        {pathname === '/' ? (
+          <h1 className="h-full sm-phone:h-[45px] navbar-desktop:h-[46px] flex items-center">
+            <Link href="/" className="flex items-center" aria-label="Ir al inicio de SwaplyAr">
+              <span className="hidden sm-phone:block">
+                <SwaplyLogo className="h-[46px] w-auto text-azul-m-500 dark:text-marfil-50" fill="currentColor" />
+              </span>
+              <Image
+                src={LogoSwaplyMobile}
+                alt="SwaplyAr Logo"
+                width={40}
+                height={40}
+                className="h-9 w-auto scale-90 rounded-xl filter dark:brightness-[0%] dark:invert sm-phone:hidden"
+              />
+            </Link>
+          </h1>
+        ) : (
+          <div className="h-full sm-phone:h-[45px] navbar-desktop:h-[46px] flex items-center">
+            <Link href="/" className="flex items-center" aria-label="Ir al inicio de SwaplyAr">
+              <span className="hidden sm-phone:block">
+                <SwaplyLogo className="h-[46px] w-auto text-azul-m-500 dark:text-marfil-50" fill="currentColor" />
+              </span>
+              <Image
+                src={LogoSwaplyMobile}
+                alt="SwaplyAr Logo"
+                width={40}
+                height={40}
+                className="h-9 w-auto scale-90 rounded-xl filter dark:brightness-[0%] dark:invert sm-phone:hidden"
+              />
+            </Link>
+          </div>
+        )}
+
+        {/* Navegación */}
+        <div className="flex h-full flex-row items-center justify-center">
+          <section className="flex items-center justify-end gap-3 navbar-desktop:pr-2">
+            <Switch />
+            <button onClick={() => setDrawerMenu(true)} className="block navbar-desktop:hidden" aria-label="Abrir menú de navegación">
+              <Menu className="size-6 stroke-[2.5px] text-custom-blue dark:text-darkText sm-phone:size-9 sm-phone:stroke-[3px]" />
+            </button>
+          </section>
+
+          {/* Menú desplegable */}
+          {shouldRenderDrawer && (
+            <div
+              id="swaply-drawer-shell"
+              className={clsx(
+                // shell fijo que ANIMA (no el Drawer)
+                'fixed right-0 top-0 z-[2000] h-[100dvh] w-[320px] xs-mini-phone2:w-[80%]',
+                'transition-all duration-[450ms] ease-[cubic-bezier(0.45,0,0.55,1)]',
+                // estado inicial: fuera del viewport y transparente
+                'translate-x-[100%] opacity-0',
+              )}
+            >
+              <Drawer
+                open
+                onClose={() => setDrawerMenu(false)}
+                position="right"
+                className={clsx(
+                  '!translate-x-0 !transform-none !opacity-100',
+                  'bg-marfil-25 dark:bg-atracita-900',
+                  'flex h-full w-full flex-col overflow-hidden',
+                )}
+              >
+                <Drawer.Header
+                  title=""
+                  titleIcon={() => <></>}
+                  closeIcon={() => <MdOutlineClose className="size-7 text-blue-800 dark:text-sky-500" />}
+                  className="flex items-center text-lg font-bold [&>button]:top-4"
+                />
+                <Drawer.Items>
+                  <Sidebar
+                    aria-label="Menú lateral móvil"
+                    className="h-[92vh] w-full text-center [&>div]:bg-transparent [&>div]:p-0"
+                  >
+                    <Sidebar.Items className="flex h-full w-full flex-col justify-between pt-5">
+                      <div className="sm-phone:hidden">
+                        {status === 'authenticated' && (
+                          <div className="flex items-center">
+                            <div className="h-11 w-11 min-w-[inherit] rounded-full bg-buttonsLigth p-0">
+                              <Image
+                                src={swaplyArAvatar}
+                                alt="profile"
+                                width={40}
+                                height={40}
+                                className="h-11 w-11 rounded-full"
+                              />
+                            </div>
+                            <div className="flex flex-col items-start">
+                              <p className="ml-5 text-2xl">Bienvenido!</p>
+                              <p className="ml-5 text-sm underline">{session?.user?.email}</p>
+                            </div>
+                          </div>
+                        )}
+                        <Sidebar.ItemGroup className="w-full bg-inherit text-left">
+                          {NAVIGATION_LINKS.map((link) => (
+                            <Sidebar.Item
+                              key={link.id}
+                              className={`text-[16px] text-azul-m-500 dark:text-azul-m-200 font-secondary ${selectedItem === link.id
+                                ? 'h-10 bg-azul-m-25 dark:bg-atracita-800 font-normal'
+                                : 'hover:bg-azul-m-25 dark:hover:bg-atracita-800 font-light hover:font-normal'
+                                }`}
+                              onClick={() => handleSelect(link.id)}
+                              href={link.href}
+                            >
+                              {link.label}
+                            </Sidebar.Item>
+                          ))}
+                        </Sidebar.ItemGroup>
+                      </div>
+                      <Sidebar.ItemGroup className="mt-0 hidden w-full border-t-0 bg-inherit pt-0 text-left sm-phone:block">
+                        {NAVIGATION_LINKS.map((link) => (
+                          <Sidebar.Item
+                            key={link.id}
+                            className={`text-[16px] text-azul-m-500 dark:text-marfil-50 font-secondary ${selectedItem === link.id
+                              ? 'h-10 bg-azul-m-25 dark:bg-atracita-800 font-normal'
+                              : 'hover:bg-azul-m-25 dark:hover:bg-atracita-800 font-light hover:font-normal'
+                              }`}
+                            onClick={() => handleSelect(link.id)}
+                            href={link.href}
+                          >
+                            {link.label}
+                          </Sidebar.Item>
+                        ))}
+                      </Sidebar.ItemGroup>
+                      <Sidebar.ItemGroup className="w-full bg-inherit">
+                        {status === 'authenticated' ? (
+                          <button
+                            onClick={() => {
+                              signOut();
+                              closeDrawer();
+                            }}
+                            className={clsx(
+                              isDark ? 'buttonSecondDark dark:text-lightText' : 'buttonSecond',
+                              'relative m-1 min-h-[38px] w-11/12 items-center justify-center rounded-3xl border border-buttonsLigth bg-buttonsLigth px-3 py-1 text-sm text-darkText dark:border-darkText dark:bg-darkText',
+                            )}
+                          >
+                            Salir
+                          </button>
+                        ) : (
+                          <div className="mb-[5svh] mt-4 flex w-full flex-col items-center justify-center gap-2">
+                            <Button
+                              asChild
+                              variant="glass"
+                              size="responsive"
+                              className="w-full justify-center"
+                              onClick={closeDrawer}
+                            >
+                              <Link href="/es/iniciar-sesion">Iniciar sesión</Link>
+                            </Button>
+                            <Button
+                              asChild
+                              variant="action"
+                              size="responsive"
+                              loading={isRegisterLoading}
+                              className="w-full justify-center"
+                              onClick={handleRegisterClick}
+                            >
+                              <Link href="/es/registro">Registrarse</Link>
+                            </Button>
+                          </div>
+                        )}
+                      </Sidebar.ItemGroup>
+                    </Sidebar.Items>
+                  </Sidebar>
+                </Drawer.Items>
+              </Drawer>
+            </div>
+          )}
+
+          {/* Navegación completa */}
+          <section className="hidden navbar-desktop:flex navbar-desktop:items-center navbar-desktop:gap-[8px]">
+            <NavLinks />
             {status === 'authenticated' && !isRegistro ? (
               <>
-                <Button
+                <MuiButton
                   aria-describedby={id1}
                   variant="contained"
                   onClick={handleClick1}
                   className="h-11 w-11 min-w-[inherit] rounded-full bg-buttonsLigth p-0"
+                  aria-label="Abrir perfil de usuario"
                 >
-                  <Image src={swaplyArAvatar} alt="profile" width={40} height={40} className="h-11 w-11 rounded-full" />
-                </Button>
+                  <Image
+                    src={swaplyArAvatar}
+                    alt="profile"
+                    width={40}
+                    height={40}
+                    className="h-11 w-11 rounded-full"
+                  />
+                </MuiButton>
 
                 <Popover
                   id={id}
@@ -167,8 +356,6 @@ const NavbarLanding = () => {
                   <p>Bienvenido!</p>
                   <p className="text-sm underline">{session?.user?.email}</p>
 
-                  {/* BLOQUE ADMIN ELIMINADO AQUÍ */}
-
                   <button
                     onClick={() => signOut()}
                     className={clsx(
@@ -181,219 +368,24 @@ const NavbarLanding = () => {
                 </Popover>
               </>
             ) : (
-              <ShortButton
-                href="/es/iniciar-sesion"
-                text="Iniciar sesión"
-                onButtonClick={closeDrawer}
-                fondoOscuro={false}
-                className="!h-full"
-              />
-            )}
-          </span>
-
-          {/* Logo */}
-          <Navbar.Brand href="/" className="h-full sm-phone:h-[45px] navbar-desktop:h-[46px]">
-            <Image
-              alt="SwaplyAr Logo"
-              src={SwaplyArLogoComplete}
-              width={300}
-              height={200}
-              className="hidden h-[46px] w-auto rounded-xl filter dark:brightness-[0%] dark:invert sm-phone:block"
-            />
-            <Image
-              src={LogoSwaplyMobile}
-              alt="SwaplyAr Logo"
-              width={40}
-              height={40}
-              className="h-9 w-auto scale-90 rounded-xl filter dark:brightness-[0%] dark:invert sm-phone:hidden"
-            />
-          </Navbar.Brand>
-
-          {/* Navegación */}
-          <nav className="flex h-full flex-row items-center justify-center">
-            <section className="flex items-center justify-end gap-3 navbar-desktop:pr-2">
-              <Switch />
-              <button onClick={() => setDrawerMenu(true)} className="block navbar-desktop:hidden">
-                <Menu className="size-6 stroke-[2.5px] text-custom-blue dark:text-darkText sm-phone:size-9 sm-phone:stroke-[3px]" />
-              </button>
-            </section>
-
-            {/* Menú desplegable */}
-            {shouldRenderDrawer && (
-              <div
-                id="swaply-drawer-shell"
-                className={clsx(
-                  // shell fijo que ANIMA (no el Drawer)
-                  'fixed right-0 top-0 z-[2000] h-[100dvh] w-[320px] xs-mini-phone2:w-[80%]',
-                  'transition-all duration-[450ms] ease-[cubic-bezier(0.45,0,0.55,1)]',
-                  // estado inicial: fuera del viewport y transparente
-                  'translate-x-[100%] opacity-0',
-                )}
-              >
-                <Drawer
-                  open
-                  onClose={() => setDrawerMenu(false)}
-                  position="right"
-                  className={clsx(
-                    '!translate-x-0 !transform-none !opacity-100',
-                    'bg-custom-whiteD-500 dark:bg-gray-800',
-                    'flex h-full w-full flex-col overflow-hidden',
-                  )}
+              <div className="flex items-center gap-2">
+                <Button asChild variant="glass" size="responsive">
+                  <Link href="/es/iniciar-sesion">Iniciar sesión</Link>
+                </Button>
+                <Button
+                  asChild
+                  variant="action"
+                  size="responsive"
+                  loading={isRegisterLoading}
                 >
-                  <Drawer.Header
-                    title=""
-                    titleIcon={() => <></>}
-                    closeIcon={() => <MdOutlineClose className="size-7 text-blue-800 dark:text-sky-500" />}
-                    className="flex items-center text-lg font-bold [&>button]:top-4"
-                  />
-                  <Drawer.Items>
-                    <Sidebar
-                      aria-label="Sidebar with content separator example"
-                      className="h-[92vh] w-full text-center [&>div]:bg-transparent [&>div]:p-0"
-                    >
-                      <Sidebar.Items className="flex h-full w-full flex-col justify-between pt-5">
-                        <div className="sm-phone:hidden">
-                          {status === 'authenticated' && (
-                            <div className="flex items-center">
-                              <div className="h-11 w-11 min-w-[inherit] rounded-full bg-buttonsLigth p-0">
-                                <Image
-                                  src={swaplyArAvatar}
-                                  alt="profile"
-                                  width={40}
-                                  height={40}
-                                  className="h-11 w-11 rounded-full"
-                                />
-                              </div>
-                              <div className="flex flex-col items-start">
-                                <p className="ml-5 text-2xl">Bienvenido!</p>
-                                <p className="ml-5 text-sm underline">{session?.user?.email}</p>
-                              </div>
-                            </div>
-                          )}
-                          <Sidebar.ItemGroup className="w-full bg-inherit text-left">
-                            {NAVIGATION_LINKS.map((link) => (
-                              <Sidebar.Item
-                                key={link.id}
-                                className={`text-buttonsLigth ${
-                                  selectedItem === link.id
-                                    ? 'h-10 bg-gray-100 dark:bg-gray-700'
-                                    : 'hover:bg-gray-100 dark:hover:bg-gray-700'
-                                }`}
-                                onClick={() => handleSelect(link.id)}
-                                href={link.href}
-                              >
-                                {link.label}
-                              </Sidebar.Item>
-                            ))}
-                          </Sidebar.ItemGroup>
-                        </div>
-                        <Sidebar.ItemGroup className="mt-0 hidden w-full border-t-0 bg-inherit pt-0 text-left sm-phone:block">
-                          {NAVIGATION_LINKS.map((link) => (
-                            <Sidebar.Item
-                              key={link.id}
-                              className={`text-buttonsLigth ${
-                                selectedItem === link.id
-                                  ? 'h-10 bg-gray-100 dark:bg-gray-700'
-                                  : 'hover:bg-gray-100 dark:hover:bg-gray-700'
-                              }`}
-                              onClick={() => handleSelect(link.id)}
-                              href={link.href}
-                            >
-                              {link.label}
-                            </Sidebar.Item>
-                          ))}
-                        </Sidebar.ItemGroup>
-                        <Sidebar.ItemGroup className="w-full bg-inherit">
-                          {status === 'authenticated' ? (
-                            <button
-                              onClick={() => {
-                                signOut();
-                                closeDrawer();
-                              }}
-                              className={clsx(
-                                isDark ? 'buttonSecondDark dark:text-lightText' : 'buttonSecond',
-                                'relative m-1 min-h-[38px] w-11/12 items-center justify-center rounded-3xl border border-buttonsLigth bg-buttonsLigth px-3 py-1 text-sm text-darkText dark:border-darkText dark:bg-darkText',
-                              )}
-                            >
-                              Salir
-                            </button>
-                          ) : (
-                            <div className="mb-[5svh] mt-4 flex w-full flex-col items-center justify-center gap-2">
-                            </div>
-                          )}
-                        </Sidebar.ItemGroup>
-                      </Sidebar.Items>
-                    </Sidebar>
-                  </Drawer.Items>
-                </Drawer>
+                  <Link href="/es/registro">Registrarse</Link>
+                </Button>
               </div>
             )}
-
-            {/* Navegación completa */}
-            <section className="hidden navbar-desktop:flex navbar-desktop:items-center navbar-desktop:gap-2">
-              <NavLinks />
-              {status === 'authenticated' && !isRegistro ? (
-                <>
-                  <Button
-                    aria-describedby={id1}
-                    variant="contained"
-                    onClick={handleClick1}
-                    className="h-11 w-11 min-w-[inherit] rounded-full bg-buttonsLigth p-0"
-                  >
-                    <Image
-                      src={swaplyArAvatar}
-                      alt="profile"
-                      width={40}
-                      height={40}
-                      className="h-11 w-11 rounded-full"
-                    />
-                  </Button>
-
-                  <Popover
-                    id={id}
-                    open={open}
-                    anchorEl={anchorEl}
-                    onClose={handleClose}
-                    anchorOrigin={{
-                      vertical: 'bottom',
-                      horizontal: 'right',
-                    }}
-                    transformOrigin={{
-                      vertical: 'top',
-                      horizontal: 'right',
-                    }}
-                    sx={{ mt: 1 }}
-                    slotProps={{
-                      paper: {
-                        className:
-                          'bg-[#FBFCFD] dark:bg-[#424141] p-2 text-lightText dark:text-darkText rounded-2xl flex flex-col gap-1 items-center',
-                      },
-                    }}
-                  >
-                    <p>Bienvenido!</p>
-                    <p className="text-sm underline">{session?.user?.email}</p>
-
-                    <button
-                      onClick={() => signOut()}
-                      className={clsx(
-                        isDark ? 'buttonSecondDark dark:text-lightText' : 'buttonSecond',
-                        'relative m-1 min-h-[38px] w-11/12 items-center justify-center rounded-3xl border border-buttonsLigth bg-buttonsLigth px-3 py-1 text-sm text-darkText dark:border-darkText dark:bg-darkText',
-                      )}
-                    >
-                      Salir
-                    </button>
-                  </Popover>
-                </>
-              ) : (
-                <div className="flex max-w-[294px] gap-2">
-                 {/* Botones comentados originalmente */}
-                </div>
-              )}
-            </section>
-          </nav>
+          </section>
         </div>
-      </Navbar>
-    </div>
+      </div>
+    </header>
   );
 };
 

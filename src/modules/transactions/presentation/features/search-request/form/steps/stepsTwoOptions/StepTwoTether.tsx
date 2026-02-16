@@ -29,7 +29,7 @@ const StepTwoTether: React.FC<StepTwoTetherProps> = ({
 
   return (
     <>
-      <div className="flex flex-col gap-2 sm:mx-0 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-2">
+      <div className="flex flex-col gap-4 sm:mx-0 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-4">
         <p className="pb-2 font-textFont text-sm leading-5 text-custom-grayD-600 dark:text-custom-grayD-200 sm:text-base sm:leading-6">
           Para un depósito correcto, asegúrese de que la dirección del monedero es exacta. De lo contrario, los fondos
           que enviamos a la dirección indicada no se añadirán ni se reembolsarán.

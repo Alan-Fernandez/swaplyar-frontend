@@ -6,9 +6,16 @@ import Image from 'next/image';
 import { Reloj } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 
 const Cronometro: React.FC<CronometroProps> = ({ setBlockAll }) => {
-  const [segundos, setSegundos] = useState<number>(30 * 60);
+  const [segundos, setSegundos] = useState<number>(29 * 60);
   const intervaloRef = useRef<NodeJS.Timeout | null>(null);
   const { isStopped, stop, setisStopped, setStop } = useChronometerState();
+
+  // Reset state on mount to ensure timer starts
+  useEffect(() => {
+    setStop(false);
+    setisStopped(false);
+    setBlockAll(false);
+  }, []);
 
   useEffect(() => {
     if (stop) {
@@ -46,49 +53,56 @@ const Cronometro: React.FC<CronometroProps> = ({ setBlockAll }) => {
   };
 
   const porcentajeProgreso = (segundos: number) => {
-    return (segundos / (30 * 60)) * 100;
+    return (segundos / (29 * 60)) * 100;
   };
 
   const { isDark } = useDarkTheme();
 
   const obtenerColorBarra = (segundos: number) => {
-    if (segundos <= 7.5 * 60) {
-      // Menos de 7.5 minutos
-      return 'red';
-    } else if (segundos <= 15 * 60) {
-      // Menos de 15 minutos
-      return 'orange';
+    // 29 minutes total
+    // Red: < 5 minutes
+    // Yellow: < 10 minutes
+    // Green: >= 10 minutes
+
+    if (segundos <= 5 * 60) {
+      return '#ef4444'; // red-500
+    } else if (segundos <= 10 * 60) {
+      return '#eab308'; // yellow-500
     } else {
-      // Más de 15 minutos
-      return isDark ? '#ebe7e0' : '#252526';
+      return '#22c55e'; // green-500
     }
   };
 
   return (
-    <div>
+    <div className="mx-auto w-full max-w-[1000px]">
       <div
         style={{
           fontSize: '18px',
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'center',
+          justifyContent: 'flex-end',
           gap: '5px',
           color: isDark ? '#ebe7e0' : '#252526',
         }}
         className="font-textFont"
+        aria-live="polite"
+        aria-atomic="true"
+        aria-label={`Tiempo restante para completar la transacción: ${formatTiempo(segundos)}`}
       >
         Tiempo Restante <Image src={Reloj} alt="Reloj" width={18} height={18} className="ml-1" />
-        <span className="w-[52px] text-center">{formatTiempo(segundos)}</span>
+        <span className="w-[52px] text-center" aria-hidden="true">{formatTiempo(segundos)}</span>
       </div>
 
       {!isStopped && (
         <div
           style={{
             width: '100%',
-            height: '3px',
+            height: '4px',
             backgroundColor: 'transparent',
             marginTop: '7px',
             position: 'relative',
+            overflow: 'hidden', // Prevent overflow
+            borderRadius: '1px',
           }}
         >
           <div

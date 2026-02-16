@@ -67,19 +67,21 @@ export function HistorialContent() {
   }
 
   return (
-    <div className="relative z-0 mx-auto mt-14 flex w-full max-w-[1000px] flex-col px-5">
-      <h1 className="mb-10 font-titleFont text-3xl font-semibold sm:text-[40px]">Historial de Transacciones</h1>
+    <div className="relative z-0 mx-auto mt-14 flex w-full max-w-[1000px] flex-col px-5 font-textFont">
+      <h1 className="mb-10 font-titleFont text-[38px] font-semibold text-custom-grayD-900 dark:text-marfil">
+        Tu Historial de Actividad
+      </h1>
 
       {transactions.length === 0 ? (
-                    <EmptyStateContainer
-      title="No registrás solicitudes por el momento."
-      icon={{
-        light: worldLight,
-        dark: worldDark,
-      }}/>
+        <EmptyStateContainer
+          title="No registrás solicitudes por el momento."
+          icon={{
+            light: worldLight,
+            dark: worldDark,
+          }} />
       ) : (
         <>
-          <div className="space-y-4">
+          <div className="space-y-4" role="table" aria-label="Lista de transacciones">
             {transactions.map((transaction, index) => (
               <TransactionCard key={transaction.id} transaction={transaction} index={index} />
             ))}

@@ -167,9 +167,9 @@ export const CardRecomendation: React.FC<ICardRecomendationProps> = ({ items }) 
                         onClick={handleIsVisible}
                         className={clsx(
                           'flex w-full items-center pl-[10px] pt-6 text-left font-textFont font-light transition-all',
-                          isCurrent && 'hover:text-buttonsLigth hover:dark:underline',
+                          isCurrent && 'hover:text-azul-m-500 hover:dark:underline',
                           isVisible
-                            ? 'text-buttonsLigth dark:text-darkText dark:underline'
+                            ? 'text-azul-m-500 dark:text-darkText dark:underline'
                             : 'text-lightText dark:text-darkText',
                         )}
                         disabled={!isCurrent}

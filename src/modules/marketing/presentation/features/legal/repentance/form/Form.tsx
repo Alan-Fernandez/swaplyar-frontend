@@ -10,8 +10,7 @@ import { validatePhoneNumber } from '@/src/modules/shared/infrastructure/utils/v
 import BottomBorderInput from '@/src/modules/shared/presentation/components/ui/Input/BottomBorderInput';
 import TextAreaContact from '@/src/modules/marketing/presentation/features/support/contact-form/TextAreaContact';
 import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
-import ShortButton from '@/src/modules/shared/presentation/components/ui/NewButtons/ShortButton';
-import AuthButton from '@/src/modules/auth/presentation/components/ui/AuthButton';
+import { Button } from '@/src/modules/shared/presentation/components/ui/Button';
 
 const Form = () => {
   const [isFocused, setIsFocused] = useState(false);
@@ -57,6 +56,7 @@ const Form = () => {
       <BottomBorderInput
         label="Número de Solicitud"
         name="transaction_id"
+        aria-label="Ingresa tu número de solicitud"
         register={register}
         validation={{
           required: 'El N° Solicitud es Obligatorio',
@@ -70,6 +70,7 @@ const Form = () => {
       <BottomBorderInput
         label="Apellido"
         name="last_name"
+        aria-label="Ingresa tu apellido"
         register={register}
         validation={{
           required: 'El Apellido es obligatorio',
@@ -88,6 +89,7 @@ const Form = () => {
         label="Correo Electrónico"
         type="email"
         name="email"
+        aria-label="Ingresa tu dirección de correo electrónico"
         register={register}
         validation={{
           required: 'El Email es obligatorio',
@@ -102,6 +104,7 @@ const Form = () => {
         label="Número de Teléfono"
         type="tel"
         name="phone_number"
+        aria-label="Ingresa tu número de teléfono móvil"
         register={register}
         validation={{
           required: 'El número de teléfono es obligatorio',
@@ -147,13 +150,18 @@ const Form = () => {
       <div className="flex w-full flex-row items-center justify-between gap-4 md:mt-4">
         <ButtonBack route="/es/centro-de-ayuda" isDark={isDark} className="!mx-0" />
 
-        <AuthButton
-          label="Solicitar Reembolso"
-          className="w-[272px] md:w-[394px]"
-          disabled={!isValid || isLoading}
-          isDark={isDark}
+        <Button
+          type="submit"
+          variant="action"
+          size="lg"
           loading={isLoading}
-        />
+          disabled={!isValid || isLoading}
+          className="h-[45px] w-[272px] rounded-full text-lg md:h-[48px] md:w-[394px]"
+          title="Iniciar solicitud de reembolso"
+          aria-label="Solicitar reembolso de la operación"
+        >
+          Solicitar Reembolso
+        </Button>
       </div>
     </form>
   );

@@ -7,15 +7,19 @@ import LinkWithHover from '@/src/modules/shared/presentation/components/ui/LinkW
 import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
 import { sectionTermsAndConditionsPlus } from '@/src/modules/marketing/infrastructure/data/sectionTermsAndConditions';
 import { tycDark, tycLight } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import { Button } from '@/src/modules/shared/presentation/components/ui/Button';
 
 const SaprTermsConditions = () => {
   const { isDark } = useDarkTheme();
 
   return (
-    <div className="relative mx-auto flex max-w-[1000px] flex-col items-center px-4 py-10 text-custom-grayD dark:text-darkText md:px-8 lg:mt-[55px] lg:px-4">
-      <AnimatedBlurredCircles tope="top-[-1675px]" />
+    <div className="relative mx-auto flex w-[clamp(320px,92vw,1026px)] max-w-screen-xl flex-col items-center px-4 py-10 text-atracita-800 md:px-8 lg:mt-[55px]">
+      <AnimatedBlurredCircles tope="top-[-1675px] z-[-1]" />
       <section className="flex flex-col items-center md:flex-row md:items-start lg:items-center">
-        <h1 className="flex-1 text-center font-titleFont text-[38px] font-medium lg:text-[40px]">
+        <h1
+          style={{ fontFamily: 'var(--font-open-sans)' }}
+          className="flex-1 text-center font-titleFont text-3xl font-normal text-atracita-900 dark:text-marfil-50 md:text-[38px]"
+        >
           Términos y Condiciones de Programa de Fidelización
         </h1>
         <Image
@@ -32,44 +36,66 @@ const SaprTermsConditions = () => {
           <section>
             {sectionTermsAndConditionsPlus.map((item, i: number) => {
               const divideTitle = item.title.split('.');
+              const sectionId = item.title
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/(^-|-$)/g, '');
 
               return (
                 <div
                   key={i}
-                  className="mt-6 rounded-lg bg-inputDark p-[10px] shadow-md dark:bg-[#4b4b4b] dark:text-darkText"
+                  id={sectionId}
+                  className="mt-6 rounded-2xl border border-atracita/10 bg-marfil-500/50 p-6 shadow-sm backdrop-blur-sm dark:border-marfil/10 dark:bg-azul-m-200/20 dark:text-marfil-50"
                 >
-                  <h2 className="font-textFont text-[28px]">
+                  <h2 className="font-titleFont text-[28px] text-atracita-900 dark:text-marfil-50">
                     {divideTitle[0]}. <span className="text-4xl">{divideTitle[1]}</span>
                   </h2>
                   {item.listLetters && (
                     <div>
-                      {item.listLetters.map((item, i: number) => (
-                        <div key={i} className="mt-4 font-textFont font-light">
-                          <h2 className="indent-6">{item.title}</h2>
-                          <p>{item.text}</p>
+                      {item.listLetters.map((subItem, j: number) => (
+                        <div key={j} className="mt-4 font-textFont font-light text-atracita-800 dark:text-marfil-100">
+                          <h3 className="indent-6 font-semibold">{subItem.title}</h3>
+                          <p
+                            dangerouslySetInnerHTML={{
+                              __html: subItem.text.replace(
+                                /(\d+(?:\.\d+)?%|\$\d+(?:\.\d+)?|USD \$\d+|500 puntos)/g,
+                                '<strong>$1</strong>',
+                              ),
+                            }}
+                          />
                         </div>
                       ))}
                     </div>
                   )}
-                  <p className="mt-6 indent-6 font-textFont font-light">
+                  <p className="mt-6 indent-6 font-textFont font-light text-atracita-800 dark:text-marfil-100">
                     {item.text &&
                       item.text
                         .split(/(swaplyar\.com\/info\/help-center|WhatsApp|centrodeayuda@swaplyar\.com)/)
-                        .map((item, i: number) =>
-                          item === 'swaplyar.com/es/centro-de-ayuda' ? (
-                            <LinkWithHover key={i} href="/es/centro-de-ayuda">
+                        .map((part, k: number) =>
+                          part === 'swaplyar.com/es/centro-de-ayuda' ? (
+                            <LinkWithHover key={k} href="/es/centro-de-ayuda">
                               swaplyar.com/es/centro-de-ayuda++
                             </LinkWithHover>
-                          ) : item === 'WhatsApp' ? (
-                            <LinkWithHover key={i} href="https://wa.me/+5491123832198">
+                          ) : part === 'WhatsApp' ? (
+                            <LinkWithHover key={k} href="https://wa.me/+5491123832198">
                               WhatsApp
                             </LinkWithHover>
-                          ) : item === 'centrodeayuda@swaplyar.com' ? (
-                            <LinkWithHover key={i} href="mailto:info@swaplyar.com">
+                          ) : part === 'centrodeayuda@swaplyar.com' ? (
+                            <LinkWithHover key={k} href="mailto:info@swaplyar.com">
                               centrodeayuda@swaplyar.com
                             </LinkWithHover>
                           ) : (
-                            item
+                            <span
+                              key={k}
+                              dangerouslySetInnerHTML={{
+                                __html: part.replace(
+                                  /(\d+(?:\.\d+)?%|\$\d+(?:\.\d+)?|USD \$\d+|500 puntos)/g,
+                                  '<strong>$1</strong>',
+                                ),
+                              }}
+                            />
                           ),
                         )}
                   </p>
@@ -79,14 +105,21 @@ const SaprTermsConditions = () => {
           </section>
 
           <div className="mb-4 flex justify-center">
-            <Link
-              href="https://drive.google.com/file/d/1N7AuQNTzaljvF49dxOIMj2-VmTQlpHPw/view"
-              target="_blank"
-              className={`relative m-1 flex h-[48px] items-center justify-center rounded-3xl border border-buttonsLigth px-[17px] py-[5px] font-titleFont font-semibold text-buttonsLigth dark:border-darkText dark:text-darkText ${isDark ? 'buttonSecondDark' : 'buttonSecond'}`}
+            <Button
+              asChild
+              variant="glass"
+              size="responsive"
+              className="h-auto py-2 [&_svg]:!h-[32px] [&_svg]:!w-[32px]"
             >
-              <MdDownloadForOffline className="h-[38px] w-[38px]" />
-              <h3>Descargar Términos</h3>
-            </Link>
+              <Link
+                href="https://drive.google.com/file/d/1N7AuQNTzaljvF49dxOIMj2-VmTQlpHPw/view"
+                target="_blank"
+                className="flex items-center gap-2"
+              >
+                <MdDownloadForOffline className="h-[32px] w-[32px]" />
+                Descargar Términos
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
