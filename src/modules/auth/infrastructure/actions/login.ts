@@ -1,14 +1,15 @@
 'use server';
 
-import { signIn } from '@/src/modules/auth/auth'; // Asegúrate que la ruta sea correcta
+import { signIn } from '@/src/modules/auth/auth'; 
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
+const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:3001/api/v2';
 
 /**
  * PASO 1: Solicitar el código de verificación al Backend.
  * Esto NO inicia sesión en NextAuth, solo dispara el email.
  */
 export const requestLoginCode = async (email: string) => {
+  
   try {
     console.log("🚀 [Action] Solicitando código para:", email);
 

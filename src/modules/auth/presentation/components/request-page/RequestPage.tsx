@@ -1,12 +1,10 @@
 import auth from '@/src/modules/auth/auth';
-import PlusRewardInitial from './PlusRewardsComponents.tsx/PlusRewardsInitial';
 import TransactionCalculatorInternal from '@/src/modules/transactions/presentation/components/calculator/TransactionCalculatorInternal';
-import { IDiscountsObject } from '@/src/modules/transactions/domain/discounts/discounts';
 import { getDiscounts } from '@/src/modules/transactions/infrastructure/actions/discounts/discounts.action';
 import { Suspense } from 'react';
 import { AdminDiscountsResponse, UserStarsAndAmount } from '@/src/modules/transactions/domain/discounts/adminDiscounts';
-import { star } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import { getUserStarsAndAmount } from '@/src/modules/transactions/infrastructure/actions/discounts/userStarsAndAmount.action';
+import PlusRewardInitial from './PlusRewardsComponents/PlusRewardsInitial';
 
 export default async function RequestPage() {
   const session = await auth();
@@ -40,7 +38,7 @@ export default async function RequestPage() {
           <PlusRewardInitial
             discounts={discountsData}
             // errors={errors}
-            memberCode={session?.user.memberCode ?? ''}
+            memberCode={session?.user?.memberCode ?? ''}
             accessToken={session?.accessToken ?? ''}
           />
         </Suspense>
