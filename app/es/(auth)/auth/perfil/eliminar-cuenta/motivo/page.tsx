@@ -13,36 +13,44 @@ const MotivoPage = () => {
   const [otherReason, setOtherReason] = useState(''); 
   const { isDark } = useDarkTheme();
 
-  const isOtherSelected = selectedReason === 'Otros motivos.';
+  const isOtherSelected = selectedReason === 'other';
   const isOtherValid = otherReason.trim().length >= 10;
 
   const isButtonDisabled = !selectedReason || (isOtherSelected && !isOtherValid);
 
   const reasons = [
-    'Ya tengo otra cuenta, así que quiero cerrar esta.',
-    'No entiendo muy bien cómo operar en la plataforma.',
-    'Ya no quiero usar SwaplyAr.',
-    'Otros motivos.',
+    { label: 'Ya tengo otra cuenta, así que quiero cerrar esta.', value: 'switching_service' },
+    { label: 'No entiendo muy bien cómo operar en la plataforma.', value: 'bad_experience' },
+    { label: 'Ya no quiero usar SwaplyAr.', value: 'no_longer_needed' },
+    { label: 'Otros motivos.', value: 'other' },
   ];
 
   const handleNext = () => {
     if (isButtonDisabled) return;
+
+    // selectedReason ya contiene el valor en inglés ('switching_service', 'other', etc.)
+    sessionStorage.setItem('deleteAccountReason', selectedReason);
+    
+    // Solo mandamos comentarios si seleccionó "other"
+    if (isOtherSelected && otherReason) {
+      sessionStorage.setItem('deleteAccountComments', otherReason);
+    } else {
+      sessionStorage.removeItem('deleteAccountComments');
+    }
+
     router.push('/es/auth/perfil/eliminar-cuenta/proximos-pasos');
   };
 
-  // --- LÓGICA DE ESTILOS CORREGIDA ---
   const buttonStyle = isButtonDisabled
     ? `
       /* ESTADO DESHABILITADO */
       cursor-not-allowed opacity-50
       bg-disabledButtonsLigth text-white
-      /* Dark Mode: Fondo gris + Texto oscuro (lightText) para que se vea bien */
       dark:bg-disabledButtonsDark dark:text-lightText
       ` 
     : `
       /* ESTADO ACTIVO (Seleccionado) */
       bg-custom-blue-800 text-white hover:bg-custom-blue-600
-      /* Dark Mode: Fondo Beige (igual al anterior) + Texto oscuro */
       dark:bg-custom-whiteD dark:text-lightText dark:hover:bg-white
       `;
 
@@ -68,16 +76,15 @@ const MotivoPage = () => {
             <label
               className={`flex cursor-pointer items-start md:items-center gap-3 md:gap-4 transition-all rounded-lg`}
             >
-              
               <div className="relative flex items-center justify-center shrink-0 h-6 w-6 mt-1 md:mt-0">
                 <input
                   type="radio"
                   name="reason"
-                  value={reason}
-                  checked={selectedReason === reason}
+                  value={reason.value}
+                  checked={selectedReason === reason.value}
                   onChange={(e) => {
                     setSelectedReason(e.target.value);
-                    if (e.target.value !== 'Otros motivos.') setOtherReason('');
+                    if (e.target.value !== 'other') setOtherReason('');
                   }}
                   className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0 z-20"
                 />
@@ -94,12 +101,12 @@ const MotivoPage = () => {
               </div>
               
               <span className="font-textFont leading-tight font-light text-lg md:text-2xl text-custom-grayD-800 dark:text-custom-whiteD">
-                {reason}
+                {reason.label}
               </span>
             </label>
 
             {/* TextArea para Otros Motivos */}
-            {reason === 'Otros motivos.' && selectedReason === 'Otros motivos.' && (
+            {reason.value === 'other' && selectedReason === 'other' && (
               <div className="ml-9 md:ml-10 mt-3 md:mt-4 animate-fade-in w-full">
                 <textarea
                   value={otherReason}
@@ -126,15 +133,14 @@ const MotivoPage = () => {
       </div>
 
       {/* Botón de Acción */}
-        <div className="mt-8 md:mt-10 flex justify-center md:justify-start w-full">
-            <ButtonCustom
-              title="Cerrar la cuenta"
-              onClick={handleNext}
-              disabled={isButtonDisabled}
-              // Ajustes Figma: ancho min 224px, alto fijo 42px, y quitamos padding vertical (py-3) para que respete la altura exacta
-              className={`w-full md:w-auto md:min-w-[224px] !h-[42px] !rounded-[50px] transition-all duration-200 ${buttonStyle}`}
-            />
-          </div>
+      <div className="mt-8 md:mt-10 flex justify-center md:justify-start w-full">
+        <ButtonCustom
+          title="Cerrar la cuenta"
+          onClick={handleNext}
+          disabled={isButtonDisabled}
+          className={`w-full md:w-auto md:min-w-[224px] !h-[42px] !rounded-[50px] transition-all duration-200 ${buttonStyle}`}
+        />
+      </div>
     </div>
   );
 };

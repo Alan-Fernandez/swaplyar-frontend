@@ -1,19 +1,28 @@
 'use client';
 
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import { signOut } from 'next-auth/react';
+import { useEffect } from 'react';
 import { accountDeletedImg } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import { ButtonCustom } from '@/src/modules/shared/presentation/components/ui/ButtonCustom';
 
 const AccountClosedPage = () => {
-  const router = useRouter();
+  
+  // 1. Apenas el usuario llega a esta pantalla, destruimos su sesión en segundo plano.
+  useEffect(() => {
+    signOut({ redirect: false });
+  }, []);
 
-  const handleGoHome = () => {
-    router.push('/');
+  const handleGoHome = async () => {
+    // 2. Al hacer clic, nos aseguramos de enviarlo directo a la página de login
+    // 💡 Nota: Cambia '/es/auth/login' por '/' si prefieres que vaya a la landing page
+    await signOut({ callbackUrl: '/es/auth/login' });
   };
 
   return (
-    <div className="flex min-h-[80vh] w-full flex-col items-center justify-center px-4 animate-fade-in">
+    // 3. El truco maestro: 'fixed inset-0 z-[9999] bg-white dark:bg-[#1a1a1a]'
+    // Esto hace que esta vista cubra toda la pantalla, tapando el Header del Layout original.
+    <div className="fixed inset-0 z-[9999] bg-white dark:bg-[#1a1a1a] flex min-h-screen w-full flex-col items-center justify-center px-4 animate-fade-in">
       
       <div className="flex w-full max-w-[358px] md:max-w-[1000px] flex-col items-center text-center gap-6 md:gap-8">
         
@@ -41,7 +50,7 @@ const AccountClosedPage = () => {
           <ButtonCustom
             title="Volver a la página de inicio"
             onClick={handleGoHome}
-            className= {`
+            className={`
               w-full md:w-[528px] !h-[38px] md:!h-[48px] !rounded-[50px]
               flex items-center justify-center text-base md:text-lg
               transition-all duration-300 shadow-custom-blueBox
@@ -54,7 +63,8 @@ const AccountClosedPage = () => {
               dark:bg-custom-whiteD dark:text-lightText
               dark:hover:bg-white
               dark:shadow-none
-            `} verifiedStatus={''}  
+            `} 
+            verifiedStatus={''}  
           />
         </div>
 

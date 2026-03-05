@@ -1,5 +1,5 @@
 'use server';
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
+const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:3001/api/v2';
 
 export const requestLoginCode = async (email: string) => {
   try {
