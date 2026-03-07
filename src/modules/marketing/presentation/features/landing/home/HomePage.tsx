@@ -4,7 +4,12 @@ import React, { useEffect } from 'react';
 import InfoBlock from '@/src/modules/marketing/presentation/features/landing/info/InfoBlock/InfoBlock';
 import FlyerTrabajo from '@/src/modules/marketing/presentation/features/recommendations/FlyerTrabajo/FlyerTrabajo';
 import ConversionInstructions from '@/src/modules/transactions/presentation/components/Conversion-Instructions/ConversionInstructions';
-import { FlyerGif, RecargaPaypal, UsdArs, homeSearch } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import {
+  FlyerGif,
+  RecargaPaypal,
+  UsdArs,
+  homeSearch,
+} from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
 import { useSystemStore } from '@/src/modules/transactions/application/stores/useSystemStore';
 import Recommendations from '../../recommendations/Recomendations/Recomendations';

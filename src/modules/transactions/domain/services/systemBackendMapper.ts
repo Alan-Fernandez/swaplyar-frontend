@@ -1,4 +1,4 @@
-import { TotalRequest } from "./conversionsApi";
+import { TotalRequest } from './conversionsApi';
 
 export type SystemBackendId =
   | 'bank'
@@ -29,7 +29,7 @@ export function mapSystemsToTotalPayload(fromId: SystemBackendId, toId: SystemBa
     amount,
     from: from.currency,
     to: to.currency,
-    fromPlatformId: from.platform, 
+    fromPlatformId: from.platform,
     toPlatformId: to.platform,
   } as TotalRequest;
 }

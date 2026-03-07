@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { VerificationCodeInput } from '@/src/modules/shared/presentation/components/ui/VerificationCodeInput/VerificationCodeInput';
 import { ChevronLeft, Mail } from 'lucide-react';
 import clsx from 'clsx';
-import { ButtonCustom } from '@/src/modules/shared/presentation/components/ui/ButtonCustom'; 
+import { ButtonCustom } from '@/src/modules/shared/presentation/components/ui/ButtonCustom';
 
 interface VerificationCodeForm {
   verificationCode: string[];
@@ -19,12 +19,7 @@ interface VerifyDeleteCodeModalProps {
   onCancel: () => void;
 }
 
-export const VerifyDeleteCodeModal = ({ 
-  isOpen, 
-  isLoading, 
-  onConfirm, 
-  onCancel 
-}: VerifyDeleteCodeModalProps) => {
+export const VerifyDeleteCodeModal = ({ isOpen, isLoading, onConfirm, onCancel }: VerifyDeleteCodeModalProps) => {
   const { isDark } = useDarkTheme();
   const [localError, setLocalError] = useState<string | null>(null);
 
@@ -65,13 +60,12 @@ export const VerifyDeleteCodeModal = ({
     >
       <DialogContent className="!p-0">
         <div className="flex h-full flex-col items-center gap-8 p-3 text-center xs-phone:p-6">
-          
           {/* 👇 Ícono de Correo (Mail) en lugar de WhatsApp */}
           <Mail
             className={clsx('h-[96px] w-[96px]', isDark ? 'text-custom-blue-600' : 'text-custom-blue-800')}
             strokeWidth={1.5}
           />
-          
+
           <h2 className="w-full text-center font-textFont text-2xl font-semibold text-custom-blue dark:text-custom-whiteD xs-phone:text-4xl">
             Autenticación de seguridad
           </h2>
@@ -104,17 +98,17 @@ export const VerifyDeleteCodeModal = ({
                 </p>
               )}
 
-              <span className="text-center mt-6">
+              <span className="mt-6 text-center">
                 Ingresa el código que se envió a tu correo electrónico para verificar el cierre.
               </span>
             </div>
 
-            <div className="flex justify-between items-center gap-4 pt-8">
+            <div className="flex items-center justify-between gap-4 pt-8">
               <button
                 type="button"
                 onClick={onCancel}
                 disabled={isLoading}
-                className="btn-back flex h-[38px] items-center rounded-full hover:bg-transparent dark:bg-none dark:text-darkText disabled:opacity-50"
+                className="btn-back flex h-[38px] items-center rounded-full hover:bg-transparent disabled:opacity-50 dark:bg-none dark:text-darkText"
               >
                 <div className="relative size-8 content-center overflow-hidden">
                   <ChevronLeft
@@ -130,13 +124,8 @@ export const VerifyDeleteCodeModal = ({
               <ButtonCustom
                 disabled={isLoading}
                 onClick={handleSubmit(onSubmit)}
-                title={isLoading ? "Verificando..." : "Verificar"}
-                className={`
-                  px-8 py-2.5 rounded-full font-medium transition-all duration-200
-                  ${isLoading ? 'opacity-50 cursor-not-allowed' : ''}
-                  bg-custom-blue-800 text-white hover:bg-custom-blue-600
-                  dark:bg-custom-whiteD dark:text-lightText dark:hover:bg-white
-                `}
+                title={isLoading ? 'Verificando...' : 'Verificar'}
+                className={`rounded-full px-8 py-2.5 font-medium transition-all duration-200 ${isLoading ? 'cursor-not-allowed opacity-50' : ''} bg-custom-blue-800 text-white hover:bg-custom-blue-600 dark:bg-custom-whiteD dark:text-lightText dark:hover:bg-white`}
               />
             </div>
           </form>

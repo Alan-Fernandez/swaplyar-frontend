@@ -6,7 +6,10 @@ import { TextWarranty, cardsData } from '@/src/modules/marketing/infrastructure/
 import { useMargins } from '@/src/modules/shared/infrastructure/providers/MarginProvider';
 import { ResponsiveMarginHook } from '@/src/modules/shared/application/hooks/ResponsiveMarginHook';
 import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
-import { Garantizamos, Ventajaalelegirswaplyar } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import {
+  Garantizamos,
+  Ventajaalelegirswaplyar,
+} from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 
 const Warranty = () => {
   const { margins } = useMargins();

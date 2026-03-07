@@ -1,8 +1,8 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useSession } from 'next-auth/react'; 
-import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack'; 
+import { useSession } from 'next-auth/react';
+import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { ButtonCustom } from '@/src/modules/shared/presentation/components/ui/ButtonCustom';
 
@@ -11,65 +11,63 @@ const ProximosPasosPage = () => {
   const { isDark } = useDarkTheme();
   const { data: session } = useSession();
 
-  const userEmail = session?.user?.email || "Tu cuenta";
+  const userEmail = session?.user?.email || 'Tu cuenta';
 
   const stepsData = [
     {
-      title: "Tu cuenta",
+      title: 'Tu cuenta',
       items: [
         `${userEmail} de la cuenta se eliminará de forma permanente y no podrá recuperarse`,
-        "El sistema de recompensas de SwplyAr plus Reward se desactivarán.",
-        "El sistema de envío de correo electrónico se suspenderá"
-      ]
+        'El sistema de recompensas de SwplyAr plus Reward se desactivarán.',
+        'El sistema de envío de correo electrónico se suspenderá',
+      ],
     },
     {
-      title: "Tu información personal",
+      title: 'Tu información personal',
       items: [
-        "El uso del correo electrónico y datos personales se eliminará.",
-        "Tu información personal no se puede utilizar para registrar una nueva cuenta durante 90 días."
-      ]
+        'El uso del correo electrónico y datos personales se eliminará.',
+        'Tu información personal no se puede utilizar para registrar una nueva cuenta durante 90 días.',
+      ],
     },
     {
-      title: "Tus ordenes o solicitudes",
+      title: 'Tus ordenes o solicitudes',
       items: [
-        "Todas tus ordenes o solicitudes se cancelarán.",
-        "Si cuentas con ordenes o solicitudes en curso estas se finalizaría o se realizaría el rembolso a la cuenta de origen."
-      ]
-    }
+        'Todas tus ordenes o solicitudes se cancelarán.',
+        'Si cuentas con ordenes o solicitudes en curso estas se finalizaría o se realizaría el rembolso a la cuenta de origen.',
+      ],
+    },
   ];
 
   return (
-    <div className="w-full max-w-[358px] md:max-w-[1000px] animate-fade-in bg-transparent relative z-10 mt-6 md:mt-[47px] px-4 md:pl-5 mx-auto md:mx-0">
-      
+    <div className="animate-fade-in relative z-10 mx-auto mt-6 w-full max-w-[358px] bg-transparent px-4 md:mx-0 md:mt-[47px] md:max-w-[1000px] md:pl-5">
       {/* Header: Título y Botón Atrás */}
-      <div className="relative mb-6 md:mb-10 flex items-start md:items-center justify-start">
-        <ButtonBack 
-          onClick={() => router.back()} 
+      <div className="relative mb-6 flex items-start justify-start md:mb-10 md:items-center">
+        <ButtonBack
+          onClick={() => router.back()}
           isDark={isDark}
-          className="!absolute left-0 top-1 md:top-auto -ml-2" 
+          className="!absolute left-0 top-1 -ml-2 md:top-auto"
         />
-        <h2 className="text-left pl-10 md:pl-16 text-2xl md:text-[40px] font-medium leading-[1.2] font-titleFont text-lightText dark:text-custom-whiteD">
+        <h2 className="pl-10 text-left font-titleFont text-2xl font-medium leading-[1.2] text-lightText dark:text-custom-whiteD md:pl-16 md:text-[40px]">
           Próximos pasos
         </h2>
       </div>
 
       {/* Contenedor de tarjetas */}
-      <div className="flex flex-col gap-4 md:gap-6 mb-8 md:mb-10 ">
+      <div className="mb-8 flex flex-col gap-4 md:mb-10 md:gap-6">
         {stepsData.map((step, index) => (
-          <div 
+          <div
             key={index}
-            className="w-full rounded-[16px] bg-custom-whiteD-500 dark:bg-custom-grayD-800 
-                       px-[10px] py-[24px] shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)]"
+            className="w-full rounded-[16px] bg-custom-whiteD-500 px-[10px] py-[24px] shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] dark:bg-custom-grayD-800"
           >
-            <h3 className="mb-2 px-4 font-titleFont font-bold text-lg text-black dark:text-custom-whiteD">
+            <h3 className="mb-2 px-4 font-titleFont text-lg font-bold text-black dark:text-custom-whiteD">
               {step.title}
             </h3>
-            
-            <ul className="list-disc pl-9 space-y-1">
+
+            <ul className="list-disc space-y-1 pl-9">
               {step.items.map((item, i) => (
-                <li 
+                <li
                   key={i}
-                  className="font-textFont font-normal text-[16px] leading-[20px] text-[#4B4B4B] dark:text-custom-grayD-200"
+                  className="font-textFont text-[16px] font-normal leading-[20px] text-[#4B4B4B] dark:text-custom-grayD-200"
                 >
                   {item}
                 </li>
@@ -80,20 +78,11 @@ const ProximosPasosPage = () => {
       </div>
 
       {/* Botón de Acción Responsive */}
-      <div className="flex justify-center md:justify-start w-full md:w-auto mb-8">
+      <div className="mb-8 flex w-full justify-center md:w-auto md:justify-start">
         <ButtonCustom
           title="Comprendo"
           onClick={() => router.push('/es/auth/perfil/eliminar-cuenta/confirmacion')}
-          className={`
-            w-full md:w-auto md:min-w-[224px] !h-[42px] !rounded-[50px]
-            text-base font-medium transition-all duration-200
-            
-            /* Light Mode: Azul Oscuro #012A8E */
-            bg-custom-blue-800 text-white hover:bg-custom-blue-600
-            
-            /* Dark Mode: Beige #EBE7E0 */
-            dark:bg-custom-whiteD dark:text-lightText dark:hover:bg-white
-          `}
+          className={`/* Light Mode: Azul Oscuro #012A8E */ /* Dark Mode: Beige #EBE7E0 */ !h-[42px] w-full !rounded-[50px] bg-custom-blue-800 text-base font-medium text-white transition-all duration-200 hover:bg-custom-blue-600 dark:bg-custom-whiteD dark:text-lightText dark:hover:bg-white md:w-auto md:min-w-[224px]`}
         />
       </div>
     </div>

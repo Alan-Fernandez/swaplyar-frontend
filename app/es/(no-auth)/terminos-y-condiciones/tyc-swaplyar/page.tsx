@@ -1,4 +1,3 @@
-
 import TermsAndConditions from '@/src/modules/marketing/presentation/features/legal/terms/terms-and-conditions';
 import { Metadata } from 'next';
 

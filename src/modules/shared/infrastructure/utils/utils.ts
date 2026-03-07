@@ -1,4 +1,10 @@
-import { IconBadgeCheck, IconError, IconInfo, IconTheter, IconWarning } from '@/src/modules/shared/presentation/components/ui/PopUp/Icons';
+import {
+  IconBadgeCheck,
+  IconError,
+  IconInfo,
+  IconTheter,
+  IconWarning,
+} from '@/src/modules/shared/presentation/components/ui/PopUp/Icons';
 import { TIconSize, TIconType } from '@/src/modules/shared/presentation/components/ui/PopUp/types';
 import { type ClassValue, clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';

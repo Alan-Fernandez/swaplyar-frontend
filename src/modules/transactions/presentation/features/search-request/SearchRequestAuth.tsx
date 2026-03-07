@@ -24,11 +24,23 @@ import ReactDOMServer from 'react-dom/server';
 import LoadingGif from '@/src/modules/shared/presentation/feedback/LoadingGif/LoadingGif';
 import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
 import { useSession } from 'next-auth/react';
-import { searchRequestMovile, searchRequestWeb } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import {
+  searchRequestMovile,
+  searchRequestWeb,
+} from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 //importamos alert para mostrar los errores.
 import Swal from 'sweetalert2';
 import BottomBorderInput from '@/src/modules/shared/presentation/components/ui/Input/BottomBorderInput';
-import { Cancelada, DineroEnCamino, Discrepancia, Enviada, Finalizada, Modificada, Reembolso, Revision } from './components/icons';
+import {
+  Cancelada,
+  DineroEnCamino,
+  Discrepancia,
+  Enviada,
+  Finalizada,
+  Modificada,
+  Reembolso,
+  Revision,
+} from './components/icons';
 import { showStatusAlert } from './components/swalConfig';
 
 const SearchRequestAuth = () => {

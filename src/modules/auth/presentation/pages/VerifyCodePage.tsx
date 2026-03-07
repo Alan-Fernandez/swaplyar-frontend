@@ -82,7 +82,7 @@ export const VerifyCodePage = () => {
 
   const verifyCode: SubmitHandler<FormInputs> = async ({ verificationCode }) => {
     if (loading || isSubmittingRef.current) return;
-    
+
     setLoading(true);
     isSubmittingRef.current = true;
 
@@ -122,9 +122,9 @@ export const VerifyCodePage = () => {
       } else if (view === 'register') {
         result = await registerUser(emailToUse, code);
       }
-      
+
       console.log('Verification result en verify-code-page:', result);
-      
+
       if (!result.ok) {
         const errorMessage =
           typeof result.message === 'string' ? result.message : 'El código ingresado es incorrecto o ha expirado.';
@@ -134,7 +134,7 @@ export const VerifyCodePage = () => {
           message: cleanMessage,
         });
         clearVerificationInputs();
-      
+
         setLoading(false);
         isSubmittingRef.current = false;
       } else {
@@ -191,7 +191,7 @@ export const VerifyCodePage = () => {
     <div className="my-[60px] flex h-full flex-col items-center justify-start md:mb-[80px] md:mt-[120px] lg:mb-[250px] lg:mt-[150px]">
       <form
         onSubmit={handleSubmit(verifyCode)}
-        className=" subpixel-antialiased transform-gpu flex w-[356px] flex-col gap-2 rounded-2xl bg-custom-whiteD-500 px-2 py-5 font-textFont shadow-md dark:bg-calculatorDark md:w-[430px] lg:w-[484px]"
+        className="flex w-[356px] transform-gpu flex-col gap-2 rounded-2xl bg-custom-whiteD-500 px-2 py-5 font-textFont subpixel-antialiased shadow-md dark:bg-calculatorDark md:w-[430px] lg:w-[484px]"
       >
         <AuthTitle>Iniciar Sesión</AuthTitle>
 

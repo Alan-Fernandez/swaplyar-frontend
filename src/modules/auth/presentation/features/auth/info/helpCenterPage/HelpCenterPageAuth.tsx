@@ -3,7 +3,10 @@ import Image from 'next/image';
 import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import Link from 'next/link';
-import { sectionBottomHelpCenter, sectionLinksHelpCenter } from '@/src/modules/marketing/infrastructure/data/sectionHelpCenter';
+import {
+  sectionBottomHelpCenter,
+  sectionLinksHelpCenter,
+} from '@/src/modules/marketing/infrastructure/data/sectionHelpCenter';
 import clsx from 'clsx';
 import ContactForm from '@/src/modules/marketing/presentation/features/support/contact-form/ContactForm';
 
@@ -14,8 +17,8 @@ const HelpCenterPageAuth = () => {
     <div className="relative flex w-full flex-col items-center justify-center gap-20 px-4 py-10 md:px-8 lg:px-4">
       <AnimatedBlurredCircles tope="top-[-260px]" />
       <div>
-        <div className="mx-auto max-w-[490px] lg2:max-w-[1204px] mb-2 mt-4">
-          <h1 className="text-start font-titleFont text-[40px] font-semibold lg2:text-[40px] mb-2 ">
+        <div className="mx-auto mb-2 mt-4 max-w-[490px] lg2:max-w-[1204px]">
+          <h1 className="mb-2 text-start font-titleFont text-[40px] font-semibold lg2:text-[40px]">
             Bienvenido al Centro de Ayuda y Soporte de SwaplyAr
           </h1>
           <div className="mt-10 flex flex-col gap-[31px] lg2:flex-row lg2:px-4">

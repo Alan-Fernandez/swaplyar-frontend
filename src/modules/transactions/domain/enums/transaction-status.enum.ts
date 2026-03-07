@@ -9,7 +9,7 @@ export enum TransactionStatus {
   IN_TRANSIT = 'in_transit',
   REJECTED = 'rejected',
   CANCELLED = 'cancelled',
-  FAILED = 'failed'
+  FAILED = 'failed',
 }
 
 export type TransactionGroupState = 'completada' | 'pendiente' | 'rechazada';

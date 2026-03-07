@@ -1,5 +1,4 @@
-import CardDetail from "@/src/modules/marketing/presentation/features/blog/blogDetail/CardDetail";
-
+import CardDetail from '@/src/modules/marketing/presentation/features/blog/blogDetail/CardDetail';
 
 export default function BlogDetailPage() {
   return (

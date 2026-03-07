@@ -3,10 +3,18 @@ import Image from 'next/image';
 import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import Link from 'next/link';
-import { sectionBottomHelpCenter, sectionLinksHelpCenter } from '@/src/modules/marketing/infrastructure/data/sectionHelpCenter';
+import {
+  sectionBottomHelpCenter,
+  sectionLinksHelpCenter,
+} from '@/src/modules/marketing/infrastructure/data/sectionHelpCenter';
 import clsx from 'clsx';
 
-import { helpCenter4, helpCenter4Dark, FlyerTrabajoImg, FlyerGif } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import {
+  helpCenter4,
+  helpCenter4Dark,
+  FlyerTrabajoImg,
+  FlyerGif,
+} from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import ShortButton from '@/src/modules/shared/presentation/components/ui/NewButtons/ShortButton';
 import FlyerTrabajo from '@/src/modules/marketing/presentation/features/recommendations/FlyerTrabajo/FlyerTrabajo';
 import ContactForm from '../contact-form/ContactForm';

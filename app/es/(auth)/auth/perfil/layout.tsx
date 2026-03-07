@@ -12,24 +12,13 @@ export default function ProfileLayout({ children }: { children: React.ReactNode 
 
   return (
     <div
-      className={`w-full min-h-screen font-textFont text-white transition-all duration-300
-        
-        ${isDeleteAccountFlow 
-            ? 'bg-transparent'
-            : (isDark ? 'bg-dark-bg' : 'bg-white')
-        }
-      `}
+      className={`min-h-screen w-full font-textFont text-white transition-all duration-300 ${
+        isDeleteAccountFlow ? 'bg-transparent' : isDark ? 'bg-dark-bg' : 'bg-white'
+      } `}
     >
       {!isDeleteAccountFlow && <ProfileHeader />}
 
-      <main
-        className={`mx-4 flex flex-col items-center gap-7 md:mx-8
-          ${isDeleteAccountFlow 
-            ? 'pt-10'
-            : 'mt-5'
-          }
-        `}
-      >
+      <main className={`mx-4 flex flex-col items-center gap-7 md:mx-8 ${isDeleteAccountFlow ? 'pt-10' : 'mt-5'} `}>
         {children}
       </main>
     </div>

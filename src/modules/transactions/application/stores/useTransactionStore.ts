@@ -26,45 +26,45 @@ export const useTransactionStore = create<TransactionStoreState>((set) => ({
 
   fetchTransaction: async (transId: string) => {
     try {
-        set({ isLoading: true });
+      set({ isLoading: true });
 
-        // 1. Obtenemos la sesión "al vuelo" para sacar el token
-        const session = await getSession();
-        const token = (session as any)?.accessToken as string | undefined;
+      // 1. Obtenemos la sesión "al vuelo" para sacar el token
+      const session = await getSession();
+      const token = (session as any)?.accessToken as string | undefined;
 
-        if (!token) {
-            console.error("No authentication token found in store");
-            return;
-        }
+      if (!token) {
+        console.error('No authentication token found in store');
+        return;
+      }
 
-        // 2. Ahora sí pasamos los DOS parámetros requeridos
-        const result = await getTransactionById(transId, token); 
+      // 2. Ahora sí pasamos los DOS parámetros requeridos
+      const result = await getTransactionById(transId, token);
 
-        if (result) {
-            set({ trans: result });
-        }
-        
-        console.log("Transaction fetched:", result);
+      if (result) {
+        set({ trans: result });
+      }
+
+      console.log('Transaction fetched:', result);
     } catch (error) {
-        console.error("Error fetching transaction in store:", error);
+      console.error('Error fetching transaction in store:', error);
     } finally {
-        set({ isLoading: false });
+      set({ isLoading: false });
     }
   },
 
   fetchRegret: async (regretId: string) => {
-     set({ isLoading: true });
-     try {
-        // Mismo patrón para regrets si necesita token
-        // const session = await getSession();
-        // const token = (session as any)?.accessToken;
-        // const data = await getRegretById(regretId, token);
-        // set({ regretCancel: data });
-     } catch (error) {
-         console.error(error);
-     } finally {
-         set({ isLoading: false });
-     }
+    set({ isLoading: true });
+    try {
+      // Mismo patrón para regrets si necesita token
+      // const session = await getSession();
+      // const token = (session as any)?.accessToken;
+      // const data = await getRegretById(regretId, token);
+      // set({ regretCancel: data });
+    } catch (error) {
+      console.error(error);
+    } finally {
+      set({ isLoading: false });
+    }
   },
 
   setStatus: (status: string) => set({ status }),

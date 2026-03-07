@@ -25,8 +25,10 @@ export default async function RequestPage() {
   }
 
   return (
-    <div className="mt-14 mx-auto mb-20 max-h-[1680px] w-full max-w-[1000px] !px-8 lg:!px-0 gap-[40px]">
-      <h1 className="mb-10 text-gray-800 dark:text-darkText font-titleFont text-[40px] font-semibold">Nueva Solicitud</h1>
+    <div className="mx-auto mb-20 mt-14 max-h-[1680px] w-full max-w-[1000px] gap-[40px] !px-8 lg:!px-0">
+      <h1 className="mb-10 font-titleFont text-[40px] font-semibold text-gray-800 dark:text-darkText">
+        Nueva Solicitud
+      </h1>
       <section className="flex flex-col gap-6 lg:flex-row">
         {/* // TODO: Se le deben pasar los errores (si existen) */}
         <TransactionCalculatorInternal discounts={discountsData} stars={starsData} errors={errors} />

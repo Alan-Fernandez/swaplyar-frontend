@@ -28,7 +28,11 @@ import MinAmountMessage from './MinAmountMessage';
 import WalletSelect from './WalletSelect';
 import { calculateSendAmountFromReceive } from '@/src/modules/transactions/application/utils/calculateSendAmountFromReceive';
 import { calculateReceiveAmountWithCoupon } from '@/src/modules/transactions/application/utils/calculateReceiveAmountWithCoupon';
-import { AdminDiscount, AdminDiscountsResponse, UserStarsAndAmount } from '@/src/modules/transactions/domain/discounts/adminDiscounts';
+import {
+  AdminDiscount,
+  AdminDiscountsResponse,
+  UserStarsAndAmount,
+} from '@/src/modules/transactions/domain/discounts/adminDiscounts';
 import { useSession } from 'next-auth/react';
 import { useStepperStore } from '@/src/modules/transactions/application/stores/stateStepperStore';
 import { normalizeType } from '@/src/modules/user/application/utils/normalizeType';

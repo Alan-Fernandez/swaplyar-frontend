@@ -135,21 +135,7 @@ const CloseAccountModal = ({ show, setShow }: CloseAccountModalProps) => {
                 onClick={handleContinue}
                 disabled={loading}
                 loading={loading}
-                className={`
-                  !w-[380px] !h-[48px]
-                  // Aseguramos que el texto quede centrado
-                  flex items-center justify-center
-                  
-                  // Tipografía
-                  !font-open-sans !text-[16px] !font-semibold
-                  // Estilos Light Mode (Borde azul, fondo blanco)
-                  !border-custom-blue-800 !text-custom-blue-800 bg-white hover:bg-custom-blue-50
-                  
-                  // Estilos Dark Mode
-                  dark:!border-custom-whiteD dark:!text-custom-whiteD dark:bg-transparent dark:hover:bg-gray-800
-                  
-                  disabled:opacity-50 disabled:cursor-not-allowed
-                `}
+                className={`// Aseguramos que el texto quede centrado // Tipografía !font-open-sans // Estilos Light Mode (Borde azul, fondo blanco) hover:bg-custom-blue-50 // Estilos Dark Mode flex !h-[48px] !w-[380px] items-center justify-center !border-custom-blue-800 bg-white !text-[16px] !font-semibold !text-custom-blue-800 disabled:cursor-not-allowed disabled:opacity-50 dark:!border-custom-whiteD dark:bg-transparent dark:!text-custom-whiteD dark:hover:bg-gray-800`}
               />
             </div>
           </div>
