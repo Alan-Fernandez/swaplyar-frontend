@@ -1,15 +1,16 @@
-import { 
-  RequestAccountDeletionDto, 
+import {
+  RequestAccountDeletionDto,
   AccountDeletionConfirmPayload,
-  UserSummaryResponse 
+  UserSummaryResponse,
 } from '../interfaces/account-deletion.types';
 
-const API_URL = process.env.NEXT_PUBLIC_BACKEND_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api/v2';
+const API_URL =
+  process.env.NEXT_PUBLIC_BACKEND_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api/v2';
 
 export const accountDeletionService = {
   getUserSummary: async (token: string): Promise<UserSummaryResponse> => {
-    const res = await fetch(`${API_URL}/users/me/summary`, { 
-      headers: { Authorization: `Bearer ${token}` }
+    const res = await fetch(`${API_URL}/users/me/summary`, {
+      headers: { Authorization: `Bearer ${token}` },
     });
     if (!res.ok) throw new Error('Error al obtener resumen');
     return res.json();
@@ -21,9 +22,9 @@ export const accountDeletionService = {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`
+        Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify(data)
+      body: JSON.stringify(data),
     });
     if (!res.ok) throw new Error('Error al solicitar eliminación');
     return res.json();
@@ -33,17 +34,17 @@ export const accountDeletionService = {
   confirmDeletion: async (payload: AccountDeletionConfirmPayload, token: string) => {
     const res = await fetch(`${API_URL}/users/delete/confirm`, {
       method: 'POST',
-    
+
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`
+        Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
     });
-    
+
     if (!res.ok) {
-        const error = await res.json();
-        throw new Error(error.message || 'Código inválido');
+      const error = await res.json();
+      throw new Error(error.message || 'Código inválido');
     }
     return res.json();
   },
@@ -51,10 +52,10 @@ export const accountDeletionService = {
     const res = await fetch(`${API_URL}/users/delete/request/resend`, {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${token}`
-      }
+        Authorization: `Bearer ${token}`,
+      },
     });
     if (!res.ok) throw new Error('Error al reenviar el código');
     return res.json();
-  }
+  },
 };

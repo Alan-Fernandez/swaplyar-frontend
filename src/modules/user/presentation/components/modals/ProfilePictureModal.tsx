@@ -3,7 +3,12 @@
 import { useState, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import NextImage from 'next/image';
-import { avatarUser1, avatarUser2, avatarUser3, avatarUser4 } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import {
+  avatarUser1,
+  avatarUser2,
+  avatarUser3,
+  avatarUser4,
+} from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import Cropper, { Area } from 'react-easy-crop';
 import { getCroppedImg } from '@/src/modules/shared/infrastructure/utils/canvasUtils';
 import ProfileModalLayout from '../profile/Modals/ProfileModalLayout';

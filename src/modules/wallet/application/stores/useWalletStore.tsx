@@ -5,7 +5,11 @@ import {
   deleteWalletAccount,
 } from '@/src/modules/wallet/infrastructure/api/virtualWallets.action';
 import { mapWalletFromApi } from '@/src/modules/wallet/infrastructure/mappers/mapWalletFromApi';
-import { detectarTipoPixKey, getTaxIdentificationType, getTransferIdentificationType } from '@/src/modules/wallet/domain/validators/validationUtils';
+import {
+  detectarTipoPixKey,
+  getTaxIdentificationType,
+  getTransferIdentificationType,
+} from '@/src/modules/wallet/domain/validators/validationUtils';
 import { MappedWallet } from '@/src/modules/wallet/domain/types/wallets';
 
 interface WalletStoreState {

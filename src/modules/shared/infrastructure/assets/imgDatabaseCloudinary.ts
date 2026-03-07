@@ -357,4 +357,3 @@ export const avatarUser3 =
   'https://res.cloudinary.com/dwrhturiy/image/upload/v1764169954/swaply-avatar-2-mujer_qs04tb.png';
 export const avatarUser4 =
   'https://res.cloudinary.com/dwrhturiy/image/upload/v1764169944/swaply-avatar-1-mujer_f8ovtx.png';
-

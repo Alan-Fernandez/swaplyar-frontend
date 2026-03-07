@@ -2,8 +2,15 @@ import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/them
 import React, { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import Select from 'react-select';
-import { CountryOption, FieldError, SelectCodeCountryProps } from '@/src/modules/transactions/domain/types/request/request';
-import { defaultCountryOptions, defaultCountryValues } from '@/src/modules/shared/infrastructure/constants/defaultCountryOptions';
+import {
+  CountryOption,
+  FieldError,
+  SelectCodeCountryProps,
+} from '@/src/modules/transactions/domain/types/request/request';
+import {
+  defaultCountryOptions,
+  defaultCountryValues,
+} from '@/src/modules/shared/infrastructure/constants/defaultCountryOptions';
 
 const NEXT_PUBLIC_REST_COUNTRIES_API_URL = process.env.NEXT_PUBLIC_REST_COUNTRIES_API_URL;
 

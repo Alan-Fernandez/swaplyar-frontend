@@ -1,6 +1,13 @@
-import { createWalletAccount, getMyWalletAccounts } from '@/src/modules/wallet/infrastructure/api/virtualWallets.action';
+import {
+  createWalletAccount,
+  getMyWalletAccounts,
+} from '@/src/modules/wallet/infrastructure/api/virtualWallets.action';
 import { mapWalletFromApi } from '@/src/modules/wallet/infrastructure/mappers/mapWalletFromApi';
-import { detectarTipoPixKey, getTaxIdentificationType, getTransferIdentificationType } from '../../domain/validators/validationUtils';
+import {
+  detectarTipoPixKey,
+  getTaxIdentificationType,
+  getTransferIdentificationType,
+} from '../../domain/validators/validationUtils';
 
 export const createHandleAccountAdd = ({
   walletType,

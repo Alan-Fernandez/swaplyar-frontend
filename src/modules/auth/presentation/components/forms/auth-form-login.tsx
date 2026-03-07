@@ -26,12 +26,12 @@ export const LoginForm = () => {
     watch,
     formState: { errors },
   } = useForm<FormInputs>({
-    mode: 'onChange' // Valida mientras escribes
+    mode: 'onChange', // Valida mientras escribes
   });
-  
+
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string>('');
-  
+
   const { setEmail } = useEmailVerificationStore();
   const { isDark } = useDarkTheme();
   const router = useRouter();
@@ -47,7 +47,7 @@ export const LoginForm = () => {
       if (result.ok) {
         // 2. Éxito: Guardamos en el store
         setEmail(email);
-        
+
         // 3. Redirección INMEDIATA (Sin setTimeout)
         router.push('/es/iniciar-sesion/verificacion-email');
       } else {
@@ -88,7 +88,7 @@ export const LoginForm = () => {
         />
 
         <AuthButton
-          label={loading ? "Enviando..." : "Ingresar"}
+          label={loading ? 'Enviando...' : 'Ingresar'}
           disabled={loading || !watch('email') || !!errors.email}
           loading={loading}
           isDark={isDark}
@@ -97,17 +97,11 @@ export const LoginForm = () => {
 
         <AuthSeparator />
 
-        <ShortButton 
-          href="/es/registro" 
-          text="Registrate aquí" 
-          className="max-h-[42px] !w-full md:text-lg" 
-        />
+        <ShortButton href="/es/registro" text="Registrate aquí" className="max-h-[42px] !w-full md:text-lg" />
 
         {/* Mensaje de error mejorado */}
         {errorMessage && (
-          <p className="mt-4 text-center text-sm font-medium text-errorColor animate-pulse">
-            {errorMessage}
-          </p>
+          <p className="mt-4 animate-pulse text-center text-sm font-medium text-errorColor">{errorMessage}</p>
         )}
       </form>
     </div>

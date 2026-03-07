@@ -1,4 +1,3 @@
-
 import { AlertsProps } from '@/src/modules/marketing/domain/types/repentance';
 import React from 'react';
 import { createRoot } from 'react-dom/client';

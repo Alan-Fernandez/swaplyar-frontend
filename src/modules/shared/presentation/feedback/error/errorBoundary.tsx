@@ -2,7 +2,12 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { Error_500_clear, Error_500_dark, Post1_500, Post2_500 } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import {
+  Error_500_clear,
+  Error_500_dark,
+  Post1_500,
+  Post2_500,
+} from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import { useRouter } from 'next/navigation';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import RedirectButton from '@/src/modules/shared/presentation/components/ui/RedirectButton/RedirectButton';

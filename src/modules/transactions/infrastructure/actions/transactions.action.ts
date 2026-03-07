@@ -35,22 +35,21 @@ export async function getTransactionById(transactionId: string, token: string): 
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
       },
-      cache: 'no-store', 
+      cache: 'no-store',
     });
 
     if (!response.ok) {
       if (response.status === 404) {
-         console.warn(`Transacción no encontrada en ruta estándar.`);
+        console.warn(`Transacción no encontrada en ruta estándar.`);
       }
       throw new Error(`Error: ${response.status} ${response.statusText}`);
     }
 
     const json = await response.json();
-    
+
     return json.data || json;
-    
   } catch (error) {
     console.error('Error fetching transaction:', error);
     return null;
   }
-};
+}

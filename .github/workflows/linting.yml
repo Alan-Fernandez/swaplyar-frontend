@@ -1,0 +1,28 @@
+name: Linting & Type Check
+
+on:
+  workflow_call:
+
+jobs:
+  linting:
+    name: ESLint + TypeScript
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "npm"
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Ejecutar ESLint
+        run: npm run lint
+
+      - name: Verificar tipos con TypeScript
+        run: npm run tsc

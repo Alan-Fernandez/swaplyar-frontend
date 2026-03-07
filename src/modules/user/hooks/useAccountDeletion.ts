@@ -16,7 +16,7 @@ export const useAccountDeletion = () => {
     setError(null);
     try {
       await accountDeletionService.requestDeletion({ reason, comments }, token);
-      setStep('OTP'); 
+      setStep('OTP');
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -44,6 +44,6 @@ export const useAccountDeletion = () => {
     isLoading,
     error,
     handleRequestCode,
-    handleConfirmCode
+    handleConfirmCode,
   };
 };

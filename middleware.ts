@@ -9,7 +9,7 @@ export default auth((req) => {
     const pathname = nextUrl.pathname;
 
     const { isProtectedRoute, isAuthRoute } = createRouteMatchers(configRoutes, req);
-    
+
     const isLoggedIn = !!req.auth;
 
     if (isProtectedRoute && !isLoggedIn) {
@@ -29,7 +29,7 @@ export default auth((req) => {
     // 4) Bloqueo de acceso directo a formularios específicos
     if (pathname === '/es/inicio/formulario-de-solicitud') {
       const hasRequestPass = req.cookies.get('requestPass');
-      
+
       if (hasRequestPass?.value === '1') {
         const res = NextResponse.next();
         res.cookies.set('requestPass', '', { maxAge: 0, path: '/' });
@@ -43,7 +43,7 @@ export default auth((req) => {
         }
         const refUrl = new URL(referer);
         const curUrl = new URL(req.url);
-        
+
         if (refUrl.origin !== curUrl.origin) {
           return NextResponse.redirect(new URL('/', req.url));
         }
@@ -53,7 +53,6 @@ export default auth((req) => {
     }
 
     return NextResponse.next();
-    
   } catch (err) {
     console.error('Error de servidor en middleware:', err);
     return NextResponse.redirect(new URL('/error-500', req.url));

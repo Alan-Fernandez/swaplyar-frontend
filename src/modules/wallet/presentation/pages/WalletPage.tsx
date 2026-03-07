@@ -18,7 +18,6 @@ import walletLight from '@/public/icons/walletLight';
 import walletDark from '@/public/icons/walletDark';
 import AddAccountForm from '../forms/addAccountForm';
 
-
 export default function WalletPage() {
   const { data: session } = useSession();
   const { isDark } = useDarkTheme();
@@ -154,31 +153,28 @@ export default function WalletPage() {
   return (
     <section className="mx-auto mb-24 mt-14 w-full max-w-[1000px] px-4 lg:max-w-[1200px] lg:px-[100px]">
       <div className="mb-8 flex flex-col gap-4">
-        <div className=" mx-auto  w-full rounded-xl  ">
-          <h1 className="text-start  text-[40px] font-semibold font-titleFont">
-            Cuentas de Billeteras Virtuales
-          </h1>
+        <div className="mx-auto w-full rounded-xl">
+          <h1 className="text-start font-titleFont text-[40px] font-semibold">Cuentas de Billeteras Virtuales</h1>
         </div>
         {/* Botones de acción fuera del Dialog para control manual */}
         <div className="flex w-full justify-end px-2 sm:justify-end sm:px-0">
-            <ShortButton
-                text="Añadir Cuenta"
-                onButtonClick={() => setOpen(true)}
-                fondoOscuro={true}
-                className="hidden md-phone:block"
-            />
-            <button
-                onClick={() => setOpen(true)}
-                className="flex items-center justify-center rounded-full bg-custom-blue p-3 text-white shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:bg-custom-whiteD-500 md-phone:hidden"
-            >
-                <Plus className="size-4 text-custom-whiteD-500 dark:text-black" />
-            </button>
+          <ShortButton
+            text="Añadir Cuenta"
+            onButtonClick={() => setOpen(true)}
+            fondoOscuro={true}
+            className="hidden md-phone:block"
+          />
+          <button
+            onClick={() => setOpen(true)}
+            className="flex items-center justify-center rounded-full bg-custom-blue p-3 text-white shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:bg-custom-whiteD-500 md-phone:hidden"
+          >
+            <Plus className="size-4 text-custom-whiteD-500 dark:text-black" />
+          </button>
         </div>
 
         {/* Dialog controlado únicamente por el estado 'open' */}
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogContent
-
             className={clsx(
               'top-[55%] mx-auto flex w-full max-w-md flex-col rounded-2xl bg-[#4B4B4B] p-6',
               isDark ? 'dark:!border-[#373737] dark:!bg-[#4B4B4B]' : '!bg-custom-whiteD-500',
@@ -197,13 +193,13 @@ export default function WalletPage() {
       <div className="justify-items-center space-y-6">
         {error && <div className="py-10 text-center text-red-500">{error}</div>}
         {wallets.length === 0 ? (
-                    <EmptyStateContainer
-      title="Todavía no agregaste ninguna billetera virtual."
-      icon={{
-        light: walletLight,
-        dark: walletDark,
-      }}
-/>
+          <EmptyStateContainer
+            title="Todavía no agregaste ninguna billetera virtual."
+            icon={{
+              light: walletLight,
+              dark: walletDark,
+            }}
+          />
         ) : (
           <>
             {Object.entries(groupedWallets).map(([type, group]) => (

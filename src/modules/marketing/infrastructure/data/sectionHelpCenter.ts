@@ -1,4 +1,10 @@
-import { helpCenter1, helpCenter2, helpCenter3, helpCenter5, helpCenter6 } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import {
+  helpCenter1,
+  helpCenter2,
+  helpCenter3,
+  helpCenter5,
+  helpCenter6,
+} from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 
 export const sectionLinksHelpCenter = [
   {

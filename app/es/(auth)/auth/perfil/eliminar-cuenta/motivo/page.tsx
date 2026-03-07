@@ -3,14 +3,14 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ButtonCustom } from '@/src/modules/shared/presentation/components/ui/ButtonCustom';
-import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack'; 
+import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { Check } from 'lucide-react';
 
 const MotivoPage = () => {
   const router = useRouter();
   const [selectedReason, setSelectedReason] = useState<string>('');
-  const [otherReason, setOtherReason] = useState(''); 
+  const [otherReason, setOtherReason] = useState('');
   const { isDark } = useDarkTheme();
 
   const isOtherSelected = selectedReason === 'other';
@@ -30,7 +30,7 @@ const MotivoPage = () => {
 
     // selectedReason ya contiene el valor en inglés ('switching_service', 'other', etc.)
     sessionStorage.setItem('deleteAccountReason', selectedReason);
-    
+
     // Solo mandamos comentarios si seleccionó "other"
     if (isOtherSelected && otherReason) {
       sessionStorage.setItem('deleteAccountComments', otherReason);
@@ -47,7 +47,7 @@ const MotivoPage = () => {
       cursor-not-allowed opacity-50
       bg-disabledButtonsLigth text-white
       dark:bg-disabledButtonsDark dark:text-lightText
-      ` 
+      `
     : `
       /* ESTADO ACTIVO (Seleccionado) */
       bg-custom-blue-800 text-white hover:bg-custom-blue-600
@@ -55,16 +55,15 @@ const MotivoPage = () => {
       `;
 
   return (
-    <div className="w-full max-w-[358px] md:max-w-[1000px] animate-fade-in bg-transparent relative z-10 mt-6 md:mt-[47px] px-4 md:pl-5 mx-auto md:mx-0">
-      
+    <div className="animate-fade-in relative z-10 mx-auto mt-6 w-full max-w-[358px] bg-transparent px-4 md:mx-0 md:mt-[47px] md:max-w-[1000px] md:pl-5">
       {/* Header */}
-      <div className="relative mb-6 md:mb-10 flex items-start md:items-center justify-start">
-        <ButtonBack 
-          onClick={() => router.back()} 
+      <div className="relative mb-6 flex items-start justify-start md:mb-10 md:items-center">
+        <ButtonBack
+          onClick={() => router.back()}
           isDark={isDark}
-          className="!absolute left-0 top-1 md:top-auto -ml-2" 
+          className="!absolute left-0 top-1 -ml-2 md:top-auto"
         />
-        <h2 className="text-left pl-10 md:pl-16 text-2xl md:text-[40px] font-medium leading-[1.2] font-titleFont text-lightText dark:text-custom-whiteD">
+        <h2 className="pl-10 text-left font-titleFont text-2xl font-medium leading-[1.2] text-lightText dark:text-custom-whiteD md:pl-16 md:text-[40px]">
           ¿Por qué cierras tu cuenta?
         </h2>
       </div>
@@ -74,9 +73,9 @@ const MotivoPage = () => {
         {reasons.map((reason, index) => (
           <div key={index} className="flex flex-col">
             <label
-              className={`flex cursor-pointer items-start md:items-center gap-3 md:gap-4 transition-all rounded-lg`}
+              className={`flex cursor-pointer items-start gap-3 rounded-lg transition-all md:items-center md:gap-4`}
             >
-              <div className="relative flex items-center justify-center shrink-0 h-6 w-6 mt-1 md:mt-0">
+              <div className="relative mt-1 flex h-6 w-6 shrink-0 items-center justify-center md:mt-0">
                 <input
                   type="radio"
                   name="reason"
@@ -86,41 +85,36 @@ const MotivoPage = () => {
                     setSelectedReason(e.target.value);
                     if (e.target.value !== 'other') setOtherReason('');
                   }}
-                  className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0 z-20"
+                  className="peer absolute inset-0 z-20 h-full w-full cursor-pointer opacity-0"
                 />
 
-                <div className="absolute inset-0 rounded-full border-2 border-custom-blue-800 transition-all z-10
-                    peer-checked:bg-custom-blue-800 peer-checked:border-transparent
-                    dark:border-custom-whiteD dark:peer-checked:bg-custom-whiteD dark:peer-checked:border-transparent"
-                ></div>
+                <div className="absolute inset-0 z-10 rounded-full border-2 border-custom-blue-800 transition-all peer-checked:border-transparent peer-checked:bg-custom-blue-800 dark:border-custom-whiteD dark:peer-checked:border-transparent dark:peer-checked:bg-custom-whiteD"></div>
 
                 <Check
-                  className="pointer-events-none absolute h-3.5 w-3.5 text-white dark:text-lightText opacity-0 transition-opacity duration-200 peer-checked:opacity-100 z-30"
+                  className="pointer-events-none absolute z-30 h-3.5 w-3.5 text-white opacity-0 transition-opacity duration-200 peer-checked:opacity-100 dark:text-lightText"
                   strokeWidth={3}
                 />
               </div>
-              
-              <span className="font-textFont leading-tight font-light text-lg md:text-2xl text-custom-grayD-800 dark:text-custom-whiteD">
+
+              <span className="font-textFont text-lg font-light leading-tight text-custom-grayD-800 dark:text-custom-whiteD md:text-2xl">
                 {reason.label}
               </span>
             </label>
 
             {/* TextArea para Otros Motivos */}
             {reason.value === 'other' && selectedReason === 'other' && (
-              <div className="ml-9 md:ml-10 mt-3 md:mt-4 animate-fade-in w-full">
+              <div className="animate-fade-in ml-9 mt-3 w-full md:ml-10 md:mt-4">
                 <textarea
                   value={otherReason}
                   onChange={(e) => setOtherReason(e.target.value)}
                   placeholder="Por favor, cuéntanos un poco más (mínimo 10 caracteres)..."
-                  className="w-full max-w-[500px] p-3 rounded-lg border-2 border-custom-gray-300 bg-transparent 
-                           text-lightText dark:text-custom-whiteD font-textFont font-light text-base md:text-lg
-                           focus:border-custom-blue-800 focus:ring-0 transition-all resize-none outline-none
-                           placeholder:text-gray-400 dark:placeholder:text-gray-500"
+                  className="border-custom-gray-300 w-full max-w-[500px] resize-none rounded-lg border-2 bg-transparent p-3 font-textFont text-base font-light text-lightText outline-none transition-all placeholder:text-gray-400 focus:border-custom-blue-800 focus:ring-0 dark:text-custom-whiteD dark:placeholder:text-gray-500 md:text-lg"
                   rows={3}
                 />
-                <p className={`text-sm mt-1 transition-colors ${
-                    otherReason.length > 0 && !isOtherValid 
-                      ? 'text-errorColor dark:text-errorTextColorDark' 
+                <p
+                  className={`mt-1 text-sm transition-colors ${
+                    otherReason.length > 0 && !isOtherValid
+                      ? 'text-errorColor dark:text-errorTextColorDark'
                       : 'text-gray-400'
                   }`}
                 >
@@ -133,12 +127,12 @@ const MotivoPage = () => {
       </div>
 
       {/* Botón de Acción */}
-      <div className="mt-8 md:mt-10 flex justify-center md:justify-start w-full">
+      <div className="mt-8 flex w-full justify-center md:mt-10 md:justify-start">
         <ButtonCustom
           title="Cerrar la cuenta"
           onClick={handleNext}
           disabled={isButtonDisabled}
-          className={`w-full md:w-auto md:min-w-[224px] !h-[42px] !rounded-[50px] transition-all duration-200 ${buttonStyle}`}
+          className={`!h-[42px] w-full !rounded-[50px] transition-all duration-200 md:w-auto md:min-w-[224px] ${buttonStyle}`}
         />
       </div>
     </div>

@@ -71,12 +71,13 @@ export function HistorialContent() {
       <h1 className="mb-10 font-titleFont text-3xl font-semibold sm:text-[40px]">Historial de Transacciones</h1>
 
       {transactions.length === 0 ? (
-                    <EmptyStateContainer
-      title="No registrás solicitudes por el momento."
-      icon={{
-        light: worldLight,
-        dark: worldDark,
-      }}/>
+        <EmptyStateContainer
+          title="No registrás solicitudes por el momento."
+          icon={{
+            light: worldLight,
+            dark: worldDark,
+          }}
+        />
       ) : (
         <>
           <div className="space-y-4">

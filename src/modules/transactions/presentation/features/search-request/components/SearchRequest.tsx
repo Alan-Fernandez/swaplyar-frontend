@@ -8,7 +8,11 @@ import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/them
 import useStatusManager from '@/src/modules/shared/application/hooks/useStatusManager';
 import { searchRequest } from '@/src/modules/transactions/infrastructure/actions/action.searchRecuest';
 import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
-import { FlyerGif, searchRequestMovile, searchRequestWeb } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import {
+  FlyerGif,
+  searchRequestMovile,
+  searchRequestWeb,
+} from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import PopUp from '@/src/modules/shared/presentation/components/ui/PopUp/PopUp';
 import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
 import BottomBorderInput from '@/src/modules/shared/presentation/components/ui/Input/BottomBorderInput';

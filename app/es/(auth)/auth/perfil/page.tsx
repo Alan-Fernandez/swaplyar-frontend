@@ -55,12 +55,9 @@ const ProfilePage = () => {
 
   return (
     <>
-
       <ProfileSectionCard>
         <InfoCard setShow={setShowProfileModal} />
-        {showProfileModal && (
-           <InfoPersonalModal show={showProfileModal} setShow={setShowProfileModal} />
-        )}
+        {showProfileModal && <InfoPersonalModal show={showProfileModal} setShow={setShowProfileModal} />}
       </ProfileSectionCard>
 
       <ProfileSectionCard>
@@ -94,12 +91,10 @@ const ProfilePage = () => {
         )}
       </ProfileSectionCard>
 
-    <ProfileSectionCard>
+      <ProfileSectionCard>
         <ManagementCard setShow={setShowManagementModal} />
-      </ProfileSectionCard> 
-      {showManagementModal && (
-         <CloseAccountModal show={showManagementModal} setShow={setShowManagementModal} />
-      )}
+      </ProfileSectionCard>
+      {showManagementModal && <CloseAccountModal show={showManagementModal} setShow={setShowManagementModal} />}
     </>
   );
 };

@@ -6,7 +6,7 @@ type ButtonCustomProps = {
   onClick?: () => void;
   disabled?: boolean;
 
-  verifiedStatus?: string; 
+  verifiedStatus?: string;
   setShowVerify?: (value: boolean) => void;
 };
 
@@ -35,11 +35,7 @@ export const ButtonCustom: React.FC<ButtonCustomProps> = ({
       type="button"
       disabled={isDisabled}
       onClick={handleClick}
-      className={`
-        flex items-center justify-center transition-all duration-200
-        ${isDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}
-        ${className} 
-      `}
+      className={`flex items-center justify-center transition-all duration-200 ${isDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'} ${className} `}
     >
       {title}
     </button>

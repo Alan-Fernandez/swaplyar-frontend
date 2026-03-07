@@ -14,9 +14,9 @@ export const requestLoginCode = async (email: string) => {
 
     const data = await response.json();
     if (!response.ok) {
-      return { 
-        ok: false, 
-        message: data.message || 'Error al enviar el correo. Verifica que el usuario exista.' 
+      return {
+        ok: false,
+        message: data.message || 'Error al enviar el correo. Verifica que el usuario exista.',
       };
     }
 

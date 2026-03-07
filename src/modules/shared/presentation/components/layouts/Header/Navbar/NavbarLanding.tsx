@@ -8,7 +8,11 @@ import NavLinks from '@/src/modules/shared/presentation/components/navigation/to
 import Image from 'next/image';
 
 import Switch from '@/src/modules/shared/presentation/components/navigation/top-menu/switch';
-import { swaplyArAvatar, SwaplyArLogoComplete, SwaplyArLogoSolo } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import {
+  swaplyArAvatar,
+  SwaplyArLogoComplete,
+  SwaplyArLogoSolo,
+} from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import { Button, Popover } from '@mui/material';
 import clsx from 'clsx';
 import { Drawer, Navbar, Sidebar } from 'flowbite-react';
@@ -318,8 +322,7 @@ const NavbarLanding = () => {
                               Salir
                             </button>
                           ) : (
-                            <div className="mb-[5svh] mt-4 flex w-full flex-col items-center justify-center gap-2">
-                            </div>
+                            <div className="mb-[5svh] mt-4 flex w-full flex-col items-center justify-center gap-2"></div>
                           )}
                         </Sidebar.ItemGroup>
                       </Sidebar.Items>
@@ -385,9 +388,7 @@ const NavbarLanding = () => {
                   </Popover>
                 </>
               ) : (
-                <div className="flex max-w-[294px] gap-2">
-                 {/* Botones comentados originalmente */}
-                </div>
+                <div className="flex max-w-[294px] gap-2">{/* Botones comentados originalmente */}</div>
               )}
             </section>
           </nav>

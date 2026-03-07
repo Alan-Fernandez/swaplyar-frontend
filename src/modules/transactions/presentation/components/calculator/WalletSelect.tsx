@@ -3,7 +3,13 @@
 import Image from 'next/image';
 import * as React from 'react';
 import * as SelectPrimitive from '@radix-ui/react-select';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/src/modules/shared/presentation/components/ui/Select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/src/modules/shared/presentation/components/ui/Select';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import {
   PaypalDarkImg,

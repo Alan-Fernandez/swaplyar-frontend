@@ -111,13 +111,13 @@ const RewardsHistoryAccordion: React.FC<Props> = ({
       >
         <div ref={contentRef}>
           {history.length === 0 ? (
-                    <EmptyStateContainer
-      title="Todavía no canjeaste ningún beneficio."
-      icon={{
-        light: giftLight,
-        dark: giftdDark,
-      }}
-/>
+            <EmptyStateContainer
+              title="Todavía no canjeaste ningún beneficio."
+              icon={{
+                light: giftLight,
+                dark: giftdDark,
+              }}
+            />
           ) : (
             <>
               {/* ✅ MOBILE VERSION */}

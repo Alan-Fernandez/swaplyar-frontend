@@ -4,7 +4,7 @@ export interface RequestAccountDeletionDto {
 }
 
 export interface AccountDeletionConfirmPayload {
-  code: string; 
+  code: string;
 }
 
 export interface UserSummaryDto {

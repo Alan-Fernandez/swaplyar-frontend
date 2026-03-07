@@ -1,5 +1,4 @@
-import { mockTexts } from "@/src/modules/marketing/infrastructure/data/mockFraudPrev";
-
+import { mockTexts } from '@/src/modules/marketing/infrastructure/data/mockFraudPrev';
 
 interface FraudMobileProps {
   handleButtonClick: (arg: number) => void;
