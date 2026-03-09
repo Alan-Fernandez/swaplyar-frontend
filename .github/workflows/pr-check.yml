@@ -1,0 +1,31 @@
+name: swaplyar-frontend - Linting & Build
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - staging
+      - master
+
+jobs:
+  # Siempre se ejecuta en cualquier PR
+  linting:
+    uses: ./.github/workflows/linting.yml
+
+  # Se ejecuta solo en PRs de staging → master (build completo previo a producción)
+  build-full:
+    if: github.base_ref == 'master' && github.head_ref == 'staging'
+    uses: ./.github/workflows/build.yml
+    needs: linting
+
+  # Se ejecuta solo en PRs de develop → staging (verificación previa a staging)
+  build-staging:
+    if: github.base_ref == 'staging' && github.head_ref == 'develop'
+    uses: ./.github/workflows/build.yml
+    needs: linting
+
+  # Se ejecuta en PRs de ramas feature/* o chore/* hacia develop (no incluye staging)
+  build-for-develop:
+    if: github.base_ref == 'develop' && github.head_ref != 'staging'
+    uses: ./.github/workflows/build.yml
+    needs: linting

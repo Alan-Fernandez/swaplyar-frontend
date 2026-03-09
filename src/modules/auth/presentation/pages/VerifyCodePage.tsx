@@ -13,8 +13,7 @@ import { registerUser } from '@/src/modules/auth/infrastructure/actions/register
 import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
 import { VerificationCodeInput } from '@/src/modules/shared/presentation/components/ui/VerificationCodeInput/VerificationCodeInput';
 import AuthTitle from '../components/ui/AuthTitle';
-import { Button, LoaderSvg } from '@/src/modules/shared/presentation/components/ui/Button';
-import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
+import AuthButton from '../components/ui/AuthButton';
 
 type FormInputs = {
   verificationCode: string[];
@@ -39,7 +38,6 @@ export const VerifyCodePage = () => {
 
   const [loading, setLoading] = useState(false);
   const [reLoading, setReLoading] = useState(false);
-  const [showSuccessFeedback, setShowSuccessFeedback] = useState(false);
   const isSubmittingRef = useRef(false);
   const { email } = useEmailVerificationStore();
   const { isDark } = useDarkTheme();
@@ -49,32 +47,11 @@ export const VerifyCodePage = () => {
 
   const { attempts, lockUntil, decrementAttempts, setLockUntil, resetAttempts } = useCodeVerificationStore();
 
-  const isLocked = !!(lockUntil && lockUntil > Date.now());
+  const isLocked = lockUntil && lockUntil > Date.now();
+  //empieza en 0 para que el temporizador no inicie automaticamente
   const [timer, setTimer] = useState(0);
   //condicional para disparar el temporizador
   const [startTimer, setStartTimer] = useState(true);
-  const [lockTimer, setLockTimer] = useState(0);
-
-  useEffect(() => {
-    if (isLocked && lockUntil) {
-      const remainingSeconds = Math.ceil((lockUntil - Date.now()) / 1000);
-      setLockTimer(remainingSeconds > 0 ? remainingSeconds : 0);
-
-      const interval = setInterval(() => {
-        const seconds = Math.ceil((lockUntil - Date.now()) / 1000);
-        if (seconds <= 0) {
-          setLockUntil(null);
-          resetAttempts();
-          clearInterval(interval);
-          setLockTimer(0);
-        } else {
-          setLockTimer(seconds);
-        }
-      }, 1000);
-
-      return () => clearInterval(interval);
-    }
-  }, [isLocked, lockUntil, setLockUntil, resetAttempts]);
 
   useEffect(() => {
     const storedEmail = localStorage.getItem('verificationEmail');
@@ -190,8 +167,6 @@ export const VerifyCodePage = () => {
         });
         decrementAttempts();
         setTimer(60);
-        setShowSuccessFeedback(true);
-        setTimeout(() => setShowSuccessFeedback(false), 3000);
         if (attempts <= 1) {
           setLockUntil(Date.now() + 5 * 60 * 1000);
         }
@@ -214,12 +189,11 @@ export const VerifyCodePage = () => {
 
   return (
     <div className="my-[60px] flex h-full flex-col items-center justify-start md:mb-[80px] md:mt-[120px] lg:mb-[250px] lg:mt-[150px]">
-      <AnimatedBlurredCircles tope="top-[100px]" />
       <form
         onSubmit={handleSubmit(verifyCode)}
-        className="liquid-glass flex w-full max-w-[356px] flex-col gap-4 px-5 py-10 font-textFont md:max-w-[430px] lg:max-w-[484px]"
+        className="flex w-[356px] transform-gpu flex-col gap-2 rounded-2xl bg-custom-whiteD-500 px-2 py-5 font-textFont subpixel-antialiased shadow-md dark:bg-calculatorDark md:w-[430px] lg:w-[484px]"
       >
-        <AuthTitle>Verificá tu correo</AuthTitle>
+        <AuthTitle>Iniciar Sesión</AuthTitle>
 
         <label
           htmlFor="verificationCode"
@@ -229,102 +203,38 @@ export const VerifyCodePage = () => {
         </label>
 
         <div className="relative">
-          {errors.verificationCode ? (
-            <span className="mb-4 flex w-full items-center justify-center text-sm text-red-500">
-              • {errors.verificationCode.message}
-            </span>
-          ) : (
-            <span className="mb-4 flex w-full items-center justify-center text-sm">
-              Ingrese el código de verificación
-            </span>
-          )}
+          <span className="mb-4 flex w-full items-center justify-center">Ingrese el código de verificación</span>
 
           <VerificationCodeInput
             register={register}
             watch={watch}
             setValue={setValue}
-            onComplete={() => {
-              handleSubmit(verifyCode)();
+            onComplete={async () => {
+              await handleSubmit(verifyCode)();
             }}
             isDisabled={isLocked || loading}
             isLoading={loading}
-            error={isLocked || !!errors.verificationCode}
+            error={errors.verificationCode ? errors.verificationCode.message : undefined}
             isDark={isDark}
             clearErrors={() => clearErrors('verificationCode')}
             className="h-[46px] gap-[6px] md:h-[56px] md:gap-[10px] lg:h-[58px] lg:gap-4"
           />
+
+          {errors.verificationCode && (
+            <p className="relative my-4 w-full text-center text-sm text-red-500">• {errors.verificationCode.message}</p>
+          )}
         </div>
 
-        <div className="mt-6 flex items-center justify-between px-1">
-          {isLocked ? (
-            <div className="flex w-full items-center justify-center gap-2 rounded-lg bg-red-50 py-2 text-red-500 animate-in fade-in slide-in-from-top-2 duration-500 dark:bg-red-500/10">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-4 w-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M12 15v2m0 0v3m0-3h3m-3 0H9m12-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
-              <p className="text-sm font-medium">
-                Bloqueado temporalmente: {Math.floor(lockTimer / 60)}:{(lockTimer % 60).toString().padStart(2, '0')}
-              </p>
-            </div>
-          ) : (
-            <>
-              {/* Lado izquierdo: Intentos */}
-              <div className="h-6">
-                {attempts > 0 && attempts !== 3 && !reLoading && (
-                  <p className="animate-in fade-in text-xs italic text-lightText/60 duration-500 dark:text-darkText/50">
-                    {attempts === 1 ? 'Último intento disponible' : `Te quedan ${attempts} intentos`}
-                  </p>
-                )}
-              </div>
-
-              {/* Lado derecho: Acción de reenvío / Feedback */}
-              <div className="h-6">
-                {showSuccessFeedback ? (
-                  <p className="animate-in fade-in zoom-in flex items-center gap-1 text-sm font-medium text-green-500 duration-300">
-                    <span>¡Código enviado!</span>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      className="h-4 w-4"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                  </p>
-                ) : (
-                  <p
-                    onClick={timer === 0 && !reLoading && !isLocked ? resendCode : undefined}
-                    className={clsx('tabular-nums animate-in fade-in text-sm transition-all duration-300', {
-                      'cursor-pointer text-buttonsLigth underline hover:text-[#012A8E] dark:text-darkText':
-                        timer === 0 && !reLoading && !isLocked,
-                      'cursor-not-allowed text-gray-400 dark:text-gray-500': timer > 0 || reLoading || isLocked,
-                    })}
-                  >
-                    {reLoading ? (
-                      <span className="italic">Enviando...</span>
-                    ) : timer > 0 ? (
-                      <span>
-                        Reenviar en <span className="font-bold underline">{timer}s</span>
-                      </span>
-                    ) : (
-                      'Reenviar código'
-                    )}
-                  </p>
-                )}
-              </div>
-            </>
-          )}
+        <div className="mr-1 mt-4 flex justify-end">
+          <p
+            onClick={timer === 0 && !reLoading && !isLocked ? resendCode : undefined}
+            className={clsx('tabular-nums text-buttonsLigth dark:text-darkText', {
+              'cursor-pointer hover:underline': timer === 0 && !reLoading && !isLocked,
+              'cursor-not-allowed text-gray-500 dark:text-gray-400': timer > 0 || reLoading || isLocked,
+            })}
+          >
+            {reLoading ? 'Enviando...' : timer > 0 ? `Reenviar en ${timer}s` : 'Reenviar código'}
+          </p>
         </div>
 
         <div className="my-3 flex w-full items-center justify-between">
@@ -332,18 +242,30 @@ export const VerifyCodePage = () => {
             <ButtonBack route="/es/iniciar-sesion" isDark={isDark} />
           </div>
           <div className="flex justify-end">
-            <Button
-              variant="action"
-              size="responsive"
+            <AuthButton
+              label="Confirmar"
               disabled={!isCodeComplete || loading}
               loading={loading}
-              className="w-[220px] rounded-full xs:w-[250px]"
-            >
-              Confirmar
-            </Button>
+              isDark={isDark}
+              className="w-[220px] px-4 xs:w-[250px]"
+            />
           </div>
         </div>
 
+        {attempts > 0 && attempts !== 3 && !reLoading ? (
+          <div className="relative">
+            <p className="relative w-full text-center text-sm dark:text-darkText">
+              Tienes {attempts} {attempts === 1 ? 'intento' : 'intentos'} para reenviar el código
+            </p>
+          </div>
+        ) : (
+          <span className="flex w-full items-center justify-center text-sm">Ingrese el código de verificación</span>
+        )}
+        {isLocked && (
+          <div className="relative">
+            <p className="relative w-full text-center text-base text-red-500">Estás bloqueado por 5 minutos.</p>
+          </div>
+        )}
       </form>
     </div>
   );

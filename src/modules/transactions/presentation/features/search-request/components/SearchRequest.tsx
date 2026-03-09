@@ -8,7 +8,11 @@ import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/them
 import useStatusManager from '@/src/modules/shared/application/hooks/useStatusManager';
 import { searchRequest } from '@/src/modules/transactions/infrastructure/actions/action.searchRecuest';
 import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
-import { FlyerGif, searchRequestMovile, searchRequestWeb } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import {
+  FlyerGif,
+  searchRequestMovile,
+  searchRequestWeb,
+} from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import PopUp from '@/src/modules/shared/presentation/components/ui/PopUp/PopUp';
 import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
 import BottomBorderInput from '@/src/modules/shared/presentation/components/ui/Input/BottomBorderInput';
@@ -153,7 +157,7 @@ const SearchRequest = () => {
           <div className="flex flex-col items-center justify-center gap-2">
             <div className="mx-auto mt-10 flex min-h-full w-full max-w-[506px] flex-wrap justify-center md:mt-[90px] md:hidden">
               <Image
-                className="h-[150px] w-[150px] drop-shadow-light dark:drop-shadow-darkmode"
+                className="drop-shadow-light dark:drop-shadow-darkmode h-[150px] w-[150px]"
                 src={searchRequestMovile}
                 alt="SwaplyAr Search Request Mobile™"
                 width={300}
@@ -182,7 +186,7 @@ const SearchRequest = () => {
               className={`relative mt-2 hidden w-[302px] items-center justify-center md:block md:w-[508px] lg2:absolute lg2:left-0 lg2:top-0 lg2:w-[714px]`}
             >
               <Image
-                className="w-[680px] drop-shadow-light dark:drop-shadow-darkmode"
+                className="drop-shadow-light dark:drop-shadow-darkmode w-[680px]"
                 src={searchRequestWeb}
                 alt="SwaplyAr Search Request™"
                 width={680}

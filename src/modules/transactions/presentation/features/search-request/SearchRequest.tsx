@@ -1,5 +1,8 @@
 'use client';
-import { fetchTransactionById, TransactionRequestData } from '@/src/modules/transactions/infrastructure/actions/editRequest.action';
+import {
+  fetchTransactionById,
+  TransactionRequestData,
+} from '@/src/modules/transactions/infrastructure/actions/editRequest.action';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -60,7 +63,10 @@ const SearchRequest: React.FC<SearchRequestProps> = ({ backRoute = '/es/centro-d
   return (
     <>
       {!isToggled ? (
-        <form className="relative z-20 mt-3 flex h-full w-full flex-col gap-4" onSubmit={handleSubmit(handleSeachRequestSubmit)}>
+        <form
+          className="relative z-20 mt-3 flex h-full w-full flex-col gap-4"
+          onSubmit={handleSubmit(handleSeachRequestSubmit)}
+        >
           <BottomBorderInput
             label="Número de Solicitud"
             name="transaccionId"

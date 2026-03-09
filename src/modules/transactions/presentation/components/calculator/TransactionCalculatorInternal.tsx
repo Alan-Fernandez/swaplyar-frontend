@@ -28,7 +28,11 @@ import MinAmountMessage from './MinAmountMessage';
 import WalletSelect from './WalletSelect';
 import { calculateSendAmountFromReceive } from '@/src/modules/transactions/application/utils/calculateSendAmountFromReceive';
 import { calculateReceiveAmountWithCoupon } from '@/src/modules/transactions/application/utils/calculateReceiveAmountWithCoupon';
-import { AdminDiscount, AdminDiscountsResponse, UserStarsAndAmount } from '@/src/modules/transactions/domain/discounts/adminDiscounts';
+import {
+  AdminDiscount,
+  AdminDiscountsResponse,
+  UserStarsAndAmount,
+} from '@/src/modules/transactions/domain/discounts/adminDiscounts';
 import { useSession } from 'next-auth/react';
 import { useStepperStore } from '@/src/modules/transactions/application/stores/stateStepperStore';
 import { normalizeType } from '@/src/modules/user/application/utils/normalizeType';
@@ -185,7 +189,7 @@ export default function InternalTransactionCalculator({
       try {
         sessionStorage.setItem('accesoPermitido', 'true');
         document.cookie = 'requestPass=1; Max-Age=120; Path=/; SameSite=Lax';
-      } catch { }
+      } catch {}
       setPassTrue();
       router.push('/es/auth/solicitud/formulario-de-solicitud');
     }, 2000);
@@ -367,7 +371,7 @@ export default function InternalTransactionCalculator({
             selectedSendingSystem={selectedSendingSystem}
             sendAmount={sendAmount}
             sendAmountNum={sendAmountNum}
-          // isDisabled={isDisabled}
+            // isDisabled={isDisabled}
           />
         </div>
       </div>

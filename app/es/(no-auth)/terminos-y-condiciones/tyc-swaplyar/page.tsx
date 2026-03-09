@@ -1,4 +1,3 @@
-
 import TermsAndConditions from '@/src/modules/marketing/presentation/features/legal/terms/terms-and-conditions';
 import { Metadata } from 'next';
 
@@ -15,10 +14,7 @@ const jsonLd = {
     name: 'SwaplyAr',
     url: 'https://www.swaplyar.com',
   },
-  significantLink: [
-    'https://www.swaplyar.com/es/garantia',
-    'https://www.swaplyar.com/es/quienes-somos',
-  ],
+  significantLink: ['https://www.swaplyar.com/es/garantia', 'https://www.swaplyar.com/es/quienes-somos'],
 };
 
 export const metadata: Metadata = {
@@ -37,10 +33,7 @@ export const metadata: Metadata = {
 const page = () => {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <TermsAndConditions />
     </>
   );

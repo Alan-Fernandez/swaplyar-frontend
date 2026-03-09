@@ -7,7 +7,10 @@ import { useForm } from 'react-hook-form';
 import clsx from 'clsx';
 import { FormRequestCompleted } from '@/src/modules/marketing/domain/types/repentance';
 import { useParams, useSearchParams } from 'next/navigation';
-import { applicationCompleted, getApplicationCompleted } from '@/src/modules/transactions/infrastructure/actions/applicationCompleted';
+import {
+  applicationCompleted,
+  getApplicationCompleted,
+} from '@/src/modules/transactions/infrastructure/actions/applicationCompleted';
 import Swal from 'sweetalert2';
 import {
   BankDarkImg,

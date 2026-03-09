@@ -2,7 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/src/modules/shared/infrastructure/utils/utils';
 import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
-import { CountryOption, FieldError, SelectCodeCountryProps } from '@/src/modules/transactions/domain/types/request/request';
+import {
+  CountryOption,
+  FieldError,
+  SelectCodeCountryProps,
+} from '@/src/modules/transactions/domain/types/request/request';
 import { defaultCountryOptions } from '@/src/modules/shared/infrastructure/constants/defaultCountryOptions';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 
@@ -65,7 +69,7 @@ const SelectCountry: React.FC<SelectCodeCountryProps & { disabled?: boolean }> =
           initial={{ opacity: 0, y: -5 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -5 }}
-          className={`scrollable-list absolute top-full z-50 mt-2 w-full ${maxHeightModal ? 'max-h-32' : 'max-h-40'} ${isDark ? 'bg-atracita-900 border border-atracita-700' : 'bg-marfil-50 border border-marfil-200'} overflow-y-auto rounded-[32px] py-4 shadow-lg`}
+          className={`scrollable-list absolute top-full z-50 mt-2 w-full ${maxHeightModal ? 'max-h-32' : 'max-h-40'} ${isDark ? 'border border-atracita-700 bg-atracita-900' : 'border border-marfil-200 bg-marfil-50'} overflow-y-auto rounded-[32px] py-4 shadow-lg`}
         >
           {countryOptions.map((country, index) => (
             <li

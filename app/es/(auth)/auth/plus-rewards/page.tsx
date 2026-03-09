@@ -1,9 +1,12 @@
 'use client';
 import React from 'react';
 import dynamic from 'next/dynamic';
-const SwaplyPlusRewards = dynamic(() => import('@/src/modules/transactions/presentation/features/rewards/SwaplyPlusRewards'), {
-  ssr: false,
-});
+const SwaplyPlusRewards = dynamic(
+  () => import('@/src/modules/transactions/presentation/features/rewards/SwaplyPlusRewards'),
+  {
+    ssr: false,
+  },
+);
 
 export interface PlusRewards {
   inscriptionDate: string;

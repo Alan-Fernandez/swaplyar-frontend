@@ -101,14 +101,63 @@ export default function AddAccountForm({
 
   const availableWallets: MappedWallet[] = useMemo(
     () => [
-      { id: 'bank', type: 'bank', accountName: 'Banco', currency: 'ARS', status: true, details: [{ type: 'bank' } as any] },
-      { id: 'crypto', type: 'receiver_crypto', accountName: 'Crypto (USDT)', currency: 'USDT', status: true, details: [{ type: 'receiver_crypto' } as any] },
-      { id: 'paypal', type: 'paypal', accountName: 'PayPal', currency: 'USD', status: true, details: [{ type: 'virtual_bank' } as any] },
+      {
+        id: 'bank',
+        type: 'bank',
+        accountName: 'Banco',
+        currency: 'ARS',
+        status: true,
+        details: [{ type: 'bank' } as any],
+      },
+      {
+        id: 'crypto',
+        type: 'receiver_crypto',
+        accountName: 'Crypto (USDT)',
+        currency: 'USDT',
+        status: true,
+        details: [{ type: 'receiver_crypto' } as any],
+      },
+      {
+        id: 'paypal',
+        type: 'paypal',
+        accountName: 'PayPal',
+        currency: 'USD',
+        status: true,
+        details: [{ type: 'virtual_bank' } as any],
+      },
       { id: 'pix', type: 'pix', accountName: 'PIX', currency: 'BRL', status: true, details: [{ type: 'pix' } as any] },
-      { id: 'payoneerUSD', type: 'payoneer_usd', accountName: 'Payoneer USD', currency: 'USD', status: true, details: [{ type: 'virtual_bank' } as any] },
-      { id: 'payoneerEUR', type: 'payoneer_eur', accountName: 'Payoneer EUR', currency: 'EUR', status: true, details: [{ type: 'virtual_bank' } as any] },
-      { id: 'wiseUSD', type: 'wise_usd', accountName: 'Wise USD', currency: 'USD', status: true, details: [{ type: 'virtual_bank' } as any] },
-      { id: 'wiseEUR', type: 'wise_eur', accountName: 'Wise EUR', currency: 'EUR', status: true, details: [{ type: 'virtual_bank' } as any] },
+      {
+        id: 'payoneerUSD',
+        type: 'payoneer_usd',
+        accountName: 'Payoneer USD',
+        currency: 'USD',
+        status: true,
+        details: [{ type: 'virtual_bank' } as any],
+      },
+      {
+        id: 'payoneerEUR',
+        type: 'payoneer_eur',
+        accountName: 'Payoneer EUR',
+        currency: 'EUR',
+        status: true,
+        details: [{ type: 'virtual_bank' } as any],
+      },
+      {
+        id: 'wiseUSD',
+        type: 'wise_usd',
+        accountName: 'Wise USD',
+        currency: 'USD',
+        status: true,
+        details: [{ type: 'virtual_bank' } as any],
+      },
+      {
+        id: 'wiseEUR',
+        type: 'wise_eur',
+        accountName: 'Wise EUR',
+        currency: 'EUR',
+        status: true,
+        details: [{ type: 'virtual_bank' } as any],
+      },
     ],
     [],
   );
@@ -147,20 +196,48 @@ export default function AddAccountForm({
 
     switch (walletType) {
       case 'paypal':
-        return <PaymentFields register={register} errors={errors} currency="USD" type="paypal" defaultValues={defaultValues} />;
+        return (
+          <PaymentFields
+            register={register}
+            errors={errors}
+            currency="USD"
+            type="paypal"
+            defaultValues={defaultValues}
+          />
+        );
       case 'crypto':
       case 'receiver_crypto':
         return <CryptoFields register={register} errors={errors} control={control} defaultValues={defaultValues} />;
       case 'pix':
         return <PixFields register={register} errors={errors} defaultValues={defaultValues} />;
       case 'payoneerUSD':
-        return <PaymentFields register={register} errors={errors} currency="USD" type="payoneer" defaultValues={defaultValues} />;
+        return (
+          <PaymentFields
+            register={register}
+            errors={errors}
+            currency="USD"
+            type="payoneer"
+            defaultValues={defaultValues}
+          />
+        );
       case 'payoneerEUR':
-        return <PaymentFields register={register} errors={errors} currency="EUR" type="payoneer" defaultValues={defaultValues} />;
+        return (
+          <PaymentFields
+            register={register}
+            errors={errors}
+            currency="EUR"
+            type="payoneer"
+            defaultValues={defaultValues}
+          />
+        );
       case 'wiseUSD':
-        return <PaymentFields register={register} errors={errors} currency="USD" type="wise" defaultValues={defaultValues} />;
+        return (
+          <PaymentFields register={register} errors={errors} currency="USD" type="wise" defaultValues={defaultValues} />
+        );
       case 'wiseEUR':
-        return <PaymentFields register={register} errors={errors} currency="EUR" type="wise" defaultValues={defaultValues} />;
+        return (
+          <PaymentFields register={register} errors={errors} currency="EUR" type="wise" defaultValues={defaultValues} />
+        );
       case 'bank':
         return <BankFields register={register} errors={errors} defaultValues={defaultValues} />;
       default:

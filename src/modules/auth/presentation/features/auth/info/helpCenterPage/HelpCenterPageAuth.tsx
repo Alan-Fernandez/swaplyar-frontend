@@ -3,7 +3,10 @@ import Image from 'next/image';
 import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import Link from 'next/link';
-import { sectionBottomHelpCenter, sectionLinksHelpCenter } from '@/src/modules/marketing/infrastructure/data/sectionHelpCenter';
+import {
+  sectionBottomHelpCenter,
+  sectionLinksHelpCenter,
+} from '@/src/modules/marketing/infrastructure/data/sectionHelpCenter';
 import clsx from 'clsx';
 import ContactForm from '@/src/modules/marketing/presentation/features/support/contact-form/ContactForm';
 
@@ -13,13 +16,10 @@ const HelpCenterPageAuth = () => {
   return (
     <div className="relative flex w-full flex-col items-center justify-center gap-20 px-4 py-10 md:px-8 lg:px-4">
       <AnimatedBlurredCircles tope="top-[-260px]" />
-      <div className="relative z-10">
-        <div className="mx-auto max-w-[490px] lg2:max-w-[1204px] mb-2 mt-4">
-          <h1
-            style={{ fontFamily: 'var(--font-open-sans)' }}
-            className="mb-2 text-start font-titleFont text-3xl md:text-[38px] font-semibold text-custom-grayD-900 dark:text-marfil"
-          >
-            Centro de ayuda y soporte
+      <div>
+        <div className="mx-auto mb-2 mt-4 max-w-[490px] lg2:max-w-[1204px]">
+          <h1 className="mb-2 text-start font-titleFont text-[40px] font-semibold lg2:text-[40px]">
+            Bienvenido al Centro de Ayuda y Soporte de SwaplyAr
           </h1>
           <div className="mt-10 flex flex-col gap-[31px] lg2:flex-row lg2:px-4">
             {sectionLinksHelpCenter.map((item, i: number) => (
@@ -30,7 +30,7 @@ const HelpCenterPageAuth = () => {
               >
                 <div className="max-h-[180px] w-[200px] overflow-hidden">
                   <Image
-                    className="mb-8 w-full object-cover object-top drop-shadow-light dark:drop-shadow-darkmode"
+                    className="drop-shadow-light dark:drop-shadow-darkmode mb-8 w-full object-cover object-top"
                     src={item.image}
                     alt={item.title}
                     width={200}
@@ -57,18 +57,18 @@ const HelpCenterPageAuth = () => {
               href="/es/auth/centro-de-ayuda/prevencion-y-fraude"
               className="block text-[28px] text-buttonsLigth underline dark:text-darkText"
             >
-              Guía de Prevención de Fraude
+              obtén información aquí
             </Link>
           </div>
         </div>
-        <section className="relative z-10 mx-auto mt-20 flex max-w-[996px] flex-col items-center">
+        <section className="mx-auto mt-20 flex max-w-[996px] flex-col items-center">
           <ContactForm />
         </section>
         <div className="mx-auto mt-10 flex max-w-[490px] flex-col gap-10 lg2:max-w-[989px] lg2:flex-row">
           {sectionBottomHelpCenter.map((item, i: number) => (
             <Link key={i} href={item.href} target="_blank" className="group flex flex-1 flex-col items-center gap-2">
               <Image
-                className="h-[250px] w-[320px] drop-shadow-light dark:drop-shadow-darkmode md:h-[347px] md:object-contain"
+                className="drop-shadow-light dark:drop-shadow-darkmode h-[250px] w-[320px] md:h-[347px] md:object-contain"
                 src={item.image}
                 alt={item.title}
                 width={320}

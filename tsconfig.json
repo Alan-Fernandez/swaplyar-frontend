@@ -22,6 +22,13 @@
       "@/*": ["./*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "reward-card"],
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "reward-card",
+    "src/modules/auth/presentation/components/request-page/PlusRewardsComponents"
+  ],
   "exclude": ["node_modules"]
 }

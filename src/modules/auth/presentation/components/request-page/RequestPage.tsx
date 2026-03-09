@@ -1,12 +1,10 @@
 import auth from '@/src/modules/auth/auth';
-import PlusRewardInitial from './PlusRewardsComponents.tsx/PlusRewardsInitial';
 import TransactionCalculatorInternal from '@/src/modules/transactions/presentation/components/calculator/TransactionCalculatorInternal';
-import { IDiscountsObject } from '@/src/modules/transactions/domain/discounts/discounts';
 import { getDiscounts } from '@/src/modules/transactions/infrastructure/actions/discounts/discounts.action';
 import { Suspense } from 'react';
 import { AdminDiscountsResponse, UserStarsAndAmount } from '@/src/modules/transactions/domain/discounts/adminDiscounts';
-import { star } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import { getUserStarsAndAmount } from '@/src/modules/transactions/infrastructure/actions/discounts/userStarsAndAmount.action';
+import PlusRewardInitial from './PlusRewardsComponents/PlusRewardsInitial';
 
 export default async function RequestPage() {
   const session = await auth();
@@ -27,8 +25,10 @@ export default async function RequestPage() {
   }
 
   return (
-    <div className="mt-14 mx-auto mb-20 max-h-[1680px] w-full max-w-[1000px] !px-8 lg:!px-0 gap-[40px]">
-      <h1 className="mb-10 font-titleFont text-[38px] font-semibold text-custom-grayD-900 dark:text-marfil">Nueva Solicitud</h1>
+    <div className="mx-auto mb-20 mt-14 max-h-[1680px] w-full max-w-[1000px] gap-[40px] !px-8 lg:!px-0">
+      <h1 className="mb-10 font-titleFont text-[40px] font-semibold text-gray-800 dark:text-darkText">
+        Nueva Solicitud
+      </h1>
       <section className="flex flex-col gap-6 lg:flex-row">
         {/* // TODO: Se le deben pasar los errores (si existen) */}
         <TransactionCalculatorInternal discounts={discountsData} stars={starsData} errors={errors} />
@@ -40,7 +40,7 @@ export default async function RequestPage() {
           <PlusRewardInitial
             discounts={discountsData}
             // errors={errors}
-            memberCode={session?.user.memberCode ?? ''}
+            memberCode={session?.user?.memberCode ?? ''}
             accessToken={session?.accessToken ?? ''}
           />
         </Suspense>

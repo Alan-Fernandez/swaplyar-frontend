@@ -3,7 +3,12 @@
 import { useState, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import NextImage from 'next/image';
-import { avatarUser1, avatarUser2, avatarUser3, avatarUser4 } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import {
+  avatarUser1,
+  avatarUser2,
+  avatarUser3,
+  avatarUser4,
+} from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import Cropper, { Area } from 'react-easy-crop';
 import { getCroppedImg } from '@/src/modules/shared/infrastructure/utils/canvasUtils';
 import ProfileModalLayout from '../profile/Modals/ProfileModalLayout';
@@ -232,7 +237,7 @@ export default function ProfilePictureModal({ setShow, imgProfile }: ProfilePict
             {AVATAR_ICONS.map((avatar) => (
               <div
                 key={avatar.name}
-                className={`relative size-20 cursor-pointer overflow-hidden rounded-full border-4 shadow-infoCard hover:border-custom-blue ${
+                className={`shadow-infoCard relative size-20 cursor-pointer overflow-hidden rounded-full border-4 hover:border-custom-blue ${
                   selectedAvatar === avatar.name
                     ? 'border-custom-blue'
                     : 'border-custom-blue dark:border-custom-whiteD-500 md:border-custom-whiteD-500'
@@ -318,7 +323,7 @@ export default function ProfilePictureModal({ setShow, imgProfile }: ProfilePict
             {AVATAR_ICONS.map((avatar) => (
               <div
                 key={avatar.name}
-                className={`relative size-20 cursor-pointer overflow-hidden rounded-full border-4 shadow-infoCard hover:border-custom-blue ${
+                className={`shadow-infoCard relative size-20 cursor-pointer overflow-hidden rounded-full border-4 hover:border-custom-blue ${
                   selectedAvatar === avatar.name
                     ? 'border-custom-blue'
                     : 'border-custom-blue dark:border-custom-whiteD-500 md:border-custom-whiteD-500'

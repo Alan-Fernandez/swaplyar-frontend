@@ -5,11 +5,12 @@ import { useProfileStore } from '@/src/modules/user/application/stores/useProfil
 import { useSession } from 'next-auth/react';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { Dialog, DialogContent } from '@mui/material';
+import ShortButton from '@/src/modules/shared/presentation/components/ui/NewButtons/ShortButton';
 import { deleteAccountImg } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import NextImage from 'next/image';
 import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
 import { useRouter } from 'next/navigation';
-import { Button } from '@/src/modules/shared/presentation/components/ui/Button';
+import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
 
 type CloseAccountModalProps = {
   show: boolean;
@@ -80,20 +81,19 @@ const CloseAccountModal = ({ show, setShow }: CloseAccountModalProps) => {
   return (
     <Dialog
       open={show}
-      maxWidth={false}
       onClose={() => setShow(false)}
       PaperProps={{
         sx: {
           borderRadius: '16px',
           backgroundColor: isDark ? '#323232' : '#fffffb',
           color: isDark ? '#fff' : '#000',
-          maxWidth: 660,
+          maxWidth: 556,
           minWidth: 358,
         },
       }}
     >
       <DialogContent className="!p-0">
-        <div className={`flex flex-col items-center gap-6 p-3 text-center font-textFont xs-phone:p-6`}>
+        <div className={`flex flex-col items-center gap-6 p-3 text-center xs-phone:p-6`}>
           {/* Header */}
           <div className="relative flex w-full items-center gap-3">
             <ButtonBack
@@ -122,23 +122,21 @@ const CloseAccountModal = ({ show, setShow }: CloseAccountModalProps) => {
 
             {/* Footer - Save Button */}
             <div className="flex w-full flex-col items-center justify-center gap-4 pt-6">
-              <Button
-                variant="action"
-                onClick={() => setShow(false)}
-                className="h-[48px] w-full rounded-3xl"
-              >
-                Mantener mi cuenta abierta
-              </Button>
-
-              <Button
-                variant="glass"
+              <ShortButton
+                text="Mantener mi cuenta abierta"
+                fondoOscuro
+                onButtonClick={() => setShow(false)}
+                className="min-w-[320px]"
+              />
+              <ButtonAuth
+                label="Continuar con el cierre de la cuenta"
+                variant="secondary"
+                isDark={isDark}
                 onClick={handleContinue}
                 disabled={loading}
                 loading={loading}
-                className="h-[48px] w-full rounded-3xl"
-              >
-                Continuar con el cierre de la cuenta
-              </Button>
+                className={`// Aseguramos que el texto quede centrado // Tipografía !font-open-sans // Estilos Light Mode (Borde azul, fondo blanco) hover:bg-custom-blue-50 // Estilos Dark Mode flex !h-[48px] !w-[380px] items-center justify-center !border-custom-blue-800 bg-white !text-[16px] !font-semibold !text-custom-blue-800 disabled:cursor-not-allowed disabled:opacity-50 dark:!border-custom-whiteD dark:bg-transparent dark:!text-custom-whiteD dark:hover:bg-gray-800`}
+              />
             </div>
           </div>
         </div>

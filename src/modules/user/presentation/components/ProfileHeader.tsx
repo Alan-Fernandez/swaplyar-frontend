@@ -31,55 +31,48 @@ export const ProfileHeader = () => {
   return (
     <>
       <header
-        className={`flex w-full items-center justify-center mt-16 md:mt-20 transition-colors duration-300 ${isDark ? 'bg-[#4B4B4B]' : 'bg-nav-blue'
-          } text-[#fffffb]`}
+        className={`mt-16 flex w-full items-center justify-center transition-colors duration-300 md:mt-20 ${
+          isDark ? 'bg-[#4B4B4B] text-custom-whiteD' : 'bg-nav-blue text-white'
+        }`}
       >
         <div className="flex w-full max-w-[1040px] items-center justify-between px-4 py-6 md:px-8 md:py-4">
+          <h1 className="text-2xl font-bold md:text-3.5xl">Perfil</h1>
 
-          <h1 className="text-[38px] font-semibold font-titleFont text-[#fffffb]">Perfil</h1>
-
-          <div className="flex flex-row items-center md:items-end justify-end gap-3 md:gap-0">
-
+          <div className="flex flex-row items-center justify-end gap-3 md:items-end md:gap-0">
             {/* Info del Usuario */}
-            <div className="flex flex-col items-end mr-2 md:mr-0 md:px-10">
-              <p className="text-end text-base xs:text-lg md:text-xl font-semibold capitalize leading-tight font-textFont text-[#fffffb]">
+            <div className="mr-2 flex flex-col items-end md:mr-0 md:px-10">
+              <p className="text-end text-base font-semibold capitalize leading-tight xs:text-lg md:text-xl">
                 {displayName}
               </p>
-              <p className="text-xs md:text-sm underline opacity-90 mt-1 font-textFont text-[#fffffb]">
+              <p className="mt-1 text-xs underline opacity-90 md:text-sm">
                 Registrado en {getYearOfRegister(userProfile?.createdAt || new Date().toISOString())}
               </p>
             </div>
 
             {/* Avatar Container */}
             <div
-              className="relative z-50 size-16 xs:size-20 md:size-[120px] cursor-pointer shrink-0"
+              className="relative z-50 size-16 shrink-0 cursor-pointer xs:size-20 md:size-[120px]"
               onClick={() => setShowPictureModal(true)}
             >
               <Image
                 src={profilePictureUrl}
-                alt={`Foto de perfil de ${displayName}`}
+                alt="Foto de perfil"
                 fill
                 sizes="(max-width: 768px) 80px, (max-width: 1200px) 120px, 120px"
-                className="rounded-full object-cover hover:opacity-80 transition-opacity duration-200"
+                className="rounded-full object-cover transition-opacity duration-200 hover:opacity-80"
                 priority
               />
 
               {/* Overlay de "Cambiar" */}
               <div className="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 opacity-0 transition hover:opacity-100">
-                <span className="text-xs md:text-sm text-white font-medium">Cambiar</span>
+                <span className="text-xs font-medium text-white md:text-sm">Cambiar</span>
               </div>
             </div>
-
           </div>
         </div>
       </header>
 
-      {showPictureModal && (
-        <ProfilePictureModal
-          imgProfile={profilePictureUrl}
-          setShow={setShowPictureModal}
-        />
-      )}
+      {showPictureModal && <ProfilePictureModal imgProfile={profilePictureUrl} setShow={setShowPictureModal} />}
     </>
   );
 };

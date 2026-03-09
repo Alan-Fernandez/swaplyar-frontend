@@ -8,16 +8,6 @@ export default auth((req) => {
     const { nextUrl } = req;
     const pathname = nextUrl.pathname;
 
-    // Early return for static files to prevent middleware interception
-    if (
-      pathname.startsWith('/_next') ||
-      pathname.startsWith('/static') ||
-      pathname.includes('.') ||
-      pathname.includes('favicon.ico')
-    ) {
-      return NextResponse.next();
-    }
-
     const { isProtectedRoute, isAuthRoute } = createRouteMatchers(configRoutes, req);
 
     const isLoggedIn = !!req.auth;
@@ -63,7 +53,6 @@ export default auth((req) => {
     }
 
     return NextResponse.next();
-
   } catch (err) {
     console.error('Error de servidor en middleware:', err);
     return NextResponse.redirect(new URL('/error-500', req.url));

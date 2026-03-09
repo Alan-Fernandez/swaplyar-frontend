@@ -13,7 +13,7 @@ export default function VerifyAccount() {
       </p>
       {/*modificar button por el shortbutton    */}
       {/*modificar button por el shortbutton    */}
-      <Link href="/es/auth/plus-rewards" className="w-full flex justify-center">
+      <Link href="/es/auth/plus-rewards" className="flex w-full justify-center">
         <Button variant="action" className="w-full max-w-[280px] rounded-full text-base sm:max-w-[340px] md:text-lg">
           Verificar ahora
         </Button>

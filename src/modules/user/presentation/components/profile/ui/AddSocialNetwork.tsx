@@ -4,7 +4,12 @@ import { ChevronDown } from 'lucide-react';
 import CustomInput from '@/src/modules/shared/presentation/components/ui/Input/CustomInput';
 import { motion } from 'framer-motion';
 import clsx from 'clsx';
-import { IconInstagram, IconFacebook, IconTwitterX, IconLinkedin } from '@/src/modules/shared/presentation/components/icons/IconsRed';
+import {
+  IconInstagram,
+  IconFacebook,
+  IconTwitterX,
+  IconLinkedin,
+} from '@/src/modules/shared/presentation/components/icons/IconsRed';
 import { useRef, useState } from 'react';
 
 type SocialOption = {

@@ -1,5 +1,5 @@
 'use server';
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
+const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:3001/api/v2';
 
 export const requestLoginCode = async (email: string) => {
   try {
@@ -14,9 +14,9 @@ export const requestLoginCode = async (email: string) => {
 
     const data = await response.json();
     if (!response.ok) {
-      return { 
-        ok: false, 
-        message: data.message || 'Error al enviar el correo. Verifica que el usuario exista.' 
+      return {
+        ok: false,
+        message: data.message || 'Error al enviar el correo. Verifica que el usuario exista.',
       };
     }
 

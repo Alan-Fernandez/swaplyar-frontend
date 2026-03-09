@@ -10,7 +10,7 @@ const config: Config = {
     './components/**/*.{js,ts,jsx,tsx,mdx}',
     './ui/**/*.{js,ts,jsx,tsx,mdx}',
     './app/**/*.{js,ts,jsx,tsx,mdx}',
-    "./src/modules/**/*.{js,ts,jsx,tsx,mdx}",
+    './src/modules/**/*.{js,ts,jsx,tsx,mdx}',
 
     flowbite.content(),
   ],
@@ -110,7 +110,7 @@ const config: Config = {
           800: '#001044',
           900: '#00072B',
         },
-        'aguamarina': {
+        aguamarina: {
           DEFAULT: '#2DCCD3',
           25: '#DEFCFD',
           50: '#CEF6F8',
@@ -124,7 +124,7 @@ const config: Config = {
           800: '#00484B',
           900: '#002224',
         },
-        'violeta': {
+        violeta: {
           DEFAULT: '#B614FF',
           25: '#F9F8F9',
           50: '#F3F0F5',
@@ -138,7 +138,7 @@ const config: Config = {
           800: '#650B8E',
           900: '#490B65',
         },
-        'atracita': {
+        atracita: {
           DEFAULT: '#252526',
           25: '#F8F8F8',
           50: '#F2F2F2',
@@ -152,7 +152,7 @@ const config: Config = {
           800: '#141415',
           900: '#0F0F0F',
         },
-        'marfil': {
+        marfil: {
           DEFAULT: '#EBE7E0',
           25: '#FDFDFD',
           50: '#FBFAF9',
@@ -538,32 +538,92 @@ const config: Config = {
       },
       fontSize: {
         // Kigen Titles
-        'title-1': ['var(--title-title-1-fontsize)', { lineHeight: 'var(--title-title-1-lineheight)', letterSpacing: 'var(--title-title-1-letterspacing)' }],
-        'title-2': ['var(--title-title-2-fontsize)', { lineHeight: 'var(--title-title-2-lineheight)', letterSpacing: 'var(--title-title-2-letterspacing)' }],
-        'title-3': ['var(--title-title-3-fontsize)', { lineHeight: 'var(--title-title-3-lineheight)', letterSpacing: 'var(--title-title-3-letterspacing)' }],
+        'title-1': [
+          'var(--title-title-1-fontsize)',
+          { lineHeight: 'var(--title-title-1-lineheight)', letterSpacing: 'var(--title-title-1-letterspacing)' },
+        ],
+        'title-2': [
+          'var(--title-title-2-fontsize)',
+          { lineHeight: 'var(--title-title-2-lineheight)', letterSpacing: 'var(--title-title-2-letterspacing)' },
+        ],
+        'title-3': [
+          'var(--title-title-3-fontsize)',
+          { lineHeight: 'var(--title-title-3-lineheight)', letterSpacing: 'var(--title-title-3-letterspacing)' },
+        ],
 
         // Kigen Headings
-        'h1': ['var(--heading-h1-fontsize)', { lineHeight: 'var(--heading-h1-lineheight)', letterSpacing: 'var(--heading-h1-letterspacing)' }],
-        'h2': ['var(--heading-h2-fontsize)', { lineHeight: 'var(--heading-h2-lineheight)', letterSpacing: 'var(--heading-h2-letterspacing)' }],
-        'h3': ['var(--heading-h3-fontsize)', { lineHeight: 'var(--heading-h3-lineheight)', letterSpacing: 'var(--heading-h3-letterspacing)' }],
-        'h4': ['var(--heading-h4-fontsize)', { lineHeight: 'var(--heading-h4-lineheight)', letterSpacing: 'var(--heading-h4-letterspacing)' }],
-        'h5': ['var(--heading-h5-fontsize)', { lineHeight: 'var(--heading-h5-lineheight)', letterSpacing: 'var(--heading-h5-letterspacing)' }],
-        'h6': ['var(--heading-h6-fontsize)', { lineHeight: 'var(--heading-h6-lineheight)', letterSpacing: 'var(--heading-h6-letterspacing)' }],
+        h1: [
+          'var(--heading-h1-fontsize)',
+          { lineHeight: 'var(--heading-h1-lineheight)', letterSpacing: 'var(--heading-h1-letterspacing)' },
+        ],
+        h2: [
+          'var(--heading-h2-fontsize)',
+          { lineHeight: 'var(--heading-h2-lineheight)', letterSpacing: 'var(--heading-h2-letterspacing)' },
+        ],
+        h3: [
+          'var(--heading-h3-fontsize)',
+          { lineHeight: 'var(--heading-h3-lineheight)', letterSpacing: 'var(--heading-h3-letterspacing)' },
+        ],
+        h4: [
+          'var(--heading-h4-fontsize)',
+          { lineHeight: 'var(--heading-h4-lineheight)', letterSpacing: 'var(--heading-h4-letterspacing)' },
+        ],
+        h5: [
+          'var(--heading-h5-fontsize)',
+          { lineHeight: 'var(--heading-h5-lineheight)', letterSpacing: 'var(--heading-h5-letterspacing)' },
+        ],
+        h6: [
+          'var(--heading-h6-fontsize)',
+          { lineHeight: 'var(--heading-h6-lineheight)', letterSpacing: 'var(--heading-h6-letterspacing)' },
+        ],
 
         // Kigen Body
-        'body-1': ['var(--body-body-1-fontsize)', { lineHeight: 'var(--body-body-1-lineheight)', letterSpacing: 'var(--body-body-1-letterspacing)' }],
-        'body-2': ['var(--body-body-2-fontsize)', { lineHeight: 'var(--body-body-2-lineheight)', letterSpacing: 'var(--body-body-2-letterspacing)' }],
-        'body-3': ['var(--body-body-3-fontsize)', { lineHeight: 'var(--body-body-3-lineheight)', letterSpacing: 'var(--body-body-3-letterspacing)' }],
-        'body-4': ['var(--body-body-4-fontsize)', { lineHeight: 'var(--body-body-4-lineheight)', letterSpacing: 'var(--body-body-4-letterspacing)' }],
+        'body-1': [
+          'var(--body-body-1-fontsize)',
+          { lineHeight: 'var(--body-body-1-lineheight)', letterSpacing: 'var(--body-body-1-letterspacing)' },
+        ],
+        'body-2': [
+          'var(--body-body-2-fontsize)',
+          { lineHeight: 'var(--body-body-2-lineheight)', letterSpacing: 'var(--body-body-2-letterspacing)' },
+        ],
+        'body-3': [
+          'var(--body-body-3-fontsize)',
+          { lineHeight: 'var(--body-body-3-lineheight)', letterSpacing: 'var(--body-body-3-letterspacing)' },
+        ],
+        'body-4': [
+          'var(--body-body-4-fontsize)',
+          { lineHeight: 'var(--body-body-4-lineheight)', letterSpacing: 'var(--body-body-4-letterspacing)' },
+        ],
 
         // Kigen Label
-        'label-1': ['var(--label-label-1-fontsize)', { lineHeight: 'var(--label-label-1-lineheight)', letterSpacing: 'var(--label-label-1-letterspacing)' }],
-        'label-2': ['var(--label-label-2-fontsize)', { lineHeight: 'var(--label-label-2-lineheight)', letterSpacing: 'var(--label-label-2-letterspacing)' }],
-        'label-3': ['var(--label-label-3-fontsize)', { lineHeight: 'var(--label-label-3-lineheight)', letterSpacing: 'var(--label-label-3-letterspacing)' }],
+        'label-1': [
+          'var(--label-label-1-fontsize)',
+          { lineHeight: 'var(--label-label-1-lineheight)', letterSpacing: 'var(--label-label-1-letterspacing)' },
+        ],
+        'label-2': [
+          'var(--label-label-2-fontsize)',
+          { lineHeight: 'var(--label-label-2-lineheight)', letterSpacing: 'var(--label-label-2-letterspacing)' },
+        ],
+        'label-3': [
+          'var(--label-label-3-fontsize)',
+          { lineHeight: 'var(--label-label-3-lineheight)', letterSpacing: 'var(--label-label-3-letterspacing)' },
+        ],
 
         // Kigen Caption
-        'caption-1': ['var(--caption-caption-1-fontsize)', { lineHeight: 'var(--caption-caption-1-lineheight)', letterSpacing: 'var(--caption-caption-1-letterspacing)' }],
-        'caption-2': ['var(--caption-caption-2-fontsize)', { lineHeight: 'var(--caption-caption-2-lineheight)', letterSpacing: 'var(--caption-caption-2-letterspacing)' }],
+        'caption-1': [
+          'var(--caption-caption-1-fontsize)',
+          {
+            lineHeight: 'var(--caption-caption-1-lineheight)',
+            letterSpacing: 'var(--caption-caption-1-letterspacing)',
+          },
+        ],
+        'caption-2': [
+          'var(--caption-caption-2-fontsize)',
+          {
+            lineHeight: 'var(--caption-caption-2-lineheight)',
+            letterSpacing: 'var(--caption-caption-2-letterspacing)',
+          },
+        ],
 
         // Legacy
         '3.5xl': ['2rem', '150%'],

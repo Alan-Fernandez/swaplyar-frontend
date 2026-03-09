@@ -1,14 +1,26 @@
-import { Metadata } from 'next';
-import { ProfileLayoutClient } from './layout-client';
+'use client';
 
-export const metadata: Metadata = {
-    title: 'Mi Perfil | SwaplyAr',
-    robots: {
-        index: false,
-        follow: false,
-    },
-};
+import { ProfileHeader } from '@/src/modules/user/presentation/components/ProfileHeader'; // Ajusta la ruta si es necesario
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
+import { usePathname } from 'next/navigation';
 
 export default function ProfileLayout({ children }: { children: React.ReactNode }) {
-    return <ProfileLayoutClient>{children}</ProfileLayoutClient>;
+  const { isDark } = useDarkTheme();
+  const pathname = usePathname();
+
+  const isDeleteAccountFlow = pathname?.includes('/eliminar-cuenta');
+
+  return (
+    <div
+      className={`min-h-screen w-full font-textFont text-white transition-all duration-300 ${
+        isDeleteAccountFlow ? 'bg-transparent' : isDark ? 'bg-dark-bg' : 'bg-white'
+      } `}
+    >
+      {!isDeleteAccountFlow && <ProfileHeader />}
+
+      <main className={`mx-4 flex flex-col items-center gap-7 md:mx-8 ${isDeleteAccountFlow ? 'pt-10' : 'mt-5'} `}>
+        {children}
+      </main>
+    </div>
+  );
 }

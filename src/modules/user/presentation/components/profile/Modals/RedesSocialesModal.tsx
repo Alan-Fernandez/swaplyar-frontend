@@ -7,7 +7,12 @@ import CustomInput from '@/src/modules/shared/presentation/components/ui/Input/C
 import AddSocialNetwork from '../ui/AddSocialNetwork';
 import { useProfileStore, PlataformSocial } from '@/src/modules/user/application/stores/useProfileStore';
 import ProfileModalLayout from './ProfileModalLayout';
-import { IconInstagram, IconFacebook, IconTwitterX, IconLinkedin } from '@/src/modules/shared/presentation/components/icons/IconsRed';
+import {
+  IconInstagram,
+  IconFacebook,
+  IconTwitterX,
+  IconLinkedin,
+} from '@/src/modules/shared/presentation/components/icons/IconsRed';
 
 type SocialMediaModalProps = {
   show: boolean;

@@ -1,0 +1,35 @@
+# Configuración de Dependabot para actualizaciones automáticas de dependencias.
+# Documentación: https://docs.github.com/es/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+
+version: 2
+updates:
+  # Dependencias de npm (Next.js, React, Tailwind, etc.)
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'monthly'
+      day: 'wednesday'
+      time: '09:00'
+      timezone: 'America/Argentina/Buenos_Aires'
+    open-pull-requests-limit: 5
+    labels:
+      - 'dependencies'
+      - 'npm'
+    commit-message:
+      prefix: 'chore'
+      include: 'scope'
+
+  # Acciones de GitHub (workflows)
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'monthly'
+      day: 'wednesday'
+      time: '09:00'
+      timezone: 'America/Argentina/Buenos_Aires'
+    labels:
+      - 'dependencies'
+      - 'github-actions'
+    commit-message:
+      prefix: 'chore'
+      include: 'scope'

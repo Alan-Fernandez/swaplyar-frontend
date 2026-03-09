@@ -1,127 +1,138 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { useSession } from 'next-auth/react';
 import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
-import { Button } from '@/src/modules/shared/presentation/components/ui/Button';
-import { Trophy, FileText, Loader2 } from 'lucide-react';
+import { Check } from 'lucide-react';
+import { ButtonCustom } from '@/src/modules/shared/presentation/components/ui/ButtonCustom';
+
+import { accountDeletionService } from '@/src/modules/user/services/accountDeletion.service';
+import { useAccountDeletion } from '@/src/modules/user/hooks/useAccountDeletion';
+import { UserSummaryDto } from '@/src/modules/user/interfaces/account-deletion.types';
+import { VerificationCodeInput } from '@/src/modules/shared/presentation/components/ui/VerificationCodeInput/VerificationCodeInput';
+import { VerifyDeleteCodeModal } from '@/src/modules/user/presentation/components/modals/VerifyDeleteCodeModal';
 
 export default function ConfirmacionEliminarCuentaPage() {
   const router = useRouter();
   const { isDark } = useDarkTheme();
-  const [isLoading, setIsLoading] = useState(false);
+  const { data: session } = useSession();
+  const token = session?.user?.accessToken;
 
-  const closureStats = [
-    {
-      count: 16,
-      label: "Solicitudes realizadas",
-      icon: <FileText className="h-6 w-6 text-custom-blue-800 dark:text-custom-blue-400" />
-    },
-    {
-      count: 46,
-      label: "Recompensas obtenidas en SwaplyAr",
-      icon: <Trophy className="h-6 w-6 text-yellow-500" />
-    },
-    {
-      count: 0,
-      label: "Órdenes o solicitudes en curso",
-      status: "clean"
+  const [summary, setSummary] = useState<UserSummaryDto | null>(null);
+  const [isLoadingSummary, setIsLoadingSummary] = useState(true);
+
+  const { step, isLoading, error, handleRequestCode, handleConfirmCode } = useAccountDeletion();
+
+  // 3. Efecto para cargar los datos del resumen al entrar a la página
+  useEffect(() => {
+    if (!token) return;
+    const fetchSummary = async () => {
+      try {
+        const response = await accountDeletionService.getUserSummary(token);
+        setSummary(response.data);
+      } catch (err) {
+        console.error('Error al obtener resumen de cuenta', err);
+      } finally {
+        setIsLoadingSummary(false);
+      }
+    };
+    fetchSummary();
+  }, [token]);
+
+  // 4. Efecto para redirigir cuando el proceso terminó con éxito
+  useEffect(() => {
+    if (step === 'CLOSED') {
+      router.push('/es/auth/perfil/eliminar-cuenta/cuenta-cerrada');
     }
-  ];
+  }, [step, router]);
 
-  const activeOrdersStat = closureStats.find(s => s.label === "Órdenes o solicitudes en curso");
-  const hasActiveOrders = (activeOrdersStat?.count ?? 0) > 0;
+  const handleContinue = async () => {
+    const reason = sessionStorage.getItem('deleteAccountReason') || 'other';
+    const comments = sessionStorage.getItem('deleteAccountComments') || undefined;
 
-  const handleContinue = () => {
-    if (hasActiveOrders) return;
-    setIsLoading(true);
-    router.push('/es/auth/perfil/eliminar-cuenta/cuenta-cerrada');
+    await handleRequestCode(reason, comments);
   };
 
-  return (
-    <div className="mx-4 mt-6 flex w-full max-w-[1000px] animate-fade-in flex-col md:mx-0 md:mt-[47px]">
+  const closureSummary = summary
+    ? [
+        { count: summary.totalCompletedTransactions, label: 'Cantidad de solicitudes realizadas' },
+        { count: summary.totalRewardsQuantity, label: 'Cantidad de recompensa obtenidas en SwaplyAr' },
+        { count: summary.activeTransactionsCount, label: 'Órdenes o solicitudes en curso' },
+      ]
+    : [
+        { count: 0, label: 'Cargando solicitudes...' },
+        { count: 0, label: 'Cargando recompensas...' },
+        { count: 0, label: 'Cargando órdenes...' },
+      ];
 
-      {/* 1. Header: Botón Atrás + Título */}
-      <div className="relative mb-8 flex items-center justify-start">
-        <div className="absolute -left-2 top-0 md:-left-4">
+  return (
+    <>
+      <div className="animate-fade-in relative z-10 mx-auto mt-6 w-full max-w-[358px] bg-transparent px-4 md:mx-0 md:mt-[47px] md:max-w-[1000px] md:pl-5">
+        {/* Header */}
+        <div className="relative mb-6 flex items-start justify-start md:mb-10 md:items-center">
           <ButtonBack
             onClick={() => router.back()}
             isDark={isDark}
-            className="!m-0"
+            className="!absolute left-0 top-1 -ml-2 md:top-auto"
           />
+          <h1 className="pl-10 text-left font-titleFont text-2xl font-medium leading-[1.2] text-lightText dark:text-custom-whiteD md:pl-16 md:text-[40px]">
+            Tu cuenta está lista para el cierre
+          </h1>
         </div>
-        <h1 className="pl-12 text-left font-titleFont text-[28px] font-normal leading-tight text-atracita dark:text-white md:pl-16 md:text-[38px]">
-          Tu cuenta está lista para el cierre
-        </h1>
-      </div>
 
-      {/* 2. Contenedor de Estadísticas (Liquid Glass) */}
-      <section
-        aria-labelledby="activity-summary-title"
-        className="liquid-glass mb-10 overflow-hidden rounded-[32px] border border-white/20 bg-white/10 p-6 shadow-xl backdrop-blur-xl dark:bg-black/20 md:p-10"
-      >
-        <h2 id="activity-summary-title" className="sr-only">Resumen de actividad de tu cuenta</h2>
-
-        <dl className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-12">
-          {closureStats.map((stat, index) => (
-            <div
-              key={index}
-              className="group flex flex-col items-center justify-center text-center transition-transform hover:scale-105"
-            >
-              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-white/10 backdrop-blur-md dark:bg-white/5">
-                {stat.icon || (stat.count === 0 ?
-                  <div className="h-3 w-3 rounded-full bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.5)]" /> :
-                  <div className="h-3 w-3 rounded-full bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.5)]" />)}
+        {/* Tarjeta de Resumen con datos Reales */}
+        <div
+          className={`mb-8 flex w-full flex-col gap-[10px] rounded-[16px] bg-custom-whiteD-500 px-[10px] py-[24px] shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] dark:bg-custom-grayD-800 md:mb-10 ${isLoadingSummary ? 'animate-pulse opacity-70' : ''}`}
+        >
+          {closureSummary.map((item, index) => (
+            <div key={index} className="flex items-start gap-3 px-2 md:gap-4 md:px-4">
+              <div className="mt-1 shrink-0">
+                <Check className="h-5 w-5 text-black dark:text-white md:h-6 md:w-6" strokeWidth={1.5} />
               </div>
-
-              <dt className="sr-only">{stat.label}</dt>
-              <dd className="font-titleFont text-[40px] font-black leading-none text-atracita dark:text-white md:text-[48px]">
-                <span className="sr-only">Cantidad:</span>
-                {stat.count}
-              </dd>
-
-              <dd className="mt-3 font-textFont text-[14px] font-regular leading-tight text-custom-grayD-800 dark:text-custom-whiteD md:text-base">
-                {stat.label}
-              </dd>
+              <p className="font-textFont text-lg font-light leading-tight text-lightText dark:text-custom-whiteD md:text-[24px]">
+                <span className="mr-2 font-normal">{item.count}</span>
+                {item.label}
+              </p>
             </div>
           ))}
-        </dl>
-
-        {/* 3. Párrafo descriptivo y validación */}
-        <div className="mt-12 border-t border-white/10 pt-8">
-          {hasActiveOrders ? (
-            <div role="alert" className="mx-auto max-w-[800px] rounded-2xl bg-red-500/10 p-6 text-center border border-red-500/20">
-              <p className="font-textFont text-base font-semibold leading-relaxed text-red-600 dark:text-red-400 md:text-lg">
-                No puedes cerrar tu cuenta mientras tengas órdenes o solicitudes en curso.
-              </p>
-              <p className="mt-2 font-textFont text-sm font-light text-custom-grayD-800/80 dark:text-custom-whiteD/80 md:text-base">
-                Por favor, espera a que tus actividades pendientes finalicen antes de proceder con la eliminación.
-              </p>
-            </div>
-          ) : (
-            <p className="mx-auto max-w-[800px] text-center font-textFont text-base font-light leading-relaxed text-atracita/80 dark:text-white/80 md:text-lg">
-              Tu historial de actividades está verificado para el cierre.
-              Para completar el proceso de forma segura, es necesario realizar una validación de identidad final.
-            </p>
-          )}
         </div>
-      </section>
 
-      {/* 4. Botón Continuar */}
-      <div className="flex justify-center md:justify-start">
-        <Button
-          variant="action"
-          size="responsive"
-          loading={isLoading}
-          disabled={hasActiveOrders || isLoading}
-          onClick={handleContinue}
-          aria-label="Continuar a la autenticación de seguridad"
-          className="w-full rounded-full md:max-w-[300px]"
-        >
-          {isLoading ? "Validando..." : "Continuar"}
-        </Button>
+        {/* Mensaje de Bloqueo Dinámico (Si no puede borrar la cuenta) */}
+        {!isLoadingSummary && summary && !summary.canDeleteAccount ? (
+          <div className="mb-8 rounded-lg border border-red-400 bg-red-100 p-4 text-red-700 md:mb-10">
+            <p className="font-semibold">No puedes eliminar tu cuenta en este momento.</p>
+            <p>{summary.deletionBlockReason}</p>
+          </div>
+        ) : (
+          <p className="mb-8 max-w-[934px] font-textFont text-lg font-light leading-[1.3] text-lightText dark:text-custom-whiteD md:mb-10 md:text-[24px] md:leading-[1.2]">
+            Tu cuenta de actividades de SwaplyAr se cerró correctamente. Para completar el proceso de cierre de la
+            cuenta, completa la autenticación de seguridad.
+          </p>
+        )}
+
+        {/* Botón Continuar */}
+        <div className="mb-8 flex justify-center md:justify-start">
+          <ButtonCustom
+            title={isLoading ? 'Enviando código...' : 'Continuar'}
+            onClick={handleContinue}
+            disabled={isLoadingSummary || isLoading || summary?.canDeleteAccount === false}
+            className={`w-full min-w-[224px] !rounded-full py-3 text-lg transition-colors duration-200 md:w-auto ${!summary?.canDeleteAccount || isLoading ? 'cursor-not-allowed bg-gray-400 opacity-50 dark:bg-gray-600' : 'bg-custom-blue-800 hover:bg-custom-blue-600 dark:bg-custom-whiteD dark:hover:bg-white'} text-white dark:text-lightText`}
+          />
+        </div>
+
+        {/* Mostrar el error del endpoint /request si lo hay */}
+        {error && step === 'INITIAL' && <p className="text-center font-medium text-red-500 md:text-left">{error}</p>}
       </div>
-    </div>
+
+      {/* 6. El Modal de Verificación OTP */}
+      <VerifyDeleteCodeModal
+        isOpen={step === 'OTP'}
+        isLoading={isLoading}
+        onConfirm={handleConfirmCode}
+        onCancel={() => window.location.reload()}
+      />
+    </>
   );
 }

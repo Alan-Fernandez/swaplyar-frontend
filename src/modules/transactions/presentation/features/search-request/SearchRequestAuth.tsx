@@ -25,11 +25,23 @@ import LoadingGif from '@/src/modules/shared/presentation/feedback/LoadingGif/Lo
 import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
 import { Button } from '@/src/modules/shared/presentation/components/ui/Button';
 import { useSession } from 'next-auth/react';
-import { searchRequestMovile, searchRequestWeb } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
+import {
+  searchRequestMovile,
+  searchRequestWeb,
+} from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 //importamos alert para mostrar los errores.
 import Swal from 'sweetalert2';
 import BottomBorderInput from '@/src/modules/shared/presentation/components/ui/Input/BottomBorderInput';
-import { Cancelada, DineroEnCamino, Discrepancia, Enviada, Finalizada, Modificada, Reembolso, Revision } from './components/icons';
+import {
+  Cancelada,
+  DineroEnCamino,
+  Discrepancia,
+  Enviada,
+  Finalizada,
+  Modificada,
+  Reembolso,
+  Revision,
+} from './components/icons';
 import { showStatusAlert } from './components/swalConfig';
 
 const SearchRequestAuth = () => {
@@ -162,7 +174,7 @@ const SearchRequestAuth = () => {
       </div>
       <section className="relative mt-10 flex min-h-[500px] flex-col items-center justify-center">
         <Image
-          className="absolute left-0 hidden w-[588px] drop-shadow-light dark:drop-shadow-darkmode lg2:block"
+          className="drop-shadow-light dark:drop-shadow-darkmode absolute left-0 hidden w-[588px] lg2:block"
           src={searchRequestWeb}
           alt="SwaplyAr Search Request™"
           width={700}
@@ -170,7 +182,7 @@ const SearchRequestAuth = () => {
         />
         <div className="flex w-full max-w-[506px] flex-col items-center border-b border-buttonsLigth dark:border-darkText lg2:hidden">
           <Image
-            className="h-[200px] w-[200px] drop-shadow-light dark:drop-shadow-darkmode"
+            className="drop-shadow-light dark:drop-shadow-darkmode h-[200px] w-[200px]"
             src={searchRequestMovile}
             alt="SwaplyAr Search Request Mobile™"
             width={300}

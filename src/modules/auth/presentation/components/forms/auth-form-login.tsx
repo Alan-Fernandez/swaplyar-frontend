@@ -10,10 +10,10 @@ import useEmailVerificationStore from '@/src/modules/auth/application/store/emai
 import { requestLoginCode } from '@/src/modules/auth/infrastructure/actions/login.action';
 
 import CustomInput from '@/src/modules/shared/presentation/components/ui/Input/CustomInput';
-import { Button, LoaderSvg } from '@/src/modules/shared/presentation/components/ui/Button';
-import Link from 'next/link';
+import ShortButton from '@/src/modules/shared/presentation/components/ui/NewButtons/ShortButton';
 import AuthTitle from '../ui/AuthTitle';
 import AuthSeparator from '../ui/AuthSeparator';
+import AuthButton from '../ui/AuthButton';
 
 type FormInputs = {
   email: string;
@@ -26,7 +26,7 @@ export const LoginForm = () => {
     watch,
     formState: { errors },
   } = useForm<FormInputs>({
-    mode: 'onChange' // Valida mientras escribes
+    mode: 'onChange', // Valida mientras escribes
   });
 
   const [loading, setLoading] = useState(false);
@@ -66,22 +66,14 @@ export const LoginForm = () => {
     <div className="my-[60px] flex flex-col items-center justify-center px-4 md:mb-[80px] md:mt-[120px] lg:mb-[250px] lg:mt-[150px]">
       <form
         onSubmit={handleSubmit(submitEmail)}
-        className="liquid-glass flex w-full max-w-96 flex-col gap-4 px-5 py-10 md:max-w-[430px] lg:max-w-[484px]"
-        aria-labelledby="login-title"
+        className="flex w-full max-w-96 flex-col gap-3 rounded-2xl bg-custom-whiteD-500 px-5 py-10 shadow-md dark:bg-calculatorDark dark:shadow-dark-form md:max-w-[430px] lg:max-w-[484px]"
       >
-        <AuthTitle id="login-title">Iniciar Sesión</AuthTitle>
-
-        {errorMessage && (
-          <p className="mb-4 text-center text-sm font-medium text-errorColor animate-pulse">
-            {errorMessage}
-          </p>
-        )}
+        <AuthTitle>Iniciar Sesión</AuthTitle>
 
         <CustomInput
           label="Correo Electrónico"
           type="email"
           name="email"
-          autoComplete="email"
           register={register}
           validation={{
             required: 'El correo electrónico es obligatorio',
@@ -95,33 +87,22 @@ export const LoginForm = () => {
           disabled={loading}
         />
 
-        <div className="flex flex-col gap-4 w-full">
-          <Button
-            variant="action"
-            type="submit"
-            size="responsive"
-            className="w-full rounded-full"
-            loading={loading}
-            disabled={!watch('email') || !!errors.email || loading}
-          >
-            Ingresar
-          </Button>
+        <AuthButton
+          label={loading ? 'Enviando...' : 'Ingresar'}
+          disabled={loading || !watch('email') || !!errors.email}
+          loading={loading}
+          isDark={isDark}
+          className="max-h-[42px] md:text-lg lg:text-xl"
+        />
 
-          <AuthSeparator />
+        <AuthSeparator />
 
-          <Button
-            variant="glass"
-            asChild
-            size="lg"
-            className="w-full rounded-full text-lg h-[45px] md:h-[48px]"
-          >
-            <Link href="/es/registro">
-              Registrate aquí
-            </Link>
-          </Button>
-        </div>
+        <ShortButton href="/es/registro" text="Registrate aquí" className="max-h-[42px] !w-full md:text-lg" />
 
-
+        {/* Mensaje de error mejorado */}
+        {errorMessage && (
+          <p className="mt-4 animate-pulse text-center text-sm font-medium text-errorColor">{errorMessage}</p>
+        )}
       </form>
     </div>
   );

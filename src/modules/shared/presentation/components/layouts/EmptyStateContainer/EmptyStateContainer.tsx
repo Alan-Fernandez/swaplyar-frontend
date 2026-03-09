@@ -1,7 +1,7 @@
-import { ComponentType, ReactNode } from "react";
+import { ComponentType } from 'react';
 
 export interface EmptyStateProps {
-  title: ReactNode;
+  title: string;
   icon: {
     light: ComponentType;
     dark: ComponentType;
@@ -9,18 +9,16 @@ export interface EmptyStateProps {
   className?: string;
 }
 
-const EmptyStateContainer = ({ title, icon, className = "" }: EmptyStateProps) => {
+const EmptyStateContainer = ({ title, icon, className = '' }: EmptyStateProps) => {
   const LightIcon = icon.light;
   const DarkIcon = icon.dark;
 
   return (
     <div
-      className={`liquid-glass p-4 text-atracita-800 dark:text-marfil-100 w-full rounded-2xl
-      h-[331px] flex items-center justify-center shadow-infoCard ${className}`}
+      className={`flex h-[331px] w-full items-center justify-center bg-custom-whiteD-500 p-4 text-gray-600 shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] dark:bg-custom-grayD-800 dark:text-white ${className}`}
     >
-      <div className="flex items-center gap-6">
-        <i className="flex items-center justify-center w-[80px] h-[80px] rounded-full bg-black/5 dark:bg-white/5">
-
+      <div className="flex items-center gap-[4px]">
+        <i className="flex h-[80px] w-[80px] items-center justify-center rounded-full bg-gray-200 dark:bg-[#3a3a3a]">
           {/* LIGHT */}
           <div className="dark:hidden">
             <LightIcon />
@@ -30,14 +28,11 @@ const EmptyStateContainer = ({ title, icon, className = "" }: EmptyStateProps) =
           <div className="hidden dark:block">
             <DarkIcon />
           </div>
-
         </i>
 
-        <p className="text-body-3 font-textFont text-start">
-          {title}
-        </p>
+        <p className="font-inter text-start text-[14px] leading-[16px]">{title}</p>
       </div>
     </div>
   );
-}
+};
 export default EmptyStateContainer;

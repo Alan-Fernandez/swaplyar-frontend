@@ -3,27 +3,27 @@ export interface TotalRequest {
   amount: number;
   from: 'USD' | 'EUR' | 'ARS' | 'BRL';
   to: 'USD' | 'EUR' | 'ARS' | 'BRL';
-  fromPlatformId: string; 
-  toPlatformId: string; 
+  fromPlatformId: string;
+  toPlatformId: string;
 }
 
 export interface TotalResponse {
   from: string;
   to: string;
-  amount: number; 
-  convertedAmount: number; 
-  rateUsed: number; 
+  amount: number;
+  convertedAmount: number;
+  rateUsed: number;
   message: string;
   commission?: {
     fromPlatform: string;
     toPlatform: string;
-    amount: number; 
-    commissionRate: number; 
+    amount: number;
+    commissionRate: number;
     commissionValue: number;
-    finalAmount: number; 
+    finalAmount: number;
     message: string;
   };
-  totalReceived: number; 
+  totalReceived: number;
   fromPlatform: string;
   toPlatform: string;
 }
@@ -42,9 +42,7 @@ export async function postTotal(payload: TotalRequest): Promise<TotalResponse> {
       const errorData = await res.json();
       if (errorData.message) {
         // A veces el mensaje es un array de errores
-        errorMessage = Array.isArray(errorData.message) 
-            ? errorData.message.join(', ') 
-            : errorData.message;
+        errorMessage = Array.isArray(errorData.message) ? errorData.message.join(', ') : errorData.message;
       }
     } catch {
       const text = await res.text().catch(() => '');

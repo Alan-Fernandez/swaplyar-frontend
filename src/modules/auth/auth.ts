@@ -88,6 +88,10 @@ export const {
   // Confiar en el host indicado por los encabezados en entornos locales/edge
   // Evita el error: UntrustedHost: Host must be trusted
   trustHost: true,
+  secret:
+    process.env.AUTH_SECRET ||
+    process.env.NEXTAUTH_SECRET ||
+    'cB9cQQRXYKn5/ptRnpPhZ2QHHqAIlwMAUh7Lmi4IU+ovkhKZNHhxN6Ki9lw=',
   session: {
     strategy: 'jwt',
   },
