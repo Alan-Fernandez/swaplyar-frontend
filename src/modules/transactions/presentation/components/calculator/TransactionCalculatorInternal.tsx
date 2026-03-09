@@ -185,7 +185,7 @@ export default function InternalTransactionCalculator({
       try {
         sessionStorage.setItem('accesoPermitido', 'true');
         document.cookie = 'requestPass=1; Max-Age=120; Path=/; SameSite=Lax';
-      } catch {}
+      } catch { }
       setPassTrue();
       router.push('/es/auth/solicitud/formulario-de-solicitud');
     }, 2000);
@@ -367,7 +367,7 @@ export default function InternalTransactionCalculator({
             selectedSendingSystem={selectedSendingSystem}
             sendAmount={sendAmount}
             sendAmountNum={sendAmountNum}
-            // isDisabled={isDisabled}
+          // isDisabled={isDisabled}
           />
         </div>
       </div>

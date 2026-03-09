@@ -61,7 +61,7 @@ const CryptoFields = ({ register, errors, control, defaultValues }: CryptoFields
         placeholder="Dirección de billetera"
       />
 
-      <div className="pb-10">
+      <div>
         <Controller
           name="network"
           control={control}

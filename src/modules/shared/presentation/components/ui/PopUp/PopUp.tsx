@@ -6,7 +6,7 @@ import { POPUP_VARIANTS } from './PopUpVariants';
 import { ActionButtons } from './PopUpComponents/ActionButtons';
 import { ReceiptGallery } from './PopUpComponents/ReceiptGallery';
 import { ReceiptHeader } from './PopUpComponents/ReceiptHeader';
-import SelectRed from '@/src/modules/transactions/presentation/features/search-request/form/inputs/SelectRed';
+// import SelectRed from '@/src/modules/transactions/presentation/features/search-request/form/inputs/SelectRed';
 import ThemeProvider from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { Copy } from 'lucide-react';
 import CustomInput from '../Input/CustomInput';
@@ -102,7 +102,7 @@ export const PopUp = ({
     customClass: {
       icon: 'border-none',
       popup:
-        'w-full !max-w-[350px] !px-4 !py-6 sm-phone:!max-w-[510px] sm-phone:!px-6 navbar-desktop:!max-w-[556px] bg-custom-whiteD-500 dark:bg-custom-grayD-800',
+        'liquid-glass !rounded-3xl w-full !max-w-[660px] !p-6 sm-phone:!p-8 bg-marfil-50 dark:bg-atracita font-secondary',
       htmlContainer: '!m-0 !p-0',
     },
     html: ReactDOMServer.renderToString(
@@ -117,7 +117,7 @@ export const PopUp = ({
       />,
     ),
     showConfirmButton: false,
-    background: isDark ? '#4B4B4B' : '#FFFFFB',
+    backdrop: 'rgba(0,0,0,0.4)',
     didRender: () => {
       console.log('didRender ejecutado');
 
@@ -159,76 +159,79 @@ export const PopUp = ({
         const walletInputElement = document.getElementById('wallet-input-container');
         const qrImageElement = document.getElementById('qr-image-container');
 
-        const renderAll = () => {
-          const currentData = networksList.find((n) => n.value === selectedRed)!;
+        // Dynamically import SelectRed to avoid circular dependency
+        const loadDependencies = async () => {
+          const { default: SelectRed } = await import('@/src/modules/transactions/presentation/features/search-request/form/inputs/SelectRed');
 
-          // SelectRed
-          if (selectRedElement) {
-            const selectRedRoot = createRoot(selectRedElement);
-            selectRedRoot.render(
-              <ThemeProvider>
-                <SelectRed
-                  selectedRed={{
-                    value: selectedRed,
-                    label: currentData.label,
-                    image: currentData.image,
-                  }}
-                  setSelectedRed={(option: any) => {
-                    selectedRed = option.value;
-                    renderAll();
-                  }}
-                  blockAll={false}
-                  isDarkOverride={isDark}
-                  errors={{}}
-                />
-              </ThemeProvider>,
-            );
-          }
+          const renderAll = () => {
+            const currentData = networksList.find((n) => n.value === selectedRed)!;
 
-          // QR dinámico con modo claro/oscuro
-          if (qrImageElement) {
-            const qrRoot = createRoot(qrImageElement);
-
-            const qrSrc = isDark ? currentData.qrDark : currentData.qrLight;
-
-            qrRoot.render(
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={qrSrc} alt={`${currentData.label} QR`} className="h-44 w-40 transition-all duration-300" />,
-            );
-          }
-
-          // Wallet input
-          if (walletInputElement) {
-            const walletInputRoot = createRoot(walletInputElement);
-            const handleCopy = () => navigator.clipboard.writeText(currentData.wallet);
-
-            walletInputRoot.render(
-              <div className="relative w-full">
+            // SelectRed
+            if (selectRedElement) {
+              const selectRedRoot = createRoot(selectRedElement);
+              selectRedRoot.render(
                 <ThemeProvider>
-                  <CustomInput
-                    label="Dirección de la Billetera"
-                    disabled
-                    type="text"
-                    value={currentData.wallet}
-                    readOnly
-                    className="flex h-[38px] w-full rounded border-none bg-transparent px-[9px]"
+                  <SelectRed
+                    selectedRed={{
+                      value: selectedRed,
+                      label: currentData.label,
+                      image: currentData.image,
+                    }}
+                    setSelectedRed={(option: any) => {
+                      selectedRed = option.value;
+                      renderAll();
+                    }}
+                    blockAll={false}
+                    isDarkOverride={isDark}
+                    errors={{}}
                   />
-                </ThemeProvider>
-                <button
-                  type="button"
-                  className={`absolute right-4 top-2 flex h-auto rounded border-none bg-transparent bg-white transition-all duration-300 sm-phone:right-5 sm-phone:top-3 ${
-                    isDark ? 'bg-custom-grayD-900' : 'bg-custom-whiteD-200'
-                  }`}
-                  onClick={handleCopy}
-                >
-                  <Copy />
-                </button>
-              </div>,
-            );
-          }
+                </ThemeProvider>,
+              );
+            }
+
+            // QR dinámico con modo claro/oscuro
+            if (qrImageElement) {
+              const qrRoot = createRoot(qrImageElement);
+              const qrSrc = isDark ? currentData.qrDark : currentData.qrLight;
+              qrRoot.render(
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={qrSrc} alt={`${currentData.label} QR`} className="h-44 w-40 transition-all duration-300" />,
+              );
+            }
+
+            // Wallet input
+            if (walletInputElement) {
+              const walletInputRoot = createRoot(walletInputElement);
+              const handleCopy = () => navigator.clipboard.writeText(currentData.wallet);
+              walletInputRoot.render(
+                <div className="relative w-full">
+                  <ThemeProvider>
+                    <CustomInput
+                      label="Dirección de la Billetera"
+                      disabled
+                      type="text"
+                      value={currentData.wallet}
+                      readOnly
+                      className="flex h-[38px] w-full rounded border-none bg-transparent px-[9px]"
+                    />
+                  </ThemeProvider>
+                  <button
+                    type="button"
+                    className={`absolute right-4 top-2 flex h-auto rounded border-none bg-transparent bg-white transition-all duration-300 sm-phone:right-5 sm-phone:top-3 ${isDark ? 'bg-custom-grayD-900' : 'bg-custom-whiteD-200'
+                      }`}
+                    onClick={handleCopy}
+                  >
+                    <Copy />
+                  </button>
+                </div>,
+              );
+            }
+          };
+
+          renderAll();
         };
 
-        renderAll();
+        loadDependencies();
       }
     },
   });

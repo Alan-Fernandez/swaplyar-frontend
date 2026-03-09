@@ -13,10 +13,13 @@ const HelpCenterPageAuth = () => {
   return (
     <div className="relative flex w-full flex-col items-center justify-center gap-20 px-4 py-10 md:px-8 lg:px-4">
       <AnimatedBlurredCircles tope="top-[-260px]" />
-      <div>
+      <div className="relative z-10">
         <div className="mx-auto max-w-[490px] lg2:max-w-[1204px] mb-2 mt-4">
-          <h1 className="text-start font-titleFont text-[40px] font-semibold lg2:text-[40px] mb-2 ">
-            Bienvenido al Centro de Ayuda y Soporte de SwaplyAr
+          <h1
+            style={{ fontFamily: 'var(--font-open-sans)' }}
+            className="mb-2 text-start font-titleFont text-3xl md:text-[38px] font-semibold text-custom-grayD-900 dark:text-marfil"
+          >
+            Centro de ayuda y soporte
           </h1>
           <div className="mt-10 flex flex-col gap-[31px] lg2:flex-row lg2:px-4">
             {sectionLinksHelpCenter.map((item, i: number) => (
@@ -54,11 +57,11 @@ const HelpCenterPageAuth = () => {
               href="/es/auth/centro-de-ayuda/prevencion-y-fraude"
               className="block text-[28px] text-buttonsLigth underline dark:text-darkText"
             >
-              obtén información aquí
+              Guía de Prevención de Fraude
             </Link>
           </div>
         </div>
-        <section className="mx-auto mt-20 flex max-w-[996px] flex-col items-center">
+        <section className="relative z-10 mx-auto mt-20 flex max-w-[996px] flex-col items-center">
           <ContactForm />
         </section>
         <div className="mx-auto mt-10 flex max-w-[490px] flex-col gap-10 lg2:max-w-[989px] lg2:flex-row">

@@ -10,12 +10,14 @@ import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/them
 import useEmailVerificationStore from '@/src/modules/auth/application/store/emailVerificationStore';
 import { useRouter } from 'next/navigation';
 import userInfoStore from '@/src/modules/user/application/stores/userInfoStore';
-import LoadingGif from '@/src/modules/shared/presentation/feedback/LoadingGif/LoadingGif';
+
 
 import CustomInput from '@/src/modules/shared/presentation/components/ui/Input/CustomInput';
-import AuthButton from '../ui/AuthButton';
+import { Button, LoaderSvg } from '@/src/modules/shared/presentation/components/ui/Button';
+import { Checkbox } from '@/src/modules/shared/presentation/components/ui/Checkbox';
+import { Controller } from 'react-hook-form';
 import AuthTitle from '../ui/AuthTitle';
-import ShortButton from '@/src/modules/shared/presentation/components/ui/NewButtons/ShortButton';
+
 import AuthSeparator from '../ui/AuthSeparator';
 
 type FormInputs = {
@@ -40,6 +42,7 @@ export const RegisterForm = () => {
     handleSubmit,
     formState: { errors },
     watch,
+    control,
   } = useForm<FormInputs>();
 
   const { setView } = useStore();
@@ -96,9 +99,12 @@ export const RegisterForm = () => {
     <div className="my-[60px] flex flex-col items-center justify-center px-4 md:mb-[80px] md:mt-[120px] lg:mb-[250px] lg:mt-[150px]">
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="relative flex w-full max-w-lg flex-col gap-4 rounded-2xl bg-custom-whiteD-500 px-5 py-10 shadow-md dark:bg-calculatorDark dark:shadow-dark-form"
+        className="liquid-glass relative flex w-full max-w-lg flex-col gap-4 px-5 py-10"
+        aria-labelledby="register-title"
       >
-        <AuthTitle>Crear Cuenta</AuthTitle>
+        <div id="register-title">
+          <AuthTitle>Crear Cuenta</AuthTitle>
+        </div>
 
         <div className="flex w-full flex-wrap gap-4">
           <div className="flex flex-1 flex-col">
@@ -111,6 +117,7 @@ export const RegisterForm = () => {
               error={errors.firstName?.message}
               placeholder="Nombre"
               disabled={loading}
+              autoComplete="given-name"
             />
           </div>
           <div className="flex flex-1 flex-col">
@@ -124,6 +131,7 @@ export const RegisterForm = () => {
               error={errors.lastName?.message}
               placeholder="Apellido"
               disabled={loading}
+              autoComplete="family-name"
             />
           </div>
         </div>
@@ -144,29 +152,26 @@ export const RegisterForm = () => {
           error={errors.email?.message}
           placeholder="Correo Electrónico"
           disabled={loading}
+          autoComplete="email"
         />
 
         <div className="flex items-center">
-          <input
-            id="termsConditions"
-            type="checkbox"
-            className={clsx(
-              watch('termsConditions') &&
-                'border-inputLight bg-inputLight dark:border-custom-blue-300 dark:bg-transparent',
-              'h-5 w-5 cursor-pointer appearance-none rounded-full border-2 border-inputLightDisabled transition-all duration-200 dark:border-custom-blue-300/50 dark:bg-transparent',
-              'checked:border-inputLight checked:bg-inputLight checked:ring-opacity-0 dark:checked:border-custom-blue-300/50 dark:checked:bg-white',
-              'checked:after:flex checked:after:h-full checked:after:w-full checked:after:items-center checked:after:justify-center checked:after:text-xs checked:after:font-bold checked:after:text-white checked:after:content-["✓"] dark:checked:after:text-black',
-              'focus:shadow-none focus:outline-none focus:ring-0 focus:ring-offset-0',
-              'hover:border-inputLight checked:hover:border-inputLight checked:focus:border-inputLight checked:focus:bg-inputLight dark:checked:hover:border-custom-blue-300/50 dark:checked:focus:border-custom-blue-300/50 dark:checked:focus:bg-white',
-              errors.termsConditions ? 'border-red-500 ring-2 ring-red-500' : '',
-              'dark:hover:border-custom-blue-300',
+          <Controller
+            control={control}
+            name="termsConditions"
+            rules={{ required: 'Debes aceptar los términos y condiciones.' }}
+            render={({ field: { value, onChange } }) => (
+              <Checkbox
+                id="termsConditions"
+                checked={value}
+                onCheckedChange={onChange}
+                error={!!errors.termsConditions}
+                aria-label="Aceptar términos y condiciones"
+              />
             )}
-            {...register('termsConditions', {
-              required: 'Debes aceptar los términos y condiciones.',
-            })}
           />
           <label htmlFor="termsConditions" className="ml-2 text-lightText dark:text-darkText">
-            <Link href="/es/terminos-y-condiciones/tyc-swaplyar" className="font-textFont underline">
+            <Link href="/es/terminos-y-condiciones/tyc-swaplyar" className="font-textFont text-sm underline">
               Acepto Términos & Condiciones
             </Link>
           </label>
@@ -182,9 +187,10 @@ export const RegisterForm = () => {
           </div>
         )}
 
-        <AuthButton
-          label="Crear Cuenta"
+        <Button
+          variant="action"
           type="submit"
+          size="responsive"
           disabled={
             loading ||
             !watch('email') ||
@@ -194,14 +200,23 @@ export const RegisterForm = () => {
             !!errors.email
           }
           loading={loading}
-          isDark={isDark}
-          variant="primary"
-          className="max-h-[42px] md:text-lg lg:text-xl"
-        />
+          className="w-full rounded-full text-lg md:text-lg lg:text-xl"
+        >
+          Crear Cuenta
+        </Button>
 
         <AuthSeparator />
 
-        <ShortButton href="/es/iniciar-sesion" text="Iniciar Sesión" className="max-h-[42px] !w-full md:text-lg" />
+        <Button
+          variant="glass"
+          asChild
+          size="lg"
+          className="w-full rounded-full text-lg h-[45px] md:h-[48px]"
+        >
+          <Link href="/es/iniciar-sesion">
+            Iniciar Sesión
+          </Link>
+        </Button>
       </form>
     </div>
   );

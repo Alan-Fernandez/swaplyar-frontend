@@ -82,7 +82,9 @@ export default function WalletGroupCard({
 
   return (
     <Card
-      className="relative w-full max-w-[800px] cursor-pointer overflow-hidden rounded-xl border-0 bg-custom-whiteD-100 shadow-infoCard transition-shadow dark:bg-custom-grayD-800 md-phone:cursor-default"
+      role="listitem"
+      aria-label={`Seleccionar cuenta de ${accountDisplayName}`}
+      className="liquid-glass relative w-full max-w-[800px] cursor-pointer overflow-hidden rounded-xl border-0 shadow-infoCard transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:shadow-none dark:hover:bg-white/5 md-phone:cursor-default"
       onClick={toggleExpand}
     >
       <CardContent className="p-2.5">
@@ -92,7 +94,7 @@ export default function WalletGroupCard({
             <div className="flex w-full items-center gap-3 pt-2 md-phone:justify-center">
               <Image
                 src={isDark ? logoDark : logo}
-                alt={type}
+                alt={`Logo de ${type}`}
                 width={120}
                 height={40}
                 className="h-10 w-[120px] object-contain"
@@ -114,16 +116,15 @@ export default function WalletGroupCard({
           <div className={`pb-3 pt-3 md-phone:hidden ${expanded ? 'hidden' : 'block'}`}>
             <div className="flex items-start gap-2">
               <Star
-                className={`mt-2 size-6 flex-shrink-0 ${
-                  isFav ? 'fill-yellow-400 text-yellow-400' : 'text-gray-400 dark:text-gray-500'
-                }`}
+                className={`mt-2 size-6 flex-shrink-0 ${isFav ? 'fill-yellow-400 text-yellow-400' : 'text-gray-400 dark:text-gray-500'
+                  }`}
                 strokeWidth={1.5}
               />
               <div className="flex flex-col">
                 <span className="text-xs text-[#535862] dark:text-custom-grayD-100">Cuenta</span>
-                <span className="text-sm font-light italic text-custom-grayD-800 dark:text-white">
+                <h2 className="text-sm font-light italic text-custom-grayD-800 dark:text-white">
                   {accountDisplayName}
-                </span>
+                </h2>
               </div>
             </div>
           </div>

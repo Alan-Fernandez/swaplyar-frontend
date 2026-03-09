@@ -4,13 +4,22 @@ import { FlyerGif } from '@/src/modules/shared/infrastructure/assets/imgDatabase
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Cancelación y Reembolso | SwaplyAr - Proceso Transparente',
+  title: 'Gestión de Cancelación y Reembolso | Soporte SwaplyAr',
   description:
-    'Descubre cómo cancelar transacciones y solicitar reembolsos con SwaplyAr. Proceso claro, rápido y transparente. Contacta al soporte si necesitas ayuda',
+    'Solicitá la cancelación de tu operación o un reembolso de forma simple. En SwaplyAr garantizamos transparencia en tu proceso de devolución y derecho de arrepentimiento.',
+  keywords:
+    'reembolso swaplyar, cancelar operación, derecho de arrepentimiento, devolución de dinero, soporte financiero',
+  alternates: {
+    canonical: 'https://www.swaplyar.com/es/centro-de-ayuda/cancelacion-y-reembolso',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
-    title: 'Cancelación y Reembolso - Swaplyar',
+    title: 'Gestión de Cancelación y Reembolso | Soporte SwaplyAr',
     description:
-      'Conoce nuestra política de cancelación y reembolso para que gestiones tus transacciones con confianza.',
+      'Solicitá la cancelación de tu operación o un reembolso de forma simple. En SwaplyAr garantizamos transparencia en tu proceso de devolución.',
     url: 'https://www.swaplyar.com/es/centro-de-ayuda/cancelacion-y-reembolso',
     type: 'website',
     images: [
@@ -18,23 +27,78 @@ export const metadata: Metadata = {
         url: 'https://res.cloudinary.com/dwrhturiy/image/upload/v1740149010/6_xisubx.png',
         width: 1200,
         height: 630,
-        alt: 'Cancelación y Reembolso - Swaplyar',
+        alt: 'Gestión de Cancelación y Reembolso - SwaplyAr',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Cancelación y Reembolso - Swaplyar',
+    title: 'Gestión de Cancelación y Reembolso | Soporte SwaplyAr',
     description:
-      'Conoce nuestra política de cancelación y reembolso para que gestiones tus transacciones con confianza.',
+      'Solicitá la cancelación de tu operación o un reembolso de forma simple. En SwaplyAr garantizamos transparencia en tu proceso de devolución.',
     images: ['https://res.cloudinary.com/dwrhturiy/image/upload/v1740149010/6_xisubx.png'],
     site: '@Swaplyar',
   },
 };
 
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      name: 'Gestión de Cancelación y Reembolso',
+      description: 'Página oficial para gestionar solicitudes de cancelación y reembolso de operaciones en SwaplyAr.',
+      url: 'https://www.swaplyar.com/es/centro-de-ayuda/cancelacion-y-reembolso',
+      isPartOf: {
+        '@type': 'WebPage',
+        name: 'Centro de Ayuda SwaplyAr',
+        url: 'https://www.swaplyar.com/es/centro-de-ayuda',
+      },
+      mainEntity: {
+        '@type': 'Service',
+        name: 'Servicio de Reembolso y Cancelación',
+        provider: {
+          '@type': 'Organization',
+          name: 'SwaplyAr',
+          url: 'https://www.swaplyar.com',
+        },
+        serviceType: 'Customer Support',
+        areaServed: 'Global',
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Inicio',
+          item: 'https://www.swaplyar.com/es',
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Centro de Ayuda',
+          item: 'https://www.swaplyar.com/es/centro-de-ayuda',
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: 'Cancelación y Reembolso',
+          item: 'https://www.swaplyar.com/es/centro-de-ayuda/cancelacion-y-reembolso',
+        },
+      ],
+    },
+  ],
+};
+
 const Page: React.FC = () => {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="flex-column flex w-full flex-wrap items-center justify-center">
         <RepentanceForm />
       </div>

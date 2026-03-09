@@ -3,6 +3,7 @@
 import { Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useSession } from 'next-auth/react';
+import CustomInput from '@/src/modules/shared/presentation/components/ui/Input/CustomInput';
 import AddSocialNetwork from '../ui/AddSocialNetwork';
 import { useProfileStore, PlataformSocial } from '@/src/modules/user/application/stores/useProfileStore';
 import ProfileModalLayout from './ProfileModalLayout';
@@ -121,20 +122,24 @@ const RedesSocialesModal = ({ show, setShow }: SocialMediaModalProps) => {
             <span className="mb-2 block text-start font-textFont">Redes Sociales Conectadas</span>
             <div className="flex flex-col gap-2">
               {socialAccounts.map((account) => (
-                <div
-                  key={account.id}
-                  className="flex justify-between gap-3 rounded-2xl border border-inputLightDisabled p-3"
-                >
-                  <div className="flex items-center gap-3">
+                <div key={account.id} className="relative w-full">
+                  <CustomInput
+                    label={account.type.charAt(0).toUpperCase() + account.type.slice(1)}
+                    value={account.username}
+                    readOnly
+                    name={`social-${account.id}`}
+                    classNameInput="pl-2"
+                  >
                     {getSocialIcon(account.type)}
-                    <span>{account.username}</span>
-                  </div>
+                  </CustomInput>
                   <button
-                    className="flex content-center items-center justify-center gap-1 rounded-full p-1 text-red-500 hover:underline"
+                    type="button"
+                    className="absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-full border border-white bg-red-500 p-1.5 text-white transition-colors hover:bg-red-700"
                     onClick={() => handleRemoveSocial(account.id)}
                     disabled={loading}
+                    aria-label={`Eliminar ${account.type}`}
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <Trash2 className="size-3.5" />
                   </button>
                 </div>
               ))}

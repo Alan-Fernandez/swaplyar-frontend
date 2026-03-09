@@ -2,19 +2,23 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ButtonCustom } from '@/src/modules/shared/presentation/components/ui/ButtonCustom';
-import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack'; 
+import { Button } from '@/src/modules/shared/presentation/components/ui/Button';
+import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
-import { Check } from 'lucide-react';
+import { Check, AlertCircle } from 'lucide-react';
+import Link from 'next/link';
+import TextAreaContact from '@/src/modules/marketing/presentation/features/support/contact-form/TextAreaContact';
 
 const MotivoPage = () => {
   const router = useRouter();
   const [selectedReason, setSelectedReason] = useState<string>('');
-  const [otherReason, setOtherReason] = useState(''); 
+  const [otherReason, setOtherReason] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
   const { isDark } = useDarkTheme();
 
   const isOtherSelected = selectedReason === 'Otros motivos.';
   const isOtherValid = otherReason.trim().length >= 10;
+  const isConfusionSelected = selectedReason === 'No entiendo muy bien cómo operar en la plataforma.';
 
   const isButtonDisabled = !selectedReason || (isOtherSelected && !isOtherValid);
 
@@ -27,114 +31,127 @@ const MotivoPage = () => {
 
   const handleNext = () => {
     if (isButtonDisabled) return;
+    setIsLoading(true);
     router.push('/es/auth/perfil/eliminar-cuenta/proximos-pasos');
   };
 
-  // --- LÓGICA DE ESTILOS CORREGIDA ---
-  const buttonStyle = isButtonDisabled
-    ? `
-      /* ESTADO DESHABILITADO */
-      cursor-not-allowed opacity-50
-      bg-disabledButtonsLigth text-white
-      /* Dark Mode: Fondo gris + Texto oscuro (lightText) para que se vea bien */
-      dark:bg-disabledButtonsDark dark:text-lightText
-      ` 
-    : `
-      /* ESTADO ACTIVO (Seleccionado) */
-      bg-custom-blue-800 text-white hover:bg-custom-blue-600
-      /* Dark Mode: Fondo Beige (igual al anterior) + Texto oscuro */
-      dark:bg-custom-whiteD dark:text-lightText dark:hover:bg-white
-      `;
-
   return (
-    <div className="w-full max-w-[358px] md:max-w-[1000px] animate-fade-in bg-transparent relative z-10 mt-6 md:mt-[47px] px-4 md:pl-5 mx-auto md:mx-0">
-      
-      {/* Header */}
-      <div className="relative mb-6 md:mb-10 flex items-start md:items-center justify-start">
-        <ButtonBack 
-          onClick={() => router.back()} 
-          isDark={isDark}
-          className="!absolute left-0 top-1 md:top-auto -ml-2" 
-        />
-        <h2 className="text-left pl-10 md:pl-16 text-2xl md:text-[40px] font-medium leading-[1.2] font-titleFont text-lightText dark:text-custom-whiteD">
-          ¿Por qué cierras tu cuenta?
-        </h2>
-      </div>
+    <div className="mx-4 mt-6 flex w-full max-w-[1000px] animate-fade-in flex-col md:mx-0 md:mt-[47px]">
 
-      {/* Lista de razones */}
-      <div className="flex flex-col gap-4 md:gap-6">
-        {reasons.map((reason, index) => (
-          <div key={index} className="flex flex-col">
-            <label
-              className={`flex cursor-pointer items-start md:items-center gap-3 md:gap-4 transition-all rounded-lg`}
-            >
-              
-              <div className="relative flex items-center justify-center shrink-0 h-6 w-6 mt-1 md:mt-0">
-                <input
-                  type="radio"
-                  name="reason"
-                  value={reason}
-                  checked={selectedReason === reason}
-                  onChange={(e) => {
-                    setSelectedReason(e.target.value);
-                    if (e.target.value !== 'Otros motivos.') setOtherReason('');
-                  }}
-                  className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0 z-20"
-                />
+      {/* Container Liquid Glass */}
+      <div className="relative z-10 w-full rounded-[32px] border border-white/20 bg-white/10 p-6 shadow-xl backdrop-blur-xl dark:bg-black/20 md:p-10">
 
-                <div className="absolute inset-0 rounded-full border-2 border-custom-blue-800 transition-all z-10
-                    peer-checked:bg-custom-blue-800 peer-checked:border-transparent
-                    dark:border-custom-whiteD dark:peer-checked:bg-custom-whiteD dark:peer-checked:border-transparent"
-                ></div>
-
-                <Check
-                  className="pointer-events-none absolute h-3.5 w-3.5 text-white dark:text-lightText opacity-0 transition-opacity duration-200 peer-checked:opacity-100 z-30"
-                  strokeWidth={3}
-                />
-              </div>
-              
-              <span className="font-textFont leading-tight font-light text-lg md:text-2xl text-custom-grayD-800 dark:text-custom-whiteD">
-                {reason}
-              </span>
-            </label>
-
-            {/* TextArea para Otros Motivos */}
-            {reason === 'Otros motivos.' && selectedReason === 'Otros motivos.' && (
-              <div className="ml-9 md:ml-10 mt-3 md:mt-4 animate-fade-in w-full">
-                <textarea
-                  value={otherReason}
-                  onChange={(e) => setOtherReason(e.target.value)}
-                  placeholder="Por favor, cuéntanos un poco más (mínimo 10 caracteres)..."
-                  className="w-full max-w-[500px] p-3 rounded-lg border-2 border-custom-gray-300 bg-transparent 
-                           text-lightText dark:text-custom-whiteD font-textFont font-light text-base md:text-lg
-                           focus:border-custom-blue-800 focus:ring-0 transition-all resize-none outline-none
-                           placeholder:text-gray-400 dark:placeholder:text-gray-500"
-                  rows={3}
-                />
-                <p className={`text-sm mt-1 transition-colors ${
-                    otherReason.length > 0 && !isOtherValid 
-                      ? 'text-errorColor dark:text-errorTextColorDark' 
-                      : 'text-gray-400'
-                  }`}
-                >
-                  {otherReason.length}/10 caracteres mínimos
-                </p>
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-
-      {/* Botón de Acción */}
-        <div className="mt-8 md:mt-10 flex justify-center md:justify-start w-full">
-            <ButtonCustom
-              title="Cerrar la cuenta"
-              onClick={handleNext}
-              disabled={isButtonDisabled}
-              // Ajustes Figma: ancho min 224px, alto fijo 42px, y quitamos padding vertical (py-3) para que respete la altura exacta
-              className={`w-full md:w-auto md:min-w-[224px] !h-[42px] !rounded-[50px] transition-all duration-200 ${buttonStyle}`}
+        {/* Header */}
+        <div className="relative mb-8 flex items-center justify-start">
+          <div className="absolute -left-2 top-0 md:-left-4">
+            <ButtonBack
+              onClick={() => router.back()}
+              isDark={isDark}
+              className="!m-0"
             />
           </div>
+
+          <h1 className="pl-12 text-left font-titleFont text-[28px] font-normal leading-tight text-atracita dark:text-white md:pl-16 md:text-[38px]">
+            ¿Por qué cierras tu cuenta?
+          </h1>
+        </div>
+
+        {/* Lista de razones */}
+        <fieldset className="flex flex-col gap-4">
+          <legend className="sr-only">Selecciona el motivo por el cual cierras tu cuenta</legend>
+          {reasons.map((reason, index) => {
+            const radioId = `reason-${index}`;
+            return (
+              <div key={index} className="flex flex-col">
+                <label
+                  htmlFor={radioId}
+                  className={`flex cursor-pointer items-start gap-3 rounded-lg md:items-center md:gap-4`}
+                >
+                  <div className="relative mt-1 flex h-6 w-6 shrink-0 items-center justify-center md:mt-0">
+                    <input
+                      type="radio"
+                      id={radioId}
+                      name="reason"
+                      value={reason}
+                      checked={selectedReason === reason}
+                      onChange={(e) => {
+                        setSelectedReason(e.target.value);
+                        if (e.target.value !== 'Otros motivos.') setOtherReason('');
+                      }}
+                      className="peer z-20 h-full w-full cursor-pointer opacity-0"
+                    />
+
+                    {/* Radio Circle Custom */}
+                    <div className="absolute inset-0 z-10 rounded-full border-2 border-custom-blue-800 transition-all peer-checked:border-transparent peer-checked:bg-custom-blue-800 dark:border-marfil-100 dark:peer-checked:bg-marfil-100"></div>
+
+                    <Check
+                      className="z-30 absolute h-3.5 w-3.5 text-white opacity-0 transition-opacity duration-200 peer-checked:opacity-100 dark:text-custom-grayD-900"
+                      strokeWidth={3}
+                    />
+                  </div>
+
+                  <span className="font-textFont text-base font-light leading-tight text-custom-grayD-800 dark:text-custom-whiteD md:text-lg">
+                    {reason}
+                  </span>
+                </label>
+
+                {/* Retention Message for Confusion */}
+                {reason === 'No entiendo muy bien cómo operar en la plataforma.' && selectedReason === reason && (
+                  <div className="ml-9 mt-3 animate-fade-in md:ml-10">
+                    <div className="flex items-start gap-3 rounded-xl bg-blue-50/10 p-4 text-sm text-custom-grayD-800 backdrop-blur-sm dark:bg-blue-900/20 dark:text-custom-whiteD">
+                      <AlertCircle className="h-5 w-5 shrink-0 text-custom-blue-800 dark:text-custom-blue-400" />
+                      <div className="flex flex-col gap-1">
+                        <span className="font-semibold">¿Podemos ayudarte?</span>
+                        <p>
+                          Nuestro equipo de soporte está listo para guiarte. Escríbenos por{' '}
+                          <a
+                            href="https://wa.me/5491112345678"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-light text-custom-blue-800 transition-all hover:font-semibold hover:underline dark:text-custom-blue-400"
+                          >
+                            WhatsApp
+                          </a>{' '}
+                          antes de irte.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* TextArea para Otros Motivos */}
+                {reason === 'Otros motivos.' && selectedReason === 'Otros motivos.' && (
+                  <div className="ml-9 mt-3 w-full animate-fade-in md:ml-10">
+                    <TextAreaContact
+                      label="Cuéntanos un poco más"
+                      name="otherReason"
+                      value={otherReason}
+                      onChange={(e) => setOtherReason(e.target.value)}
+                      rows={3}
+                      className="max-w-[500px]"
+                      textareaClassName="text-atracita dark:text-custom-whiteD"
+                      maxLength={150}
+                    />
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </fieldset>
+
+        {/* Botón de Acción */}
+        <div className="mt-8 flex w-full justify-center md:justify-start md:mt-12">
+          <Button
+            variant="action"
+            onClick={handleNext}
+            disabled={isButtonDisabled || isLoading}
+            loading={isLoading}
+            className="h-[48px] w-full rounded-full md:w-auto md:min-w-[200px]"
+          >
+            Siguiente
+          </Button>
+        </div>
+      </div>
     </div>
   );
 };

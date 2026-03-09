@@ -4,7 +4,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useSwipeable } from 'react-swipeable';
 import Image from 'next/image';
-import '../CardsCss.css';
+
 import SwipeHands from '../../animations/SwipeHands';
 import clsx from 'clsx';
 import { useSize } from '@/src/modules/shared/application/hooks/useSize';
@@ -77,7 +77,7 @@ const CaedAboutUs: React.FC<CaedAboutUsProps> = ({ cardsData }) => {
   }, []);
 
   return (
-    <div ref={sectionRef} className="relative flex h-full w-full justify-center overflow-hidden">
+    <div ref={sectionRef} className="relative flex h-full w-full justify-center">
       {showSwipeHands && (
         <div className="block md:hidden">
           <SwipeHands />
@@ -101,23 +101,41 @@ const CaedAboutUs: React.FC<CaedAboutUsProps> = ({ cardsData }) => {
           return (
             <article
               key={index}
-              className={`linear absolute cursor-pointer transition-all duration-300 ${isCurrent || isSecondCurrent ? 'z-20 scale-100 lg:z-0' : 'z-10 scale-90 blur-sm md:scale-100 lg:z-0 lg:blur-none'} ${isPrev ? '-translate-x-20 md:-translate-x-0' : ''} ${isNext ? 'translate-x-20 md:translate-x-0' : ''} ${
-                isCurrent
-                  ? 'md:absolute md:left-[18%] md:-translate-y-[10%] lg:translate-y-0'
-                  : isSecondCurrent
-                    ? 'md:right-[18%] md:-translate-y-[10%] lg:translate-y-0'
-                    : ''
-              } ${isBack1 ? 'md:left-0' : isBack2 ? 'md:right-0' : ''} lg:static`}
+              className={`linear absolute cursor-pointer transition-all duration-300 ${isCurrent || isSecondCurrent ? 'z-20 scale-100 lg:z-0' : 'z-10 scale-90 blur-sm md:scale-100 lg:z-0 lg:blur-none'} ${isPrev ? '-translate-x-20 md:-translate-x-0' : ''} ${isNext ? 'translate-x-20 md:translate-x-0' : ''} ${isCurrent
+                ? 'md:absolute md:left-[18%] md:-translate-y-[10%] lg:translate-y-0'
+                : isSecondCurrent
+                  ? 'md:right-[18%] md:-translate-y-[10%] lg:translate-y-0'
+                  : ''
+                } ${isBack1 ? 'md:left-0' : isBack2 ? 'md:right-0' : ''} lg:static`}
               style={{
                 transition: 'transform 0.3s linear, left 0.3s linear, right 0.3s linear',
               }}
             >
               <div
-                className={clsx(isClick ? 'card-active relative h-64 w-52' : 'relative h-64 w-52')}
-                onClick={() => handleToggle(index)}
+                className={clsx('relative h-64 w-52 group focus:outline-none focus:ring-2 focus:ring-azul-m-500 rounded-2xl', {
+                  'card-active': isClick,
+                })}
+                tabIndex={0}
+                role="button"
+                aria-label={`Ver más sobre ${card.title}`}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleToggle(index);
+                  }
+                }}
+                onMouseEnter={() => handleToggle(index)}
+                onMouseLeave={() => handleToggle(index)}
               >
-                <div className="card-inner h-full w-full duration-700">
-                  <div className="card-front backface-hidden absolute flex h-full w-full flex-col items-center justify-center rounded-2xl bg-white text-black shadow-lg shadow-black/50 dark:bg-gray-800 dark:text-white lg:shadow-[#012A8E80]">
+                <div
+                  className={clsx(
+                    "relative h-full w-full transition-all duration-700 [transform-style:preserve-3d]",
+                    isClick ? '[transform:rotateY(180deg)]' : 'group-hover:[transform:rotateY(180deg)]'
+                  )}
+                >
+                  {/* Front Face */}
+                  <div className="absolute h-full w-full flex flex-col items-center justify-center rounded-2xl [backface-visibility:hidden]
+                    bg-white text-black shadow-lg shadow-black/50 dark:bg-gray-800 dark:text-white lg:shadow-[#012A8E80]">
                     <Image
                       src={card.src}
                       alt={card.alt}
@@ -130,7 +148,10 @@ const CaedAboutUs: React.FC<CaedAboutUsProps> = ({ cardsData }) => {
                       {card.title}
                     </h3>
                   </div>
-                  <div className="card-back backface-hidden shadow-custom-black absolute flex h-full w-full flex-col items-center justify-center rounded-2xl bg-[#000c29] p-4 text-darkText shadow-md shadow-black/50 dark:text-darkText lg:shadow-[#012A8E80]">
+
+                  {/* Back Face */}
+                  <div className="absolute h-full w-full flex flex-col items-center justify-center rounded-2xl p-4 [backface-visibility:hidden] [transform:rotateY(180deg)]
+                    bg-[#000c29] text-darkText shadow-md shadow-black/50 dark:text-darkText lg:shadow-[#012A8E80]">
                     <RefreshCw size={25} color="white" className="absolute right-2 top-2 rotate-90" />
                     <h3 className="self-start font-textFont font-bold">{card.backTitle}</h3>
                     <p className="mt-2 font-textFont font-light">{card.backText}</p>

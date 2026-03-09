@@ -36,6 +36,7 @@ export interface StepThreeData {
   note: string;
   network?: string;
   wallet?: string;
+  message?: string;
   red_selection?: {
     value: string;
     label: string;
@@ -51,10 +52,12 @@ export interface FormData {
 export interface StepperState {
   activeStep: number;
   completedSteps: boolean[];
+  isSubmitting: boolean;
   formData: FormData;
   idTransaction: string | undefined;
   setActiveStep: (step: number) => void;
   markStepAsCompleted: (step: number) => void;
+  setStepUncompleted: (step: number) => void;
   updateFormData: (step: number, data: Partial<FormData[keyof FormData]>) => void; // Permite actualizaciones parciales
   submitAllData: (
     selectedSendingSystem: System | null,

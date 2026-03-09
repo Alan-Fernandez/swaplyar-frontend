@@ -40,9 +40,27 @@ export const metadata: Metadata = {
  * @param children - Contenido de la página renderizada.
  * @returns Estructura principal del HTML y elementos globales.
  */
+import { Open_Sans, Roboto } from 'next/font/google';
+
+const openSans = Open_Sans({
+  subsets: ['latin'],
+  variable: '--font-open-sans',
+  display: 'swap',
+  weight: ['300', '400', '500', '600', '700', '800'],
+});
+
+const roboto = Roboto({
+  subsets: ['latin'],
+  variable: '--font-roboto',
+  display: 'swap',
+  weight: ['100', '300', '400', '500', '700', '900'],
+});
+
+import { JsonLdNavigation } from '@/src/modules/shared/presentation/components/seo/JsonLdNavigation';
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className="theme-ready hydrated" suppressHydrationWarning>
+    <html lang="es" className={`${openSans.variable} ${roboto.variable} theme-ready hydrated`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -77,6 +95,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <meta name="google-site-verification" content="TDYMmlsmcxOohMXHebZJtRXZ-Y0otZk006ExVzrbPqs" />
       </head>
       <body className="theme-ready hydrated bg-custom-whiteD-200 text-lightText dark:bg-transparent dark:text-darkText">
+        <JsonLdNavigation />
         <SessionProvider>
           {/* Integración de Google Analytics */}
           <GoogleAnalytics gaId="G-PX1MMJCPQL" />

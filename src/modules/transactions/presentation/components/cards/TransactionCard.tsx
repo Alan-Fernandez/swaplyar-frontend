@@ -39,11 +39,13 @@ export function TransactionCard({ transaction, index }: TransactionCardProps) {
     <Card
       className="relative w-full max-w-[1000px] cursor-pointer overflow-hidden rounded-xl border-0 bg-custom-whiteD-500 shadow-md transition-shadow dark:bg-custom-grayD-800"
       onClick={toggleExpand}
+      role="row"
+      aria-label={`Transacción de ${montoEnviado} a ${nombreDestinatario}, estado ${transaction.finalStatus}`}
     >
-      <CardContent className="p-2.5">
-        <div className="relative">
+      <CardContent className="p-2.5" role="cell">
+        <div className="relative font-textFont">
           <div className="flex justify-between">
-            <div className="text-sm text-custom-grayD-700 dark:text-white">{fecha}</div>
+            <div className="text-sm text-custom-grayD-700 dark:text-white font-textFont">{fecha}</div>
             <div className="flex justify-end">
               <button className="text-custom-blue transition-all dark:text-[#EBE7E0]">
                 {expanded ? (
@@ -66,7 +68,7 @@ export function TransactionCard({ transaction, index }: TransactionCardProps) {
             <TransactionBadge status={transaction.finalStatus} />
           </div>
 
-          <div className={`grid grid-cols-2 px-4 pb-3 pt-7 text-sm md:text-base ${expanded ? 'hidden' : 'block'}`}>
+          <div className={`grid grid-cols-2 px-4 pb-3 pt-7 text-sm md:text-base font-textFont ${expanded ? 'hidden' : 'block'}`}>
             <div className="text-custom-grayD-800 dark:text-white">Estado de la Solicitud</div>
             <div className={`text-right text-custom-grayD-800 dark:text-white`}>
               {capitalizar(getEstadoEspanol(transaction.finalStatus))}
@@ -75,7 +77,7 @@ export function TransactionCard({ transaction, index }: TransactionCardProps) {
             <div className="text-right text-custom-grayD-800 dark:text-white">{nombreDestinatario}</div>
 
             <div className="text-custom-grayD-800 dark:text-white">Monto Enviado</div>
-            <div className="text-right text-custom-grayD-800 dark:text-white">{montoEnviado}</div>
+            <div className="text-right text-custom-grayD-800 dark:text-white" aria-label={`Monto enviado: ${montoEnviado}`}>{montoEnviado}</div>
           </div>
 
           <div onClick={(e) => e.stopPropagation()}>

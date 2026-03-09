@@ -12,46 +12,18 @@ interface textWarrantyType {
 
 export const TextWarranty = [
   {
-    text: 'En SwaplyAr, nos comprometemos a que cada cambio de divisas sea seguro y confiable. Con nuestra garantía de satisfacción, podés estar seguro de que tus operaciones se manejaran con la mayor eficiencia y cuidado. ¡Confiá en nosotros para una experiencia sin preocupaciones!',
+    text: 'En SwaplyAr, entendemos que tu tranquilidad es el pilar fundamental de cada operación. Por eso, hemos diseñado un ecosistema financiero blindado donde la transparencia y la seguridad no son solo promesas, sino garantías tangibles. Nos comprometemos a que cada cambio de divisas se ejecute bajo los más altos estándares de protección de datos y eficiencia operativa. Con nuestra Garantía de Satisfacción Total, tenés el respaldo de un equipo de expertos que supervisa cada movimiento, asegurando que tus activos se manejen con el cuidado y la precisión que merecen. ¡Elegí una experiencia financiera sin preocupaciones, respaldada por la tecnología más confiable del mercado!',
   },
   {
     title: 'Ventajas Exclusivas al Elegir SwaplyAr para tus Transacciones',
-    text: ' En SwaplyAr, no solo garantizamos seguridad total y atención personalizada en cada transacción, sino que también ofrecemos.',
-    links: {
-      link: '',
-      name: 'Beneficios Adicionales',
-    },
-  },
-  {
-    text: 'En SwaplyAr, no solo garantizamos seguridad total y atención personalizada en cada transacción, sino que también ofrecemos Beneficios Adicionales. A nuestros usuarios registrados les brindamos promociones exclusivas y cubrimos las comisiones por ti. Mientras que otros servicios aplican comisiones del 5.6% + $0.30 USD en PayPal, nosotros absorbemos esos costos para ofrecerte el mejor valor. Además, trabajamos con múltiples billeteras virtuales como',
-    links: [
-      {
-        link: '',
-        name: 'Payoneer',
-      },
-      {
-        link: '',
-        name: 'Wise',
-      },
-      {
-        link: '',
-        name: 'Pix',
-      },
-      {
-        link: '',
-        name: 'USDT',
-      },
-    ],
-  },
-  {
-    text: ' para brindarte aún más opciones y flexibilidad.',
+    text: 'En SwaplyAr, no solo garantizamos seguridad total y atención personalizada en cada transacción, sino que también ofrecemos Beneficios Adicionales. A nuestros usuarios registrados les brindamos promociones exclusivas y cubrimos las comisiones por ti. Mientras que otros servicios aplican comisiones del 5.6% + $0.30 USD en PayPal, nosotros absorbemos esos costos para ofrecerte el mejor valor. Además, trabajamos con múltiples billeteras virtuales como Payoneer, Wise, Pix, USDT para brindarte aún más opciones y flexibilidad.',
   },
 ];
 
 export const cardsData = [
   {
     src: Transacciones,
-    alt: 'Imagen de Apoyo',
+    alt: 'Transacciones directas sin intermediarios - Seguridad SwaplyAr',
     title: 'Transacciones',
     backTitle: 'Directas y Seguras',
     backText:
@@ -59,7 +31,7 @@ export const cardsData = [
   },
   {
     src: Aumeno,
-    alt: 'Imagen de Transparencia',
+    alt: 'Protección ante aumento de cotización - Garantía de Cambio',
     title: 'Aumento',
     backTitle: 'Aumento en la cotización',
     backText:
@@ -67,7 +39,7 @@ export const cardsData = [
   },
   {
     src: Caida,
-    alt: 'Imagen de Simplicidad',
+    alt: 'Blindaje contra caída de cotización - Estabilidad Financiera',
     title: 'Caída',
     backTitle: 'Caída en la cotización',
     backText:

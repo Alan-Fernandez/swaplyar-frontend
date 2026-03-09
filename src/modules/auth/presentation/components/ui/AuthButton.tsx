@@ -35,7 +35,7 @@ const ButtonAuth: React.FC<ButtonAuthProps> = ({
 
   // Clases comunes para todos los botones
   const commonClass = clsx(
-    'relative h-10.5 p-0 items-center justify-center rounded-3xl font-titleFont font-semibold text-base',
+    'relative h-10.5 p-0 items-center justify-center rounded-full font-titleFont font-semibold text-base',
     heightClass,
     textClass,
   );
@@ -71,7 +71,7 @@ const ButtonAuth: React.FC<ButtonAuthProps> = ({
     return (
       <div
         className={clsx(
-          'relative flex h-10.5 items-center justify-center rounded-3xl',
+          'relative flex h-10.5 items-center justify-center rounded-full',
           heightClass,
           textClass,
           className,

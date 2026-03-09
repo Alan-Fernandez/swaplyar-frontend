@@ -18,7 +18,10 @@ export function FooterLink({ href, label, view }: FooterLinkProps) {
     <Link href={href} {...(view ? { onClick: () => setView(view) } : {})}>
       <div className="align-center flex justify-center">
         <p
-          className={`text-[#012A8E] ${isActive && 'underline'} transition-transform duration-300 ease-in-out hover:scale-105 hover:text-buttonsLigth dark:text-buttonsExtraLigthDark dark:hover:text-buttonsLigthDark`}
+          className={`font-secondary text-[16px] transition-all duration-300 ease-in-out ${isActive
+              ? 'border-b-[1px] border-azul-m-500 [text-shadow:0_0_0.9px_currentcolor] text-azul-m-500 dark:border-azul-m-200 dark:text-azul-m-200'
+              : 'font-light text-azul-m-500 hover:[text-shadow:0_0_0.9px_currentcolor] dark:text-azul-m-200'
+            }`}
         >
           {label}
         </p>

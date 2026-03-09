@@ -34,7 +34,7 @@ const CardBlue = ({ memberCode }: { memberCode: string }) => {
       <div className="absolute left-[14px] top-[8px]">
         <Image
           src={plusRewardsCard}
-          alt="Plus Rewards Card Logo"
+          alt="Insignia de Nivel Plus Rewards: Membresía Activa"
           width={173}
           height={83}
           className="h-[83px] w-[173px] object-contain"

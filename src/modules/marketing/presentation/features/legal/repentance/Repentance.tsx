@@ -14,7 +14,7 @@ const RepentanceForm = () => {
   const { isDark } = useDarkTheme();
 
   return (
-    <div className="my-[40px] flex w-full flex-col items-center justify-center px-4 md:my-[80px] md:px-8 navbar-desktop:my-[120px] navbar-desktop:px-4">
+    <div className="mx-auto my-[40px] flex w-full max-w-[1204px] flex-col items-center justify-center px-4 md:my-[80px] md:px-8 navbar-desktop:my-[120px] navbar-desktop:px-4">
       <AnimatedBlurredCircles tope="top-[124px]" />
       <div className="flex flex-col md:gap-7">
         <div className="mx-auto mt-10 flex min-h-full w-full max-w-[506px] flex-wrap justify-center md:mt-[90px] md:hidden">
@@ -29,14 +29,15 @@ const RepentanceForm = () => {
             className={`min-w-full flex-wrap justify-center border-t-2 lg2:hidden ${isDark ? 'border-t-white' : 'border-t-buttonsLigth'}`}
           ></div>
         </div>
-        <h1 className="mx-auto max-w-[506px] text-center font-titleFont text-3.5xl font-medium leading-[120%] md:max-w-[704px] md:text-[40px]">
+        <h1 className="mx-auto max-w-[506px] text-center font-titleFont text-3xl font-normal leading-[120%] text-atracita dark:text-marfil md:max-w-[704px] md:text-[38px]">
           Solicita tu reembolso de forma rápida y sencilla
         </h1>
-        <p className="mx-auto max-w-[679px] text-center font-textFont font-light lg2:max-w-[792px]">
+        <p className="mx-auto max-w-[679px] text-center font-textFont text-base font-light text-atracita dark:text-marfil lg:text-xl lg2:max-w-[792px]">
           Completa los datos requeridos con precisión para iniciar tu solicitud de reembolso. Procesaremos tu pedido de
-          forma segura y devolveremos el dinero a la cuenta de origen de manera eficiente y sin complicaciones.
+          forma segura y devolveremos el dinero a la cuenta de origen. El tiempo estimado de reintegro es de{' '}
+          <strong>24 a 48 hs</strong> hábiles.
         </p>
-        <p className="mt-2 w-full text-center font-textFont font-light md:mb-2 md:text-xl lg2:mx-auto lg2:max-w-[637px]">
+        <p className="mt-2 w-full text-center font-textFont text-base font-normal text-atracita dark:text-marfil md:mb-2 md:text-xl lg2:mx-auto lg2:max-w-[637px]">
           Introduce los datos exactamente como aparecen en el email recibido.
         </p>
       </div>

@@ -97,9 +97,8 @@ export default function SystemSelect({ systems, selectedSystem, onSystemSelect, 
             <li
               key={system.id}
               onClick={() => !system.isDisabled && handleOptionClick(system)}
-              className={`scrollable-list my-2 flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full py-1 font-textFont ${system.isDisabled ? '!cursor-not-allowed opacity-50' : ''} ${isDark ? 'text-custom-grayD hover:bg-custom-grayD-700' : 'text-inputLight hover:bg-custom-whiteD-500'} ${
-                selectedSystem?.id === system.id ? (isDark ? 'bg-custom-grayD-700' : 'bg-custom-whiteD-500') : ''
-              } `}
+              className={`scrollable-list my-2 flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full py-1 font-textFont ${system.isDisabled ? '!cursor-not-allowed opacity-50' : ''} ${isDark ? 'text-custom-grayD hover:bg-custom-grayD-700' : 'text-inputLight hover:bg-custom-whiteD-500'} ${selectedSystem?.id === system.id ? (isDark ? 'bg-custom-grayD-700' : 'bg-custom-whiteD-500') : ''
+                } `}
             >
               <Image
                 src={isDark ? system.logoDark : system.logo}

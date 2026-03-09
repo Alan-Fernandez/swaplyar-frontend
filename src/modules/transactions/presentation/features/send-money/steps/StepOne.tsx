@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, memo } from 'react';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
-import ArrowUp from '@/src/modules/shared/presentation/components/icons/ArrowUp/ArrowUp';
 //stores
 import { useStepperStore } from '@/src/modules/transactions/application/stores/stateStepperStore';
 import useWalletStore from '@/src/modules/wallet/application/stores/useWalletStore';
@@ -8,13 +7,13 @@ import useWalletStore from '@/src/modules/wallet/application/stores/useWalletSto
 import { CountryOption } from '@/src/modules/transactions/domain/types/request/request';
 //comonents y otros
 import { Controller, useForm, useWatch } from 'react-hook-form';
-import SelectBoolean from '../../search-request/form/inputs/SelectBoolean';
+import Toggle from '@/src/modules/shared/presentation/components/ui/Toggle/Toggle';
 import SelectCountry from '../../search-request/form/inputs/SelectCountry';
 import CustomInput from '@/src/modules/shared/presentation/components/ui/Input/CustomInput';
 import { validatePhoneNumber } from '@/src/modules/shared/infrastructure/utils/validatePhoneNumber';
 import { defaultCountryOptions } from '@/src/modules/shared/infrastructure/constants/defaultCountryOptions';
-import AuthButton from '@/src/modules/auth/presentation/components/ui/AuthButton';
-import clsx from 'clsx';
+import { Button, LoaderSvg } from '@/src/modules/shared/presentation/components/ui/Button';
+import PopUp from '@/src/modules/shared/presentation/components/ui/PopUp/PopUp';
 
 interface FormData {
   first_name: string;
@@ -46,6 +45,7 @@ const StepOne = ({ blockAll }: { blockAll: boolean }) => {
     updateOneStep,
     idTransaction,
     setIdTransaction,
+    setStepUncompleted,
   } = useStepperStore((s) => ({
     markStepAsCompleted: s.markStepAsCompleted,
     setActiveStep: s.setActiveStep,
@@ -56,8 +56,16 @@ const StepOne = ({ blockAll }: { blockAll: boolean }) => {
     updateOneStep: s.updateOneStep,
     idTransaction: s.idTransaction,
     setIdTransaction: s.setIdTransaction,
+    setStepUncompleted: s.setStepUncompleted,
   }));
   const { isDark } = useDarkTheme();
+
+  // Auto-invalidation logic: if the form is invalid but marked as completed, unmark it.
+  useEffect(() => {
+    if (!isValid && completedSteps[0]) {
+      setStepUncompleted(0);
+    }
+  }, [isValid, completedSteps, setStepUncompleted]);
 
   const [initialValues, setInitialValues] = useState<FormData | null>(null);
 
@@ -79,11 +87,11 @@ const StepOne = ({ blockAll }: { blockAll: boolean }) => {
       own_account,
     };
 
-    setValue('first_name', first_name);
-    setValue('last_name', last_name);
-    setValue('calling_code', finalCallingCode);
-    setValue('phone', phone);
-    setValue('email', email);
+    setValue('first_name', first_name, { shouldValidate: !!first_name });
+    setValue('last_name', last_name, { shouldValidate: !!last_name });
+    setValue('calling_code', finalCallingCode, { shouldValidate: !!finalCallingCode });
+    setValue('phone', phone, { shouldValidate: !!phone });
+    setValue('email', email, { shouldValidate: !!email });
     setValue('own_account', own_account);
 
     setInitialValues(newValues);
@@ -96,28 +104,19 @@ const StepOne = ({ blockAll }: { blockAll: boolean }) => {
     }
   }, [selectedWallet, setValue, updateFormData]);
 
-  const [loading, setLoading] = useState(false);
 
-  const onSubmit = async (data: FormData) => {
-    setLoading(true);
+
+
+  const onSubmit = (data: FormData) => {
+    // Actualizamos el estado local del stepper
     updateFormData(0, data);
 
-    if (idTransaction) {
-      updateOneStep(idTransaction);
-      markStepAsCompleted(0);
-      setActiveStep(1);
-    } else {
-      const responseData = await submitOneStep();
+    // Marcamos el paso como completado y avanzamos
+    markStepAsCompleted(0);
+    setActiveStep(1);
 
-      if (responseData) {
-        setIdTransaction(responseData.transaction_id);
-        markStepAsCompleted(0);
-        setActiveStep(1);
-        setLoading(false);
-      } else {
-        console.error('No se pudo completar el envío de los datos');
-      }
-    }
+    // NOTA: Se eliminaron las llamadas al backend (submitOneStep/updateOneStep)
+    // requerimiento del usuario: "no se envía información hasta que el usuario le de al botón de enviar"
   };
 
   const deepEqual = useCallback((obj1: any, obj2: any): boolean => {
@@ -137,8 +136,8 @@ const StepOne = ({ blockAll }: { blockAll: boolean }) => {
     [initialValues, formValues, deepEqual],
   );
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-2.5">
-      <div className="mx-0 grid grid-cols-1 gap-2 sm:mx-0 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-2">
+    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+      <div className="mx-0 grid grid-cols-1 gap-4 sm:mx-0 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-4">
         <CustomInput
           label="Nombre"
           type="text"
@@ -192,7 +191,7 @@ const StepOne = ({ blockAll }: { blockAll: boolean }) => {
           }}
           error={errors.email?.message}
         />
-        <div className="relative order-4 flex w-full flex-col">
+        <div className="relative z-30 order-4 flex w-full flex-col">
           <Controller
             name="calling_code"
             control={control}
@@ -225,82 +224,50 @@ const StepOne = ({ blockAll }: { blockAll: boolean }) => {
                   errors={fieldState.error ? { [field.name]: fieldState.error } : {}}
                   textColor={['lightText', 'lightText']}
                   classNames="pl-4 w-full"
+                  disabled={blockAll}
                 />
               </CustomInput>
             )}
           />
         </div>
+
         {!selectedWallet && (
           <>
-            <div className="order-6 flex w-full flex-col items-center justify-center sm-phone:col-span-2">
+            <div className="order-6 flex w-full flex-col items-end justify-end sm-phone:col-span-2">
               <Controller
                 name="own_account"
                 control={control}
-                defaultValue={'Seleccione una opción'}
-                rules={{
-                  required: 'Este campo es obligatorio',
-                }}
-                render={({ field, fieldState }) => (
-                  <SelectBoolean
-                    blockAll={blockAll}
-                    selectedOption={field.value}
-                    setSelectedOption={(option) => {
-                      console.log('🔍 Valor recibido de SelectBoolean:', option);
-                      field.onChange(option);
-                    }}
-                    errors={fieldState.error ? { [field.name]: fieldState.error } : {}}
-                  />
+                defaultValue={'false'}
+                render={({ field }) => (
+                  <div className="flex items-center gap-3">
+                    <span className="font-textFont text-sm text-atracita-700 dark:text-marfil-200">
+                      ¿Se transfiere a una cuenta propia?
+                    </span>
+                    <Toggle
+                      checked={field.value === 'true'}
+                      onChange={(checked) => {
+                        field.onChange(checked ? 'true' : 'false');
+                      }}
+                      disabled={blockAll}
+                    />
+                  </div>
                 )}
               />
             </div>
           </>
         )}
       </div>
-      <div className="flex justify-end">
-        {completedSteps[0] ? (
-          hasChanges ? (
-            <AuthButton
-              label="Siguiente"
-              type="submit"
-              isDark={isDark}
-              loading={loading}
-              disabled={!isValid || blockAll}
-              className="w-full sm:max-w-[344px]"
-            />
-          ) : (
-            <button
-              className="group flex items-center justify-center gap-1 font-textFont text-base text-lightText underline dark:text-darkText"
-              type="submit"
-              disabled={blockAll}
-            >
-              Tratar
-              <div
-                className={clsx(
-                  'flex h-5 w-5 items-center justify-center rounded-full border-lightText transition-all duration-300 sm:h-[30px] sm:w-[30px]',
-                  isDark
-                    ? 'group-bg-[#414244]'
-                    : 'group-bg-custom-whiteD-900 group-hover:bg-buttonsLigth group-focus:shadow-[0_4px_4px_rgba(1,42,142,0.3)]',
-                )}
-              >
-                <ArrowUp
-                  className={clsx(
-                    'h-4 w-4 transition-colors duration-300 sm:h-6 sm:w-6',
-                    isDark ? 'group-text-[#414244]' : 'group-text-[#012a8e] group-hover:text-[#FCFBFA]',
-                  )}
-                />
-              </div>
-            </button>
-          )
-        ) : (
-          <AuthButton
-            label="Siguiente"
-            type="submit"
-            isDark={isDark}
-            loading={loading}
-            disabled={!isValid || blockAll}
-            className="w-full sm:max-w-[344px]"
-          />
-        )}
+      <div className="flex w-full">
+        <Button
+          type="submit"
+          variant="action"
+          size="lg"
+          disabled={!isValid || blockAll}
+          className="h-[45px] w-full rounded-full text-lg md:h-[48px] md:text-lg lg:text-xl"
+          title="Continuar al paso de Información del Destinatario"
+        >
+          Siguiente
+        </Button>
       </div>
     </form>
   );

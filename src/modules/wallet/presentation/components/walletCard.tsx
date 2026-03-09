@@ -36,19 +36,18 @@ export default function ReusableWalletCard({
   const isFav = isFavorite ? isFavorite(accountId) : false;
 
   return (
-    <div className="group w-full cursor-default space-y-6 rounded-md py-3 transition-colors hover:bg-custom-whiteD-800 dark:hover:bg-custom-grayD-700/50">
+    <div className="group w-full cursor-default space-y-6 rounded-md py-3 transition-colors hover:bg-black/5 dark:hover:bg-white/5">
       {details.map((group, index) => (
         <div key={index} className="grid grid-cols-[1fr_auto] items-center gap-2 sm:gap-6">
           <div
-            className={`grid w-full grid-cols-1 ${
-              group.length === 2
+            className={`grid w-full grid-cols-1 ${group.length === 2
                 ? 'sm:grid-cols-2'
                 : group.length === 3
                   ? 'sm:grid-cols-3'
                   : group.length === 4
                     ? 'sm:grid-cols-4'
                     : ''
-            } gap-y-3 sm:gap-x-4`}
+              } gap-y-3 sm:gap-x-4`}
           >
             {group.map((item, i) => {
               const isTitularField = item.label === 'Titular' || item.label === 'Red';
@@ -64,9 +63,8 @@ export default function ReusableWalletCard({
                       aria-label={isFav ? 'Quitar de favoritos' : 'Agregar a favoritos'}
                     >
                       <Star
-                        className={`size-6 ${
-                          isFav ? 'fill-yellow-400 text-yellow-400' : 'text-gray-400 dark:text-gray-500'
-                        }`}
+                        className={`size-6 ${isFav ? 'fill-yellow-400 text-yellow-400' : 'text-gray-400 dark:text-gray-500'
+                          }`}
                         strokeWidth={1.5}
                       />
                     </button>

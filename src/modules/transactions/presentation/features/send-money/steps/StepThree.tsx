@@ -1,13 +1,11 @@
-import ArrowUp from '@/src/modules/shared/presentation/components/icons/ArrowUp/ArrowUp';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { useStepperStore } from '@/src/modules/transactions/application/stores/stateStepperStore';
 import { memo, useEffect, useMemo, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { useSystemStore } from '@/src/modules/transactions/application/stores/useSystemStore';
 import dynamic from 'next/dynamic';
-import AuthButton from '@/src/modules/auth/presentation/components/ui/AuthButton';
+import { Button, LoaderSvg } from '@/src/modules/shared/presentation/components/ui/Button';
 import NETWORKS_DATA from '@/src/modules/shared/presentation/components/ui/PopUp/networksData';
-import clsx from 'clsx';
 import PopUp from '@/src/modules/shared/presentation/components/ui/PopUp/PopUp';
 
 const StepThreeGeneral = dynamic(() => import('../../search-request/form/steps/stepsThreeOptions/StepThreeGeneral'));
@@ -37,8 +35,16 @@ const StepThree = ({ blockAll }: { blockAll: boolean }) => {
     getValues,
     watch,
   } = useForm<FormData>({ mode: 'onChange' });
-  const { markStepAsCompleted, setActiveStep, formData, updateFormData, completedSteps } = useStepperStore();
+  const { markStepAsCompleted, setActiveStep, formData, updateFormData, completedSteps, setStepUncompleted } =
+    useStepperStore();
   const { isDark } = useDarkTheme();
+
+  // Auto-invalidation logic: if the form is invalid but marked as completed, unmark it.
+  useEffect(() => {
+    if (!isValid && completedSteps[2]) {
+      setStepUncompleted(2);
+    }
+  }, [isValid, completedSteps, setStepUncompleted]);
 
   const [initialValues, setInitialValues] = useState<FormData | null>(null);
   const [previewImages, setPreviewImages] = useState<string[]>([]);
@@ -65,8 +71,8 @@ const StepThree = ({ blockAll }: { blockAll: boolean }) => {
     const sendAmountValue = sendAmount || '0';
     const receiveAmountValue = receiveAmount || '0';
 
-    setValue('send_amount', sendAmountValue, { shouldValidate: true });
-    setValue('receive_amount', receiveAmountValue, { shouldValidate: true });
+    setValue('send_amount', sendAmountValue, { shouldValidate: !!sendAmountValue });
+    setValue('receive_amount', receiveAmountValue, { shouldValidate: !!receiveAmountValue });
 
     setValue('pay_email', '');
     setValue('proof_of_payment', proof_of_payment);
@@ -78,13 +84,13 @@ const StepThree = ({ blockAll }: { blockAll: boolean }) => {
         label: 'Tron (TRC20)',
         image: NETWORKS_DATA.tron.image,
       };
-      setValue('red_selection', defaultRedSelection, { shouldValidate: true });
+      setValue('red_selection', defaultRedSelection, { shouldValidate: !!defaultRedSelection });
 
       const networkKey = defaultRedSelection.value as keyof typeof NETWORKS_DATA;
       const networkData = NETWORKS_DATA[networkKey];
       if (networkData) {
-        setValue('network', networkData.name, { shouldValidate: true });
-        setValue('wallet', networkData.wallet, { shouldValidate: true });
+        setValue('network', networkData.name, { shouldValidate: !!networkData.name });
+        setValue('wallet', networkData.wallet, { shouldValidate: !!networkData.wallet });
       }
     }
 
@@ -308,56 +314,24 @@ const StepThree = ({ blockAll }: { blockAll: boolean }) => {
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
       {renderSelectedSystem()}
 
-      <div className="flex justify-end">
-        {completedSteps[2] ? (
-          hasChanges ? (
-            <>
-              <AuthButton
-                label="Ya realicé el pago"
-                type="submit"
-                isDark={isDark}
-                loading={loading}
-                disabled={storedFiles.length < 1}
-                className="w-full sm:max-w-[300px]"
-              />
-            </>
-          ) : (
-            <>
-              <button
-                className="group flex items-center justify-center gap-1 font-textFont text-base text-lightText underline dark:text-darkText"
-                type="submit"
-                disabled={blockAll}
-              >
-                Tratar
-                <div
-                  className={clsx(
-                    'flex h-5 w-5 items-center justify-center rounded-full border-lightText transition-all duration-300 sm:h-[30px] sm:w-[30px]',
-                    isDark
-                      ? 'group-bg-[#414244]'
-                      : 'group-bg-custom-whiteD-900 group-hover:bg-buttonsLigth group-focus:shadow-[0_4px_4px_rgba(1,42,142,0.3)]',
-                  )}
-                >
-                  <ArrowUp
-                    className={clsx(
-                      'h-4 w-4 transition-colors duration-300 sm:h-6 sm:w-6',
-                      isDark ? 'group-text-[#414244]' : 'group-text-[#012a8e] group-hover:text-[#FCFBFA]',
-                    )}
-                  />
-                </div>
-              </button>
-            </>
-          )
+      <div className="flex w-full">
+        {loading ? (
+          <div className="w-full flex justify-center items-center h-[45px] md:h-[48px]">
+            <div className="h-[38px] w-[38px] md:h-[45px] md:w-[45px] lg:h-[48px] lg:w-[48px] text-azul-m-500 dark:text-azul-m-200">
+              <LoaderSvg />
+            </div>
+          </div>
         ) : (
-          <>
-            <AuthButton
-              label="Ya realicé el pago"
-              type="submit"
-              isDark={isDark}
-              loading={loading}
-              disabled={storedFiles.length < 1}
-              className="w-full sm:max-w-[300px]"
-            />
-          </>
+          <Button
+            type="submit"
+            variant="action"
+            size="lg"
+            disabled={storedFiles.length < 1 || !isValid || blockAll}
+            className="h-[45px] w-full rounded-full text-lg md:h-[48px] md:text-lg lg:text-xl"
+            title="Confirmar que el pago ha sido realizado y adjuntar comprobante"
+          >
+            Ya realicé el pago
+          </Button>
         )}
       </div>
     </form>

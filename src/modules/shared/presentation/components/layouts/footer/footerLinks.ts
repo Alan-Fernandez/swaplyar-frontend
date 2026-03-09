@@ -15,12 +15,13 @@ interface SocialLink {
 
 export const footerLinks = {
   registro: [
-    // { href: '/es/iniciar-sesion-o-registro', label: 'Iniciar Sesión' },
-    // { href: '/es/registro', label: 'Registrarse'},
+    { href: '/es/iniciar-sesion', label: 'Iniciar sesión' },
+    { href: '/es/registro', label: 'Registrarse' },
     { href: '/es/programa-de-fidelizacion', label: 'Programa de Fidelización' },
   ] as FooterLink[],
   normativa: [
     { href: '/es/garantia', label: 'Garantía' },
+    { href: '/es/politica-de-privacidad', label: 'Política de Privacidad' },
     { href: '/es/terminos-y-condiciones/tyc-swaplyar', label: 'Términos y Condiciones' },
     { href: '/es/terminos-y-condiciones/tyc-plus-rewards', label: 'T&C Plus Rewards' },
   ] as FooterLink[],

@@ -1,7 +1,9 @@
 'use client';
 import React from 'react';
+import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
+import { cn } from '@/src/modules/shared/infrastructure/utils/utils';
 
-interface AuthTextareaProps {
+interface TextAreaContactProps {
   label: string;
   name: string;
   value?: string;
@@ -13,9 +15,11 @@ interface AuthTextareaProps {
   disabled?: boolean;
   rows?: number;
   className?: string;
+  textareaClassName?: string;
+  maxLength?: number;
 }
 
-const AuthTextarea: React.FC<AuthTextareaProps> = ({
+const TextAreaContact: React.FC<TextAreaContactProps> = ({
   label,
   name,
   value,
@@ -26,59 +30,110 @@ const AuthTextarea: React.FC<AuthTextareaProps> = ({
   validation,
   disabled = false,
   rows = 5,
-  className,
+  className = '',
+  textareaClassName = '',
+  maxLength,
 }) => {
   const [isFocused, setIsFocused] = React.useState(false);
+  const [internalValue, setInternalValue] = React.useState('');
   const inputProps = register ? register(name, validation) : {};
+  const { isDark } = useDarkTheme();
+
+  const hasValue = !!value || !!defaultValue || !!internalValue;
+  const showError = error && !isFocused;
+  const isLabelFloating = isFocused || hasValue || !!showError;
 
   return (
-    <div className="relative w-full">
-      <textarea
-        name={name}
-        rows={rows}
-        defaultValue={defaultValue}
-        value={value}
-        disabled={disabled}
-        {...inputProps}
-        onChange={(e) => {
-          onChange?.(e);
-          if (inputProps.onChange) inputProps.onChange(e);
-        }}
-        onFocus={() => setIsFocused(true)}
-        onBlur={(e) => setIsFocused(e.target.value !== '')}
-        className={[
-          `peer w-full resize-none rounded-2xl border bg-custom-whiteD-200 p-3 pt-5 font-titleFont text-lightText dark:bg-transparent dark:text-custom-whiteD-200 ${className}`,
-          error
-            ? '!border-errorColor text-errorColor hover:!border-errorColor focus:!border-errorColor focus:!ring-errorColor'
-            : 'border-inputLightDisabled hover:border-inputLight focus:border-inputLight dark:border-custom-whiteD-200 dark:hover:border-custom-whiteD-200 dark:focus:border-custom-whiteD-200',
-        ]
-          .filter(Boolean)
-          .join(' ')}
-      />
+    <div className={cn('relative w-full', className)}>
+      <div
+        className={cn(
+          // Base styles
+          'flex w-full rounded-2xl border transition-all duration-200 backdrop-blur-sm h-full',
+          // Padding logic
+          'px-2 py-2',
 
-      <label
-        htmlFor={name}
-        className={[
-          'absolute left-3 px-1 font-textFont transition-all duration-200 ease-in-out',
-          isFocused || value || defaultValue
-            ? 'top-[-0.6rem] bg-custom-whiteD-200 text-[12px] opacity-100 dark:bg-custom-grayD-900'
-            : 'top-3 text-[14px]',
-          'text-inputLightDisabled peer-hover:text-inputLight peer-focus:text-inputLightDisabled dark:text-inputLightDisabled peer-hover:dark:text-custom-whiteD-200 peer-focus:dark:text-custom-whiteD-200',
-          error && '!text-errorColor',
-        ]
-          .filter(Boolean)
-          .join(' ')}
+          // LIQUID GLASS & KIGEN COLORS (Default State)
+          'border-azul-m-500/40', // Light mode
+          'dark:border-azul-m-200/40', // Dark mode
+
+          // Hover State
+          'hover:border-azul-m-500', // Light
+          'dark:hover:border-azul-m-200', // Dark
+
+          // Focus State (via focus-within on container)
+          'focus-within:border-azul-m-500 focus-within:ring-1 focus-within:ring-azul-m-500/50', // Light
+          'dark:focus-within:border-azul-m-200 dark:focus-within:ring-1 dark:focus-within:ring-azul-m-200/50', // Dark
+
+          // Error State
+          showError && 'border-red-500 focus-within:border-red-500 focus-within:ring-red-500/50 dark:border-red-500',
+
+          // Disabled State
+          disabled && 'opacity-50 cursor-not-allowed bg-gray-100 dark:bg-gray-800'
+        )}
       >
-        {label}
-      </label>
+        <textarea
+          name={name}
+          maxLength={maxLength}
+          rows={rows}
+          defaultValue={defaultValue}
+          value={value}
+          disabled={disabled}
+          id={name}
+          {...inputProps}
+          onChange={(e) => {
+            setInternalValue(e.target.value);
+            onChange?.(e);
+            if (inputProps.onChange) inputProps.onChange(e);
+          }}
+          onFocus={() => setIsFocused(true)}
+          onBlur={(e) => {
+            setInternalValue(e.target.value);
+            setIsFocused(e.target.value !== '');
+          }}
+          className={cn(
+            'peer flex-1 resize-none border-none bg-transparent px-2 font-textFont focus:outline-none focus:ring-0',
+            'text-custom-dark placeholder:text-inputLightDisabled', // Light
+            'dark:text-custom-whiteD-200 dark:placeholder:text-placeholderDark', // Dark
+            'mt-2', // Space for floating label
+            textareaClassName
+          )}
+        />
 
-      {error && (
-        <span className="absolute left-3 top-[-0.6rem] bg-custom-whiteD-200 px-1 text-sm text-errorColor dark:bg-custom-grayD-900">
-          {error}
-        </span>
-      )}
+        <label
+          htmlFor={name}
+          className={cn(
+            'pointer-events-none absolute px-1 font-textFont font-light transition-all duration-200 ease-in-out',
+            // Position Logic
+            isLabelFloating
+              ? '-top-2 left-3 text-[12px] opacity-100'
+              : 'top-4 left-3 text-[14px]', // Initial position
+
+            // Base Color (Default)
+            'text-azul-m-500 dark:text-marfil-200',
+
+            // Floating Color
+            isLabelFloating && 'text-azul-m-500 dark:text-azul-m-200',
+
+            // Background to cover border when floating
+            isLabelFloating && 'bg-marfil-50 dark:bg-[#1A1A1A] rounded-full',
+
+            // Error Color
+            showError && 'text-red-500 dark:text-red-500',
+
+            // Hover/Focus Interactions matches CustomInput
+            !showError && !isLabelFloating && 'peer-hover:text-azul-m-500 peer-focus:text-azul-m-500 dark:peer-hover:text-custom-whiteD-200'
+          )}
+        >
+          {showError ? error : label}
+        </label>
+        {maxLength && (
+          <div className="absolute bottom-2 right-2 text-xs text-custom-grayD-500 dark:text-custom-grayD-300 pointer-events-none">
+            {(value?.length || internalValue.length)} / {maxLength}
+          </div>
+        )}
+      </div>
     </div>
   );
 };
 
-export default AuthTextarea;
+export default TextAreaContact;

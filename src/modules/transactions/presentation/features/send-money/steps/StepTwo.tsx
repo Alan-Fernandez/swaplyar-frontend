@@ -8,10 +8,8 @@ import { useStepperStore } from '@/src/modules/transactions/application/stores/s
 import { useSystemStore } from '@/src/modules/transactions/application/stores/useSystemStore';
 import useWalletStore from '@/src/modules/wallet/application/stores/useWalletStore';
 import { StepTwoData } from '@/src/modules/transactions/domain/types/stepperStoretypes';
-import clsx from 'clsx';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
-import AuthButton from '@/src/modules/auth/presentation/components/ui/AuthButton';
-import ArrowUp from '@/src/modules/shared/presentation/components/icons/ArrowUp/ArrowUp';
+import { Button, LoaderSvg } from '@/src/modules/shared/presentation/components/ui/Button';
 
 // Carga diferida de los sub-formularios
 const StepTwoBank = dynamic(() => import('../../search-request/form/steps/stepsTwoOptions/StepTwoBank'));
@@ -33,10 +31,19 @@ const StepTwo = ({ blockAll }: { blockAll: boolean }) => {
     reset,
   } = useForm<StepTwoData>({ mode: 'onChange' });
 
-  const { markStepAsCompleted, setActiveStep, formData, updateFormData, completedSteps } = useStepperStore();
+  const { markStepAsCompleted, setActiveStep, formData, updateFormData, completedSteps, setStepUncompleted } =
+    useStepperStore();
   const { selectedReceivingSystem } = useSystemStore();
   const { selectedWallet } = useWalletStore();
   const { isDark } = useDarkTheme();
+
+  // Auto-invalidation logic: if the form is invalid but marked as completed, unmark it.
+  useEffect(() => {
+    if (!isValid && completedSteps[1]) {
+      setStepUncompleted(1);
+    }
+  }, [isValid, completedSteps, setStepUncompleted]);
+
   //agregué el useState para initialValues
   const [loading, setLoading] = useState(false);
   const [initialValues, setInitialValues] = useState<StepTwoData | null>(null);
@@ -50,44 +57,47 @@ const StepTwo = ({ blockAll }: { blockAll: boolean }) => {
 
     // 3. Si no hay una billetera seleccionada, manejamos el caso de "cuenta propia"
     if (!detail) {
-      if (formData.stepOne?.own_account === 'SI') {
-        setValue('receiver_first_name', formData.stepOne.first_name, { shouldValidate: true });
-        setValue('receiver_last_name', formData.stepOne.last_name, { shouldValidate: true });
+      if (formData.stepOne?.own_account === 'true') {
+        setValue('receiver_first_name', formData.stepOne.first_name, { shouldValidate: !!formData.stepOne.first_name });
+        setValue('receiver_last_name', formData.stepOne.last_name, { shouldValidate: !!formData.stepOne.last_name });
+      } else {
+        setValue('receiver_first_name', formData.stepTwo?.receiver_first_name || '', { shouldValidate: !!formData.stepTwo?.receiver_first_name });
+        setValue('receiver_last_name', formData.stepTwo?.receiver_last_name || '', { shouldValidate: !!formData.stepTwo?.receiver_last_name });
       }
-      return; // Salimos si no hay billetera seleccionada
+      return;
     }
 
     // 4. Si hay una billetera, rellenamos los campos desde el objeto 'detail'
-    setValue('receiver_first_name', detail.firstName || '', { shouldValidate: true });
-    setValue('receiver_last_name', detail.lastName || '', { shouldValidate: true });
+    setValue('receiver_first_name', detail.firstName || '', { shouldValidate: !!detail.firstName });
+    setValue('receiver_last_name', detail.lastName || '', { shouldValidate: !!detail.lastName });
 
     switch (selectedWallet.type) {
       case 'bank':
-        setValue('transfer_identification', detail.sendMethodValue || '', { shouldValidate: true });
-        setValue('re_transfer_identification', detail.sendMethodValue || '', { shouldValidate: true });
-        setValue('tax_identification', detail.documentValue || '', { shouldValidate: true });
-        setValue('name_of_bank', detail.bankName || '', { shouldValidate: true });
+        setValue('transfer_identification', detail.sendMethodValue || '', { shouldValidate: !!detail.sendMethodValue });
+        setValue('re_transfer_identification', detail.sendMethodValue || '', { shouldValidate: !!detail.sendMethodValue });
+        setValue('tax_identification', detail.documentValue || '', { shouldValidate: !!detail.documentValue });
+        setValue('name_of_bank', detail.bankName || '', { shouldValidate: !!detail.bankName });
         break;
 
       case 'virtual_bank':
-        setValue('bank_email', detail.emailAccount || '', { shouldValidate: true });
-        setValue('re_enter_bank_email', detail.emailAccount || '', { shouldValidate: true });
+        setValue('bank_email', detail.emailAccount || '', { shouldValidate: !!detail.emailAccount });
+        setValue('re_enter_bank_email', detail.emailAccount || '', { shouldValidate: !!detail.emailAccount });
         break;
 
       case 'receiver_crypto':
-        setValue('usdt_direction', detail.wallet || '', { shouldValidate: true });
-        setValue('re_enter_usdt_direction', detail.wallet || '', { shouldValidate: true });
+        setValue('usdt_direction', detail.wallet || '', { shouldValidate: !!detail.wallet });
+        setValue('re_enter_usdt_direction', detail.wallet || '', { shouldValidate: !!detail.wallet });
         setValue('red_selection', {
           value: detail.network || '',
           label: detail.network?.toUpperCase() || '',
           image: <></>, // Puedes dejar esto o quitarlo si no lo usas
-        });
+        }, { shouldValidate: !!detail.network });
         break;
 
       case 'pix':
-        setValue('pixId', detail.pixKey || '', { shouldValidate: true });
-        setValue('pixKey', detail.pixValue || '', { shouldValidate: true });
-        setValue('individual_tax_id', detail.cpf || '', { shouldValidate: true });
+        setValue('pixId', detail.pixKey || '', { shouldValidate: !!detail.pixKey });
+        setValue('pixKey', detail.pixValue || '', { shouldValidate: !!detail.pixValue });
+        setValue('individual_tax_id', detail.cpf || '', { shouldValidate: !!detail.cpf });
         break;
     }
   }, [selectedWallet, formData.stepOne, setValue, reset, formData.stepTwo]);
@@ -202,50 +212,24 @@ const StepTwo = ({ blockAll }: { blockAll: boolean }) => {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
       {renderSelectedSystem()}
-      <div className="flex justify-end">
-        {completedSteps[1] ? (
-          hasChanges ? (
-            <AuthButton
-              label="Siguiente"
-              type="submit"
-              isDark={isDark}
-              loading={loading}
-              disabled={!isValid || blockAll}
-              className="w-full sm:max-w-[344px]"
-            />
-          ) : (
-            <button
-              className="group flex items-center justify-center gap-1 font-textFont text-base text-lightText underline dark:text-darkText"
-              type="submit"
-              disabled={blockAll}
-            >
-              Tratar
-              <div
-                className={clsx(
-                  'flex h-5 w-5 items-center justify-center rounded-full border-lightText transition-all duration-300 sm:h-[30px] sm:w-[30px]',
-                  isDark
-                    ? 'group-bg-[#414244]'
-                    : 'group-bg-custom-whiteD-900 group-hover:bg-buttonsLigth group-focus:shadow-[0_4px_4px_rgba(1,42,142,0.3)]',
-                )}
-              >
-                <ArrowUp
-                  className={clsx(
-                    'h-4 w-4 transition-colors duration-300 sm:h-6 sm:w-6',
-                    isDark ? 'group-text-[#414244]' : 'group-text-[#012a8e] group-hover:text-[#FCFBFA]',
-                  )}
-                />
-              </div>
-            </button>
-          )
+      <div className="flex w-full">
+        {loading ? (
+          <div className="w-full flex justify-center items-center h-[45px] md:h-[48px]">
+            <div className="h-[38px] w-[38px] md:h-[45px] md:w-[45px] lg:h-[48px] lg:w-[48px] text-azul-m-500 dark:text-azul-m-200">
+              <LoaderSvg />
+            </div>
+          </div>
         ) : (
-          <AuthButton
-            label="Siguiente"
+          <Button
             type="submit"
-            isDark={isDark}
-            loading={loading}
+            variant="action"
+            size="lg"
             disabled={!isValid || blockAll}
-            className="w-full sm:max-w-[344px]"
-          />
+            className="h-[45px] w-full rounded-full text-lg md:h-[48px] md:text-lg lg:text-xl"
+            title="Continuar al paso de Información de Pago"
+          >
+            Siguiente
+          </Button>
         )}
       </div>
     </form>

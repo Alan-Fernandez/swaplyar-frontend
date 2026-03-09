@@ -1,4 +1,5 @@
-import ShortButton from '@/src/modules/shared/presentation/components/ui/NewButtons/ShortButton';
+import { Button } from '@/src/modules/shared/presentation/components/ui/Button';
+import Link from 'next/link';
 
 export default function VerifyAccount() {
   return (
@@ -11,7 +12,12 @@ export default function VerifyAccount() {
         adicionales en tu solicitud.
       </p>
       {/*modificar button por el shortbutton    */}
-      <ShortButton text="Verificar ahora" href="/es/auth/plus-rewards" fondoOscuro={true} />
+      {/*modificar button por el shortbutton    */}
+      <Link href="/es/auth/plus-rewards" className="w-full flex justify-center">
+        <Button variant="action" className="w-full max-w-[280px] rounded-full text-base sm:max-w-[340px] md:text-lg">
+          Verificar ahora
+        </Button>
+      </Link>
     </div>
   );
 }

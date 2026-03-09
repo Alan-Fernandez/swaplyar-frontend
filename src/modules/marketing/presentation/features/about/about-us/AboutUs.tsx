@@ -78,18 +78,21 @@ const AboutUs = () => {
       <div className="container-spacing relative flex flex-col items-center justify-center">
         <div className="flex w-full flex-col items-center justify-center gap-5 text-lightText dark:text-darkText md:gap-8 lg:max-w-[1000px] lg:gap-10">
           <section className="flex flex-col gap-5 md:gap-8 lg:max-w-[1000px] lg:gap-10">
-            <h1 className="text-center font-titleFont text-3.5xl font-medium md:text-4xl lg2:text-4xl">
+            <h1
+              style={{ fontFamily: 'var(--font-open-sans)' }}
+              className="text-center font-titleFont text-3xl font-normal md:text-[38px] text-atracita dark:text-marfil"
+            >
               Nuestra Historia, Misión, Visión y Valores
             </h1>
 
             <section className="rs-wrapper-v4 flex flex-col gap-5 text-left font-textFont font-light md:w-full md:gap-8 lg:max-w-[1000px] lg:gap-10">
-              <p className="md:text-base lg:text-xl">
+              <p className="md:text-base lg:text-xl text-atracita dark:text-marfil">
                 En SwaplyAr, transformamos la forma en que las personas y empresas realizan transacciones
                 internacionales, garantizando un intercambio seguro y confiable entre las principales billeteras
                 virtuales y cuentas bancarias a nivel global. Nuestro enfoque en la seguridad, rapidez y transparencia
                 nos permite ofrecer soluciones financieras innovadoras que se adaptan a tus necesidades.
               </p>
-              <p className="md:text-base lg:text-xl">
+              <p className="md:text-base lg:text-xl text-atracita dark:text-marfil">
                 Desde nuestros inicios, SwaplyAr nació con la visión de simplificar las transferencias internacionales
                 para todos: empresas, personas y familias. Nos dedicamos a proporcionar servicios rápidos, seguros y
                 accesibles, siempre enfocados en garantizar la mejor experiencia para cada cliente.
@@ -104,10 +107,10 @@ const AboutUs = () => {
           <section className="flex flex-col gap-5 text-lightText dark:text-darkText md:gap-8 lg:gap-10 lg2:gap-10">
             {sectionsData.map((section, i) => (
               <article key={i}>
-                <h2 className="font-textFont text-3xl md:text-4xl">{section.title}</h2>
-                <p className="font-textFont text-base font-light">{section.description}</p>
+                <h2 className="font-textFont text-3xl md:text-4xl text-atracita dark:text-marfil">{section.title}</h2>
+                <p className="font-textFont text-base font-light text-atracita dark:text-marfil">{section.description}</p>
                 {section.secondaryDescription && (
-                  <p className="font-textFont text-base font-light">{section.secondaryDescription}</p>
+                  <p className="font-textFont text-base font-light text-atracita dark:text-marfil">{section.secondaryDescription}</p>
                 )}
               </article>
             ))}
@@ -116,7 +119,7 @@ const AboutUs = () => {
           <section className="flex w-full justify-center lg:max-w-[1000px]">
             <section className="grid w-full grid-cols-1 items-center justify-center gap-6 py-6 md:w-full md:grid-cols-2 md:py-0">
               <article className="col-right order-2 text-left font-textFont text-lg text-lightText dark:text-darkText md:order-2">
-                <p>
+                <p className="text-atracita dark:text-marfil">
                   "Nos Dedicamos a transformar la manera en que las personas manejan su dinero, utilizando las
                   tecnologias mas avanzadas y sistemas de pago innovadores. Porque entendemos que detrás de cada
                   transacción hay sueños, metas y necesidades, trabajamos incansablemente para brindar soluciones que
@@ -125,13 +128,15 @@ const AboutUs = () => {
                 </p>
               </article>
 
-              <article className="col-left order-1 flex flex-col items-center md:order-1">
-                <Image src={swaplyArCEO} alt="Chief Executive Officer (CEO)" width={286} height={286} />
-                <div className="text-team mt-4 text-center font-textFont text-lightText dark:text-darkText">
-                  <h5 className="text-[28px]">Oa Johan Javier Suarez Merchan</h5>
-                  <h5 className="text-xl font-light">Founder &amp; Chief Executive Officer (CEO)</h5>
+              <figure className="col-left order-1 flex flex-col items-center md:order-1">
+                <div className="relative h-[286px] w-[286px] overflow-hidden rounded-full border-4 border-azul-m-500/20 dark:border-marfil/20">
+                  <Image src={swaplyArCEO} alt="Oa Johan Javier Suarez Merchan - CEO & Founder de SwaplyAr" fill className="object-cover" />
                 </div>
-              </article>
+                <figcaption className="text-team mt-4 text-center font-textFont text-lightText dark:text-darkText">
+                  <h5 className="text-[28px] text-atracita dark:text-marfil">Oa Johan Javier Suarez Merchan</h5>
+                  <h5 className="text-xl font-light text-atracita dark:text-marfil">Founder &amp; Chief Executive Officer (CEO)</h5>
+                </figcaption>
+              </figure>
             </section>
           </section>
         </div>

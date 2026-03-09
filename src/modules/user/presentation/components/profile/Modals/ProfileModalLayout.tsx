@@ -4,7 +4,7 @@ import { Dialog, DialogContent } from '@mui/material';
 import { ChevronLeft } from 'lucide-react';
 import { ReactNode } from 'react';
 import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
-import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
+import { Button } from '@/src/modules/shared/presentation/components/ui/Button';
 
 type ProfileModalLayoutProps = {
   show: boolean;
@@ -17,6 +17,7 @@ type ProfileModalLayoutProps = {
   showBackButton?: boolean;
   saveButtonLabel?: string;
   className?: string;
+  customMaxWidth?: number | string;
 };
 
 const ProfileModalLayout = ({
@@ -30,19 +31,21 @@ const ProfileModalLayout = ({
   showBackButton = true,
   saveButtonLabel = 'Guardar',
   className = '',
+  customMaxWidth,
 }: ProfileModalLayoutProps) => {
   const { isDark } = useDarkTheme();
 
   return (
     <Dialog
       open={show}
+      maxWidth={false}
       onClose={() => setShow(false)}
       PaperProps={{
         sx: {
           borderRadius: '16px',
           backgroundColor: isDark ? '#323232' : '#fffffb',
           color: isDark ? '#fff' : '#000',
-          maxWidth: 556,
+          maxWidth: customMaxWidth || 660,
           minWidth: 358,
         },
       }}
@@ -70,14 +73,18 @@ const ProfileModalLayout = ({
             {/* Footer - Save Button */}
             {onSave && (
               <div className="flex w-full justify-center gap-4 pt-5">
-                <ButtonAuth
-                  label={saveButtonLabel}
-                  isDark={isDark}
-                  onClick={onSave}
+                <Button
+                  variant="action"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (onSave) onSave();
+                  }}
                   disabled={buttonDisabled || loading}
                   loading={loading}
                   className="min-w-[194px]"
-                />
+                >
+                  {saveButtonLabel}
+                </Button>
               </div>
             )}
           </div>

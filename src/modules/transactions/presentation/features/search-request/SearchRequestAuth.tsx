@@ -23,6 +23,7 @@ import { searchRequest } from '@/src/modules/transactions/infrastructure/actions
 import ReactDOMServer from 'react-dom/server';
 import LoadingGif from '@/src/modules/shared/presentation/feedback/LoadingGif/LoadingGif';
 import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
+import { Button } from '@/src/modules/shared/presentation/components/ui/Button';
 import { useSession } from 'next-auth/react';
 import { searchRequestMovile, searchRequestWeb } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 //importamos alert para mostrar los errores.
@@ -187,27 +188,21 @@ const SearchRequestAuth = () => {
             validation={{ required: 'El Número de Solicitud es Obligatorio' }}
             error={errors.transactionId?.message}
           />
-          <div className="flex h-[50px] flex-col items-center justify-center gap-[18px]">
-            {loading ? (
-              <div className="flex items-center justify-center">
-                <LoadingGif color={isDark ? '#ebe7e0' : '#012A8E'} size="50px" />
-              </div>
-            ) : (
-              <button
-                disabled={!isValid}
-                className={`relative flex h-10 w-[280px] items-center justify-center rounded-3xl bg-buttonsLigth px-[14px] py-3 font-titleFont font-semibold text-darkText dark:bg-darkText ${
-                  !isValid
-                    ? 'bg-disabledButtonsLigth dark:bg-placeholderDark dark:text-darkText'
-                    : isDark && isValid
-                      ? 'buttonSecondDark text-lightText'
-                      : 'buttonSecond'
-                }`}
+          <div className="mb-10 mt-6 flex w-full flex-col items-center justify-center gap-1 text-center lg:mb-0 lg:justify-end">
+            <div className="flex w-full flex-row items-center justify-between gap-4 md:mt-4">
+              <ButtonBack route="/es/auth/centro-de-ayuda" isDark={isDark} className="!mx-0" />
+              <Button
+                type="submit"
+                variant="action"
+                size="responsive"
+                loading={loading}
+                disabled={!isValid || loading}
+                className="w-full rounded-full md:w-[320px] lg:max-w-[320px]"
               >
                 Buscar Solicitud
-              </button>
-            )}
+              </Button>
+            </div>
           </div>
-          <ButtonBack route="/es/auth/centro-de-ayuda" isDark={isDark} />
         </form>
       </section>
     </section>

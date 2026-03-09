@@ -25,8 +25,8 @@ export default function FlyerTrabajo({ title, description, nameButton, imageSrc,
       className={`relative h-[140px] w-full max-w-[100vw] overflow-hidden bg-cover bg-center bg-repeat md:h-[220px] lg:h-[270px]`}
       style={{ backgroundImage }}
     >
-      <div className={clsx('flex h-full w-full items-center justify-center', title ? 'bg-black bg-opacity-30' : '')}>
-        <div className="flex max-w-full flex-col items-center gap-4 overflow-hidden px-4 py-4 text-center font-textFont text-[21px] font-extrabold text-darkText">
+      <div className={clsx('flex h-full w-full items-center justify-center', title ? 'bg-atracita/30' : '')}>
+        <div className="flex max-w-full flex-col items-center gap-4 overflow-hidden px-4 py-4 text-center font-titleFont text-[21px] font-extrabold text-darkText">
           {title && <h2>{title}</h2>}
           {description && (
             <>

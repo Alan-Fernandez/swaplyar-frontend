@@ -1,5 +1,5 @@
 'use client';
-import FraudDesktop from './desktop/FrausDesktop';
+import FraudDesktop from './desktop/FraudDesktop';
 import FraudMobile from './mobile/FraudMobile';
 import AnimatedBlurredCircles from '@/src/modules/shared/presentation/components/ui/animations/AnimatedBlurredCircles';
 import { useState } from 'react';

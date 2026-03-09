@@ -32,7 +32,7 @@ const CardYellow: React.FC<ModalProps> = ({ showVerify, setShowVerify, verifiedS
       <div className="absolute left-[14px] top-[8px]">
         <Image
           src={plusRewardsCard}
-          alt="Plus Rewards"
+          alt="Insignia de Nivel Plus Rewards: Verificación Pendiente"
           width={173}
           height={83}
           className="h-[83px] w-[173px] object-contain"

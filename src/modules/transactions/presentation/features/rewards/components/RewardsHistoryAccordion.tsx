@@ -61,29 +61,28 @@ const RewardsHistoryAccordion: React.FC<Props> = ({
   const goNext = () => setPage((p) => Math.min(p + 1, totalPages));
 
   return (
-    <div className="w-full max-w-[1000px] overflow-hidden rounded-[16px] border border-gray-200 bg-white dark:border-[#333333] dark:bg-[#1F1F1F]">
+    <div className="liquid-glass w-full max-w-[1000px] overflow-hidden rounded-[16px] border-0 shadow-infoCard">
       {/* HEADER */}
       <button
         onClick={() => setOpen(!open)}
-        className={`flex w-full flex-col gap-3 text-left transition-all ${
-          open
-            ? 'rounded-t-[16px] border-b border-gray-300 bg-gray-100 px-4 py-3 dark:border-[#333333] dark:bg-[#2A2A2A]'
-            : 'px-6 py-5'
-        }`}
+        aria-expanded={open}
+        aria-controls="rewards-history-content"
+        className={`flex w-full flex-col gap-3 text-left transition-all ${open
+          ? 'rounded-t-[16px] border-b border-white/10 bg-white/5 px-4 py-3'
+          : 'px-6 py-5'
+          }`}
       >
         <div className="flex w-full items-center justify-between">
-          <span
-            className={`font-medium transition-all ${
-              open ? 'text-[16px] text-[#6B7280] dark:text-[#B3B3B3]' : 'text-[18px] text-gray-600 dark:text-[#E5E5E5]'
-            }`}
+          <h2
+            className={`font-medium transition-all ${open ? 'text-[16px] text-[#6B7280] dark:text-[#B3B3B3]' : 'text-[18px] text-gray-600 dark:text-[#E5E5E5]'
+              }`}
           >
             {title}
-          </span>
+          </h2>
 
           <ChevronDown
-            className={`h-5 w-5 text-gray-500 transition-transform duration-300 dark:text-[#B3B3B3] ${
-              open ? 'rotate-180' : ''
-            }`}
+            className={`h-5 w-5 text-gray-500 transition-transform duration-300 dark:text-[#B3B3B3] ${open ? 'rotate-180' : ''
+              }`}
           />
         </div>
 
@@ -98,7 +97,7 @@ const RewardsHistoryAccordion: React.FC<Props> = ({
 
             <div className="flex flex-col">
               <span className="text-[12px] text-gray-400 dark:text-[#9CA3AF]">Recompensas que has obtenido</span>
-              <span className="text-[12px] text-[#262626] dark:text-[#E5E5E5]">{totalRewards}</span>
+              <span className="text-[12px] text-[#262626] dark:text-[#E5E5E5]" aria-live="polite">{totalRewards}</span>
             </div>
           </div>
         )}
@@ -106,18 +105,19 @@ const RewardsHistoryAccordion: React.FC<Props> = ({
 
       {/* CONTENIDO */}
       <div
+        id="rewards-history-content"
         style={{ maxHeight: height, opacity }}
         className="overflow-hidden border-t border-gray-200 transition-all duration-300 ease-in dark:border-[#333333]"
       >
         <div ref={contentRef}>
           {history.length === 0 ? (
-                    <EmptyStateContainer
-      title="Todavía no canjeaste ningún beneficio."
-      icon={{
-        light: giftLight,
-        dark: giftdDark,
-      }}
-/>
+            <EmptyStateContainer
+              title="Todavía no canjeaste ningún beneficio."
+              icon={{
+                light: giftLight,
+                dark: giftdDark,
+              }}
+            />
           ) : (
             <>
               {/* ✅ MOBILE VERSION */}
@@ -125,10 +125,10 @@ const RewardsHistoryAccordion: React.FC<Props> = ({
                 {paginatedHistory.map((item) => (
                   <div
                     key={item.id}
-                    className="border-t border-gray-200 px-4 py-3 dark:border-[#333333] dark:bg-[rgba(200,200,200,1)]"
+                    className="border-t border-white/10 px-4 py-3 dark:border-white/10"
                   >
                     <div className="text-xs text-gray-500">tipo de cupón</div>
-                    <div className="mb-2 text-sm text-blue-700 dark:text-[#B614FF]">{item.code}</div>
+                    <h3 className="mb-2 text-sm text-blue-700 dark:text-[#B614FF]">{item.code}</h3>
 
                     <div className="text-xs text-gray-500">Monto</div>
                     <div className="mb-2 text-sm text-gray-800 dark:text-[#535862]">
@@ -151,7 +151,7 @@ const RewardsHistoryAccordion: React.FC<Props> = ({
               {/* ✅ DESKTOP TABLE */}
               <div className="hidden overflow-x-auto sm:block">
                 <table className="w-full text-left text-sm">
-                  <thead className="border-b border-gray-200 dark:border-[#333333] dark:bg-[#969696] dark:text-[#EBE7E0]">
+                  <thead className="border-b border-white/10 bg-white/5 text-gray-600 dark:border-white/10 dark:text-gray-300">
                     <tr>
                       <th className="px-6 py-3 font-medium">Tipo de Cupón</th>
                       <th className="px-6 py-3 font-medium">Monto</th>
@@ -164,7 +164,7 @@ const RewardsHistoryAccordion: React.FC<Props> = ({
                     {paginatedHistory.map((item) => (
                       <tr
                         key={item.id}
-                        className="border-b border-t border-[rgba(233,234,235,1)] dark:border-[rgba(233,234,235,1)] dark:bg-[rgba(200,200,200,1)]"
+                        className="border-b border-t border-white/10 dark:border-white/10"
                       >
                         <td className="px-6 py-4 font-medium text-blue-700 dark:text-[#B614FF]">{item.code}</td>
                         <td className="px-6 py-4 text-gray-800 dark:text-[#535862]">
@@ -223,11 +223,10 @@ const RewardsHistoryAccordion: React.FC<Props> = ({
                         <button
                           key={p}
                           onClick={() => setPage(p)}
-                          className={`flex h-[40px] w-[40px] items-center justify-center rounded-full ${
-                            page === p
-                              ? 'bg-[rgba(233,234,235,1)] text-[rgba(37,37,38,1)]'
-                              : 'text-gray-500 hover:bg-[rgba(240,240,240,1)] dark:hover:bg-[rgba(220,220,220,1)]'
-                          }`}
+                          className={`flex h-[40px] w-[40px] items-center justify-center rounded-full ${page === p
+                            ? 'bg-[rgba(233,234,235,1)] text-[rgba(37,37,38,1)]'
+                            : 'text-gray-500 hover:bg-[rgba(240,240,240,1)] dark:hover:bg-[rgba(220,220,220,1)]'
+                            }`}
                         >
                           {p}
                         </button>

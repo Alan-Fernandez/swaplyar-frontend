@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useSwipeable } from 'react-swipeable';
 import Image from 'next/image';
-import '../CardsCss.css';
 import SwipeHands from '../../animations/SwipeHands';
 import clsx from 'clsx';
 import { rotateCard } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
@@ -41,6 +40,23 @@ const CardWarranty: React.FC<CaedAboutUsProps> = ({ cardsData }) => {
     setCurrentIndex((prevIndex) => (prevIndex === 0 ? cardsData.length - 1 : prevIndex - 1));
   };
 
+  const handleCardClick = (index: number) => {
+    if (currentIndex !== index) {
+      setCurrentIndex(index);
+    } else {
+      handleToggle(index);
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent, index: number) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      handleCardClick(index);
+    }
+    if (e.key === 'ArrowRight') handleNext();
+    if (e.key === 'ArrowLeft') handlePrev();
+  };
+
   const swipeHandlersMobile = useSwipeable({
     onSwipedLeft: handleNext,
     onSwipedRight: handlePrev,
@@ -72,7 +88,7 @@ const CardWarranty: React.FC<CaedAboutUsProps> = ({ cardsData }) => {
   }, []);
 
   return (
-    <div ref={sectionRef} className="relative flex h-full w-full justify-center overflow-hidden">
+    <div ref={sectionRef} className="relative flex h-full w-full justify-center p-4 pb-8 md:pb-12">
       {showSwipeHands && (
         <div className="block md:hidden">
           <SwipeHands />
@@ -95,53 +111,65 @@ const CardWarranty: React.FC<CaedAboutUsProps> = ({ cardsData }) => {
           return (
             <article
               key={index}
-              className={`linear absolute cursor-pointer transition-all duration-300 ${isCurrent ? 'z-20 scale-100 md:z-0 md:scale-90 lg:z-0 lg:scale-90' : 'z-10 scale-90 blur-sm md:z-0 md:blur-none lg:z-0 lg:blur-none'} ${isPrev ? '-translate-x-20 md:-translate-x-0' : ''} ${isNext ? 'translate-x-20 md:translate-x-0' : ''} ${
-                isCurrent ? 'md:translate-y-0 lg:translate-y-0' : ''
-              } ${isBack1 ? 'md:left-0' : isBack2 ? 'md:right-0' : ''} md:static lg:static`}
+              tabIndex={0}
+              onClick={() => handleCardClick(index)}
+              onKeyDown={(e) => handleKeyDown(e, index)}
+              className={`linear group absolute cursor-pointer transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-azul-m-500/50 rounded-2xl ${isCurrent ? 'z-20 scale-100 md:z-0 md:scale-90 lg:z-0 lg:scale-90' : 'z-10 scale-90 blur-sm md:z-0 md:blur-none lg:z-0 lg:blur-none'} ${isPrev ? '-translate-x-20 md:-translate-x-0' : ''} ${isNext ? 'translate-x-20 md:translate-x-0' : ''} ${isCurrent ? 'md:translate-y-0 lg:translate-y-0' : ''
+                } ${isBack1 ? 'md:left-0' : isBack2 ? 'md:right-0' : ''} md:static lg:static`}
               style={{
                 transition: 'transform 0.3s linear, left 0.3s linear, right 0.3s linear',
               }}
             >
               <div
-                className={clsx(isClick ? 'card-active relative h-[284px] w-[231px]' : 'relative h-[284px] w-[231px]')}
-                onClick={() => handleToggle(index)}
+                className={clsx(
+                  'relative h-[284px] w-[231px] [perspective:1000px]',
+                )}
               >
-                <div className="card-inner h-full w-full duration-700">
-                  <div className="card-front backface-hidden absolute flex h-full w-full flex-col items-center justify-center rounded-2xl bg-white text-black shadow-lg dark:bg-gray-800 dark:text-white">
+                <div
+                  className={clsx(
+                    'relative h-full w-full transition-all duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]',
+                    isClick && '[transform:rotateY(180deg)]',
+                  )}
+                >
+                  {/* Front Face - Kigen Enhanced */}
+                  <div className="absolute flex h-full w-full flex-col items-center justify-center rounded-2xl border border-atracita/10 bg-white text-black shadow-lg shadow-azul-m/20 [backface-visibility:hidden] dark:border-marfil/10 dark:bg-atracita-800 dark:text-white lg:shadow-azul-m/30">
                     <Image
                       src={card.src}
                       alt={card.alt}
                       layout="fill"
                       objectFit="cover"
-                      className="rounded-2xl shadow-md shadow-black/50 lg:shadow-[#012A8E80]"
+                      className="rounded-2xl shadow-none"
                     />
                     <Image
                       src={rotateCard}
                       alt="Icono de rotacion de la card"
                       width={25}
                       height={25}
-                      className="absolute right-2 top-2"
+                      className="absolute right-2 top-2 drop-shadow-md"
                     />
-                    <h3 className="font-vold absolute bottom-0 mt-2 w-full rounded-bl-2xl rounded-br-2xl bg-[#323232] p-[10px] font-textFont text-darkText">
+                    <h3 className="absolute bottom-0 mt-2 w-full rounded-bl-2xl rounded-br-2xl bg-atracita-800 p-[10px] font-titleFont font-bold text-darkText shadow-inner">
                       {card.title}
                     </h3>
                   </div>
-                  <div className="card-back backface-hidden shadow-custom-black absolute flex h-full w-full flex-col items-center justify-center rounded-lg bg-[#000c29] p-4 text-darkText dark:bg-gray-800 dark:text-darkText">
+
+                  {/* Back Face - Kigen Enhanced */}
+                  <div className="absolute flex h-full w-full flex-col items-center justify-center rounded-2xl border border-atracita/10 bg-azul-m-900 p-4 text-darkText shadow-lg shadow-azul-m/20 [backface-visibility:hidden] [transform:rotateY(180deg)] dark:border-marfil/10 dark:bg-atracita-800 dark:text-darkText lg:shadow-azul-m/30">
                     <Image
                       src={rotateCard}
                       alt="Icono de rotacion de la card"
                       width={25}
                       height={25}
-                      className="absolute right-2 top-2"
+                      className="absolute right-2 top-2 drop-shadow-md"
                     />
-                    <h3 className="self-start font-textFont font-bold">{card.backTitle}</h3>
-                    <p className="mt-2 font-textFont font-light">{card.backText}</p>
+                    <h3 className="self-start font-titleFont font-bold text-marfil">{card.backTitle}</h3>
+                    <p className="mt-2 font-textFont font-light text-marfil/90">{card.backText}</p>
                   </div>
                 </div>
               </div>
             </article>
           );
         })}
+
       </section>
     </div>
   );

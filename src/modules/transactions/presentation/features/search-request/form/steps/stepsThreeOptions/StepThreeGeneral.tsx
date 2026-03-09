@@ -7,6 +7,8 @@ import { FieldError } from 'react-hook-form';
 import { detectarMail } from '@/src/modules/wallet/domain/validators/validationUtils';
 import FileUpload from '@/src/modules/shared/presentation/components/ui/FileUpload/FileUpload';
 import PopUp from '@/src/modules/shared/presentation/components/ui/PopUp/PopUp';
+import clsx from 'clsx';
+import TextAreaContact from '@/src/modules/marketing/presentation/features/support/contact-form/TextAreaContact';
 
 interface StepThreeGeneralProps {
   register: UseFormRegister<any>;
@@ -53,7 +55,7 @@ const StepThreeGeneral: React.FC<StepThreeGeneralProps> = ({
 
   return (
     <>
-      <p className="font-textFont text-sm leading-5 text-custom-grayD-600 dark:text-custom-grayD-200 sm:text-base sm:leading-6">
+      <p className="font-textFont text-sm leading-5 text-[#252526] dark:text-custom-grayD-200 sm:text-base sm:leading-6">
         Realiza el pago a
         {selectedSendingSystem?.name === 'Bank' ? (
           <span>
@@ -119,12 +121,19 @@ const StepThreeGeneral: React.FC<StepThreeGeneralProps> = ({
           />
           <div className="flex w-full flex-col gap-4">
             <div className="flex flex-col text-start text-sm">
-              <span className="font-textFont text-sm leading-5 text-custom-grayD-600 dark:text-custom-grayD-200 sm:text-base sm:leading-6">
+              <span className="font-textFont text-sm leading-5 text-[#252526] dark:text-custom-grayD-200 sm:text-base sm:leading-6">
                 Sube el comprobante de pago / los pagos
               </span>
-              <span className="font-textFont text-sm leading-5 text-custom-grayD-600 dark:text-custom-grayD-200 sm:text-base sm:leading-6">
+              <span className="font-textFont text-sm leading-5 text-[#252526] dark:text-custom-grayD-200 sm:text-base sm:leading-6">
                 Si tienes dudas, puedes consultar los <span> </span>
-                <strong className="cursor-pointer text-custom-blue dark:text-darkText" onClick={handleOpenReceiptPopup}>
+                <strong
+                  className={clsx(
+                    'cursor-pointer text-custom-blue dark:text-darkText',
+                    blockAll && 'cursor-not-allowed opacity-50',
+                  )}
+                  onClick={!blockAll ? handleOpenReceiptPopup : undefined}
+                  title="Ver ejemplos de comprobantes válidos para la transacción"
+                >
                   ejemplos de como subir la documentación
                 </strong>
               </span>
@@ -145,6 +154,15 @@ const StepThreeGeneral: React.FC<StepThreeGeneralProps> = ({
               showPreview={true}
               disabled={blockAll}
               maxFiles={5}
+            />
+            <TextAreaContact
+              label="Mensaje (Opcional)"
+              name="message"
+              register={register}
+              maxLength={100}
+              rows={3}
+              validation={{ required: false }}
+              disabled={blockAll}
             />
           </div>
         </div>

@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import VerifycodeEditRequest from '../edit-request/VerifyCodeEditRequest';
 import ButtonBack from '@/src/modules/shared/presentation/components/ui/ButtonBack';
-import ButtonAuth from '@/src/modules/auth/presentation/components/ui/AuthButton';
+import { Button } from '@/src/modules/shared/presentation/components/ui/Button';
 import BottomBorderInput from '@/src/modules/shared/presentation/components/ui/Input/BottomBorderInput';
 import PopUp from '@/src/modules/shared/presentation/components/ui/PopUp/PopUp';
 
@@ -14,7 +14,11 @@ interface FormValues {
   userEmail: string;
 }
 
-const SearchRequest: React.FC = () => {
+interface SearchRequestProps {
+  backRoute?: string;
+}
+
+const SearchRequest: React.FC<SearchRequestProps> = ({ backRoute = '/es/centro-de-ayuda' }) => {
   const [isToggled, setIsToggled] = useState(false);
   const [transaccionId, setTransaccionId] = useState<string>('');
   const { isDark } = useDarkTheme();
@@ -56,7 +60,7 @@ const SearchRequest: React.FC = () => {
   return (
     <>
       {!isToggled ? (
-        <form className="mt-3 flex h-full w-full flex-col gap-4" onSubmit={handleSubmit(handleSeachRequestSubmit)}>
+        <form className="relative z-20 mt-3 flex h-full w-full flex-col gap-4" onSubmit={handleSubmit(handleSeachRequestSubmit)}>
           <BottomBorderInput
             label="Número de Solicitud"
             name="transaccionId"
@@ -65,8 +69,8 @@ const SearchRequest: React.FC = () => {
             validation={{
               required: 'El número de solicitud es obligatorio',
               pattern: {
-                value: /^[A-Za-z0-9]{10,20}$/,
-                message: 'El número de solicitud debe tener entre 10 y 20 caracteres alfanuméricos',
+                value: /^[A-Za-z0-9-]{10,50}$/,
+                message: 'El número de solicitud debe ser válido (entre 10 y 50 caracteres)',
               },
             }}
             error={errors.transaccionId?.message}
@@ -74,16 +78,18 @@ const SearchRequest: React.FC = () => {
 
           <div className="mb-10 mt-4 flex w-full flex-col items-center justify-center gap-1 text-center lg:mb-0 lg:justify-end">
             <div className="flex w-full flex-row items-center justify-between gap-4 md:mt-4">
-              <ButtonBack route="/es/centro-de-ayuda" isDark={isDark} className="!mx-0" />
-              <ButtonAuth
-                label="Modificar solicitud"
+              <ButtonBack route={backRoute} isDark={isDark} className="!mx-0" />
+              <Button
                 type="submit"
-                isDark={isDark}
+                variant="action"
+                size="responsive"
                 loading={isLoading}
                 disabled={!watch('transaccionId') || isLoading}
-                className="w-[272px] md:w-[394px]"
-                variant="primary"
-              />
+                className="w-full rounded-full md:w-[320px] lg:max-w-[320px]"
+                aria-label="Modificar solicitud de cambio inicia el proceso de edición"
+              >
+                Modificar solicitud
+              </Button>
             </div>
           </div>
         </form>

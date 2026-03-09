@@ -7,19 +7,23 @@ import AnimatedBlurredCircles from '../../../../shared/presentation/components/u
 import FlyerTrabajo from '@/src/modules/marketing/presentation/features/recommendations/FlyerTrabajo/FlyerTrabajo';
 import QuestionHowToUse from '../../../../shared/presentation/components/ui/QuestionHowToUse/QuestionHowToUse';
 import { FlyerGif, howToUseDark, howToUse } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
-import ShortButton from '../../../../shared/presentation/components/ui/NewButtons/ShortButton';
+import { Button } from '@/src/modules/shared/presentation/components/ui/Button';
+import Link from 'next/link';
 
 export default function SwaplyArInstructions() {
   const { isDark } = useDarkTheme();
 
   return (
     <>
-      <AnimatedBlurredCircles tope="0px" />
+      <AnimatedBlurredCircles tope="0px z-[-1]" />
       <div className="mx-auto flex w-[clamp(320px,92vw,1026px)] flex-col items-center gap-20 px-4 py-10 transition-all duration-300 md:mt-[60px] md:px-8 lg2:px-4">
         <section className="flex w-full max-w-[1026px] flex-col md:flex-row md:items-start md:justify-center md:gap-6 lg:gap-10">
           <div className="flex flex-col gap-4">
-            <h1 className="w-full font-titleFont text-[38px] font-medium transition-all duration-300 md:max-w-[400px] lg:max-w-[506px] lg2:text-[40px]">
-              La Forma mas rápida y segura de usar SwaplyAr
+            <h1
+              style={{ fontFamily: 'var(--font-open-sans)' }}
+              className="w-full font-titleFont text-3xl font-normal transition-all duration-300 md:max-w-[400px] md:text-[38px] lg:max-w-[506px]"
+            >
+              La Forma más rápida y segura de usar SwaplyAr
             </h1>
             <p className="w-full font-textFont font-light transition-all duration-300 md:max-w-[400px] lg:max-w-[506px]">
               <strong className="font-semibold">SwaplyAr</strong> es la mejor opción para tus intercambios por su{' '}
@@ -33,13 +37,15 @@ export default function SwaplyArInstructions() {
               para resolver cualquier duda, brindándote <strong className="font-semibold">confianza y comodidad</strong>{' '}
               en cada operación.
             </p>
-            <ShortButton href="/" text="¡Empieza ahora!" fondoOscuro className="mx-auto mt-2 w-[280px]" />
+            <Button asChild variant="action" size="responsive" className="mx-auto mt-2 w-[280px] md:w-[320px] lg:w-[380px]">
+              <Link href="/es/registro">¡Empieza ahora!</Link>
+            </Button>
           </div>
           <div className="mt-8 flex justify-center md:mt-0 md:justify-start">
             <Image
               className="w-[280px] drop-shadow-light transition-all duration-300 dark:drop-shadow-darkmode md:w-[320px] md:flex-shrink-0 lg:w-[380px]"
               src={isDark ? howToUseDark : howToUse}
-              alt="Imagen principal"
+              alt="Interfaz de usuario de SwaplyAr mostrando calculadora de cambio y opciones de envío"
               width={500}
               height={500}
               priority
@@ -47,7 +53,7 @@ export default function SwaplyArInstructions() {
           </div>
         </section>
         <section className="flex w-[clamp(300px,88vw,1015px)] flex-col gap-4 rounded-2xl border border-buttonsLigth p-[10px] transition-all duration-300 dark:border-darkText">
-          <h2 className="text-left font-textFont text-[28px] md:text-center md:text-4xl">
+          <h2 className="text-left font-titleFont text-[28px] font-semibold md:text-center md:text-4xl">
             Conocé los pasos a seguir para una solicitud exitosa
           </h2>
           <div className="flex flex-col gap-4 font-textFont font-light">
@@ -96,7 +102,7 @@ export default function SwaplyArInstructions() {
                   priority
                 />
                 <div className="flex flex-1 flex-col gap-4">
-                  <h3 className="text-center font-textFont text-[28px] md:text-left lg:w-[388px]">{item.title}</h3>
+                  <h3 className="text-center font-titleFont text-[28px] font-medium md:text-left lg:w-[388px]">{item.title}</h3>
                   <div className="font-textFont font-light lg:w-[388px]">
                     <p>
                       {item.text.includes('"Procesar Pago".') ? (

@@ -19,8 +19,8 @@ export default function HomePage() {
 
   return (
     <>
-      <AnimatedBlurredCircles tope="top-[-175px]" />
-      <section className="container-spacing mx-auto w-full max-w-[1204px] overflow-hidden">
+      <AnimatedBlurredCircles tope="top-[-175px] z-[-1]" />
+      <section className="container-spacing mx-auto w-full max-w-[1204px]">
         <article className="m-auto flex w-full flex-col items-center justify-center">
           <div className="mt-0 flex w-full flex-col items-center justify-center">
             <ConversionInstructions />
@@ -84,7 +84,7 @@ export default function HomePage() {
           <p className="font-light">Descubre por qué SwaplyAr es la clave que necesitas.</p>
           <Link
             href="/es/por-que-elegir-swaplyar"
-            className="block text-[28px] text-buttonsLigth underline dark:text-darkText"
+            className="block text-[28px] text-azul-m-500 underline dark:text-marfil"
           >
             ¿Por Que SwaplyAr?
           </Link>

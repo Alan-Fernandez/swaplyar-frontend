@@ -1,6 +1,6 @@
 import { System } from '@/src/modules/shared/domain/types/data';
 import { StepperState } from '@/src/modules/transactions/domain/types/stepperStoretypes';
-import { ResponseCreateTransaction } from '@/src/modules/transactions/domain/types/transactionsBackEnd2';import { buildPaymentMethod, BuildSenderMethod } from '@/src/modules/transactions/application/builders/payment-method';
+import { ResponseCreateTransaction } from '@/src/modules/transactions/domain/types/transactionsBackEnd2'; import { buildPaymentMethod, BuildSenderMethod } from '@/src/modules/transactions/application/builders/payment-method';
 ;
 import {
   detectarMail,
@@ -39,9 +39,21 @@ const formatPhoneNumber = (callingCode: string | undefined, phoneNumber: string 
   return `${callingCode}${cleanPhone}`;
 };
 
+/**
+ * Sanitiza un string para prevenir ataques XSS básicos eliminando tags HTML/Script
+ */
+const sanitizeString = (str: string | undefined): string => {
+  if (!str) return '';
+  return str
+    .replace(/<[^>]*>?/gm, '') // Elimina tags HTML
+    .replace(/[<>]/g, '')     // Elimina caracteres angulares residuales
+    .trim();
+};
+
 export const useStepperStore = create<StepperState>((set, get) => ({
   activeStep: 0,
   completedSteps: [false, false, false],
+  isSubmitting: false,
   formData: {
     stepOne: {
       first_name: '',
@@ -80,17 +92,24 @@ export const useStepperStore = create<StepperState>((set, get) => ({
       note: '',
       network: '',
       wallet: '',
+      message: '',
     },
   },
   idTransaction: undefined,
   setActiveStep: (step) => set((state) => ({ ...state, activeStep: step })),
-  markStepAsCompleted: (step) =>
+  markStepAsCompleted: (step: number) =>
     set((state) => {
       const updatedSteps = [...state.completedSteps];
       updatedSteps[step] = true;
       return { completedSteps: updatedSteps };
     }),
-  updateFormData: (step, data) => {
+  setStepUncompleted: (step: number) =>
+    set((state) => {
+      const updatedSteps = [...state.completedSteps];
+      updatedSteps[step] = false;
+      return { completedSteps: updatedSteps };
+    }),
+  updateFormData: (step: number, data: any) => {
     const stepKeys = ['stepOne', 'stepTwo', 'stepThree'] as const;
     const stepKey = stepKeys[step];
 
@@ -106,10 +125,21 @@ export const useStepperStore = create<StepperState>((set, get) => ({
     selectedReceivingSystem: System | null,
     accessToken?: string,
     discountsIds?: string[],
-  ): Promise<ResponseCreateTransaction | false> => {
-    console.log('STEPPER STORE: discountsIds recibidos como parámetro:', discountsIds);
+  ): Promise<any | false> => {
+    if (get().isSubmitting) return false;
+
+    set({ isSubmitting: true });
+
     const state = get();
     const { stepOne, stepTwo, stepThree } = state.formData;
+
+    // Sanitizar nombres y notas antes de procesar
+    const sanitizedFirstName = sanitizeString(stepOne.first_name);
+    const sanitizedLastName = sanitizeString(stepOne.last_name);
+    const sanitizedReceiverFirstName = sanitizeString(stepTwo.receiver_first_name);
+    const sanitizedReceiverLastName = sanitizeString(stepTwo.receiver_last_name);
+    const sanitizedNote = sanitizeString(stepThree.note);
+    const sanitizedMessage = sanitizeString(stepThree.message || 'Transaccion enviada');
 
     // Validar número de teléfono antes de procesar
     const formattedPhone = formatPhoneNumber(stepOne.calling_code?.callingCode, stepOne.phone);
@@ -156,22 +186,22 @@ export const useStepperStore = create<StepperState>((set, get) => ({
     const payload = {
       transaction: {
         country_transaction: stepOne.calling_code?.country,
-        message: 'Transaccion enviada',
+        message: sanitizedMessage,
         user_id: '',
         status: '',
         idAdmin: '',
       },
       sender: {
-        first_name: stepOne.first_name,
-        last_name: stepOne.last_name,
+        first_name: sanitizedFirstName,
+        last_name: sanitizedLastName,
         identification: senderDetails.document_value,
         phone_number: formattedPhone,
         email: senderDetails.email_account,
       },
       receiver: {
         transaction_id: 'fj82JH5f',
-        receiver_first_name: stepTwo.receiver_first_name,
-        receiver_last_name: stepTwo.receiver_last_name,
+        receiver_first_name: sanitizedReceiverFirstName,
+        receiver_last_name: sanitizedReceiverLastName,
       },
       payment_method: {
         sender: BuildSenderMethod(selectedSendingSystem?.id || ''),
@@ -205,15 +235,15 @@ export const useStepperStore = create<StepperState>((set, get) => ({
       message: payload.transaction.message,
       financialAccounts: {
         senderAccount: {
-          firstName: payload.sender.first_name,
-          lastName: payload.sender.last_name,
+          firstName: sanitizedFirstName,
+          lastName: sanitizedLastName,
           phoneNumber: payload.sender.phone_number,
           createdBy: payload.sender.email,
           paymentMethod: payload.payment_method.sender,
         },
         receiverAccount: {
-          first_name: stepTwo.receiver_first_name || '',
-          last_name: stepTwo.receiver_last_name || '',
+          first_name: sanitizedReceiverFirstName,
+          last_name: sanitizedReceiverLastName,
           paymentMethod: payload.payment_method.receiver,
         },
       },
@@ -256,7 +286,7 @@ export const useStepperStore = create<StepperState>((set, get) => ({
         } catch (_) {
           try {
             serverMessage = await response.text();
-          } catch {}
+          } catch { }
         }
 
         // Manejo específico para errores de validación de teléfono
@@ -284,9 +314,8 @@ export const useStepperStore = create<StepperState>((set, get) => ({
 
       const data = await response.json();
       return data;
-    } catch (error) {
-      console.error('Error en la solicitud:', error);
-      throw error;
+    } finally {
+      set({ isSubmitting: false });
     }
   },
   submitOneStep: async () => {
@@ -310,14 +339,24 @@ export const useStepperStore = create<StepperState>((set, get) => ({
       });
 
       if (!response.ok) {
-        throw new Error('Error al enviar los datos al servidor');
+        let errorMessage = 'Error al enviar los datos al servidor';
+        try {
+          const errorData = await response.json();
+          errorMessage = errorData.message || errorData.error || errorMessage;
+          if (Array.isArray(errorData.errors)) {
+            errorMessage = errorData.errors[0];
+          }
+        } catch (e) {
+          // Ignore json parse error
+        }
+        throw new Error(errorMessage);
       }
 
       const data = await response.json();
       return data;
     } catch (error) {
       console.error('Error en la solicitud:', error);
-      return null;
+      throw error;
     }
   },
   updateOneStep: async (id: string) => {
@@ -353,6 +392,7 @@ export const useStepperStore = create<StepperState>((set, get) => ({
     set(() => ({
       activeStep: 0,
       completedSteps: [false, false, false],
+      isSubmitting: false,
       formData: {
         stepOne: {
           first_name: '',
@@ -391,6 +431,7 @@ export const useStepperStore = create<StepperState>((set, get) => ({
           note: '',
           network: '',
           wallet: '',
+          message: '',
         },
       },
     })),

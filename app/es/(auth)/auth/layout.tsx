@@ -7,7 +7,7 @@ export default function layout({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-inherit">
       <NavbarInternal />
       <div className="relative z-0">
-        <AnimatedBlurredCircles tope="top-[124px] z-10 "></AnimatedBlurredCircles>
+        <AnimatedBlurredCircles tope="top-[124px] z-0 "></AnimatedBlurredCircles>
       </div>
       <main className="relative min-h-screen bg-none">{children}</main>
       <FooterInternal />

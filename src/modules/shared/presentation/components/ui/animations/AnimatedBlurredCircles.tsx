@@ -11,7 +11,7 @@ interface AnimatedBlurredCirclesProps {
 const AnimatedBlurredCircles: React.FC<AnimatedBlurredCirclesProps> = ({ tope }) => {
   const { isDark } = useDarkTheme();
   return (
-    <div className={`container-blur ${tope} -z-10`}>
+    <div className={`container-blur pointer-events-none ${tope} -z-1`}>
       <Box className="box">
         <div className={clsx(isDark ? 'ball1Dark' : 'ball1', 'ball')}></div>
         <div className={clsx(isDark ? 'ball2Dark' : 'ball2', 'ball')}></div>

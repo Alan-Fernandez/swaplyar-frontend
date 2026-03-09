@@ -73,9 +73,9 @@ export function AccordionSection({ title, links }: { title: string; links: Foote
               transition: 'opacity 0.3s ease, scale 0.3s ease, width 0.3s ease',
             },
           }}
-          className="transition-all dark:text-[#FFFFFF]"
+          className="transition-all"
         >
-          <h4>{title}</h4>
+          <h4 className="font-primary font-semibold text-[18px] text-atracita dark:text-marfil-50">{title}</h4>
         </AccordionSummary>
 
         {/* --- Contenido del acordeón --- */}

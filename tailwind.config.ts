@@ -66,6 +66,10 @@ const config: Config = {
         'screen-tablet': '680px',
         'screen-phone': '358px',
       },
+      boxShadow: {
+        'light-form': '0px 32px 40px 0px rgba(0, 0, 0, 0.1)', // Ajustado para light mode
+        'dark-form': '0px 32px 40px 0px rgba(0, 0, 0, 0.40)', // Ajustado para dark mode
+      },
       screens: {
         'mini-phone': '340px',
         'xs-mini-phone': '390px',
@@ -91,23 +95,307 @@ const config: Config = {
         '4k': '3840px',
       },
       colors: {
+        // === COLORES INSTITUCIONALES ===
+        'azul-m': {
+          DEFAULT: '#012A8D',
+          25: '#F1F4FA',
+          50: '#E3E9F5',
+          100: '#C8D4EB',
+          200: '#A0B5DA',
+          300: '#7A95CA',
+          400: '#496CB2',
+          500: '#012A8D',
+          600: '#012276',
+          700: '#00195E',
+          800: '#001044',
+          900: '#00072B',
+        },
+        'aguamarina': {
+          DEFAULT: '#2DCCD3',
+          25: '#DEFCFD',
+          50: '#CEF6F8',
+          100: '#C0F2F4',
+          200: '#A8EAED',
+          300: '#8EE2E6',
+          400: '#71DADF',
+          500: '#2DCCD3',
+          600: '#00959B',
+          700: '#00696D',
+          800: '#00484B',
+          900: '#002224',
+        },
+        'violeta': {
+          DEFAULT: '#B614FF',
+          25: '#F9F8F9',
+          50: '#F3F0F5',
+          100: '#E9DDEE',
+          200: '#D7B0E8',
+          300: '#CA7EED',
+          400: '#BF47F5',
+          500: '#B614FF',
+          600: '#A006E5',
+          700: '#820AB8',
+          800: '#650B8E',
+          900: '#490B65',
+        },
+        'atracita': {
+          DEFAULT: '#252526',
+          25: '#F8F8F8',
+          50: '#F2F2F2',
+          100: '#E5E5E5',
+          200: '#C8C8C9',
+          300: '#A8A8A8',
+          400: '#717172',
+          500: '#252526',
+          600: '#1F1F20',
+          700: '#1A1A1B',
+          800: '#141415',
+          900: '#0F0F0F',
+        },
+        'marfil': {
+          DEFAULT: '#EBE7E0',
+          25: '#FDFDFD',
+          50: '#FBFAF9',
+          100: '#F8F7F5',
+          200: '#F4F2EF',
+          300: '#F0EDE8',
+          400: '#EEEAE4',
+          500: '#EBE7E0',
+          600: '#979490',
+          700: '#797673',
+          800: '#5A5956',
+          900: '#383635',
+        },
+
+        // === COLORES SECUNDARIOS ===
+        'azul-f': {
+          DEFAULT: '#011B5B',
+          25: '#F3F5F8',
+          50: '#E8EBF2',
+          100: '#D1D8E5',
+          200: '#B0BCD1',
+          300: '#8A9BBA',
+          400: '#6177A0',
+          500: '#3A5486',
+          600: '#1A366F',
+          700: '#011B5B',
+          800: '#011244',
+          900: '#00092E',
+        },
+        'aguamarina-f': {
+          DEFAULT: '#1B7A7E',
+          25: '#F4F8F9',
+          50: '#E8F2F2',
+          100: '#D1E4E5',
+          200: '#AFD0D2',
+          300: '#8DBCBE',
+          400: '#5FA2A5',
+          500: '#1B7A7E',
+          600: '#17686B',
+          700: '#124F52',
+          800: '#0B3132',
+          900: '#051819',
+        },
+        'violeta-f': {
+          DEFAULT: '#8B10C7',
+          25: '#F7F5F8',
+          50: '#EFEAF1',
+          100: '#E2D4E9',
+          200: '#D0ADE1',
+          300: '#C07AE2',
+          400: '#AF37EA',
+          500: '#8B10C7',
+          600: '#680C95',
+          700: '#4C096D',
+          800: '#380551',
+          900: '#240234',
+        },
+
+        // === COLORES COMPLEMENTARIOS ===
+        arena: '#948962',
+        'arena-g': '#CBC4BC',
+        amaril: '#FFC72C',
+        'lima-inst': '#97D700',
+
+        // === SYSTEM & FUNCTIONAL ===
+        gray: {
+          25: '#FDFDFD',
+          50: '#FAFAFA',
+          100: '#F5F5F5',
+          200: '#E9EAEB',
+          300: '#D5D7DA',
+          400: '#A4A7AE',
+          500: '#717680',
+          600: '#535862',
+          700: '#414651',
+          800: '#252B37',
+          900: '#101828',
+        },
+        error: {
+          DEFAULT: '#F04438',
+          25: '#FFFBFA',
+          50: '#FEF3F2',
+          100: '#FEE4E2',
+          200: '#FECDCA',
+          300: '#FDA29B',
+          400: '#F97066',
+          500: '#F04438',
+          600: '#D92D20',
+          700: '#B42318',
+          800: '#912018',
+          900: '#7A271A',
+        },
+        warning: {
+          DEFAULT: '#F79009',
+          25: '#FFFCF5',
+          50: '#FFFAEB',
+          100: '#FEF0C7',
+          200: '#FEDF89',
+          300: '#FEC84B',
+          400: '#FDB022',
+          500: '#F79009',
+          600: '#DC6803',
+          700: '#B54708',
+          800: '#93370D',
+          900: '#7A2E0E',
+        },
+        success: {
+          DEFAULT: '#12B76A',
+          25: '#F6FEF9',
+          50: '#ECFDF3',
+          100: '#D1FADF',
+          200: '#A6F4C5',
+          300: '#6CE9A6',
+          400: '#32D583',
+          500: '#12B76A',
+          600: '#039855',
+          700: '#027A48',
+          800: '#05603A',
+          900: '#054F31',
+        },
+        'blue-gray': {
+          25: '#FCFCFD',
+          50: '#F8F9FC',
+          100: '#EAECF5',
+          200: '#D5D9EB',
+          300: '#AFB5D9',
+          400: '#717BBC',
+          500: '#4E5BA6',
+          600: '#3E4784',
+          700: '#363F72',
+          800: '#293056',
+          900: '#101323',
+        },
+        'blue-light': {
+          25: '#F5FBFF',
+          50: '#F0F9FF',
+          100: '#E0F2FE',
+          200: '#B9E6FE',
+          300: '#7CD4FD',
+          400: '#36BFFA',
+          500: '#0BA5EC',
+          600: '#0086C9',
+          700: '#026AA2',
+          800: '#065986',
+          900: '#0B4A6F',
+        },
+        blue: {
+          25: '#F5FAFF',
+          50: '#EFF8FF',
+          100: '#D1E9FF',
+          200: '#B2DDFF',
+          300: '#84CAFF',
+          400: '#53B1FD',
+          500: '#2E90FA',
+          600: '#1570EF',
+          700: '#175CD3',
+          800: '#1849A9',
+          900: '#194185',
+        },
+        indigo: {
+          25: '#FDFDFD',
+          50: '#F5F8FF',
+          100: '#E0EAFF',
+          200: '#C7D7FE',
+          300: '#A4BCFD',
+          400: '#8098F9',
+          500: '#6172F3',
+          600: '#444CE7',
+          700: '#3538CD',
+          800: '#2D31A6',
+          900: '#2D3282',
+        },
+        purple: {
+          25: '#FAFAFF',
+          50: '#F4F3FF',
+          100: '#EBE9FE',
+          200: '#D9D6FE',
+          300: '#BDB4FE',
+          400: '#9B8AFB',
+          500: '#7A5AF8',
+          600: '#6938EF',
+          700: '#5925DC',
+          800: '#4A1FB8',
+          900: '#3E1C96',
+        },
+        pink: {
+          25: '#3E1C96', // Valor especificado en doc, posible typo, verificar si surge error visual.
+          50: '#FDF2FA',
+          100: '#FCE7F6',
+          200: '#FCCEEE',
+          300: '#FAA7E0',
+          400: '#F670C7',
+          500: '#EE46BC',
+          600: '#DD2590',
+          700: '#C11574',
+          800: '#9E165F',
+          900: '#851651',
+        },
+        rose: {
+          25: '#FFF5F6',
+          50: '#FFF1F3',
+          100: '#FFE4E8',
+          200: '#FECDD6',
+          300: '#FEA3B4',
+          400: '#FD6F8E',
+          500: '#F63D68',
+          600: '#E31B54',
+          700: '#C01048',
+          800: '#A11043',
+          900: '#89123E',
+        },
+        orange: {
+          25: '#FFFAF5',
+          50: '#FFF6ED',
+          100: '#FFEAD5',
+          200: '#FDDCAB',
+          300: '#FEB273',
+          400: '#FD853A',
+          500: '#FB6514',
+          600: '#EC4A0A',
+          700: '#C4320A',
+          800: '#9C2A10',
+          900: '#7E2410',
+        },
+
+        // === LEGACY COLORS (Mantener compatibilidad) ===
         'nav-blue': '#012D8A',
         'gray-blue': '#020919',
 
-        //blue
+        // Custom Blue Legacy
         'custom-blue': 'rgba(1, 42, 142, 1)',
         'custom-blue-100': 'rgba(214, 226, 255, 1)',
         'custom-blue-200': 'rgba(194, 212, 255, 1)',
-        'custom-blue-300': 'rgba(144, 176, 254, 1)', // #90B0FE Usos (generalmente en modo claro): Boton azul desabilitado, input azul desabilitado, ...
+        'custom-blue-300': 'rgba(144, 176, 254, 1)',
         'custom-blue-400': 'rgba(93, 140, 254, 1)',
         'custom-blue-500': 'rgba(42, 104, 254, 1)',
         'custom-blue-600': 'rgba(1, 72, 244, 1)',
         'custom-blue-700': 'rgba(1, 57, 192, 1)',
-        'custom-blue-800': 'rgba(1, 42, 142, 1)', // #012A8A Usos (generalmente en modo claro): Boton azul, input azul, ...
-        'custom-blue-900': 'rgba(1, 27, 91, 1)', //'custom-blue2
+        'custom-blue-800': 'rgba(1, 42, 142, 1)',
+        'custom-blue-900': 'rgba(1, 27, 91, 1)',
         'custom-blue-1000': 'rgba(0, 12, 41, 1)',
 
-        //pink
+        // Custom Pink Legacy
         'custom-pink': 'rgba(182, 20, 255, 1)',
         'custom-pink-100': 'rgba(253, 250, 255, 1)',
         'custom-pink-200': 'rgba(245, 224, 255, 1)',
@@ -120,7 +408,7 @@ const config: Config = {
         'custom-pink-900': 'rgba(84, 0, 122, 1)',
         'custom-pink-1000': 'rgba(49, 0, 71, 1)',
 
-        //aquamarine
+        // Custom Aquamarine Legacy
         'custom-aquamarine': 'rgba(45, 204, 211, 1)',
         'custom-aquamarine-100': 'rgba(234, 250, 251, 1)',
         'custom-aquamarine-200': 'rgba(213, 245, 246, 1)',
@@ -133,7 +421,7 @@ const config: Config = {
         'custom-aquamarine-900': 'rgba(18, 82, 84, 1)',
         'custom-aquamarine-1000': 'rgba(9, 41, 42, 1)',
 
-        //aquamarineDark
+        // Custom Aquamarine Dark Legacy
         'custom-aquamarineD': 'rgba(86, 214, 220, 1)',
         'custom-aquamarineD-100': 'rgba(221, 255, 255, 1)',
         'custom-aquamarineD-200': 'rgba(206, 255, 255, 1)',
@@ -146,159 +434,138 @@ const config: Config = {
         'custom-aquamarineD-900': 'rgba(101, 229, 235, 1)',
         'custom-aquamarineD-1000': 'rgba(86, 214, 220, 1)',
 
-        //grayDark
-        'custom-grayD': 'rgba(37, 37, 38, 1)', //#252526 COLOR DEL TEXTO EN MODO CLARO
+        // Custom Gray Dark Legacy
+        'custom-grayD': 'rgba(37, 37, 38, 1)',
         'custom-grayD-100': 'rgba(250, 250, 250, 1)',
-        'custom-grayD-200': 'rgba(225, 225, 225, 1)', // #E1E1E1
+        'custom-grayD-200': 'rgba(225, 225, 225, 1)',
         'custom-grayD-300': 'rgba(200, 200, 200, 1)',
         'custom-grayD-400': 'rgba(175, 175, 175, 1)',
-        'custom-grayD-500': 'rgba(150, 150, 150, 1)', // #969696 Usos (generalmente en modo oscuro): Boton gris desabilitado, inputs gris desabilitado, ...
-        'custom-grayD-600': 'rgba(125, 125, 125, 1)', //#7D7D7D
+        'custom-grayD-500': 'rgba(150, 150, 150, 1)',
+        'custom-grayD-600': 'rgba(125, 125, 125, 1)',
         'custom-grayD-700': 'rgba(100, 100, 100, 1)',
         'custom-grayD-800': 'rgba(75, 75, 75, 1)',
         'custom-grayD-900': 'rgba(50, 50, 50, 1)',
         'custom-grayD-1000': 'rgba(37, 37, 38, 1)',
 
-        //whiteDark
-        'custom-whiteD': 'rgba(235, 231, 224, 1)', //#EBE7E0 COLOR DEL TEXTO EN MODO OSCURO Usos (generalmente en modo oscuro): Boton blanco, inputs blanco, ...
-        'custom-whiteD-100': 'rgba(255, 255, 251, 1)', //#FFFFFB
+        // Custom White Dark Legacy
+        'custom-whiteD': 'rgba(235, 231, 224, 1)',
+        'custom-whiteD-100': 'rgba(255, 255, 251, 1)',
         'custom-whiteD-200': 'rgba(255, 255, 248, 1)',
         'custom-whiteD-300': 'rgba(255, 252, 245, 1)',
         'custom-whiteD-400': 'rgba(253, 249, 242, 1)',
-        'custom-whiteD-500': 'rgba(250, 250, 250, 1)', //#FAFAFA Usos (generalmente en modo oscuro): fondo iniciar sesion, register, verificacion ...
+        'custom-whiteD-500': 'rgba(250, 250, 250, 1)',
         'custom-whiteD-600': 'rgba(247, 243, 236, 1)',
         'custom-whiteD-700': 'rgba(244, 240, 233, 1)',
         'custom-whiteD-800': 'rgba(241, 237, 230, 1)',
-        'custom-whiteD-900': 'rgba(238, 234, 227, 1)', //#EEEAE3
+        'custom-whiteD-900': 'rgba(238, 234, 227, 1)',
         'custom-whiteD-1000': 'rgba(235, 231, 224, 1)',
 
-        //yellow
+        // Misc Legacy Colors and Presets
         'custom-yellow': 'rgba(255, 199, 44, 1)',
-
-        //gray
         'custom-gray': 'rgba(203, 196, 188, 1)',
-
-        //green
         'custom-green': 'rgba(151, 215, 0, 1)',
-
-        //brown
         'custom-brown': 'rgba(197, 183, 131, 1)',
-
-        //custom blue2
         'custom-blue2': 'rgba(1, 27, 91, 1)',
-
-        //custom-aquamarine2
         'custom-aquamarine2': 'rgba(27, 122, 126, 1)',
-
-        //'custom violet'
         'custom-violet': 'rgba(120, 0, 173, 1)',
+
+        // Legacy utility colors
         'purple-50': '#F4F3FF',
         'purple-700': '#5925DC',
-
-        // indigo colors
         'indigo-50': '#EEF4FF',
         'indigo-700': '#3538CD',
-
-        //warning colors
         'warning-50': '#FFFAEB',
         'warning-700': '#B54708',
-
-        //success colors
         'success-50': '#ECFDF3',
         'success-700': '#027A48',
-
-        //blue light colors
         'blue-light-50': '#F0F9FF',
         'blue-light-700': '#026AA2',
-
-        //orange colors
         'orange-50': '#FFF6ED',
         'orange-700': '#C4320A',
-
-        //blue gray colors
         'blue-gray-50': '#F8F9FC',
         'blue-gray-700': '#363F72',
-
-        blue: {
-          50: '#EFF8FF',
-          400: '#2589FE',
-          500: '#0070F3',
-          600: '#2F6FEB',
-          700: '#175CD3',
-        },
-        // calculatorDark: 'rgb(69 69 69 / 48%)',
-        buttonsExtraLigth: '#2A68FE', // Azul Marino Claro
-        buttonsLigth: '#012A8E', // Azul Marino Oscuro
-        buttonsExtraLigthDark: '#C2D4FF',
-        buttonsLigthDark: '#D6E2FF',
-        buttonExpandDark: '#90B0FE',
-        calculatorDark: 'rgba(235, 231, 224, 0.15)', // Beige Claro con Transparencia (15%)
-        calculatorDark2: 'rgba(235, 231, 224, 0.5)', // Beige Claro con Transparencia (50%)
-        calculatorLight: 'rgba(230, 232, 239, 0.15)', // Azul Grisáceo Claro con Transparencia (15%)
-        calculatorLight2: 'rgba(230, 232, 239, 0.5)', // Azul Grisáceo Claro con Transparencia (50%)
-        selectBtsLight: '#91aeec', // Azul Pastel Claro
-        darkText: '#ebe7e0', // Blanco Hueso o Marfil Claro
-        lightText: '#252526', // Gris Muy Oscuro o Negro Grafito
-        inputLight: '#012A8E', // Azul Marino Oscuro
-        inputDark: '#EEEAE3', // Blanco Hueso o Marfil Claro
-        placeholderDark: '#969696', // Gris claro para placeholder
-        errorColor: '#FB2424',
-        errorColorDark: '#A31C01',
-        errorTextColorDark: '#E46B52',
         'error-50': '#FEF3F2',
         'error-700': '#B42318',
 
-        // Estados deshabilitados
-        disabledButtonsLigth: '#90B0FE', // Gris claro para fondo deshabilitado de buttonsLigth
-        disabledButtonsDark: '#969696', // Gris claro para fondo deshabilitado
-        disabledCalculatorDark: 'rgba(235, 231, 224, 0.1)', // Transparencia reducida para calculatorDark
-        disabledCalculatorDark2: 'rgba(235, 231, 224, 0.3)', // Transparencia reducida para calculatorDark2
-        disabledCalculatorLight: 'rgba(230, 232, 239, 0.1)', // Transparencia reducida para calculatorLight
-        disabledCalculatorLight2: 'rgba(230, 232, 239, 0.3)', // Transparencia reducida para calculatorLight2
-        disabledSelectBtsLight: '#D6E4FC', // Azul Pastel Claro más tenue
-        disabledDarkText: '#AAA59F', // Gris claro para texto deshabilitado
-        disabledLightText: '#555555', // Gris más claro para texto deshabilitado
-        inputLightDisabled: '#90B0FE', // Azul pastel con un tono más vibrante y saturado
+        // UI Components colors (Keep these important ones)
+        buttonsExtraLigth: '#2A68FE',
+        buttonsLigth: '#012A8E',
+        buttonsExtraLigthDark: '#C2D4FF',
+        buttonsLigthDark: '#D6E2FF',
+        buttonExpandDark: '#90B0FE',
+        calculatorDark: 'rgba(235, 231, 224, 0.15)',
+        calculatorDark2: 'rgba(235, 231, 224, 0.5)',
+        calculatorLight: 'rgba(230, 232, 239, 0.15)',
+        calculatorLight2: 'rgba(230, 232, 239, 0.5)',
+        selectBtsLight: '#91aeec',
+        darkText: '#ebe7e0',
+        lightText: '#252526',
+        inputLight: '#012A8E',
+        inputDark: '#EEEAE3',
+        placeholderDark: '#969696',
+        errorColor: '#FB2424',
+        errorColorDark: '#A31C01',
+        errorTextColorDark: '#E46B52',
+
+        // Disabled states
+        disabledButtonsLigth: '#90B0FE',
+        disabledButtonsDark: '#969696',
+        disabledCalculatorDark: 'rgba(235, 231, 224, 0.1)',
+        disabledCalculatorDark2: 'rgba(235, 231, 224, 0.3)',
+        disabledCalculatorLight: 'rgba(230, 232, 239, 0.1)',
+        disabledCalculatorLight2: 'rgba(230, 232, 239, 0.3)',
+        disabledSelectBtsLight: '#D6E4FC',
+        disabledDarkText: '#AAA59F',
+        disabledLightText: '#555555',
+        inputLightDisabled: '#90B0FE',
       },
       fontFamily: {
-        titleFont: ['OpenSans', 'sans-serif'],
-        textFont: ['Roboto', 'sans-serif'],
+        sans: ['var(--family-primary)', 'Open Sans', 'sans-serif'],
+        secondary: ['var(--family-secondary)', 'Roboto', 'sans-serif'],
+        titleFont: ['var(--family-primary)', 'Open Sans', 'sans-serif'], // Legacy support
+        textFont: ['var(--family-secondary)', 'Roboto', 'sans-serif'], // Legacy support
       },
-      width: {
-        '9/10': '90%',
-      },
-      brightness: {
-        '95': '0.95',
-      },
-      dropShadow: {
-        light: '0 5px 4px rgba(0, 0, 0, 0.400)',
-        darkmode: '0 4px 5px rgba(187, 187, 187, 0.400)',
-      },
-      borderWidth: {
-        '6': '6px',
-        '8': '8px',
-        '10': '10px',
-      },
-      boxShadow: {
-        'custom-blueBox': '0 5px 10px #012a8d',
-        'custom-blackBox': '0 5px 10px #000',
-        'dark-form': '0 4px 6px -1px #EBE7E03F, 0 2px 4px -2px #EBE7E03F',
-        infoCard: '0px 4px 4px 0px #00000040',
-      },
-      backgroundColor: {
-        'dark-blue': 'rgb(3, 35, 54)',
-        graytyc: 'rgb(69, 69, 69)',
-      },
-      top: {
-        '57': '57%',
-      },
-      textShadow: {
-        light: '4px 4px 10px rgba(0, 0, 0, 0.9)',
-        dark: '4px 4px 10px rgba(255, 255, 255, 0.9)',
-        customLight: '4px 4px 0px rgba(0, 0, 0, 0.25);',
-        customDark: '4px 4px 0px rgba(131, 131, 131, 0.25);',
+      fontWeight: {
+        thin: 'var(--weights-thin)',
+        extralight: 'var(--weights-extralight)',
+        light: 'var(--weights-light)',
+        regular: 'var(--weights-regular)',
+        medium: 'var(--weights-medium)',
+        semibold: 'var(--weights-semibold)',
+        bold: 'var(--weights-bold)',
+        extrabold: 'var(--weights-extrabold)',
+        black: 'var(--weights-black)',
       },
       fontSize: {
+        // Kigen Titles
+        'title-1': ['var(--title-title-1-fontsize)', { lineHeight: 'var(--title-title-1-lineheight)', letterSpacing: 'var(--title-title-1-letterspacing)' }],
+        'title-2': ['var(--title-title-2-fontsize)', { lineHeight: 'var(--title-title-2-lineheight)', letterSpacing: 'var(--title-title-2-letterspacing)' }],
+        'title-3': ['var(--title-title-3-fontsize)', { lineHeight: 'var(--title-title-3-lineheight)', letterSpacing: 'var(--title-title-3-letterspacing)' }],
+
+        // Kigen Headings
+        'h1': ['var(--heading-h1-fontsize)', { lineHeight: 'var(--heading-h1-lineheight)', letterSpacing: 'var(--heading-h1-letterspacing)' }],
+        'h2': ['var(--heading-h2-fontsize)', { lineHeight: 'var(--heading-h2-lineheight)', letterSpacing: 'var(--heading-h2-letterspacing)' }],
+        'h3': ['var(--heading-h3-fontsize)', { lineHeight: 'var(--heading-h3-lineheight)', letterSpacing: 'var(--heading-h3-letterspacing)' }],
+        'h4': ['var(--heading-h4-fontsize)', { lineHeight: 'var(--heading-h4-lineheight)', letterSpacing: 'var(--heading-h4-letterspacing)' }],
+        'h5': ['var(--heading-h5-fontsize)', { lineHeight: 'var(--heading-h5-lineheight)', letterSpacing: 'var(--heading-h5-letterspacing)' }],
+        'h6': ['var(--heading-h6-fontsize)', { lineHeight: 'var(--heading-h6-lineheight)', letterSpacing: 'var(--heading-h6-letterspacing)' }],
+
+        // Kigen Body
+        'body-1': ['var(--body-body-1-fontsize)', { lineHeight: 'var(--body-body-1-lineheight)', letterSpacing: 'var(--body-body-1-letterspacing)' }],
+        'body-2': ['var(--body-body-2-fontsize)', { lineHeight: 'var(--body-body-2-lineheight)', letterSpacing: 'var(--body-body-2-letterspacing)' }],
+        'body-3': ['var(--body-body-3-fontsize)', { lineHeight: 'var(--body-body-3-lineheight)', letterSpacing: 'var(--body-body-3-letterspacing)' }],
+        'body-4': ['var(--body-body-4-fontsize)', { lineHeight: 'var(--body-body-4-lineheight)', letterSpacing: 'var(--body-body-4-letterspacing)' }],
+
+        // Kigen Label
+        'label-1': ['var(--label-label-1-fontsize)', { lineHeight: 'var(--label-label-1-lineheight)', letterSpacing: 'var(--label-label-1-letterspacing)' }],
+        'label-2': ['var(--label-label-2-fontsize)', { lineHeight: 'var(--label-label-2-lineheight)', letterSpacing: 'var(--label-label-2-letterspacing)' }],
+        'label-3': ['var(--label-label-3-fontsize)', { lineHeight: 'var(--label-label-3-lineheight)', letterSpacing: 'var(--label-label-3-letterspacing)' }],
+
+        // Kigen Caption
+        'caption-1': ['var(--caption-caption-1-fontsize)', { lineHeight: 'var(--caption-caption-1-lineheight)', letterSpacing: 'var(--caption-caption-1-letterspacing)' }],
+        'caption-2': ['var(--caption-caption-2-fontsize)', { lineHeight: 'var(--caption-caption-2-lineheight)', letterSpacing: 'var(--caption-caption-2-letterspacing)' }],
+
+        // Legacy
         '3.5xl': ['2rem', '150%'],
       },
       height: {
@@ -333,6 +600,10 @@ const config: Config = {
             transform: 'translateX(100%)',
           },
         },
+      },
+      textShadow: {
+        customLight: '4px 4px 0px #dfdfdf',
+        customDark: '4px 4px 0px #535353',
       },
     },
   },
