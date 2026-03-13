@@ -53,6 +53,7 @@ export function ProofModal({ isOpen, proofs, onClose }: ProofModalProps) {
               <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-[#012d8a] dark:border-gray-600 dark:border-t-[#EBE7E0]"></div>
             </div>
           )}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             key={currentProof.id}
             src={currentProof.imgUrl}
