@@ -1,21 +1,22 @@
 'use client';
-//hooks
-import { useState, useEffect } from 'react';
+
+// hooks
+import { useState, useEffect, useMemo } from 'react';
 import { useSystemStore } from '@/src/modules/transactions/application/stores/useSystemStore';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAmountCalculator } from '@/src/modules/transactions/application/hooks/useAmountCalculator';
 import { useSystemSelection } from '@/src/modules/shared/application/hooks/useSystemSelection';
 import useControlRouteRequestStore from '@/src/modules/transactions/application/stores/controlRouteRequestStore';
-//store
+// store
 import { getExchangeRateStore } from '@/src/modules/transactions/application/stores/exchangeRateStore';
 import { useStepperStore } from '@/src/modules/transactions/application/stores/stateStepperStore';
+import { useProvidersStore } from '@/src/modules/transactions/application/stores/useProvidersStore';
 
-//utils
+// utils
 import SystemInfo from './SystemInfo';
 import { systems } from '@/src/modules/transactions/domain/constants/dataCoins';
-import { validSendReceive } from '@/src/modules/transactions/domain/services/currencyApis';
 import { calculateSendAmountFromReceive } from '@/src/modules/transactions/application/utils/calculateSendAmountFromReceive';
-//components y otros
+// components y otros
 import InvertSystems from './InvertSystems';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import TransactionSection from '@/src/modules/transactions/presentation/components/calculator/TransactionSection';
@@ -46,15 +47,100 @@ export default function TransactionCalculator() {
     useAmountCalculator();
   const colorError = isDark ? 'text-[#f78a82]' : 'text-[#f44336]';
   const pathname = usePathname();
-  const { pass } = useControlRouteRequestStore((state) => state);
-  const { setPassTrue } = useControlRouteRequestStore((state) => state);
+  const { pass, setPassTrue } = useControlRouteRequestStore((state) => state);
+
   const sendAmountNum = sendAmount ? parseFloat(sendAmount) : 0;
   const receiveAmountNum = receiveAmount ? parseFloat(receiveAmount) : 0;
+  
   const { rates } = getExchangeRateStore.getState();
   const usdToArsRate = rates?.currentValueUSDBlueSale ?? 0;
   const eurToUsdRate = rates?.currentValueEURToUSD ?? 0;
   const usdToBrlRate = rates?.currentValueUSDToBRL ?? 0;
   const arsToBrlRate = usdToArsRate > 0 ? (1 / usdToArsRate) * usdToBrlRate : 0;
+
+  const { providers, fetchProviders, getMinAmountForProvider } = useProvidersStore();
+
+  useEffect(() => {
+    fetchProviders();
+  }, [fetchProviders]);
+
+  const dynamicSystems = useMemo(() => {
+    if (!providers || providers.length === 0) return systems; 
+
+    const mappedSystems: any[] = [];
+    providers.forEach((provider) => {
+      if (!provider || !provider.supportedCurrencies || provider.supportedCurrencies.length === 0) return;
+      
+      provider.supportedCurrencies.forEach((currency) => {
+        let safeCode = currency.code;
+        if (!safeCode) {
+           if (currency.name?.toLowerCase().includes('peso')) safeCode = 'ARS';
+           else if (currency.name?.toLowerCase().includes('dólar') || currency.name?.toLowerCase().includes('dolar')) safeCode = 'USD';
+           else if (currency.name?.toLowerCase().includes('euro')) safeCode = 'EUR';
+           else if (currency.name?.toLowerCase().includes('real')) safeCode = 'BRL';
+           else return;
+        }
+
+        let systemId = provider.code?.toLowerCase() || ''; 
+        if (systemId === 'payoneer' || systemId === 'paypal') {
+          systemId = `${systemId}_${safeCode.toLowerCase()}`;
+        }
+        
+        if (provider.code === 'transfer-pesos-argentinos' || provider.code === 'bank') {
+            systemId = 'bank';
+        }
+        const isMultiCurrency = provider.supportedCurrencies.length > 1;
+        mappedSystems.push({
+          id: systemId,
+          name: isMultiCurrency ? `${provider.name} ${safeCode.toUpperCase()}` : provider.name,
+          coin: safeCode.toUpperCase(), 
+          image: provider.logoUrl,
+          imageDark: provider.logoDarkUrl || provider.logoUrl,
+          originalProviderId: provider.paymentProviderId || provider.id, 
+        });
+      });
+    });
+    return mappedSystems;
+  }, [providers]);
+
+  useEffect(() => {
+    if (providers && providers.length > 0 && dynamicSystems.length > 0) {
+      const updatedSending = dynamicSystems.find(s => 
+        s.id === selectedSendingSystem?.id || 
+        (!selectedSendingSystem?.originalProviderId && s.coin === selectedSendingSystem?.coin)
+      );
+      
+      const updatedReceiving = dynamicSystems.find(s => 
+        s.id === selectedReceivingSystem?.id || 
+        (!selectedReceivingSystem?.originalProviderId && s.coin === selectedReceivingSystem?.coin)
+      );
+
+      if (updatedSending && !selectedSendingSystem?.originalProviderId) {
+        handleSystemSelection(updatedSending, true);
+      }
+      if (updatedReceiving && !selectedReceivingSystem?.originalProviderId) {
+        handleSystemSelection(updatedReceiving, false);
+      }
+    }
+  }, [dynamicSystems, selectedSendingSystem, selectedReceivingSystem, handleSystemSelection, providers]);
+
+  const isSendAmountValid = () => {
+    if (!selectedSendingSystem?.id) return false;
+    const minAmount = getMinAmountForProvider(selectedSendingSystem.id.split('_')[0]);
+
+    if (selectedSendingSystem.id === 'bank') {
+       return sendAmountNum >= (rateForOne * 10) && receiveAmountNum >= minAmount; // Ajusta el 10 al cupón si aplicara aquí
+    }
+    return sendAmountNum >= minAmount;
+  };
+
+  const isReceiveAmountValid = () => {
+    if (!selectedReceivingSystem?.id) return true;
+    const minAmount = getMinAmountForProvider(selectedReceivingSystem.id.split('_')[0]);
+    return receiveAmountNum >= minAmount;
+  };
+
+  const isTransactionValid = isSendAmountValid() && isReceiveAmountValid() && sendAmountNum > 0;
 
   useEffect(() => {
     if (!pass && pathname === '/es/inicio/formulario-de-solicitud') {
@@ -98,7 +184,6 @@ export default function TransactionCalculator() {
 
   const handleSubmit = () => {
     setIsProcessing(true);
-    // ✅ Actualizar StepperStore antes de avanzar
     updateFormData(2, {
       send_amount: sendAmount,
       receive_amount: receiveAmount,
@@ -108,6 +193,10 @@ export default function TransactionCalculator() {
       setIsProcessing(false);
     }, 3000);
   };
+
+  // 5️⃣ CÁLCULO DE MINIMOS PARA EL MENSAJE DE ERROR
+  const sendMinAmount = selectedSendingSystem ? getMinAmountForProvider(selectedSendingSystem.id.split('_')[0]) : 10;
+  const receiveMinAmount = selectedReceivingSystem ? getMinAmountForProvider(selectedReceivingSystem.id.split('_')[0]) : 10;
 
   return (
     <div className={`not-design-system flex w-full flex-col items-center`}>
@@ -140,7 +229,7 @@ export default function TransactionCalculator() {
           )}
 
           <TransactionSection
-            systems={systems.filter((system) => system.id !== 'pix')}
+            systems={dynamicSystems.filter((system) => system.id !== 'pix')} // ✅ USAMOS DYNAMICSYSTEMS AQUÍ
             selectedSystem={selectedSendingSystem}
             onSystemSelect={(system) => handleSystemSelection(system, true)}
             showOptions={activeSelect === 'send'}
@@ -162,7 +251,7 @@ export default function TransactionCalculator() {
         </div>
         <div className="relative flex w-full flex-col items-center text-[#012c8a] dark:text-darkText">
           <TransactionSection
-            systems={systems}
+            systems={dynamicSystems} // ✅ Y USAMOS DYNAMICSYSTEMS AQUÍ
             selectedSystem={selectedReceivingSystem}
             onSystemSelect={(system) => handleSystemSelection(system, false)}
             showOptions={activeSelect === 'receive'}
@@ -172,39 +261,19 @@ export default function TransactionCalculator() {
             isSending={false}
           />
           <div className="flex min-h-[25px] w-full items-end justify-center sm:min-h-[30px]">
-            {sendAmount === '' ? null : (
-              <div
-                className={clsx(
-                  !validSendReceive(
-                    sendAmountNum,
-                    selectedSendingSystem?.id ?? '',
-                    receiveAmountNum,
-                    selectedReceivingSystem?.id ?? '',
-                  )
-                    ? 'block'
-                    : 'hidden',
-                )}
-              >
-                {(!validSendReceive(
-                  sendAmountNum,
-                  selectedSendingSystem?.id ?? '',
-                  receiveAmountNum,
-                  selectedReceivingSystem?.id ?? '',
-                ) &&
-                  selectedReceivingSystem?.id === 'payoneer_usd') ||
-                  selectedReceivingSystem?.id === 'payoneer_eur' ? (
+            {sendAmount !== '' && receiveAmountNum > 0 && !isTransactionValid ? (
+               <div className="block">
+                {!isReceiveAmountValid() ? (
                   <p className={`p-1 text-xs sm:text-sm ${colorError}`}>
-                    El monto minimo a recibir en Payoneer es de 50 {selectedReceivingSystem.coin}
+                    El monto minimo a recibir en {selectedReceivingSystem?.name} es de {receiveMinAmount} {selectedReceivingSystem?.coin}
                   </p>
-                ) : selectedSendingSystem?.id === 'payoneer_usd' || selectedSendingSystem?.id === 'payoneer_eur' ? (
+                ) : !isSendAmountValid() ? (
                   <p className={`p-1 text-xs sm:text-sm ${colorError}`}>
-                    El monto minimo a enviar en Payoneer es de 50 {selectedSendingSystem.coin}
+                    El monto minimo a enviar en {selectedSendingSystem?.name} es de {sendMinAmount} {selectedSendingSystem?.coin}
                   </p>
-                ) : (
-                  <p className={`p-1 text-xs sm:text-sm ${colorError}`}>El monto minimo a enviar es de 10 USD</p>
-                )}
+                ) : null}
               </div>
-            )}
+            ) : null}
           </div>
           <Button
             variant="action"
@@ -214,12 +283,7 @@ export default function TransactionCalculator() {
               sendAmount === '' ||
               isNaN(sendAmountNum) ||
               isNaN(receiveAmountNum) ||
-              !validSendReceive(
-                sendAmountNum,
-                selectedSendingSystem?.id ?? '',
-                receiveAmountNum,
-                selectedReceivingSystem?.id ?? '',
-              )
+              !isTransactionValid 
             }
             className="w-full rounded-full text-lg h-[45px] md:h-[48px] md:text-lg lg:text-xl"
             size="lg"
