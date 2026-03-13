@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useSystemStore } from '@/src/modules/transactions/application/stores/useSystemStore';
 import { postTotal } from '@/src/modules/transactions/domain/services/conversionsApi';
 import { mapSystemsToTotalPayload, SystemBackendId } from '../../domain/services/systemBackendMapper';
@@ -11,7 +11,9 @@ export const useAmountCalculator = () => {
   const [isSendActive, setIsSendActive] = useState(true);
   const [rateForOne, setRateForOne] = useState(0);
   const [error, setError] = useState<string | null>(null);
-  const normalize = (value?: string) => value?.trim().toLowerCase().replace(/\s+/g, ' ') ?? '';
+
+  const normalize = useCallback((value?: string) => value?.trim().toLowerCase().replace(/\s+/g, ' ') ?? '', []);
+
   // hook para recibir tasas en tiempo real
   const { rateUpdate, conversionResult, sendCalculation, waitForConnection } = useRealtimeRates();
   //refs para comprar los rates y las comissions anteriores
@@ -29,49 +31,51 @@ export const useAmountCalculator = () => {
     }
   }, [rateUpdate]);
 
-  const calculate = async (amount: number, inverse = false, isRateOnly = false) => {
-    if (
-      !selectedSendingSystem || 
-      !selectedReceivingSystem || 
-      isNaN(amount) ||
-      !selectedSendingSystem.originalProviderId ||
-      !selectedReceivingSystem.originalProviderId
-    ) {
-      console.warn("⏳ Esperando UUIDs reales de los proveedores...");
-      return; 
-    }
+  const calculate = useCallback(
+    async (amount: number, inverse = false, isRateOnly = false) => {
+      if (
+        !selectedSendingSystem ||
+        !selectedReceivingSystem ||
+        isNaN(amount) ||
+        !selectedSendingSystem.originalProviderId ||
+        !selectedReceivingSystem.originalProviderId
+      ) {
+        console.warn('⏳ Esperando UUIDs reales de los proveedores...');
+        return;
+      }
 
-    const payload = {
-      amount,
-      from: (inverse ? selectedReceivingSystem.coin : selectedSendingSystem.coin) as 'USD' | 'EUR' | 'ARS' | 'BRL',
-      to: (inverse ? selectedSendingSystem.coin : selectedReceivingSystem.coin) as 'USD' | 'EUR' | 'ARS' | 'BRL',
-      fromPlatformId: inverse ? selectedReceivingSystem.originalProviderId : selectedSendingSystem.originalProviderId,
-      toPlatformId: inverse ? selectedSendingSystem.originalProviderId : selectedReceivingSystem.originalProviderId,
-    };
+      const payload = {
+        amount,
+        from: (inverse ? selectedReceivingSystem.coin : selectedSendingSystem.coin) as 'USD' | 'EUR' | 'ARS' | 'BRL',
+        to: (inverse ? selectedSendingSystem.coin : selectedReceivingSystem.coin) as 'USD' | 'EUR' | 'ARS' | 'BRL',
+        fromPlatformId: inverse ? selectedReceivingSystem.originalProviderId : selectedSendingSystem.originalProviderId,
+        toPlatformId: inverse ? selectedSendingSystem.originalProviderId : selectedReceivingSystem.originalProviderId,
+      };
 
-    try {
-      const res = await postTotal(payload);
-      console.log('Respuesta total:', res);
+      try {
+        const res = await postTotal(payload);
+        console.log('Respuesta total:', res);
 
-      setError(null);
+        setError(null);
 
-      setRateForOne(res.totalReceived / res.amount); 
-      if (isRateOnly) return res; 
-      
-      if (inverse) setSendAmount(res.totalReceived.toFixed(2));
-      else setReceiveAmount(res.totalReceived.toFixed(2)); 
+        setRateForOne(res.totalReceived / res.amount);
+        if (isRateOnly) return res;
 
-      return res;
-    } catch (error) {
-      console.error('❌ Error al calcular conversión:', error);
-      const errorMessage = error instanceof Error ? error.message : 'Error desconocido al calcular la conversión';
-      setError(errorMessage);
-      setRateForOne(0);
-      if (inverse) setSendAmount('0');
-      else setReceiveAmount('0');
-    }
-  };
+        if (inverse) setSendAmount(res.totalReceived.toFixed(2));
+        else setReceiveAmount(res.totalReceived.toFixed(2));
 
+        return res;
+      } catch (error) {
+        console.error('❌ Error al calcular conversión:', error);
+        const errorMessage = error instanceof Error ? error.message : 'Error desconocido al calcular la conversión';
+        setError(errorMessage);
+        setRateForOne(0);
+        if (inverse) setSendAmount('0');
+        else setReceiveAmount('0');
+      }
+    },
+    [selectedSendingSystem, selectedReceivingSystem, setError, setRateForOne, setSendAmount, setReceiveAmount],
+  );
   useEffect(() => {
     if (!isSendActive) return;
     if (!selectedSendingSystem || !selectedReceivingSystem) return;
@@ -82,10 +86,10 @@ export const useAmountCalculator = () => {
 
     const timeout = setTimeout(() => {
       calculate(parseFloat(sendAmount));
-    }, 2000); 
+    }, 2000);
 
     return () => clearTimeout(timeout);
-  }, [sendAmount, selectedSendingSystem, selectedReceivingSystem]);
+  }, [sendAmount, selectedSendingSystem, selectedReceivingSystem, isSendActive, calculate]);
 
   useEffect(() => {
     if (isSendActive) return;
@@ -100,7 +104,7 @@ export const useAmountCalculator = () => {
     }, 2000);
 
     return () => clearTimeout(timeout);
-  }, [receiveAmount, selectedSendingSystem, selectedReceivingSystem]);
+  }, [receiveAmount, selectedSendingSystem, selectedReceivingSystem, isSendActive, calculate]);
 
   useEffect(() => {
     if (!selectedSendingSystem?.originalProviderId || !selectedReceivingSystem?.originalProviderId) return;
@@ -110,10 +114,16 @@ export const useAmountCalculator = () => {
 
       const payload = {
         amount: 1,
-        from: (isFromARS ? selectedReceivingSystem!.coin : selectedSendingSystem!.coin) as 'USD' | 'EUR' | 'ARS' | 'BRL',
+        from: (isFromARS ? selectedReceivingSystem!.coin : selectedSendingSystem!.coin) as
+          | 'USD'
+          | 'EUR'
+          | 'ARS'
+          | 'BRL',
         to: (isFromARS ? selectedSendingSystem!.coin : selectedReceivingSystem!.coin) as 'USD' | 'EUR' | 'ARS' | 'BRL',
-        fromPlatformId: (isFromARS ? selectedReceivingSystem!.originalProviderId : selectedSendingSystem!.originalProviderId) || '',
-        toPlatformId: (isFromARS ? selectedSendingSystem!.originalProviderId : selectedReceivingSystem!.originalProviderId) || '',
+        fromPlatformId:
+          (isFromARS ? selectedReceivingSystem!.originalProviderId : selectedSendingSystem!.originalProviderId) || '',
+        toPlatformId:
+          (isFromARS ? selectedSendingSystem!.originalProviderId : selectedReceivingSystem!.originalProviderId) || '',
       };
 
       console.log('⚙️ Preparando solicitud inicial de rateForOne...', payload);
@@ -123,7 +133,14 @@ export const useAmountCalculator = () => {
     }, 300);
 
     return () => clearTimeout(timeout);
-  }, [selectedSendingSystem?.originalProviderId, selectedReceivingSystem?.originalProviderId]);
+  }, [
+    selectedSendingSystem,
+    selectedReceivingSystem,
+    selectedSendingSystem?.originalProviderId,
+    selectedReceivingSystem?.originalProviderId,
+    sendCalculation,
+    waitForConnection,
+  ]);
 
   useEffect(() => {
     if (!selectedSendingSystem?.originalProviderId || !selectedReceivingSystem?.originalProviderId) {
@@ -148,7 +165,17 @@ export const useAmountCalculator = () => {
     }, 300);
 
     return () => clearTimeout(timeout);
-  }, [selectedSendingSystem?.id, selectedReceivingSystem?.id]);
+  }, [
+    selectedSendingSystem,
+    selectedReceivingSystem,
+    selectedSendingSystem?.id,
+    selectedReceivingSystem?.id,
+    selectedSendingSystem?.coin,
+    selectedSendingSystem?.originalProviderId,
+    selectedReceivingSystem?.originalProviderId,
+    sendCalculation,
+    waitForConnection,
+  ]);
 
   useEffect(() => {
     const activePair = activePairRef.current;
@@ -196,24 +223,24 @@ export const useAmountCalculator = () => {
     const commissionChanged = newCommissionRate !== null && newCommissionRate !== lastCommissionRef.current;
 
     if (rateChanged || commissionChanged) {
-        console.log('🔁 Cambios detectados en rate/commission relevantes. Recalculando rateForOne...');
-  
-        lastRateRef.current = newRate ?? lastRateRef.current;
-        lastCommissionRef.current = newCommissionRate ?? lastCommissionRef.current;
-  
-        const payload = {
-          amount: 1,
-          from: selectedSendingSystem!.coin,
-          to: selectedReceivingSystem!.coin,
-          fromPlatformId: selectedSendingSystem!.originalProviderId || '',
-          toPlatformId: selectedReceivingSystem!.originalProviderId || '',
-        };
-  
-        sendCalculation(payload);
-      } else {
+      console.log('🔁 Cambios detectados en rate/commission relevantes. Recalculando rateForOne...');
+
+      lastRateRef.current = newRate ?? lastRateRef.current;
+      lastCommissionRef.current = newCommissionRate ?? lastCommissionRef.current;
+
+      const payload = {
+        amount: 1,
+        from: selectedSendingSystem!.coin,
+        to: selectedReceivingSystem!.coin,
+        fromPlatformId: selectedSendingSystem!.originalProviderId || '',
+        toPlatformId: selectedReceivingSystem!.originalProviderId || '',
+      };
+
+      sendCalculation(payload);
+    } else {
       console.log('✅ No hay cambios relevantes en rate ni commission.');
     }
-  }, [rateUpdate, conversionResult]);
+  }, [rateUpdate, conversionResult, selectedReceivingSystem, selectedSendingSystem, normalize, sendCalculation]);
 
   const handleSendAmountChange = (v: string) => {
     if (!/^[0-9]*\.?[0-9]{0,2}$/.test(v)) return;
