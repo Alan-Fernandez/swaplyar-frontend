@@ -91,7 +91,7 @@ const StepThree = ({ blockAll }: { blockAll: boolean }) => {
     setInitialValues(newValues);
   }, [formData.stepThree, setValue, receiveAmount, sendAmount, selectedSendingSystem]);
 
-  // Inicializar previews de imágenes SOLO al montar si hay archivos guardados
+  // Inicializar previews de imágenes cuando cambie el proof_of_payment guardado
   useEffect(() => {
     const initialProofOfPayment = formData.stepThree.proof_of_payment;
 
@@ -101,8 +101,14 @@ const StepThree = ({ blockAll }: { blockAll: boolean }) => {
 
       setPreviewImages(previews);
       setStoredFiles(files);
+
+      return () => {
+        previews.forEach((url) => URL.revokeObjectURL(url));
+      };
     }
-  }, []);
+
+    return undefined;
+  }, [formData.stepThree.proof_of_payment]);
 
   useEffect(() => {
     if (selectedSendingSystem?.id === 'tether' && redSelection?.value) {

@@ -42,7 +42,7 @@ export default function WalletTypeSelector({
     };
     document.addEventListener('mousedown', handleOutsideClick);
     return () => document.removeEventListener('mousedown', handleOutsideClick);
-  }, []);
+  }, [setIsOpen]);
 
   const handleOptionClick = (walletId: string) => {
     onChange(walletId);
