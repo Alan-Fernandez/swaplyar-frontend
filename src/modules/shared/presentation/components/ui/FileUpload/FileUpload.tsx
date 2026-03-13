@@ -259,6 +259,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
               key={index}
               className="group relative flex h-full w-[80px] flex-shrink-0 flex-col items-center overflow-hidden rounded-xl bg-custom-grayD-200 sm:w-[90px]"
             >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={preview}
                 alt={`Vista previa ${index + 1}`}

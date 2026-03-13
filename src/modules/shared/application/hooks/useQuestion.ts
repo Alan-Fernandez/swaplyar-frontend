@@ -106,7 +106,7 @@ const useQuestion = (options: UseQuestionOptions = {}) => {
       }
     };
     fetchQuestions();
-  }, [questions.length, scopedQuestions.length, setQuestions, currentPage, force, page, minCount, path, scope]);
+  }, [questions, scopedQuestions, setQuestions, currentPage, force, page, minCount, path, scope]);
 
   return { questions: scope ? scopedQuestions : questions, loading };
 };
