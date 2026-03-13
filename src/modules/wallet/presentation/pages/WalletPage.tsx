@@ -47,13 +47,14 @@ export default function WalletPage() {
   // Cargar favoritos desde localStorage al montar (solo una vez)
   useEffect(() => {
     loadFavoritesFromStorage();
-  }, []);
+  }, [loadFavoritesFromStorage]);
 
   // Fetch initial wallets (solo una vez al montar o cambiar sesión)
-  useEffect(() => {
-    const token = session?.accessToken;
+  const token = session?.accessToken;
+  const sessionError = (session as any)?.error;
 
-    if ((session as any)?.error === 'RefreshAccessTokenError') {
+  useEffect(() => {
+    if (sessionError === 'RefreshAccessTokenError') {
       signOut({ callbackUrl: '/es/iniciar-sesion' });
       return;
     }
@@ -73,7 +74,7 @@ export default function WalletPage() {
         }
       });
     }
-  }, [session?.accessToken]);
+  }, [token, sessionError, fetchAndSetWallets, setError]);
 
   const handleAccountAdded = async (formData: any) => {
     const token = session?.accessToken;
