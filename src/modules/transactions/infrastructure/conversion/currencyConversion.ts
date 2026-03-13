@@ -13,7 +13,9 @@ import { getExchangeRateStore } from '@/src/modules/transactions/application/sto
 const API_URL = process.env.NEXT_PUBLIC_VALUE_TRANSACTIONS;
 
 if (!API_URL) {
-  throw new Error('Falta la URL de la API en las variables de entorno.');
+  console.warn(
+    'Falta la URL de la API en las variables de entorno. Algunas funciones de conversión pueden no funcionar correctamente en modo estático.',
+  );
 }
 
 export async function fetchCurrencyData(send: string, receive: string): Promise<number> {

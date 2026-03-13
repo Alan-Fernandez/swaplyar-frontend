@@ -51,7 +51,7 @@ export default function TransactionCalculator() {
 
   const sendAmountNum = sendAmount ? parseFloat(sendAmount) : 0;
   const receiveAmountNum = receiveAmount ? parseFloat(receiveAmount) : 0;
-  
+
   const { rates } = getExchangeRateStore.getState();
   const usdToArsRate = rates?.currentValueUSDBlueSale ?? 0;
   const eurToUsdRate = rates?.currentValueEURToUSD ?? 0;
@@ -65,38 +65,39 @@ export default function TransactionCalculator() {
   }, [fetchProviders]);
 
   const dynamicSystems = useMemo(() => {
-    if (!providers || providers.length === 0) return systems; 
+    if (!providers || providers.length === 0) return systems;
 
     const mappedSystems: any[] = [];
     providers.forEach((provider) => {
       if (!provider || !provider.supportedCurrencies || provider.supportedCurrencies.length === 0) return;
-      
+
       provider.supportedCurrencies.forEach((currency) => {
         let safeCode = currency.code;
         if (!safeCode) {
-           if (currency.name?.toLowerCase().includes('peso')) safeCode = 'ARS';
-           else if (currency.name?.toLowerCase().includes('dólar') || currency.name?.toLowerCase().includes('dolar')) safeCode = 'USD';
-           else if (currency.name?.toLowerCase().includes('euro')) safeCode = 'EUR';
-           else if (currency.name?.toLowerCase().includes('real')) safeCode = 'BRL';
-           else return;
+          if (currency.name?.toLowerCase().includes('peso')) safeCode = 'ARS';
+          else if (currency.name?.toLowerCase().includes('dólar') || currency.name?.toLowerCase().includes('dolar'))
+            safeCode = 'USD';
+          else if (currency.name?.toLowerCase().includes('euro')) safeCode = 'EUR';
+          else if (currency.name?.toLowerCase().includes('real')) safeCode = 'BRL';
+          else return;
         }
 
-        let systemId = provider.code?.toLowerCase() || ''; 
+        let systemId = provider.code?.toLowerCase() || '';
         if (systemId === 'payoneer' || systemId === 'paypal') {
           systemId = `${systemId}_${safeCode.toLowerCase()}`;
         }
-        
+
         if (provider.code === 'transfer-pesos-argentinos' || provider.code === 'bank') {
-            systemId = 'bank';
+          systemId = 'bank';
         }
         const isMultiCurrency = provider.supportedCurrencies.length > 1;
         mappedSystems.push({
           id: systemId,
           name: isMultiCurrency ? `${provider.name} ${safeCode.toUpperCase()}` : provider.name,
-          coin: safeCode.toUpperCase(), 
+          coin: safeCode.toUpperCase(),
           image: provider.logoUrl,
           imageDark: provider.logoDarkUrl || provider.logoUrl,
-          originalProviderId: provider.paymentProviderId || provider.id, 
+          originalProviderId: provider.id,
         });
       });
     });
@@ -105,14 +106,16 @@ export default function TransactionCalculator() {
 
   useEffect(() => {
     if (providers && providers.length > 0 && dynamicSystems.length > 0) {
-      const updatedSending = dynamicSystems.find(s => 
-        s.id === selectedSendingSystem?.id || 
-        (!selectedSendingSystem?.originalProviderId && s.coin === selectedSendingSystem?.coin)
+      const updatedSending = dynamicSystems.find(
+        (s) =>
+          s.id === selectedSendingSystem?.id ||
+          (!selectedSendingSystem?.originalProviderId && s.coin === selectedSendingSystem?.coin),
       );
-      
-      const updatedReceiving = dynamicSystems.find(s => 
-        s.id === selectedReceivingSystem?.id || 
-        (!selectedReceivingSystem?.originalProviderId && s.coin === selectedReceivingSystem?.coin)
+
+      const updatedReceiving = dynamicSystems.find(
+        (s) =>
+          s.id === selectedReceivingSystem?.id ||
+          (!selectedReceivingSystem?.originalProviderId && s.coin === selectedReceivingSystem?.coin),
       );
 
       if (updatedSending && !selectedSendingSystem?.originalProviderId) {
@@ -129,7 +132,7 @@ export default function TransactionCalculator() {
     const minAmount = getMinAmountForProvider(selectedSendingSystem.id.split('_')[0]);
 
     if (selectedSendingSystem.id === 'bank') {
-       return sendAmountNum >= (rateForOne * 10) && receiveAmountNum >= minAmount; // Ajusta el 10 al cupón si aplicara aquí
+      return sendAmountNum >= rateForOne * 10 && receiveAmountNum >= minAmount; // Ajusta el 10 al cupón si aplicara aquí
     }
     return sendAmountNum >= minAmount;
   };
@@ -176,7 +179,7 @@ export default function TransactionCalculator() {
     sessionStorage.setItem('accesoPermitido', 'true');
     try {
       document.cookie = 'requestPass=1; Max-Age=120; Path=/; SameSite=Lax';
-    } catch { }
+    } catch {}
     setPassTrue();
 
     router.push('/es/inicio/formulario-de-solicitud');
@@ -196,11 +199,13 @@ export default function TransactionCalculator() {
 
   // 5️⃣ CÁLCULO DE MINIMOS PARA EL MENSAJE DE ERROR
   const sendMinAmount = selectedSendingSystem ? getMinAmountForProvider(selectedSendingSystem.id.split('_')[0]) : 10;
-  const receiveMinAmount = selectedReceivingSystem ? getMinAmountForProvider(selectedReceivingSystem.id.split('_')[0]) : 10;
+  const receiveMinAmount = selectedReceivingSystem
+    ? getMinAmountForProvider(selectedReceivingSystem.id.split('_')[0])
+    : 10;
 
   return (
     <div className={`not-design-system flex w-full flex-col items-center`}>
-      <div className="mat-card calculator-container liquid-glass border border-white/20 bg-marfil-50/60 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/5 flex h-full w-full flex-col items-center justify-center rounded-2xl px-1 py-2.5 dark:text-white sm:h-[460px] md:px-5 md:py-8 lg-tablet:min-w-[590px]">
+      <div className="mat-card calculator-container liquid-glass bg-marfil-50/60 flex h-full w-full flex-col items-center justify-center rounded-2xl border border-white/20 px-1 py-2.5 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:text-white sm:h-[460px] md:px-5 md:py-8 lg-tablet:min-w-[590px]">
         <div className="relative flex w-full flex-col items-center text-[#012c8a] dark:text-darkText">
           <p className="mb-1 flex w-full items-center gap-[7px] font-textFont text-custom-grayD dark:text-darkText max-sm:pl-1 sm:mb-3">
             {selectedSendingSystem?.coin === 'ARS' ? (
@@ -262,30 +267,28 @@ export default function TransactionCalculator() {
           />
           <div className="flex min-h-[25px] w-full items-end justify-center sm:min-h-[30px]">
             {sendAmount !== '' && receiveAmountNum > 0 && !isTransactionValid ? (
-               <div className="block">
+              <div className="block">
                 {!isReceiveAmountValid() ? (
                   <p className={`p-1 text-xs sm:text-sm ${colorError}`}>
-                    El monto minimo a recibir en {selectedReceivingSystem?.name} es de {receiveMinAmount} {selectedReceivingSystem?.coin}
+                    El monto minimo a recibir en {selectedReceivingSystem?.name} es de {receiveMinAmount}{' '}
+                    {selectedReceivingSystem?.coin}
                   </p>
                 ) : !isSendAmountValid() ? (
                   <p className={`p-1 text-xs sm:text-sm ${colorError}`}>
-                    El monto minimo a enviar en {selectedSendingSystem?.name} es de {sendMinAmount} {selectedSendingSystem?.coin}
+                    El monto minimo a enviar en {selectedSendingSystem?.name} es de {sendMinAmount}{' '}
+                    {selectedSendingSystem?.coin}
                   </p>
                 ) : null}
               </div>
             ) : null}
           </div>
           <Button
-            variant="action"
+            variant="default"
             onClick={handleSubmit}
-            loading={isProcessing}
-            disabled={
-              sendAmount === '' ||
-              isNaN(sendAmountNum) ||
-              isNaN(receiveAmountNum) ||
-              !isTransactionValid 
-            }
-            className="w-full rounded-full text-lg h-[45px] md:h-[48px] md:text-lg lg:text-xl"
+            disabled={sendAmount === '' || isNaN(sendAmountNum) || isNaN(receiveAmountNum) || !isTransactionValid}
+            className={`h-[45px] w-full rounded-full text-lg md:h-[48px] md:text-lg lg:text-xl ${
+              isProcessing ? 'opacity-50' : ''
+            }`}
             size="lg"
           >
             Procesar pago
