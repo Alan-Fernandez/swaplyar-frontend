@@ -47,14 +47,15 @@ const CustomInput: React.FC<CustomInputProps> = ({
   const { isDark } = useDarkTheme();
 
   // Combinar la ref de react-hook-form con nuestra ref interna
+  const { ref: registerRef } = inputProps as { ref?: (instance: HTMLInputElement | null) => void };
   const combinedRef = React.useCallback(
     (element: HTMLInputElement | null) => {
-      if (inputProps.ref) {
-        inputProps.ref(element);
+      if (registerRef) {
+        registerRef(element);
       }
       inputRef.current = element;
     },
-    [inputProps.ref],
+    [registerRef],
   );
 
   const hasValue = !!value || !!internalValue;

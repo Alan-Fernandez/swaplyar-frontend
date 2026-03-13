@@ -1,16 +1,9 @@
 import { TotalRequest } from './conversionsApi';
+import { useSystemStore } from '@/src/modules/transactions/application/stores/useSystemStore';
 
-export type SystemBackendId =
-  | 'bank'
-  | 'paypal'
-  | 'payoneer_usd'
-  | 'payoneer_eur'
-  | 'wise_usd'
-  | 'wise_eur'
-  | 'tether'
-  | 'pix';
+export type SystemBackendId = string;
 
-export const systemToBackend: Record<SystemBackendId, { currency: 'USD' | 'EUR' | 'ARS' | 'BRL'; platform: string }> = {
+export const systemToBackend: Record<string, { currency: string; platform: string }> = {
   bank: { currency: 'ARS', platform: 'Banco ARS' },
   paypal: { currency: 'USD', platform: 'PayPal USD' },
   payoneer_usd: { currency: 'USD', platform: 'Payoneer USD' },
@@ -22,14 +15,22 @@ export const systemToBackend: Record<SystemBackendId, { currency: 'USD' | 'EUR' 
 };
 
 export function mapSystemsToTotalPayload(fromId: SystemBackendId, toId: SystemBackendId, amount: number): TotalRequest {
-  const from = systemToBackend[fromId];
-  const to = systemToBackend[toId];
-  if (!from || !to) throw new Error(`Mapeo no definido: ${fromId} -> ${toId}`);
+
+  const { selectedSendingSystem, selectedReceivingSystem } = useSystemStore.getState();
+
+  const staticFrom = systemToBackend[fromId];
+  const staticTo = systemToBackend[toId];
+  const fromCurrency = selectedSendingSystem?.coin || staticFrom?.currency || 'USD';
+  const toCurrency = selectedReceivingSystem?.coin || staticTo?.currency || 'ARS';
+
+  const fromPlatform = selectedSendingSystem?.originalProviderId || staticFrom?.platform || fromId;
+  const toPlatform = selectedReceivingSystem?.originalProviderId || staticTo?.platform || toId;
+
   return {
     amount,
-    from: from.currency,
-    to: to.currency,
-    fromPlatformId: from.platform,
-    toPlatformId: to.platform,
+    from: fromCurrency,
+    to: toCurrency,
+    fromPlatformId: fromPlatform,
+    toPlatformId: toPlatform,
   } as TotalRequest;
 }

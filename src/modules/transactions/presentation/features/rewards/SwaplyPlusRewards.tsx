@@ -115,7 +115,7 @@ const SwaplyPlusRewards = ({ RewardsData }: { RewardsData: PlusRewards }) => {
     };
 
     verifyStatus();
-  }, [token, setStatus, setShowApprovedMessage, safeUpdate, session, update]);
+  }, [token, setStatus, setShowApprovedMessage, safeUpdate, session, update, verifiedStatus]);
 
   useEffect(() => {
     if (!session?.accessToken) return;

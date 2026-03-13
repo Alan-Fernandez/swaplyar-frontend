@@ -1,5 +1,4 @@
-import { useEffect, useCallback } from 'react';
-import useBlñogStore from '@/src/modules/marketing/application/store/useBlogStore';
+import { useEffect } from 'react';
 import { fetchBlogs, filterBlogs } from '@/src/modules/marketing/infrastructure/actions/blogs/blogs.actions';
 import { UseFetchBlogsProps } from '@/src/modules/marketing/domain/types/blog';
 import useBlogStore from '@/src/modules/marketing/application/store/useBlogStore';
@@ -43,7 +42,7 @@ const useFetchBlogs = ({ currentPage, searchTerm }: UseFetchBlogsProps) => {
       };
       fetchAndSetFilteredBlogs();
     }
-  }, [currentPage, searchTerm, setBlogs, setIsLoading]);
+  }, [currentPage, searchTerm, setBlogs, setIsLoading, setTotalPages]);
 };
 
 export default useFetchBlogs;
