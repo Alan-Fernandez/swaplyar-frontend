@@ -41,6 +41,7 @@ const UploadItem = ({ title, description, imageSrc, onUpload, hasFile }: UploadI
     <div className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-[#E5E6E8] px-4 py-4 dark:bg-custom-grayD-900 sm:flex-row sm:items-center">
       <div className="flex w-full flex-col items-center gap-4 sm:flex-row sm:items-center">
         <div className="flex h-[80px] w-[80px] shrink-0 items-center justify-center rounded-full bg-[#F2F2F2] dark:bg-custom-grayD-800">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={imageSrc} alt={title} className="h-[48px] w-[48px] object-contain" draggable={false} />
         </div>
 

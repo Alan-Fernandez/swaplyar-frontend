@@ -18,7 +18,7 @@ type rates = {
 const API_URL = process.env.NEXT_PUBLIC_VALUE_TRANSACTIONS;
 
 if (!API_URL) {
-  throw new Error('Falta la URL de la API en las variables de entorno.');
+  console.warn('Falta la URL de la API en las variables de entorno. Las tasas de cambio no se actualizarán.');
 }
 
 interface ExchangeRateStore {
