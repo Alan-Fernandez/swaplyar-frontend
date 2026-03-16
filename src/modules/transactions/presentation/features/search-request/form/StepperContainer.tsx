@@ -105,7 +105,7 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
         },
       },
     });
-  }, [getSwal, isDark, setBlockAll, setStop, resetToDefault, setActiveStep, setCorrectSend]);
+  }, [isDark, router, setBlockAll, setStop, resetToDefault, setActiveStep, setCorrectSend]);
 
   const handleSubmit = useCallback(async () => {
     if (!selectedSendingSystem || !selectedReceivingSystem) {
@@ -151,7 +151,15 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
     } finally {
       setLoading(false);
     }
-  }, [selectedSendingSystem, selectedReceivingSystem, submitAllData, session?.accessToken, discounts_ids, getSwal]);
+  }, [
+    selectedSendingSystem,
+    selectedReceivingSystem,
+    submitAllData,
+    session?.accessToken,
+    discounts_ids,
+    isDark,
+    resetToDefault,
+  ]);
 
   const onSendClick = useCallback(() => {
     setStop(true);
