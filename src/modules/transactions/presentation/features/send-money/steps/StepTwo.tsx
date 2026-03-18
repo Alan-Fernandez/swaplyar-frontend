@@ -42,57 +42,62 @@ const StepTwo = ({ blockAll }: { blockAll: boolean }) => {
   const [initialValues, setInitialValues] = useState<StepTwoData | null>(null);
   // --- LÓGICA CORREGIDA PARA RELLENAR EL FORMULARIO ---
   useEffect(() => {
-    // 1. Limpiamos el formulario y lo inicializamos con datos guardados del stepper (si existen) y guardamos initial values
-    reset(formData.stepTwo || {});
-    setInitialValues(formData.stepTwo || {});
-    // 2. Obtenemos el objeto de detalle de la billetera seleccionada de forma segura
+    // 1. Empezamos con lo que ya tengamos guardado en Zustand
+    const defaults: any = { ...(formData.stepTwo || {}) };
     const detail = selectedWallet?.details?.[0];
 
-    // 3. Si no hay una billetera seleccionada, manejamos el caso de "cuenta propia"
+    // 2. Si NO hay una billetera guardada...
     if (!detail) {
       if (formData.stepOne?.own_account === 'SI') {
-        setValue('receiver_first_name', formData.stepOne.first_name, { shouldValidate: true });
-        setValue('receiver_last_name', formData.stepOne.last_name, { shouldValidate: true });
+        defaults.receiver_first_name = formData.stepOne.first_name || '';
+        defaults.receiver_last_name = formData.stepOne.last_name || '';
       }
-      return; // Salimos si no hay billetera seleccionada
+
+      // 🪄 MAGIA: Guardamos el nombre de la calculadora
+      if (selectedReceivingSystem?.name) {
+        defaults.name_of_bank = selectedReceivingSystem.name;
+      }
+    }
+    // 3. Si SÍ hay una billetera guardada...
+    else {
+      defaults.receiver_first_name = detail.firstName || '';
+      defaults.receiver_last_name = detail.lastName || '';
+
+      switch (selectedWallet.type) {
+        case 'bank':
+          defaults.transfer_identification = detail.sendMethodValue || '';
+          defaults.re_transfer_identification = detail.sendMethodValue || '';
+          defaults.tax_identification = detail.documentValue || '';
+          defaults.name_of_bank = detail.bankName || selectedReceivingSystem?.name || '';
+          break;
+
+        case 'virtual_bank':
+          defaults.bank_email = detail.emailAccount || '';
+          defaults.re_enter_bank_email = detail.emailAccount || '';
+          break;
+
+        case 'receiver_crypto':
+          defaults.usdt_direction = detail.wallet || '';
+          defaults.re_enter_usdt_direction = detail.wallet || '';
+          defaults.red_selection = {
+            value: detail.network || '',
+            label: detail.network?.toUpperCase() || '',
+            image: <></>,
+          };
+          break;
+
+        case 'pix':
+          defaults.pixId = detail.pixKey || '';
+          defaults.pixKey = detail.pixValue || '';
+          defaults.individual_tax_id = detail.cpf || '';
+          break;
+      }
     }
 
-    // 4. Si hay una billetera, rellenamos los campos desde el objeto 'detail'
-    setValue('receiver_first_name', detail.firstName || '', { shouldValidate: true });
-    setValue('receiver_last_name', detail.lastName || '', { shouldValidate: true });
-
-    switch (selectedWallet.type) {
-      case 'bank':
-        setValue('transfer_identification', detail.sendMethodValue || '', { shouldValidate: true });
-        setValue('re_transfer_identification', detail.sendMethodValue || '', { shouldValidate: true });
-        setValue('tax_identification', detail.documentValue || '', { shouldValidate: true });
-        setValue('name_of_bank', detail.bankName || '', { shouldValidate: true });
-        break;
-
-      case 'virtual_bank':
-        setValue('bank_email', detail.emailAccount || '', { shouldValidate: true });
-        setValue('re_enter_bank_email', detail.emailAccount || '', { shouldValidate: true });
-        break;
-
-      case 'receiver_crypto':
-        setValue('usdt_direction', detail.wallet || '', { shouldValidate: true });
-        setValue('re_enter_usdt_direction', detail.wallet || '', { shouldValidate: true });
-        setValue('red_selection', {
-          value: detail.network || '',
-          label: detail.network?.toUpperCase() || '',
-          image: <></>, // Puedes dejar esto o quitarlo si no lo usas
-        });
-        break;
-
-      case 'pix':
-        setValue('pixId', detail.pixKey || '', { shouldValidate: true });
-        setValue('pixKey', detail.pixValue || '', { shouldValidate: true });
-        setValue('individual_tax_id', detail.cpf || '', { shouldValidate: true });
-        break;
-    }
-  }, [selectedWallet, formData.stepOne, setValue, reset, formData.stepTwo]);
-
-  // 🔹 Deep comparison para detectar cambios y pooder usar condicional al renderizar el button
+    // 4. Aplicamos TODOS los cambios de un solo golpe
+    reset(defaults);
+    setInitialValues(defaults);
+  }, [selectedWallet, formData.stepOne, reset, formData.stepTwo, selectedReceivingSystem]);
 
   const deepEqual = useCallback((obj1: any, obj2: any): boolean => {
     if (obj1 === obj2) return true;
@@ -121,84 +126,113 @@ const StepTwo = ({ blockAll }: { blockAll: boolean }) => {
   };
 
   const renderSelectedSystem = () => {
-    switch (selectedReceivingSystem?.id) {
-      case 'bank':
-        return (
-          <StepTwoBank
-            register={register}
-            errors={errors}
-            getValues={getValues}
-            blockAll={blockAll}
-            formData={formData}
-            formValues={watch()}
-            watch={watch}
-          />
-        );
-      case 'payoneer_usd':
-      case 'payoneer_eur':
-        return (
-          <StepTwoPayoneer
-            register={register}
-            errors={errors}
-            getValues={getValues}
-            blockAll={blockAll}
-            formData={formData}
-            watch={watch}
-          />
-        );
-      case 'paypal':
-        return (
-          <StepTwoPaypal
-            register={register}
-            errors={errors}
-            getValues={getValues}
-            blockAll={blockAll}
-            formData={formData}
-            watch={watch}
-          />
-        );
-      case 'wise_usd':
-      case 'wise_eur':
-        return (
-          <StepTwoWise
-            register={register}
-            errors={errors}
-            getValues={getValues}
-            blockAll={blockAll}
-            formData={formData}
-            watch={watch}
-          />
-        );
-      case 'tether':
-        return (
-          <StepTwoTether
-            register={register}
-            errors={errors}
-            getValues={getValues}
-            blockAll={blockAll}
-            formData={formData}
-            control={control}
-            watch={watch}
-            completedSteps={completedSteps}
-          />
-        );
-      case 'pix':
-        return (
-          <StepTwoPix
-            register={register}
-            errors={errors}
-            getValues={getValues}
-            blockAll={blockAll}
-            formData={formData}
-            watch={watch}
-            completedSteps={completedSteps}
-          />
-        );
-      default:
-        return null;
-    }
-  };
+    const baseId = selectedReceivingSystem?.id?.split('_')[0]?.toLowerCase() || '';
 
+    // 2. Definimos las "Familias" de comportamiento
+    const bankFamily = ['bank', 'uala', 'lemon', 'mercado', 'transfer-pesos-argentinos', 'brubank', 'naranja'];
+    const cryptoFamily = ['tether', 'binance', 'crypto', 'bitcoin', 'ethereum'];
+    const emailFamily = ['paypal', 'pay', 'skrill']; // "pay" atrapa a "pay_pal"
+
+    // 3. Evaluamos de forma inteligente
+    if (bankFamily.some((id) => baseId.includes(id))) {
+      return (
+        <StepTwoBank
+          register={register}
+          errors={errors}
+          getValues={getValues}
+          blockAll={blockAll}
+          formData={formData}
+          formValues={watch()}
+          watch={watch}
+        />
+      );
+    }
+
+    if (cryptoFamily.some((id) => baseId.includes(id))) {
+      return (
+        <StepTwoTether
+          register={register}
+          errors={errors}
+          getValues={getValues}
+          blockAll={blockAll}
+          formData={formData}
+          control={control}
+          watch={watch}
+          completedSteps={completedSteps}
+        />
+      );
+    }
+
+    if (emailFamily.some((id) => baseId.includes(id))) {
+      return (
+        <StepTwoPaypal
+          register={register}
+          errors={errors}
+          getValues={getValues}
+          blockAll={blockAll}
+          formData={formData}
+          watch={watch}
+        />
+      );
+    }
+
+    // --- CASOS ESPECÍFICOS ---
+    if (baseId.includes('payoneer')) {
+      return (
+        <StepTwoPayoneer
+          register={register}
+          errors={errors}
+          getValues={getValues}
+          blockAll={blockAll}
+          formData={formData}
+          watch={watch}
+        />
+      );
+    }
+
+    if (baseId.includes('pix')) {
+      return (
+        <StepTwoPix
+          register={register}
+          errors={errors}
+          getValues={getValues}
+          blockAll={blockAll}
+          formData={formData}
+          watch={watch}
+          completedSteps={completedSteps}
+        />
+      );
+    }
+
+    if (baseId.includes('wise')) {
+      return (
+        <StepTwoWise
+          register={register}
+          errors={errors}
+          getValues={getValues}
+          blockAll={blockAll}
+          formData={formData}
+          watch={watch}
+        />
+      );
+    }
+
+    // 🛡️ FALLBACK DE SEGURIDAD
+    // Si el backend manda una billetera que no conocemos, por defecto
+    // le mostramos el formulario de banco (CVU/Alias), que es el más estándar.
+    console.warn(`⚠️ Billetera nueva detectada (${baseId}). Usando formulario bancario por defecto.`);
+    return (
+      <StepTwoBank
+        register={register}
+        errors={errors}
+        getValues={getValues}
+        blockAll={blockAll}
+        formData={formData}
+        formValues={watch()}
+        watch={watch}
+      />
+    );
+  };
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
       {renderSelectedSystem()}

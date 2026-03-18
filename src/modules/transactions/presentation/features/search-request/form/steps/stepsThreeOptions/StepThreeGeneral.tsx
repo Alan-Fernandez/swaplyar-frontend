@@ -1,4 +1,4 @@
-import React, { Dispatch, SetStateAction, useState } from 'react';
+import React, { Dispatch, SetStateAction, useMemo, useState } from 'react';
 import { FieldErrors, UseFormGetValues, UseFormRegister, UseFormWatch } from 'react-hook-form';
 import InputCopy from '../../inputs/InputCopy';
 import { System } from '@/src/modules/shared/domain/types/data';
@@ -7,6 +7,7 @@ import { FieldError } from 'react-hook-form';
 import { detectarMail } from '@/src/modules/wallet/domain/validators/validationUtils';
 import FileUpload from '@/src/modules/shared/presentation/components/ui/FileUpload/FileUpload';
 import PopUp from '@/src/modules/shared/presentation/components/ui/PopUp/PopUp';
+import { useProvidersStore } from '@/src/modules/transactions/application/stores/useProvidersStore';
 
 interface StepThreeGeneralProps {
   register: UseFormRegister<any>;
@@ -44,29 +45,89 @@ const StepThreeGeneral: React.FC<StepThreeGeneralProps> = ({
   const { isDark } = useDarkTheme();
   const emailAccount = detectarMail(selectedSendingSystem);
 
+  // 1. Ahora también traemos fetchProviders
+  const { providers, fetchProviders } = useProvidersStore();
+
+  // 2. Si la lista está vacía (por ej. si refrescaste la página), la volvemos a descargar
+  React.useEffect(() => {
+    if (!providers || providers.length === 0) {
+      console.log('📥 Descargando proveedores desde Step 3 porque la lista estaba vacía...');
+      fetchProviders();
+    }
+  }, [providers, fetchProviders]);
+
+  const adminAccountInfo = React.useMemo(() => {
+    // ---- LOGS DETECTIVES ----
+    console.log('🔍 [Step 3 Debug] Total Providers en memoria:', providers?.length);
+    console.log('🔍 [Step 3 Debug] selectedSendingSystem:', selectedSendingSystem);
+    // -------------------------
+
+    if (!selectedSendingSystem || !providers || providers.length === 0) {
+      return { label: 'Destino', value: 'Pendiente', description: 'la cuenta' };
+    }
+
+    let fullProvider = providers.find((p) => p.paymentProviderId === selectedSendingSystem.originalProviderId);
+
+    if (!fullProvider && selectedSendingSystem.id) {
+      const baseId = selectedSendingSystem.id.split('_')[0].toLowerCase();
+      fullProvider = providers.find(
+        (p) => p.code?.toLowerCase().includes(baseId) || p.name?.toLowerCase().includes(baseId),
+      );
+    }
+
+    console.log('🔍 [Step 3 Debug] fullProvider encontrado:', fullProvider?.name || 'NINGUNO');
+
+    if (!fullProvider) {
+      return { label: 'Destino', value: 'Pendiente', description: 'la cuenta' };
+    }
+
+    // Cripto
+    if (fullProvider.cryptoAccounts && fullProvider.cryptoAccounts.length > 0) {
+      const acc = fullProvider.cryptoAccounts[0];
+      return {
+        label: 'Dirección de Wallet',
+        value: acc.walletAddress || 'Pendiente',
+        description: `la wallet ${acc.walletAddress || ''}`,
+      };
+    }
+
+    // Banco Virtual
+    if (fullProvider.virtualBankAccounts && fullProvider.virtualBankAccounts.length > 0) {
+      const acc = fullProvider.virtualBankAccounts[0];
+      return {
+        label: 'Email a pagar',
+        value: acc.emailAccount || 'Pendiente',
+        description: `el email ${acc.emailAccount || ''}`,
+      };
+    }
+
+    // Banco Tradicional
+    if (fullProvider.bankAccounts && fullProvider.bankAccounts.length > 0) {
+      const acc = fullProvider.bankAccounts[0];
+      const cbuOrAlias = acc.alias || acc.cbu || acc.accountNumber || 'SwaplyAr.com';
+      return {
+        label: 'CBU / Alias',
+        value: cbuOrAlias,
+        description: `la cuenta bancaria (CBU/Alias: ${cbuOrAlias})`,
+      };
+    }
+
+    return { label: 'Destino', value: 'Pendiente', description: 'la cuenta' };
+  }, [selectedSendingSystem, providers]);
+
   const handleOpenReceiptPopup = () => {
     PopUp({
       variant: 'receipt-examples',
       isDark: isDark,
     });
   };
-
   return (
     <>
       <p className="font-textFont text-sm leading-5 text-custom-grayD-600 dark:text-custom-grayD-200 sm:text-base sm:leading-6">
-        Realiza el pago a
-        {selectedSendingSystem?.name === 'Bank' ? (
-          <span>
-            {' '}
-            la cuenta de <span className="font-semibold underline">JOHAN JAVIER SUAREZ MERCHAN</span> y el ALIAS es{' '}
-            <span className="font-semibold underline">SwaplyAr.com</span>
-          </span>
-        ) : (
-          <span>l email {emailAccount}</span>
-        )}{' '}
-        por el monto de{' '}
+        Realiza el pago a <span className="font-semibold underline">{adminAccountInfo.description}</span> por el monto
+        de{' '}
         <span className="font-semibold underline">
-          {selectedSendingSystem?.coinSign} {sendAmount}
+          {selectedSendingSystem?.coin} {sendAmount}
         </span>{' '}
         y coloca <strong>PAGO</strong> en la opción de concepto.
       </p>
@@ -75,16 +136,14 @@ const StepThreeGeneral: React.FC<StepThreeGeneralProps> = ({
           <InputCopy
             id="pay_email"
             name="pay_email"
-            label="Email a pagar"
+            label={adminAccountInfo.label}
             type="text"
-            value={selectedSendingSystem?.name === 'Bank' ? 'SwaplyAr.com' : emailAccount}
+            value={adminAccountInfo.value}
             disabled={true}
             placeholder=""
             register={register}
             watch={watch}
-            rules={{
-              required: false,
-            }}
+            rules={{ required: false }}
             error={errors.pay_email ? (errors.pay_email as FieldError) : undefined}
           />
           <InputCopy
@@ -94,7 +153,7 @@ const StepThreeGeneral: React.FC<StepThreeGeneralProps> = ({
             type="text"
             placeholder="Monto Enviar"
             disabled={true}
-            value={`${selectedSendingSystem?.coinSign} ${sendAmount?.toString()}`}
+            value={`${selectedSendingSystem?.coin} ${sendAmount?.toString()}`}
             register={register}
             watch={watch}
             rules={{
@@ -109,7 +168,7 @@ const StepThreeGeneral: React.FC<StepThreeGeneralProps> = ({
             type="text"
             placeholder="Monto Recibir"
             disabled={true}
-            value={`${selectedReceivingSystem?.coinSign} ${receiveAmount?.toString()}`}
+            value={`${selectedReceivingSystem?.coin} ${receiveAmount?.toString()}`}
             register={register}
             watch={watch}
             rules={{

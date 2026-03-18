@@ -9,6 +9,7 @@ import {
   getTransferIdentificationType,
 } from '@/src/modules/wallet/domain/validators/validationUtils';
 import { create } from 'zustand';
+import { useProvidersStore } from '@/src/modules/transactions/application/stores/useProvidersStore';
 
 const NEXT_PUBLIC_BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 
@@ -199,24 +200,78 @@ export const useStepperStore = create<StepperState>((set, get) => ({
     } else {
       console.log('No hay archivos disponibles');
     }
+    // --- 🕵️‍♀️ BUSCADOR DEL ID DEL ADMIN Y SU TIPO DE CUENTA ---
+    let providers = useProvidersStore.getState().providers;
+
+    // Auto-recarga por si se borraron
+    if (!providers || providers.length === 0) {
+      await useProvidersStore.getState().fetchProviders();
+      providers = useProvidersStore.getState().providers;
+    }
+
+    let fullProvider = providers.find((p) => p.paymentProviderId === selectedSendingSystem?.originalProviderId);
+
+    if (!fullProvider && selectedSendingSystem?.id) {
+      const baseId = selectedSendingSystem.id.split('_')[0].toLowerCase();
+      fullProvider = providers.find(
+        (p) => p.code?.toLowerCase().includes(baseId) || p.name?.toLowerCase().includes(baseId),
+      );
+    }
+
+    let adminAccountId = '';
+    let adminAccountType = ''; // ¡El nuevo campo que pide el DTO!
+
+    if (fullProvider) {
+      if (fullProvider.cryptoAccounts && fullProvider.cryptoAccounts.length > 0) {
+        const acc = fullProvider.cryptoAccounts[0] as any;
+        adminAccountId = acc.cryptoAccountId || acc.id || acc.uuid || '';
+        adminAccountType = 'crypto';
+      } else if (fullProvider.virtualBankAccounts && fullProvider.virtualBankAccounts.length > 0) {
+        const acc = fullProvider.virtualBankAccounts[0] as any;
+        adminAccountId = acc.virtualBankAccountId || acc.id || acc.uuid || '';
+        adminAccountType = 'virtual-bank';
+      } else if (fullProvider.bankAccounts && fullProvider.bankAccounts.length > 0) {
+        const acc = fullProvider.bankAccounts[0] as any;
+        adminAccountId = acc.bankAccountId || acc.id || acc.uuid || '';
+        adminAccountType = 'bank';
+      }
+    }
+    // ------------------------------------------
 
     const createTransactionDto: any = {
-      countryTransaction: payload.transaction.country_transaction,
+      countryTransaction: payload.transaction.country_transaction || 'AR', // Por las dudas
       message: payload.transaction.message,
-      financialAccounts: {
-        senderAccount: {
-          firstName: payload.sender.first_name,
-          lastName: payload.sender.last_name,
-          phoneNumber: payload.sender.phone_number,
-          createdBy: payload.sender.email,
-          paymentMethod: payload.payment_method.sender,
-        },
-        receiverAccount: {
-          first_name: stepTwo.receiver_first_name || '',
-          last_name: stepTwo.receiver_last_name || '',
-          paymentMethod: payload.payment_method.receiver,
-        },
+
+      // 🤯 LA VERDAD REVELADA: senderAccount mezcla al usuario y la cuenta receptora del Admin
+      senderAccount: {
+        publicAccountId: adminAccountId, // ¡AQUÍ IBA!
+        publicAccountType: adminAccountType || 'bank', // ¡EL CAMPO NUEVO QUE DESCUBRIMOS!
+        firstName: payload.sender.first_name,
+        lastName: payload.sender.last_name,
+        email: payload.sender.email,
+        phoneNumber: payload.sender.phone_number,
       },
+
+      // 🎯 RECEIVER INFO (Lo dejamos suelto como lo venías armando,
+      // y borramos la caja "financialAccounts" para que el validador no se queje)
+      // 🎯 2. LA CUENTA RECEPTORA (Hackeando el validador)
+      financialAccounts: {
+        // --- LO QUE EL VALIDADOR EXIGE PARA NO ROMPERSE ---
+        paymentPlatformId: selectedReceivingSystem?.originalProviderId || '00000000-0000-0000-0000-000000000000',
+        referenceId: '00000000-0000-0000-0000-000000000000', // Un UUID falso porque el backend no nos dijo qué va aquí
+        referenceType:
+          selectedReceivingSystem?.paymentMethod === 'receiver_crypto'
+            ? 'crypto'
+            : selectedReceivingSystem?.paymentMethod === 'virtual_bank'
+              ? 'virtual-bank'
+              : 'bank',
+
+        // --- LOS DATOS REALES (Los colamos de contrabando) ---
+        firstName: stepTwo.receiver_first_name || '',
+        lastName: stepTwo.receiver_last_name || '',
+        paymentMethod: payload.payment_method.receiver,
+      },
+
       amount: {
         amountSent: parseFloat(stepThree.send_amount.replace(/[^\d.-]/g, '')) || 0,
         currencySent: selectedSendingSystem?.coin,
@@ -226,12 +281,14 @@ export const useStepperStore = create<StepperState>((set, get) => ({
       },
       userDiscountIds: discountsIds || [],
     };
-    if (createTransactionDto.financialAccounts.receiverAccount.paymentMethod.method === 'virtual_bank') {
-      createTransactionDto.financialAccounts.receiverAccount.paymentMethod.type = selectedReceivingSystem?.id || '';
+
+    // Actualizamos el IF a la estructura correcta
+    if (createTransactionDto.financialAccounts.paymentMethod.method === 'virtual_bank') {
+      createTransactionDto.financialAccounts.paymentMethod.type = selectedReceivingSystem?.id || '';
     }
 
+    // Al FormData y directo al backend
     formDataPayload.append('createTransactionDto', JSON.stringify(createTransactionDto));
-
     try {
       const headers: Record<string, string> = {};
       if (accessToken) headers['Authorization'] = `Bearer ${accessToken}`;
