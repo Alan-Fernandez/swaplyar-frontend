@@ -72,7 +72,10 @@ const StepThree = ({ blockAll }: { blockAll: boolean }) => {
     setValue('proof_of_payment', proof_of_payment);
     setValue('note', note);
 
-    if (selectedSendingSystem?.id === 'tether') {
+    if (
+      selectedSendingSystem?.id?.toLowerCase().includes('tether') ||
+      selectedSendingSystem?.id?.toLowerCase().includes('crypto')
+    ) {
       const defaultRedSelection = red_selection || {
         value: 'tron',
         label: 'Tron (TRC20)',
@@ -258,57 +261,60 @@ const StepThree = ({ blockAll }: { blockAll: boolean }) => {
   }, [previewImages]);
 
   const renderSelectedSystem = () => {
-    switch (selectedSendingSystem?.id) {
-      case 'bank':
-      case 'paypal':
-      case 'payoneer_usd':
-      case 'payoneer_eur':
-      case 'wise_usd':
-      case 'wise_eur':
-      case 'pix':
-        return (
-          <StepThreeGeneral
-            register={register}
-            errors={errors}
-            getValues={getValues}
-            blockAll={blockAll}
-            formData={formData}
-            sendAmount={sendAmount}
-            selectedSendingSystem={selectedSendingSystem}
-            selectedReceivingSystem={selectedReceivingSystem}
-            receiveAmount={receiveAmount}
-            handleChange={handleChange}
-            handleRemoveImage={handleRemoveImage}
-            watch={watch}
-            restRegister={restRegister}
-            previewImages={previewImages}
-            setPreviewImages={setPreviewImages}
-          />
-        );
-      case 'tether':
-        return (
-          <StepThreeTether
-            register={register}
-            errors={errors}
-            getValues={getValues}
-            blockAll={blockAll}
-            formData={formData}
-            sendAmount={sendAmount}
-            selectedSendingSystem={selectedSendingSystem}
-            selectedReceivingSystem={selectedReceivingSystem}
-            receiveAmount={receiveAmount}
-            handleChange={handleChange}
-            handleRemoveImage={handleRemoveImage}
-            watch={watch}
-            restRegister={restRegister}
-            previewImages={previewImages}
-            setPreviewImages={setPreviewImages}
-            control={control}
-          />
-        );
-      default:
-        return '';
+    // 1. Extraemos la base del ID del sistema de ENVÍO (ej: paypal_brl -> paypal)
+    const baseId = selectedSendingSystem?.id?.split('_')[0]?.toLowerCase() || '';
+
+    // 2. Si no hay baseId, no renderizamos nada para evitar errores
+    if (!baseId) return null;
+
+    // 3. Definimos la familia Crypto
+    const cryptoFamily = ['tether', 'binance', 'crypto', 'bitcoin', 'ethereum'];
+
+    // 4. Si la billetera de envío es Crypto, mostramos el formulario Tether
+    if (cryptoFamily.some((id) => baseId.includes(id))) {
+      return (
+        <StepThreeTether
+          register={register}
+          errors={errors}
+          getValues={getValues}
+          blockAll={blockAll}
+          formData={formData}
+          sendAmount={sendAmount}
+          selectedSendingSystem={selectedSendingSystem}
+          selectedReceivingSystem={selectedReceivingSystem}
+          receiveAmount={receiveAmount}
+          handleChange={handleChange}
+          handleRemoveImage={handleRemoveImage}
+          watch={watch}
+          restRegister={restRegister}
+          previewImages={previewImages}
+          setPreviewImages={setPreviewImages}
+          control={control}
+        />
+      );
     }
+
+    // 5. Para TODAS las demás billeteras (bancos, paypal, payoneer, lemon, pix, wise...)
+    // mostramos el formulario General. ¡Así nunca quedará en blanco!
+    return (
+      <StepThreeGeneral
+        register={register}
+        errors={errors}
+        getValues={getValues}
+        blockAll={blockAll}
+        formData={formData}
+        sendAmount={sendAmount}
+        selectedSendingSystem={selectedSendingSystem}
+        selectedReceivingSystem={selectedReceivingSystem}
+        receiveAmount={receiveAmount}
+        handleChange={handleChange}
+        handleRemoveImage={handleRemoveImage}
+        watch={watch}
+        restRegister={restRegister}
+        previewImages={previewImages}
+        setPreviewImages={setPreviewImages}
+      />
+    );
   };
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">

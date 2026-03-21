@@ -97,42 +97,58 @@ export default function TransactionCalculator() {
           coin: safeCode.toUpperCase(),
           image: provider.logoUrl,
           imageDark: provider.logoDarkUrl || provider.logoUrl,
-          originalProviderId: provider.id,
+          originalProviderId: provider.paymentProviderId,
         });
       });
     });
     return mappedSystems;
   }, [providers]);
 
+  // 💉 EL PARCHE: Auto-completar UUIDs al cargar la página sin causar bucles
   useEffect(() => {
-    if (providers && providers.length > 0 && dynamicSystems.length > 0) {
-      const updatedSending = dynamicSystems.find(
-        (s) =>
-          s.id === selectedSendingSystem?.id ||
-          (!selectedSendingSystem?.originalProviderId && s.coin === selectedSendingSystem?.coin),
-      );
+    // Si la API no ha devuelto los proveedores todavía, esperamos.
+    if (!providers || providers.length === 0 || !dynamicSystems || dynamicSystems.length === 0) return;
 
-      const updatedReceiving = dynamicSystems.find(
-        (s) =>
-          s.id === selectedReceivingSystem?.id ||
-          (!selectedReceivingSystem?.originalProviderId && s.coin === selectedReceivingSystem?.coin),
-      );
+    let updated = false;
+    let newSending = selectedSendingSystem;
+    let newReceiving = selectedReceivingSystem;
 
-      if (updatedSending && !selectedSendingSystem?.originalProviderId) {
-        handleSystemSelection(updatedSending, true);
-      }
-      if (updatedReceiving && !selectedReceivingSystem?.originalProviderId) {
-        handleSystemSelection(updatedReceiving, false);
+    // Buscamos si a las opciones actuales les falta el UUID
+    if (selectedSendingSystem && !selectedSendingSystem.originalProviderId) {
+      const fullSending = dynamicSystems.find((s) => s.id === selectedSendingSystem.id);
+      if (fullSending && fullSending.originalProviderId) {
+        newSending = fullSending;
+        updated = true;
       }
     }
-  }, [dynamicSystems, selectedSendingSystem, selectedReceivingSystem, handleSystemSelection, providers]);
+
+    if (selectedReceivingSystem && !selectedReceivingSystem.originalProviderId) {
+      const fullReceiving = dynamicSystems.find((s) => s.id === selectedReceivingSystem.id);
+      if (fullReceiving && fullReceiving.originalProviderId) {
+        newReceiving = fullReceiving;
+        updated = true;
+      }
+    }
+
+    // Si encontramos los datos faltantes, actualizamos el estado global UNA VEZ
+    if (updated) {
+      // 👇 AQUÍ ESTÁN LAS DOS LÍNEAS VITALES 👇
+      if (newSending !== selectedSendingSystem) handleSystemSelection(newSending!, true);
+      if (newReceiving !== selectedReceivingSystem) handleSystemSelection(newReceiving!, false);
+
+      // Despertamos la calculadora si ya había un monto escrito
+      if (sendAmount) handleSendAmountChange(sendAmount);
+    }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [providers, dynamicSystems]);
 
   const isSendAmountValid = () => {
     if (!selectedSendingSystem?.id) return false;
     const minAmount = getMinAmountForProvider(selectedSendingSystem.id.split('_')[0]);
 
     if (selectedSendingSystem.id === 'bank') {
-      return sendAmountNum >= rateForOne * 10 && receiveAmountNum >= minAmount; // Ajusta el 10 al cupón si aplicara aquí
+      return sendAmountNum >= rateForOne * 10 && receiveAmountNum >= minAmount;
     }
     return sendAmountNum >= minAmount;
   };
