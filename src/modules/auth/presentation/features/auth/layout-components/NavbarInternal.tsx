@@ -6,8 +6,10 @@ import {
   SwaplyArlogoMobileWhite,
 } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import Image from 'next/image';
+import { useState, useEffect } from 'react';
 import Switch from '@/src/modules/shared/presentation/components/navigation/top-menu/switch';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
+import { bannerService } from '@/src/modules/shared/presentation/utils/bannerService';
 import CerrarSesion from '@/src/modules/shared/presentation/components/icons/icons-internal/CerrarSesion/CerrarSesion';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -20,6 +22,21 @@ const NavbarInternal = () => {
   const { isDark, mounted } = useDarkTheme();
   const pathname = usePathname();
   const isActive = pathname.split('/')[3];
+
+  const [bannerUserText, setBannerUserText] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchUserBanner = async () => {
+      const userBanner = await bannerService.getUserBanner();
+      if (userBanner && userBanner.isActive && userBanner.textsInfo.length > 0) {
+        const activeTexts = userBanner.textsInfo
+          .filter((info: any) => info.isActive && info.text)
+          .map((info: any) => info.text);
+        setBannerUserText(activeTexts.length > 0 ? activeTexts.join(' - ') : null);
+      }
+    };
+    fetchUserBanner();
+  }, []);
 
   if (!mounted) {
     return (
@@ -54,6 +71,16 @@ const NavbarInternal = () => {
               height={80}
             />
           </Link>
+
+          {/* User Banner */}
+          {bannerUserText && (
+            <div className="hidden flex-1 items-center justify-center px-4 md:flex">
+              <p className="text-center font-textFont text-xs font-semibold text-lightText dark:text-darkText md:text-sm">
+                {bannerUserText}
+              </p>
+            </div>
+          )}
+
           <div>
             <Switch />
           </div>

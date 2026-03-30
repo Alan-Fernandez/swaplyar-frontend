@@ -3,13 +3,15 @@ import { setBannerColor } from '@/src/modules/shared/presentation/utils/setBanne
 import { useState, useEffect } from 'react';
 import { MdOutlineClose } from 'react-icons/md';
 import { motion } from 'motion/react';
+import { bannerService } from '@/src/modules/shared/presentation/utils/bannerService';
 
 function TopPopUp() {
   const [isClosed, setIsClosed] = useState(false);
-  const [bannerColor, setBannerColorState] = useState({ bg: '', text: '' });
+  const [bannerColor, setBannerColorState] = useState({ bg: '#97D700', text: '#011B5B' });
+  const [bannerText, setBannerText] = useState('Estamos trabajando en las funciones de inicio de sesión y registro');
 
   const handleClose = () => {
-    sessionStorage.setItem('isClosed', JSON.stringify(true));
+    sessionStorage.setItem('closedBannerText', bannerText);
     setIsClosed(true);
 
     window.dispatchEvent(
@@ -20,21 +22,48 @@ function TopPopUp() {
   };
 
   useEffect(() => {
-    const color = setBannerColor();
-    setBannerColorState(color);
+    const fetchPublicBanner = async () => {
+      const publicBanner = await bannerService.getPublicBanner();
 
-    const closed = JSON.parse(sessionStorage.getItem('isClosed') || 'false');
-    setIsClosed(closed);
+      if (publicBanner && publicBanner.textsInfo.length > 0) {
+        // Concatenate message
+        const activeTexts = publicBanner.textsInfo
+          .filter((info) => info.isActive && info.text)
+          .map((info) => info.text);
 
-    window.dispatchEvent(
-      new CustomEvent('topPopupVisibilityChange', {
-        detail: { isVisible: !closed },
-      }),
-    );
+        const finalMessage = activeTexts.length > 0 ? activeTexts.join(' - ') : bannerText;
+        setBannerText(finalMessage);
 
-    return () => {
-      window.removeEventListener('topPopupVisibilityChange', () => {});
+        // Visibility logic
+        const closedText = sessionStorage.getItem('closedBannerText');
+        if (closedText === finalMessage) {
+          setIsClosed(true);
+        } else {
+          setIsClosed(false);
+          // Update visibility
+          window.dispatchEvent(
+            new CustomEvent('topPopupVisibilityChange', {
+              detail: { isVisible: true },
+            }),
+          );
+        }
+
+        const colors: Record<string, { bg: string; text: string }> = {
+          'row-1': { bg: '#97D700', text: '#011B5B' }, // Green
+          'row-2': { bg: '#7800AD', text: '#EBE7E0' }, // Purple
+        };
+
+        if (publicBanner.color && colors[publicBanner.color]) {
+          setBannerColorState(colors[publicBanner.color]);
+        } else {
+          setBannerColorState(setBannerColor());
+        }
+      } else {
+        setBannerColorState(setBannerColor());
+      }
     };
+
+    fetchPublicBanner();
   }, []);
 
   if (isClosed) {
@@ -56,11 +85,11 @@ function TopPopUp() {
             transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
             className="min-w-[370px] whitespace-nowrap text-center font-textFont text-xs font-semibold"
           >
-            Estamos trabajando en las funciones de inicio de sesión y registro
+            {bannerText}
           </motion.p>
         </div>
         <p className="hidden w-full text-center font-textFont text-xs font-semibold xs:block md:text-sm lg:text-[16px]">
-          Estamos trabajando en las funciones de inicio de sesión y registro
+          {bannerText}
         </p>
         <button
           className="ml-2 text-lg font-extrabold lg:text-2xl"
