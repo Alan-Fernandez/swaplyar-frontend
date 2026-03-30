@@ -5,10 +5,12 @@ import { MdOutlineClose } from 'react-icons/md';
 import { motion } from 'motion/react';
 import { bannerService } from '@/src/modules/shared/presentation/utils/bannerService';
 
+const DEFAULT_BANNER_TEXT = 'Estamos trabajando en las funciones de inicio de sesión y registro';
+
 function TopPopUp() {
   const [isClosed, setIsClosed] = useState(false);
   const [bannerColor, setBannerColorState] = useState({ bg: '#97D700', text: '#011B5B' });
-  const [bannerText, setBannerText] = useState('Estamos trabajando en las funciones de inicio de sesión y registro');
+  const [bannerText, setBannerText] = useState(DEFAULT_BANNER_TEXT);
 
   const handleClose = () => {
     sessionStorage.setItem('closedBannerText', bannerText);
@@ -31,7 +33,7 @@ function TopPopUp() {
           .filter((info) => info.isActive && info.text)
           .map((info) => info.text);
 
-        const finalMessage = activeTexts.length > 0 ? activeTexts.join(' - ') : bannerText;
+        const finalMessage = activeTexts.length > 0 ? activeTexts.join(' - ') : DEFAULT_BANNER_TEXT;
         setBannerText(finalMessage);
 
         // Visibility logic
@@ -64,6 +66,7 @@ function TopPopUp() {
     };
 
     fetchPublicBanner();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (isClosed) {
