@@ -5,6 +5,7 @@ import { Suspense } from 'react';
 import { AdminDiscountsResponse, UserStarsAndAmount } from '@/src/modules/transactions/domain/discounts/adminDiscounts';
 import { getUserStarsAndAmount } from '@/src/modules/transactions/infrastructure/actions/discounts/userStarsAndAmount.action';
 import PlusRewardInitial from './PlusRewardsComponents/PlusRewardsInitial';
+import PermanentBanner from '@/src/modules/shared/presentation/components/ui/PermanentBanner';
 
 export default async function RequestPage() {
   const session = await auth();
@@ -26,11 +27,12 @@ export default async function RequestPage() {
 
   return (
     <div className="mx-auto mb-20 mt-14 max-h-[1680px] w-full max-w-[1000px] gap-[40px] !px-8 lg:!px-0">
+      <PermanentBanner />
       <h1 className="mb-10 font-titleFont text-[40px] font-semibold text-gray-800 dark:text-darkText">
         Nueva Solicitud
       </h1>
       <section className="flex flex-col gap-6 lg:flex-row">
-        {/* // TODO: Se le deben pasar los errores (si existen) */}
+        {/* Handle errors */}
         <TransactionCalculatorInternal discounts={discountsData} stars={starsData} errors={errors} />
         <Suspense
           fallback={
@@ -39,7 +41,6 @@ export default async function RequestPage() {
         >
           <PlusRewardInitial
             discounts={discountsData}
-            // errors={errors}
             memberCode={session?.user?.memberCode ?? ''}
             accessToken={session?.accessToken ?? ''}
           />
