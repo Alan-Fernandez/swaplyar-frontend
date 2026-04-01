@@ -1,6 +1,8 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
+import { motion } from 'motion/react';
+import { MdOutlineClose } from 'react-icons/md';
 import { bannerService, BannerResponse } from '@/src/modules/shared/presentation/utils/bannerService';
 
 const AlertIcon = ({ colorIcon }: { colorIcon: string }) => (
@@ -28,16 +30,33 @@ interface BannerStyle {
 
 const PermanentBanner = () => {
   const [activeBanners, setActiveBanners] = useState<BannerResponse[]>([]);
+  const [closedBanners, setClosedBanners] = useState<string[]>([]);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const [dragRightConstraint, setDragRightConstraint] = useState(0);
 
   useEffect(() => {
     const fetchBanners = async () => {
       const banners = await bannerService.getActiveBanners();
-      // Active Banners
-      const filtered = banners.filter((b) => (b.type === 'permanent' || b.type === 'alert') && b.isActive);
+      const filtered = banners.filter(
+        (b: BannerResponse) => (b.type === 'permanent' || b.type === 'alert') && b.isActive,
+      );
       setActiveBanners(filtered);
     };
     fetchBanners();
   }, []);
+
+  const visibleBanners = activeBanners.filter((b: BannerResponse) => !closedBanners.includes(b.bannerId));
+
+  useEffect(() => {
+    if (containerRef.current && carouselRef.current) {
+      setDragRightConstraint(containerRef.current.offsetWidth - carouselRef.current.scrollWidth);
+    }
+  }, [visibleBanners]);
+
+  const handleClose = (bannerId: string) => {
+    setClosedBanners((prev: string[]) => [...prev, bannerId]);
+  };
 
   const getStyleForBanner = (banner: BannerResponse): BannerStyle => {
     const color = banner.color;
@@ -50,21 +69,18 @@ const PermanentBanner = () => {
           circles: { bg: '#FFD056', c1: '#FFE28A', c2: '#FFF9E6', c3: '#FFF9E6' },
         };
       }
-      // Default Alert
       return {
         textColor: '#012A8D',
         bgColor: '#A0B5DA',
         circles: { bg: '#A0B5DA', c1: '#C8D4EB', c2: '#F1F4FA', c3: '#F1F4FA' },
       };
     } else {
-      // Permanent Banner
       if (color === 'row-2' || color === 'red' || color === 'redPermanent') {
         return {
           textColor: '#B42318',
           bgColor: 'transparent',
         };
       }
-      // Default Permanent
       return {
         textColor: '#535862',
         bgColor: 'transparent',
@@ -72,79 +88,108 @@ const PermanentBanner = () => {
     }
   };
 
-  if (activeBanners.length === 0) return null;
+  if (visibleBanners.length === 0) return null;
 
-  const isMultiple = activeBanners.length > 1;
+  const isMultiple = visibleBanners.length > 1;
+
+  const sortedBanners = [...visibleBanners].sort((a, b) => {
+    if (a.type === 'permanent' && b.type === 'alert') return -1;
+    if (a.type === 'alert' && b.type === 'permanent') return 1;
+    return 0;
+  });
 
   return (
-    <div className="mb-6 flex w-full max-w-7xl items-center gap-4">
-      {activeBanners.map((banner) => {
-        const style = getStyleForBanner(banner);
-        const text = banner.textsInfo
-          ?.filter((info) => info.isActive && info.text)
-          .map((info) => info.text)
-          .join(' - ');
+    <div className="mb-6 w-full max-w-7xl overflow-hidden px-4 md:px-0">
+      <div ref={containerRef} className="w-full">
+        <motion.div
+          key={visibleBanners.length}
+          ref={carouselRef}
+          drag={isMultiple ? 'x' : false}
+          dragConstraints={{ right: 0, left: dragRightConstraint }}
+          dragElastic={0.15}
+          whileTap={isMultiple ? { cursor: 'grabbing' } : {}}
+          className={`flex w-full items-center gap-4 ${isMultiple ? 'cursor-grab px-4' : 'justify-center'}`}
+        >
+          {sortedBanners.map((banner) => {
+            const style = getStyleForBanner(banner);
+            const isAlert = banner.type === 'alert';
+            const text = banner.textsInfo
+              ?.filter((info: any) => info.isActive && info.text)
+              .map((info: any) => info.text)
+              .join(' - ');
 
-        if (!text) return null;
+            if (!text) return null;
 
-        return (
-          <div
-            key={banner.bannerId}
-            className={`relative flex min-h-[110px] items-center overflow-hidden rounded-2xl border-[3px] p-4 transition-opacity duration-200 ${
-              isMultiple ? 'flex-1' : 'w-full'
-            }`}
-            style={{
-              borderColor: style.textColor,
-              backgroundColor: style.circles ? style.circles.bg : style.bgColor,
-              color: style.textColor,
-            }}
-          >
-            {/* Circles */}
-            {style.circles && (
-              <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                <div
-                  className="absolute rounded-full"
-                  style={{
-                    width: '900px',
-                    height: '900px',
-                    left: '-455px',
-                    top: '-388px',
-                    backgroundColor: style.circles.c1,
-                  }}
-                />
-                <div
-                  className="absolute rounded-full"
-                  style={{
-                    width: '600px',
-                    height: '600px',
-                    left: '-305px',
-                    top: '-238px',
-                    backgroundColor: style.circles.c2,
-                  }}
-                />
-                <div
-                  className="absolute rounded-full"
-                  style={{
-                    width: '300px',
-                    height: '300px',
-                    left: '-150px',
-                    top: '-88px',
-                    backgroundColor: style.circles.c3,
-                  }}
-                />
+            return (
+              <div
+                key={banner.bannerId}
+                className={`relative flex flex-shrink-0 items-center overflow-hidden rounded-2xl border-[3px] p-4 ${
+                  isMultiple ? 'w-[90%] md:w-[94%]' : 'mx-auto w-[92%]'
+                } ${isAlert ? 'min-h-[110px]' : 'min-h-[80px]'}`}
+                style={{
+                  borderColor: style.textColor,
+                  backgroundColor: style.circles ? style.circles.bg : style.bgColor,
+                  color: style.textColor,
+                }}
+              >
+                {/* Close Button - Only for Alerts */}
+                {isAlert && (
+                  <button
+                    onClick={() => handleClose(banner.bannerId)}
+                    className="absolute right-3 top-3 z-20 text-2xl text-black"
+                  >
+                    <MdOutlineClose />
+                  </button>
+                )}
+
+                {/* Circles */}
+                {style.circles && (
+                  <div className="pointer-events-none absolute inset-0 overflow-hidden">
+                    <div
+                      className="absolute rounded-full"
+                      style={{
+                        width: '900px',
+                        height: '900px',
+                        left: '-455px',
+                        top: '-388px',
+                        backgroundColor: style.circles.c1,
+                      }}
+                    />
+                    <div
+                      className="absolute rounded-full"
+                      style={{
+                        width: '600px',
+                        height: '600px',
+                        left: '-305px',
+                        top: '-238px',
+                        backgroundColor: style.circles.c2,
+                      }}
+                    />
+                    <div
+                      className="absolute rounded-full"
+                      style={{
+                        width: '300px',
+                        height: '300px',
+                        left: '-150px',
+                        top: '-88px',
+                        backgroundColor: style.circles.c3,
+                      }}
+                    />
+                  </div>
+                )}
+
+                {/* Content */}
+                <div className={`relative z-10 flex w-full items-center gap-4 ${isAlert ? 'pr-12' : ''}`}>
+                  <div className="flex h-[35px] w-[40px] items-center">
+                    <AlertIcon colorIcon={style.textColor} />
+                  </div>
+                  <h1 className="select-none font-textFont text-[16px] font-semibold leading-5 tracking-[0]">{text}</h1>
+                </div>
               </div>
-            )}
-
-            {/* Content */}
-            <div className="relative z-10 flex w-full items-center gap-5">
-              <div className="flex h-[45px] w-[52px] items-center">
-                <AlertIcon colorIcon={style.textColor} />
-              </div>
-              <h1 className="font-textFont text-[16px] font-semibold leading-5 tracking-[0]">{text}</h1>
-            </div>
-          </div>
-        );
-      })}
+            );
+          })}
+        </motion.div>
+      </div>
     </div>
   );
 };
