@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { motion } from 'motion/react';
 import { MdOutlineClose } from 'react-icons/md';
-import { bannerService, BannerResponse } from '@/src/modules/shared/presentation/utils/bannerService';
+import { bannerService, BannerResponse, BannerText } from '@/src/modules/shared/presentation/utils/bannerService';
 
 const AlertIcon = ({ colorIcon }: { colorIcon: string }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="57" height="50" viewBox="0 0 57 50" fill="none">
@@ -57,7 +57,6 @@ const PermanentBanner = () => {
   const handleClose = (bannerId: string) => {
     setClosedBanners((prev: string[]) => [...prev, bannerId]);
   };
-
   const getStyleForBanner = (banner: BannerResponse): BannerStyle => {
     const color = banner.color;
 
@@ -114,8 +113,8 @@ const PermanentBanner = () => {
             const style = getStyleForBanner(banner);
             const isAlert = banner.type === 'alert';
             const text = banner.textsInfo
-              ?.filter((info: any) => info.isActive && info.text)
-              .map((info: any) => info.text)
+              ?.filter((info: BannerText) => info.isActive && info.text)
+              .map((info: BannerText) => info.text)
               .join(' - ');
 
             if (!text) return null;

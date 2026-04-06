@@ -1,5 +1,6 @@
 import { TotalRequest } from './conversionsApi';
 import { useSystemStore } from '@/src/modules/transactions/application/stores/useSystemStore';
+import { System } from '@/src/modules/shared/domain/types/data';
 
 export type SystemBackendId = string;
 
@@ -14,17 +15,53 @@ export const systemToBackend: Record<string, { currency: string; platform: strin
   pix: { currency: 'BRL', platform: 'pix BRL' },
 };
 
-export function mapSystemsToTotalPayload(fromId: SystemBackendId, toId: SystemBackendId, amount: number): TotalRequest {
+function resolveCurrency(system?: Pick<System, 'id' | 'coin'> | null): 'USD' | 'EUR' | 'ARS' | 'BRL' {
+  if (!system) {
+    return 'USD';
+  }
 
+  const staticMapping = systemToBackend[system.id];
+  if (staticMapping) {
+    return staticMapping.currency as 'USD' | 'EUR' | 'ARS' | 'BRL';
+  }
+
+  if (system.coin === 'USDT') {
+    return 'USD';
+  }
+
+  return (system.coin as 'USD' | 'EUR' | 'ARS' | 'BRL') || 'USD';
+}
+
+function resolvePlatformId(system?: Pick<System, 'id' | 'originalProviderId'> | null): string {
+  if (system?.originalProviderId) {
+    return system.originalProviderId;
+  }
+
+  const staticMapping = system?.id ? systemToBackend[system.id] : undefined;
+  return staticMapping?.platform || system?.id || '';
+}
+
+export function mapSystemsToTotalPayload(fromId: SystemBackendId, toId: SystemBackendId, amount: number): TotalRequest {
   const { selectedSendingSystem, selectedReceivingSystem } = useSystemStore.getState();
 
-  const staticFrom = systemToBackend[fromId];
-  const staticTo = systemToBackend[toId];
-  const fromCurrency = selectedSendingSystem?.coin || staticFrom?.currency || 'USD';
-  const toCurrency = selectedReceivingSystem?.coin || staticTo?.currency || 'ARS';
+  const fromSystem =
+    selectedSendingSystem?.id === fromId
+      ? selectedSendingSystem
+      : selectedReceivingSystem?.id === fromId
+        ? selectedReceivingSystem
+        : ({ id: fromId, coin: systemToBackend[fromId]?.currency } as Pick<System, 'id' | 'coin'>);
 
-  const fromPlatform = selectedSendingSystem?.originalProviderId || staticFrom?.platform || fromId;
-  const toPlatform = selectedReceivingSystem?.originalProviderId || staticTo?.platform || toId;
+  const toSystem =
+    selectedReceivingSystem?.id === toId
+      ? selectedReceivingSystem
+      : selectedSendingSystem?.id === toId
+        ? selectedSendingSystem
+        : ({ id: toId, coin: systemToBackend[toId]?.currency } as Pick<System, 'id' | 'coin'>);
+
+  const fromCurrency = resolveCurrency(fromSystem);
+  const toCurrency = resolveCurrency(toSystem);
+  const fromPlatform = resolvePlatformId(fromSystem);
+  const toPlatform = resolvePlatformId(toSystem);
 
   return {
     amount,

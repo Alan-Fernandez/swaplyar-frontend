@@ -8,8 +8,6 @@ import { useAmountCalculator } from '@/src/modules/transactions/application/hook
 import { useSystemSelection } from '@/src/modules/shared/application/hooks/useSystemSelection';
 import useControlRouteRequestStore from '@/src/modules/transactions/application/stores/controlRouteRequestStore';
 
-// Store
-import { getExchangeRateStore } from '@/src/modules/transactions/application/stores/exchangeRateStore';
 import { CouponInstance, useRewardsStore } from '@/src/modules/transactions/application/stores/useRewardsStore';
 import useWalletStore from '@/src/modules/wallet/application/stores/useWalletStore';
 
@@ -26,7 +24,6 @@ import Coupons from '../../features/discounts/Coupons';
 import BtnProccessPayment from './BtnProcessPayment';
 import MinAmountMessage from './MinAmountMessage';
 import WalletSelect from './WalletSelect';
-import { calculateSendAmountFromReceive } from '@/src/modules/transactions/application/utils/calculateSendAmountFromReceive';
 import { calculateReceiveAmountWithCoupon } from '@/src/modules/transactions/application/utils/calculateReceiveAmountWithCoupon';
 import {
   AdminDiscount,
@@ -56,7 +53,6 @@ export default function InternalTransactionCalculator({
   errors: string[];
 }) {
   const { activeSelect, selectedSendingSystem, selectedReceivingSystem } = useSystemStore();
-  const { startUpdatingRates, stopUpdatingRates, rates } = getExchangeRateStore();
   const { couponInstance, setData, setCouponInstanceByAmount, addDiscountId, resetDiscounts, isUsed } =
     useRewardsStore();
   const {
@@ -92,10 +88,48 @@ export default function InternalTransactionCalculator({
 
   const sendAmountNum = sendAmount ? parseFloat(sendAmount) : 0;
   const receiveAmountNum = receiveAmount ? parseFloat(receiveAmount) : 0;
-  const usdToArsRate = rates?.currentValueUSDBlueSale ?? 0;
-  const eurToUsdRate = rates?.currentValueEURToUSD ?? 0;
-  const usdToBrlRate = rates?.currentValueUSDToBRL ?? 0;
-  const arsToBrlRate = usdToArsRate > 0 ? (1 / usdToArsRate) * usdToBrlRate : 0;
+  const usdToArsRate = useMemo(() => {
+    if (!selectedSendingSystem || !selectedReceivingSystem || rateForOne <= 0) return 0;
+    if (
+      (selectedSendingSystem.coin === 'USD' || selectedSendingSystem.coin === 'USDT') &&
+      selectedReceivingSystem.coin === 'ARS'
+    ) {
+      return rateForOne;
+    }
+    if (
+      selectedSendingSystem.coin === 'ARS' &&
+      (selectedReceivingSystem.coin === 'USD' || selectedReceivingSystem.coin === 'USDT')
+    ) {
+      return 1 / rateForOne;
+    }
+    return 0;
+  }, [selectedReceivingSystem, selectedSendingSystem, rateForOne]);
+  const eurToUsdRate = useMemo(() => {
+    if (!selectedSendingSystem || !selectedReceivingSystem || rateForOne <= 0) return 0;
+    if (selectedSendingSystem.coin === 'EUR' && selectedReceivingSystem.coin === 'USD') {
+      return rateForOne;
+    }
+    if (selectedSendingSystem.coin === 'USD' && selectedReceivingSystem.coin === 'EUR') {
+      return 1 / rateForOne;
+    }
+    return 0;
+  }, [selectedReceivingSystem, selectedSendingSystem, rateForOne]);
+  const usdToBrlRate = useMemo(() => {
+    if (!selectedSendingSystem || !selectedReceivingSystem || rateForOne <= 0) return 0;
+    if (
+      (selectedSendingSystem.coin === 'USD' || selectedSendingSystem.coin === 'USDT') &&
+      selectedReceivingSystem.coin === 'BRL'
+    ) {
+      return rateForOne;
+    }
+    if (
+      selectedSendingSystem.coin === 'BRL' &&
+      (selectedReceivingSystem.coin === 'USD' || selectedReceivingSystem.coin === 'USDT')
+    ) {
+      return 1 / rateForOne;
+    }
+    return 0;
+  }, [selectedReceivingSystem, selectedSendingSystem, rateForOne]);
 
   // 🟦 Carga inicial de wallets
   useEffect(() => {
@@ -104,12 +138,6 @@ export default function InternalTransactionCalculator({
       fetchAndSetWallets(token);
     }
   }, [token, fetchAndSetWallets]);
-  useEffect(() => {
-    if (selectedSendingSystem && selectedReceivingSystem) startUpdatingRates();
-
-    return () => stopUpdatingRates();
-  }, [selectedSendingSystem, selectedReceivingSystem, startUpdatingRates, stopUpdatingRates]);
-
   /*useEffect(() => {
     resetDiscounts();
   }, [resetDiscounts]);*/
@@ -325,22 +353,6 @@ export default function InternalTransactionCalculator({
               setCustomReceiveInput(value);
               setIsCustomInputActive(true);
               handleReceiveAmountChange(value);
-
-              const sendCalculated = calculateSendAmountFromReceive({
-                receiveValue: value,
-                couponUsdAmount: couponUsdAmount.current,
-                selectedSendingSystem,
-                selectedReceivingSystem,
-                rateForOne,
-                rateForOneBank: rateForOne,
-                usdToArsRate,
-                eurToUsdRate,
-                usdToBrlRate,
-                arsToBrlRate,
-                arsToEurRate: rates.currentValueEURBlueSale,
-              });
-
-              handleSendAmountChange(sendCalculated.toFixed(2));
             }}
             isSending={false}
           />

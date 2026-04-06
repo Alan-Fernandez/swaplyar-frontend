@@ -5,6 +5,12 @@ export interface BackendCurrency {
   symbol: string;
 }
 
+export interface BackendPaymentPlatform {
+  paymentPlatformId: string;
+  code: string;
+  title: string;
+}
+
 // 1. Definimos la forma de cada tipo de cuenta del Admin
 export interface VirtualBankAccount {
   emailAccount?: string | null;
@@ -32,6 +38,7 @@ export interface BackendPaymentProvider {
   code: string;
   logoUrl: string;
   logoDarkUrl: string;
+  paymentPlatform?: BackendPaymentPlatform | null;
   supportedCurrencies: BackendCurrency[]; // Asumo que esta ya la tienes definida
   isActive: boolean;
   paymentProviderId: string;

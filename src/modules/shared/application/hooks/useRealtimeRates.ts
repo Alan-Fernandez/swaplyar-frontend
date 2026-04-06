@@ -1,6 +1,7 @@
 // hooks/useRealtimeRates.ts
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { io, Socket } from 'socket.io-client';
+import { Socket } from 'socket.io-client';
+import { acquireRealtimeSocket, releaseRealtimeSocket } from './realtimeSocket';
 
 interface RateUpdate {
   from: string;
@@ -22,51 +23,70 @@ export const useRealtimeRates = () => {
   const socketRef = useRef<Socket | null>(null);
 
   useEffect(() => {
-    const socket = io(process.env.NEXT_PUBLIC_WS_URL, {
-      transports: ['websocket'],
-    });
+    const wsUrl = process.env.NEXT_PUBLIC_WS_URL;
+    if (!wsUrl) {
+      console.warn('⚠️ NEXT_PUBLIC_WS_URL no está definido');
+      return;
+    }
 
+    const socket = acquireRealtimeSocket(wsUrl);
     socketRef.current = socket;
-    //conexión y eventos
-    socket.on('connect', () => {
+
+    const handleConnect = () => {
       console.log('🟢 Conectado al WebSocket (Conversions):', socket.id);
-      // Opcional: enviar ping de prueba como el test del back
-      socket.emit('ping-conversions', { msg: 'hola desde frontend' });
-    });
+    };
 
-    socket.on('disconnect', (reason) => {
+    const handleDisconnect = (reason: string) => {
       console.log(`🔴 Desconectado del WebSocket (Conversions): ${reason}`);
-    });
+    };
 
-    socket.on('connect_error', (err) => {
+    const handleConnectError = (err: Error) => {
       console.error('❌ Error de conexión:', err.message);
-    });
-    socket.on('pong-conversions', (data) => {
-      console.log('📶 Respuesta al ping:', data);
-    });
+    };
 
-    // 🧠 Escuchar los mismos eventos que usa el backend
-    socket.on('rate-update', (data: RateUpdate) => {
+    const handleRateUpdate = (data: RateUpdate) => {
       console.log('💱 Nueva tasa recibida (rate-update):', data);
       setRateUpdate(data);
-    });
-    socket.on('calculationResult', (data) => {
+    };
+
+    const handleCalculationResult = (data: unknown) => {
       console.log('🧮 Resultado recibido del servidor:', data);
       setConversionResult(data);
-    });
-    socket.on('calculationError', (err) => {
+    };
+
+    const handleCalculationError = (err: unknown) => {
       console.error('❌ Error recibido:', err);
-    });
+    };
 
-    socket.on('commission-update', (data) => {
+    const handleCommissionUpdate = (data: unknown) => {
       console.log('🏦 Nueva comisión recibida (commission-update):', data);
-    });
+    };
 
-    // Limpieza al desmontar
+    socket.on('connect', handleConnect);
+    socket.on('disconnect', handleDisconnect);
+    socket.on('connect_error', handleConnectError);
+    socket.on('rate-update', handleRateUpdate);
+    socket.on('calculationResult', handleCalculationResult);
+    socket.on('calculationError', handleCalculationError);
+    socket.on('commission-update', handleCommissionUpdate);
+
     return () => {
-      socket.disconnect();
+      socket.off('connect', handleConnect);
+      socket.off('disconnect', handleDisconnect);
+      socket.off('connect_error', handleConnectError);
+      socket.off('rate-update', handleRateUpdate);
+      socket.off('calculationResult', handleCalculationResult);
+      socket.off('calculationError', handleCalculationError);
+      socket.off('commission-update', handleCommissionUpdate);
+
+      if (socketRef.current === socket) {
+        socketRef.current = null;
+      }
+
+      releaseRealtimeSocket();
     };
   }, []);
+
   // 👉 Función para emitir un cálculo manual
   const sendCalculation = useCallback((payload: ConversionRequest) => {
     if (socketRef.current?.connected) {
@@ -81,7 +101,7 @@ export const useRealtimeRates = () => {
   const waitForConnection = useCallback(() => {
     return new Promise<void>((resolve) => {
       const socket = socketRef.current;
-      if (socket?.connected) {
+      if (!socket || socket.connected) {
         resolve();
       } else {
         socket?.once('connect', () => resolve());

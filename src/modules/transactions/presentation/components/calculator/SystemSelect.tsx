@@ -55,6 +55,8 @@ export default function SystemSelect({ systems, selectedSystem, onSystemSelect, 
     setActiveSelect(null);
   };
 
+  const selectedLogo = selectedSystem ? (isDark ? selectedSystem.logoDark : selectedSystem.logo) : '';
+
   const updatedSystems = systems.map((system) => ({
     ...system,
     isDisabled: system.id === selectedSendingSystem?.id || system.id === selectedReceivingSystem?.id,
@@ -71,13 +73,19 @@ export default function SystemSelect({ systems, selectedSystem, onSystemSelect, 
       >
         {selectedSystem ? (
           <div className="flex max-h-[70px] justify-start max-sm:w-[80%] sm:max-h-[80px] sm:w-full sm:justify-center md:max-h-[100px]">
-            <Image
-              src={isDark ? selectedSystem.logoDark : selectedSystem.logo}
-              alt={selectedSystem.name}
-              width={190}
-              height={70}
-              className="h-[50px] w-[150px] object-contain sm:h-[70px] sm:w-[190px]"
-            />
+            {selectedLogo ? (
+              <Image
+                src={selectedLogo}
+                alt={selectedSystem.name}
+                width={190}
+                height={70}
+                className="h-[50px] w-[150px] object-contain sm:h-[70px] sm:w-[190px]"
+              />
+            ) : (
+              <span className="flex h-[50px] w-[150px] items-center justify-center text-center text-sm font-medium sm:h-[70px] sm:w-[190px]">
+                {selectedSystem.name}
+              </span>
+            )}
           </div>
         ) : null}
         <div className="sm:pr-4">
@@ -101,13 +109,17 @@ export default function SystemSelect({ systems, selectedSystem, onSystemSelect, 
                 selectedSystem?.id === system.id ? (isDark ? 'bg-custom-grayD-700' : 'bg-custom-whiteD-500') : ''
               } `}
             >
-              <Image
-                src={isDark ? system.logoDark : system.logo}
-                alt={system.name}
-                width={200}
-                height={70}
-                className="h-[45px] w-[150px] object-contain sm:h-[45px] sm:w-[175px]"
-              />
+              {(isDark ? system.logoDark : system.logo) ? (
+                <Image
+                  src={isDark ? system.logoDark : system.logo}
+                  alt={system.name}
+                  width={200}
+                  height={70}
+                  className="h-[45px] w-[150px] object-contain sm:h-[45px] sm:w-[175px]"
+                />
+              ) : (
+                <span className="text-sm font-medium">{system.name}</span>
+              )}
             </li>
           ))}
         </ul>

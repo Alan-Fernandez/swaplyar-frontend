@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { getSession } from 'next-auth/react';
 import type { TransactionData } from '@/src/modules/transactions/application/stores/transaction';
+import { mapBackendTransactions } from '@/src/modules/transactions/infrastructure/mappers/transaction-response.mapper';
 
 interface Pagination {
   currentPage: number;
@@ -79,7 +80,7 @@ export function useTransactions(initialPage = 1) {
           }
         }
 
-        setTransactions(data.data || []);
+        setTransactions(mapBackendTransactions(data.data));
         setPagination({
           currentPage: data.pagination?.page ?? currentPage,
           totalPages: data.pagination?.totalPages ?? 1,

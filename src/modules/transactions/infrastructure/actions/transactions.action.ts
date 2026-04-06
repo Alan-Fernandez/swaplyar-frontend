@@ -1,5 +1,6 @@
 'use server';
 import { Transaction } from '../../domain/types/transaction.types';
+import { mapBackendTransaction } from '../mappers/transaction-response.mapper';
 
 const NEXT_PUBLIC_BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 
@@ -47,7 +48,7 @@ export async function getTransactionById(transactionId: string, token: string): 
 
     const json = await response.json();
 
-    return json.data || json;
+    return mapBackendTransaction(json.data || json);
   } catch (error) {
     console.error('Error fetching transaction:', error);
     return null;

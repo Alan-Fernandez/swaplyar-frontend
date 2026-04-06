@@ -82,7 +82,7 @@ export type TransactionRequest = {
 export type RedType = {
   value: string;
   label: string;
-  image: JSX.Element;
+  image: JSX.Element | null;
 };
 
 export type CronometroProps = {

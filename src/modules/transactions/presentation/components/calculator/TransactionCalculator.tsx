@@ -7,36 +7,24 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useAmountCalculator } from '@/src/modules/transactions/application/hooks/useAmountCalculator';
 import { useSystemSelection } from '@/src/modules/shared/application/hooks/useSystemSelection';
 import useControlRouteRequestStore from '@/src/modules/transactions/application/stores/controlRouteRequestStore';
-// store
-import { getExchangeRateStore } from '@/src/modules/transactions/application/stores/exchangeRateStore';
 import { useStepperStore } from '@/src/modules/transactions/application/stores/stateStepperStore';
 import { useProvidersStore } from '@/src/modules/transactions/application/stores/useProvidersStore';
 
 // utils
 import SystemInfo from './SystemInfo';
 import { systems } from '@/src/modules/transactions/domain/constants/dataCoins';
-import { calculateSendAmountFromReceive } from '@/src/modules/transactions/application/utils/calculateSendAmountFromReceive';
+import { mapProvidersToSystems } from '@/src/modules/transactions/application/utils/mapProvidersToSystems';
 // components y otros
 import InvertSystems from './InvertSystems';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import TransactionSection from '@/src/modules/transactions/presentation/components/calculator/TransactionSection';
 import clsx from 'clsx';
 import { Button } from '@/src/modules/shared/presentation/components/ui/Button';
+import { shallow } from 'zustand/shallow';
 
 export default function TransactionCalculator() {
   const [isProcessing, setIsProcessing] = useState(false);
   const { selectedSendingSystem, selectedReceivingSystem } = useSystemStore();
-  const { startUpdatingRates, stopUpdatingRates } = getExchangeRateStore();
-
-  useEffect(() => {
-    if (selectedSendingSystem && selectedReceivingSystem) {
-      startUpdatingRates();
-    }
-
-    return () => {
-      stopUpdatingRates();
-    };
-  }, [selectedSendingSystem, selectedReceivingSystem, startUpdatingRates, stopUpdatingRates]);
 
   const { activeSelect } = useSystemStore();
   const { resetToDefault, updateFormData } = useStepperStore();
@@ -52,56 +40,26 @@ export default function TransactionCalculator() {
   const sendAmountNum = sendAmount ? parseFloat(sendAmount) : 0;
   const receiveAmountNum = receiveAmount ? parseFloat(receiveAmount) : 0;
 
-  const { rates } = getExchangeRateStore.getState();
-  const usdToArsRate = rates?.currentValueUSDBlueSale ?? 0;
-  const eurToUsdRate = rates?.currentValueEURToUSD ?? 0;
-  const usdToBrlRate = rates?.currentValueUSDToBRL ?? 0;
-  const arsToBrlRate = usdToArsRate > 0 ? (1 / usdToArsRate) * usdToBrlRate : 0;
-
-  const { providers, fetchProviders, getMinAmountForProvider } = useProvidersStore();
+  const { providers, fetchProviders, getMinAmountForProvider, isLoadingProviders, hasFetchedProviders } =
+    useProvidersStore(
+      (state) => ({
+        providers: state.providers,
+        fetchProviders: state.fetchProviders,
+        getMinAmountForProvider: state.getMinAmountForProvider,
+        isLoadingProviders: state.isLoadingProviders,
+        hasFetchedProviders: state.hasFetchedProviders,
+      }),
+      shallow,
+    );
 
   useEffect(() => {
-    fetchProviders();
-  }, [fetchProviders]);
+    if (!hasFetchedProviders && !isLoadingProviders) {
+      void fetchProviders();
+    }
+  }, [fetchProviders, hasFetchedProviders, isLoadingProviders]);
 
   const dynamicSystems = useMemo(() => {
-    if (!providers || providers.length === 0) return systems;
-
-    const mappedSystems: any[] = [];
-    providers.forEach((provider) => {
-      if (!provider || !provider.supportedCurrencies || provider.supportedCurrencies.length === 0) return;
-
-      provider.supportedCurrencies.forEach((currency) => {
-        let safeCode = currency.code;
-        if (!safeCode) {
-          if (currency.name?.toLowerCase().includes('peso')) safeCode = 'ARS';
-          else if (currency.name?.toLowerCase().includes('dólar') || currency.name?.toLowerCase().includes('dolar'))
-            safeCode = 'USD';
-          else if (currency.name?.toLowerCase().includes('euro')) safeCode = 'EUR';
-          else if (currency.name?.toLowerCase().includes('real')) safeCode = 'BRL';
-          else return;
-        }
-
-        let systemId = provider.code?.toLowerCase() || '';
-        if (systemId === 'payoneer' || systemId === 'paypal') {
-          systemId = `${systemId}_${safeCode.toLowerCase()}`;
-        }
-
-        if (provider.code === 'transfer-pesos-argentinos' || provider.code === 'bank') {
-          systemId = 'bank';
-        }
-        const isMultiCurrency = provider.supportedCurrencies.length > 1;
-        mappedSystems.push({
-          id: systemId,
-          name: isMultiCurrency ? `${provider.name} ${safeCode.toUpperCase()}` : provider.name,
-          coin: safeCode.toUpperCase(),
-          image: provider.logoUrl,
-          imageDark: provider.logoDarkUrl || provider.logoUrl,
-          originalProviderId: provider.paymentProviderId,
-        });
-      });
-    });
-    return mappedSystems;
+    return mapProvidersToSystems(providers, systems);
   }, [providers]);
 
   // 💉 EL PARCHE: Auto-completar UUIDs al cargar la página sin causar bucles
@@ -169,26 +127,6 @@ export default function TransactionCalculator() {
 
   const handleReceiveAmountChangeWithCalculation = (value: string) => {
     handleReceiveAmountChange(value);
-
-    if (!value || parseFloat(value) <= 0) {
-      handleSendAmountChange('');
-      return;
-    }
-
-    const sendCalculated = calculateSendAmountFromReceive({
-      receiveValue: value,
-      couponUsdAmount: 0,
-      selectedSendingSystem,
-      selectedReceivingSystem,
-      rateForOne,
-      rateForOneBank: rateForOne,
-      usdToArsRate,
-      eurToUsdRate,
-      usdToBrlRate,
-      arsToBrlRate,
-    });
-
-    handleSendAmountChange(sendCalculated.toFixed(2));
   };
 
   const handleDirection = () => {

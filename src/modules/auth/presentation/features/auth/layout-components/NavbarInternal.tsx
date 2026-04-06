@@ -79,7 +79,6 @@ const NavbarInternal = () => {
     }, 5000);
     return () => clearInterval(interval);
   }, [bannerTexts, forceMarquee]);
-
   if (!mounted) {
     return (
       <div
