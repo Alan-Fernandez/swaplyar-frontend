@@ -6,7 +6,8 @@ import {
   SwaplyArlogoMobileWhite,
 } from '@/src/modules/shared/infrastructure/assets/imgDatabaseCloudinary';
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { motion } from 'motion/react';
 import Switch from '@/src/modules/shared/presentation/components/navigation/top-menu/switch';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { bannerService } from '@/src/modules/shared/presentation/utils/bannerService';
@@ -18,25 +19,66 @@ import { NavIcons } from './NavIcons';
 import NavMenuDesplegableTablet from './NavMenuDesplegableTablet';
 import NavFotoDePerfil from './NavFotoDePerfil';
 
+const ANIMATION_SPEED = 40;
+
 const NavbarInternal = () => {
   const { isDark, mounted } = useDarkTheme();
   const pathname = usePathname();
   const isActive = pathname.split('/')[3];
 
-  const [bannerUserText, setBannerUserText] = useState<string | null>(null);
+  const [bannerTexts, setBannerTexts] = useState<string[]>([]);
+  const [currentTextIndex, setCurrentTextIndex] = useState(0);
+  const [forceMarquee, setForceMarquee] = useState(false);
+  const [containerWidth, setContainerWidth] = useState(0);
+  const [textWidths, setTextWidths] = useState<number[]>([]);
+
+  const containerRef = useRef<HTMLDivElement>(null);
+  const rulerRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const fetchUserBanner = async () => {
       const userBanner = await bannerService.getUserBanner();
       if (userBanner && userBanner.isActive && userBanner.textsInfo.length > 0) {
         const activeTexts = userBanner.textsInfo
-          .filter((info: any) => info.isActive && info.text)
-          .map((info: any) => info.text);
-        setBannerUserText(activeTexts.length > 0 ? activeTexts.join(' - ') : null);
+          .filter((info) => info.isActive && info.text)
+          .map((info) => info.text as string);
+        setBannerTexts(activeTexts);
       }
     };
     fetchUserBanner();
   }, []);
+
+  useEffect(() => {
+    if (!containerRef.current || !rulerRef.current || bannerTexts.length === 0) return;
+
+    const observer = new ResizeObserver((entries) => {
+      if (!entries[0]) return;
+      const cWidth = entries[0].contentRect.width;
+      setContainerWidth(cWidth);
+
+      const widths = bannerTexts.map((text) => {
+        if (rulerRef.current) {
+          rulerRef.current.textContent = text;
+          return rulerRef.current.offsetWidth;
+        }
+        return 0;
+      });
+
+      setTextWidths(widths);
+      setForceMarquee(widths.some((w) => w > cWidth));
+    });
+
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, [bannerTexts]);
+
+  useEffect(() => {
+    if (forceMarquee || bannerTexts.length <= 1) return;
+    const interval = setInterval(() => {
+      setCurrentTextIndex((prev) => (prev + 1) % bannerTexts.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, [bannerTexts, forceMarquee]);
 
   if (!mounted) {
     return (
@@ -51,21 +93,25 @@ const NavbarInternal = () => {
     );
   }
 
+  const displayedText = bannerTexts[currentTextIndex] || '';
+  const currentTextWidth = textWidths[currentTextIndex] || 0;
+  const marqueeDuration = (containerWidth + currentTextWidth) / ANIMATION_SPEED;
+
   return (
     <header className="sticky top-0 z-[1000] w-full">
       <div className="bg-white dark:bg-lightText">
-        <div className="flex h-16 items-center justify-around mini-phone:mx-8 mini-phone:justify-between xs:mx-10 md:mx-20 xl:mx-auto xl:max-w-screen-desktop">
-          <Link href="/es/auth/solicitud">
+        <div className="flex h-16 items-center justify-between mini-phone:mx-8 xs:mx-10 md:mx-20 xl:mx-auto xl:max-w-screen-desktop">
+          <Link href="/es/auth/solicitud" className="flex-shrink-0">
             <Image
               src={isDark ? SwaplyArlogoMobileWhite : SwaplyArLogoComplete}
-              className="hidden max-h-14 w-full max-w-14 mini-phone:block mini-phone:max-w-[200px]"
+              className="hidden max-h-14 w-full max-w-[200px] mini-phone:block"
               alt="Cambiar saldo online"
               width={200}
               height={80}
             />
             <Image
               src={isDark ? SwaplyArlogoWhite : SwaplyArLogoSolo}
-              className="max-h-14 w-full max-w-14 mini-phone:hidden"
+              className="max-h-14 w-full max-w-[56px] mini-phone:hidden"
               alt="Cambiar saldo online"
               width={200}
               height={80}
@@ -73,15 +119,44 @@ const NavbarInternal = () => {
           </Link>
 
           {/* User Banner */}
-          {bannerUserText && (
-            <div className="hidden flex-1 items-center justify-center px-4 md:flex">
-              <p className="text-center font-textFont text-xs font-semibold text-lightText dark:text-darkText md:text-sm">
-                {bannerUserText}
-              </p>
-            </div>
-          )}
+          <div
+            ref={containerRef}
+            className="relative mx-4 flex h-full flex-1 items-center justify-center overflow-hidden"
+          >
+            <span
+              ref={rulerRef}
+              className="invisible absolute whitespace-nowrap px-4 font-textFont text-xs font-semibold"
+            />
+            {bannerTexts.length > 0 && (
+              <div className="relative flex h-[24px] w-full items-center justify-center">
+                {forceMarquee ? (
+                  <motion.p
+                    key={currentTextIndex}
+                    initial={{ x: containerWidth }}
+                    animate={{ x: -currentTextWidth }}
+                    transition={{ duration: marqueeDuration, ease: 'linear' }}
+                    onAnimationComplete={() => {
+                      setCurrentTextIndex((prev) => (prev + 1) % bannerTexts.length);
+                    }}
+                    className="absolute left-0 whitespace-nowrap font-textFont text-xs font-semibold text-lightText dark:text-darkText md:text-sm"
+                  >
+                    {displayedText}
+                  </motion.p>
+                ) : (
+                  <motion.p
+                    key={currentTextIndex}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="text-center font-textFont text-xs font-semibold text-lightText dark:text-darkText md:text-sm"
+                  >
+                    {displayedText}
+                  </motion.p>
+                )}
+              </div>
+            )}
+          </div>
 
-          <div>
+          <div className="flex-shrink-0">
             <Switch />
           </div>
         </div>
