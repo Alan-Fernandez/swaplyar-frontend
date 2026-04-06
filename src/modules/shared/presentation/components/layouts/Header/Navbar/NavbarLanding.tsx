@@ -23,7 +23,7 @@ import LogoSwaplyMobile from '@/public/LogoSwaplyMobile.svg';
 
 import { usePathname } from 'next/navigation';
 
-// Array de enlaces de navegación
+// Nav Links
 const NAVIGATION_LINKS = [
   {
     id: 'about-us',
@@ -60,15 +60,15 @@ const NavbarLanding = () => {
       timer = setTimeout(() => {
         const shell = document.getElementById('swaply-drawer-shell');
         if (shell) {
-          // Forzar reflow para que el estado inicial se pinte (offscreen)
+          // Slide In
           void shell.offsetWidth;
-          // Activar animación de entrada der → izq
+          // Slide In Animation
           shell.classList.remove('opacity-0', 'translate-x-[100%]');
           shell.classList.add('opacity-100', 'translate-x-0');
         }
       }, 20);
     } else {
-      // Animación de salida izq → der
+      // Slide Out
       const shell = document.getElementById('swaply-drawer-shell');
       if (shell) {
         shell.classList.remove('opacity-100', 'translate-x-0');
@@ -170,8 +170,6 @@ const NavbarLanding = () => {
                 >
                   <p>Bienvenido!</p>
                   <p className="text-sm underline">{session?.user?.email}</p>
-
-                  {/* BLOQUE ADMIN ELIMINADO AQUÍ */}
 
                   <button
                     onClick={() => signOut()}
