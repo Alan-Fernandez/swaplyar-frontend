@@ -1,4 +1,5 @@
-const API_BASE = process.env.NEXT_PUBLIC_BACKEND_URL;
+const API_BASE =
+  process.env.NEXT_PUBLIC_BACKEND_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api/v2';
 
 export interface BannerText {
   text?: string | null;

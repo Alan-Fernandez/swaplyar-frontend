@@ -5,7 +5,7 @@
   "scripts": {
     "clean": "rimraf .next/export",
     "build": "next build",
-    "dev": "next dev",
+    "dev": "next dev -p 3002",
     "format": "prettier --write .",
     "lint": "next lint",
     "start": "next start",
