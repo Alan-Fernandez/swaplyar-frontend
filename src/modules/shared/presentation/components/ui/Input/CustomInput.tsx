@@ -45,6 +45,7 @@ const CustomInput: React.FC<CustomInputProps> = ({
   const inputRef = React.useRef<HTMLInputElement | null>(null);
   const inputProps = register ? register(name, validation) : {};
   const { isDark } = useDarkTheme();
+  const resolvedValue = value ?? '';
 
   // Combinar la ref de react-hook-form con nuestra ref interna
   const { ref: registerRef } = inputProps as { ref?: (instance: HTMLInputElement | null) => void };
@@ -58,7 +59,7 @@ const CustomInput: React.FC<CustomInputProps> = ({
     [registerRef],
   );
 
-  const hasValue = !!value || !!internalValue;
+  const hasValue = resolvedValue !== '' || !!internalValue;
   const isLabelFloating = isFocused || hasValue;
 
   // Verificar si el input tiene valor al montarse o actualizarse (para modo edición)
@@ -93,7 +94,7 @@ const CustomInput: React.FC<CustomInputProps> = ({
         {children && <div className={`pr-2' flex items-center ${isSelect ? 'pl-2.5' : ''}`}>{children}</div>}
         <input
           type={type}
-          value={value}
+          value={resolvedValue}
           name={name}
           disabled={disabled}
           readOnly={readOnly}
