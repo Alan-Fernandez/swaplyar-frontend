@@ -44,13 +44,11 @@ export const useAmountCalculator = () => {
         return;
       }
 
-      const payload = {
+      const payload = mapSystemsToTotalPayload(
+        inverse ? selectedReceivingSystem.id : selectedSendingSystem.id,
+        inverse ? selectedSendingSystem.id : selectedReceivingSystem.id,
         amount,
-        from: (inverse ? selectedReceivingSystem.coin : selectedSendingSystem.coin) as 'USD' | 'EUR' | 'ARS' | 'BRL',
-        to: (inverse ? selectedSendingSystem.coin : selectedReceivingSystem.coin) as 'USD' | 'EUR' | 'ARS' | 'BRL',
-        fromPlatformId: inverse ? selectedReceivingSystem.originalProviderId : selectedSendingSystem.originalProviderId,
-        toPlatformId: inverse ? selectedSendingSystem.originalProviderId : selectedReceivingSystem.originalProviderId,
-      };
+      );
 
       try {
         const res = await postTotal(payload);
@@ -108,44 +106,10 @@ export const useAmountCalculator = () => {
 
   useEffect(() => {
     if (!selectedSendingSystem?.originalProviderId || !selectedReceivingSystem?.originalProviderId) return;
-
-    const timeout = setTimeout(async () => {
-      const isFromARS = selectedSendingSystem.coin === 'ARS';
-
-      const payload = {
-        amount: 1,
-        from: (isFromARS ? selectedReceivingSystem!.coin : selectedSendingSystem!.coin) as
-          | 'USD'
-          | 'EUR'
-          | 'ARS'
-          | 'BRL',
-        to: (isFromARS ? selectedSendingSystem!.coin : selectedReceivingSystem!.coin) as 'USD' | 'EUR' | 'ARS' | 'BRL',
-        fromPlatformId:
-          (isFromARS ? selectedReceivingSystem!.originalProviderId : selectedSendingSystem!.originalProviderId) || '',
-        toPlatformId:
-          (isFromARS ? selectedSendingSystem!.originalProviderId : selectedReceivingSystem!.originalProviderId) || '',
-      };
-
-      console.log('⚙️ Preparando solicitud inicial de rateForOne...', payload);
-      await waitForConnection();
-      console.log('✅ WS conectado, enviando cálculo inicial...');
-      sendCalculation(payload);
-    }, 300);
-
-    return () => clearTimeout(timeout);
-  }, [
-    selectedSendingSystem,
-    selectedReceivingSystem,
-    selectedSendingSystem?.originalProviderId,
-    selectedReceivingSystem?.originalProviderId,
-    sendCalculation,
-    waitForConnection,
-  ]);
-
-  useEffect(() => {
-    if (!selectedSendingSystem?.originalProviderId || !selectedReceivingSystem?.originalProviderId) {
+    if (!selectedSendingSystem?.id || !selectedReceivingSystem?.id) {
       return;
     }
+
     const timeout = setTimeout(async () => {
       let fromSystem = selectedSendingSystem.id;
       let toSystem = selectedReceivingSystem.id;
@@ -166,11 +130,10 @@ export const useAmountCalculator = () => {
 
     return () => clearTimeout(timeout);
   }, [
-    selectedSendingSystem,
-    selectedReceivingSystem,
     selectedSendingSystem?.id,
     selectedReceivingSystem?.id,
     selectedSendingSystem?.coin,
+    selectedReceivingSystem?.coin,
     selectedSendingSystem?.originalProviderId,
     selectedReceivingSystem?.originalProviderId,
     sendCalculation,
