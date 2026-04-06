@@ -20,7 +20,9 @@ interface CryptoFieldsProps {
 }
 
 const CryptoFields = ({ register, errors, control, defaultValues }: CryptoFieldsProps) => {
-  const [selectedRed, setSelectedRed] = useState<{ value: string; label: string; image: JSX.Element } | null>(null);
+  const [selectedRed, setSelectedRed] = useState<{ value: string; label: string; image: JSX.Element | null } | null>(
+    null,
+  );
 
   // Sincronizar el valor inicial con el defaultValue
   useEffect(() => {

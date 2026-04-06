@@ -109,6 +109,7 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
 
   const handleSubmit = useCallback(async () => {
     if (!selectedSendingSystem || !selectedReceivingSystem) {
+      setErrorMessage('Selecciona sistemas de envío y recepción antes de continuar.');
       PopUp({
         variant: 'simple-warning',
         title: 'Selecciona sistemas de envío y recepción antes de continuar.',
@@ -116,6 +117,7 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
       });
       return;
     }
+    setErrorMessage(null);
     setLoading(true);
     try {
       const isSuccess = await submitAllData(
@@ -142,9 +144,14 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
         resetToDefault();
       }
     } catch (error: any) {
+      const message =
+        error instanceof Error && error.message
+          ? error.message
+          : 'Hubo un problema al enviar su solicitud. Por favor, inténtelo de nuevo más tarde.';
+      setErrorMessage(message);
       PopUp({
         variant: 'simple-error',
-        title: `Hubo un problema al enviar su solicitud. Por favor, inténtelo de nuevo más tarde. ${error.message || `Error desconocido en el envío.`}`,
+        title: `Hubo un problema al enviar su solicitud. ${message}`,
         isDark: isDark,
       });
       console.error('Error en el proceso de envío:', error);
@@ -396,6 +403,11 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
           className="w-full sm:max-w-[300px]"
         />
       </div>
+      {errorMessage && (
+        <p className="px-3 text-center font-textFont text-sm text-[#b42318] dark:text-[#fda29b]" role="alert">
+          {errorMessage}
+        </p>
+      )}
     </div>
   );
 };

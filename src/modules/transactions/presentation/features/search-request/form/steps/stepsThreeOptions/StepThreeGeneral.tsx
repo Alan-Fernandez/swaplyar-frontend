@@ -8,6 +8,7 @@ import { detectarMail } from '@/src/modules/wallet/domain/validators/validationU
 import FileUpload from '@/src/modules/shared/presentation/components/ui/FileUpload/FileUpload';
 import PopUp from '@/src/modules/shared/presentation/components/ui/PopUp/PopUp';
 import { useProvidersStore } from '@/src/modules/transactions/application/stores/useProvidersStore';
+import { shallow } from 'zustand/shallow';
 
 interface StepThreeGeneralProps {
   register: UseFormRegister<any>;
@@ -45,23 +46,24 @@ const StepThreeGeneral: React.FC<StepThreeGeneralProps> = ({
   const { isDark } = useDarkTheme();
   const emailAccount = detectarMail(selectedSendingSystem);
 
-  // 1. Ahora también traemos fetchProviders
-  const { providers, fetchProviders } = useProvidersStore();
+  const { providers, fetchProviders, providersError, isLoadingProviders, hasFetchedProviders } = useProvidersStore(
+    (state) => ({
+      providers: state.providers,
+      fetchProviders: state.fetchProviders,
+      providersError: state.providersError,
+      isLoadingProviders: state.isLoadingProviders,
+      hasFetchedProviders: state.hasFetchedProviders,
+    }),
+    shallow,
+  );
 
-  // 2. Si la lista está vacía (por ej. si refrescaste la página), la volvemos a descargar
   React.useEffect(() => {
-    if (!providers || providers.length === 0) {
-      console.log('📥 Descargando proveedores desde Step 3 porque la lista estaba vacía...');
-      fetchProviders();
+    if (!hasFetchedProviders && !isLoadingProviders) {
+      void fetchProviders();
     }
-  }, [providers, fetchProviders]);
+  }, [fetchProviders, hasFetchedProviders, isLoadingProviders]);
 
   const adminAccountInfo = React.useMemo(() => {
-    // ---- LOGS DETECTIVES ----
-    console.log('🔍 [Step 3 Debug] Total Providers en memoria:', providers?.length);
-    console.log('🔍 [Step 3 Debug] selectedSendingSystem:', selectedSendingSystem);
-    // -------------------------
-
     if (!selectedSendingSystem || !providers || providers.length === 0) {
       return { label: 'Destino', value: 'Pendiente', description: 'la cuenta' };
     }
@@ -74,8 +76,6 @@ const StepThreeGeneral: React.FC<StepThreeGeneralProps> = ({
         (p) => p.code?.toLowerCase().includes(baseId) || p.name?.toLowerCase().includes(baseId),
       );
     }
-
-    console.log('🔍 [Step 3 Debug] fullProvider encontrado:', fullProvider?.name || 'NINGUNO');
 
     if (!fullProvider) {
       return { label: 'Destino', value: 'Pendiente', description: 'la cuenta' };
@@ -131,6 +131,12 @@ const StepThreeGeneral: React.FC<StepThreeGeneralProps> = ({
         </span>{' '}
         y coloca <strong>PAGO</strong> en la opción de concepto.
       </p>
+      {providersError && (
+        <p className="font-textFont text-sm leading-5 text-[#b42318] dark:text-[#fda29b] sm:text-base sm:leading-6">
+          No pudimos cargar los datos del proveedor en este momento. Antes de enviar la solicitud, vuelve a intentar en
+          unos segundos.
+        </p>
+      )}
       <div className="mx-0 flex flex-col gap-4 sm-phone:mx-0 sm-phone:flex-row sm-phone:gap-8">
         <div className="flex w-full flex-col gap-4">
           <InputCopy

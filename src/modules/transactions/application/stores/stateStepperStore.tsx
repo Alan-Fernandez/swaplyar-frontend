@@ -40,6 +40,47 @@ const formatPhoneNumber = (callingCode: string | undefined, phoneNumber: string 
   return `${callingCode}${cleanPhone}`;
 };
 
+const ZERO_UUID = '00000000-0000-0000-0000-000000000000';
+
+const createReferenceId = (): string => {
+  if (typeof globalThis !== 'undefined' && globalThis.crypto?.randomUUID) {
+    return globalThis.crypto.randomUUID();
+  }
+
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (char) => {
+    const random = Math.floor(Math.random() * 16);
+    const value = char === 'x' ? random : (random & 0x3) | 0x8;
+    return value.toString(16);
+  });
+};
+
+const findProviderForSystem = (
+  providers: ReturnType<typeof useProvidersStore.getState>['providers'],
+  system: System | null,
+) => {
+  if (!system) return undefined;
+
+  const byId = providers.find((provider) => provider.paymentProviderId === system.originalProviderId);
+  if (byId) return byId;
+
+  const baseId = system.id.split('_')[0].toLowerCase();
+  return providers.find(
+    (provider) => provider.code?.toLowerCase().includes(baseId) || provider.name?.toLowerCase().includes(baseId),
+  );
+};
+
+const resolveReferenceType = (method: string | undefined): 'bank' | 'virtual-bank' | 'crypto' => {
+  if (method === 'receiver-crypto') {
+    return 'crypto';
+  }
+
+  if (method === 'virtual-bank') {
+    return 'virtual-bank';
+  }
+
+  return 'bank';
+};
+
 export const useStepperStore = create<StepperState>((set, get) => ({
   activeStep: 0,
   completedSteps: [false, false, false],
@@ -66,7 +107,7 @@ export const useStepperStore = create<StepperState>((set, get) => ({
       red_selection: {
         value: '',
         label: '',
-        image: <></>,
+        image: null,
       },
       recieveAmountRed: '',
       pixId: '',
@@ -201,20 +242,33 @@ export const useStepperStore = create<StepperState>((set, get) => ({
       console.log('No hay archivos disponibles');
     }
     // --- 🕵️‍♀️ BUSCADOR DEL ID DEL ADMIN Y SU TIPO DE CUENTA ---
-    let providers = useProvidersStore.getState().providers;
+    let { providers, providersError } = useProvidersStore.getState();
 
     // Auto-recarga por si se borraron
     if (!providers || providers.length === 0) {
-      await useProvidersStore.getState().fetchProviders();
-      providers = useProvidersStore.getState().providers;
+      await useProvidersStore.getState().fetchProviders({ force: true });
+      ({ providers, providersError } = useProvidersStore.getState());
     }
 
-    let fullProvider = providers.find((p) => p.paymentProviderId === selectedSendingSystem?.originalProviderId);
+    if (!providers || providers.length === 0) {
+      throw new Error(
+        providersError ||
+          'No pudimos cargar los proveedores de pago. Reintenta en unos segundos antes de enviar la solicitud.',
+      );
+    }
 
-    if (!fullProvider && selectedSendingSystem?.id) {
-      const baseId = selectedSendingSystem.id.split('_')[0].toLowerCase();
-      fullProvider = providers.find(
-        (p) => p.code?.toLowerCase().includes(baseId) || p.name?.toLowerCase().includes(baseId),
+    const fullProvider = findProviderForSystem(providers, selectedSendingSystem);
+    const receiverProvider = findProviderForSystem(providers, selectedReceivingSystem);
+
+    if (!fullProvider) {
+      throw new Error(
+        'No encontramos la cuenta destino configurada para el sistema de envio seleccionado. Revisa la ruta elegida e intenta nuevamente.',
+      );
+    }
+
+    if (!receiverProvider?.paymentPlatform?.paymentPlatformId) {
+      throw new Error(
+        'No encontramos la plataforma de pago del sistema receptor seleccionado. Reintenta en unos segundos o cambia el sistema.',
       );
     }
 
@@ -236,7 +290,15 @@ export const useStepperStore = create<StepperState>((set, get) => ({
         adminAccountType = 'bank';
       }
     }
+
+    if (!adminAccountId || !adminAccountType) {
+      throw new Error(
+        'La cuenta destino del proveedor seleccionado no esta completa. Contacta a soporte o intenta con otro sistema.',
+      );
+    }
     // ------------------------------------------
+
+    const receiverPaymentMethod = buildPaymentMethod(selectedReceivingSystem?.id || '', receiverDetails);
 
     const createTransactionDto: any = {
       countryTransaction: payload.transaction.country_transaction || 'AR', // Por las dudas
@@ -257,19 +319,14 @@ export const useStepperStore = create<StepperState>((set, get) => ({
       // 🎯 2. LA CUENTA RECEPTORA (Hackeando el validador)
       financialAccounts: {
         // --- LO QUE EL VALIDADOR EXIGE PARA NO ROMPERSE ---
-        paymentPlatformId: selectedReceivingSystem?.originalProviderId || '00000000-0000-0000-0000-000000000000',
-        referenceId: '00000000-0000-0000-0000-000000000000', // Un UUID falso porque el backend no nos dijo qué va aquí
-        referenceType:
-          selectedReceivingSystem?.paymentMethod === 'receiver_crypto'
-            ? 'crypto'
-            : selectedReceivingSystem?.paymentMethod === 'virtual_bank'
-              ? 'virtual-bank'
-              : 'bank',
+        paymentPlatformId: receiverProvider.paymentPlatform.paymentPlatformId,
+        referenceId: createReferenceId(),
+        referenceType: resolveReferenceType(receiverPaymentMethod.method),
 
         // --- LOS DATOS REALES (Los colamos de contrabando) ---
         firstName: stepTwo.receiver_first_name || '',
         lastName: stepTwo.receiver_last_name || '',
-        paymentMethod: payload.payment_method.receiver,
+        paymentMethod: receiverPaymentMethod,
       },
 
       amount: {
@@ -283,7 +340,7 @@ export const useStepperStore = create<StepperState>((set, get) => ({
     };
 
     // Actualizamos el IF a la estructura correcta
-    if (createTransactionDto.financialAccounts.paymentMethod.method === 'virtual_bank') {
+    if (createTransactionDto.financialAccounts.paymentMethod.method === 'virtual-bank') {
       createTransactionDto.financialAccounts.paymentMethod.type = selectedReceivingSystem?.id || '';
     }
 
@@ -434,7 +491,7 @@ export const useStepperStore = create<StepperState>((set, get) => ({
           red_selection: {
             value: '',
             label: '',
-            image: <></>,
+            image: null,
           },
           recieveAmountRed: '',
           pixId: '',

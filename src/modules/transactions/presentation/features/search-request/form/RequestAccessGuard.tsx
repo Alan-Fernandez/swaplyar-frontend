@@ -23,20 +23,21 @@ const RequestAccessGuard = ({ children }: Props) => {
       setValidAccess(true);
     }
 
-    const handleRouteChange = () => {
+    const handleBeforeUnload = () => {
       sessionStorage.removeItem('accesoPermitido');
     };
 
-    window.addEventListener('beforeunload', handleRouteChange);
-    window.history.pushState(null, '', window.location.href);
-    window.addEventListener('popstate', () => {
+    const handlePopState = () => {
       sessionStorage.removeItem('accesoPermitido');
       router.replace('/es/inicio');
-    });
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    window.addEventListener('popstate', handlePopState);
 
     return () => {
-      window.removeEventListener('beforeunload', handleRouteChange);
-      window.removeEventListener('popstate', handleRouteChange);
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+      window.removeEventListener('popstate', handlePopState);
     };
   }, [router]);
 
