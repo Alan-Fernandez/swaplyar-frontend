@@ -23,10 +23,10 @@ export const useProvidersStore = create<ProvidersState>((set, get) => ({
   fetchProviders: async () => {
     set({ isLoadingProviders: true });
     const data = await getPaymentProviders();
-    set({ providers: data.filter(p => p.isActive), isLoadingProviders: false });
+    set({ providers: data.filter((p) => p.isActive), isLoadingProviders: false });
   },
 
   getMinAmountForProvider: (providerCode: string) => {
     return PROVIDER_BUSINESS_RULES[providerCode]?.minAmount || 10;
-  }
+  },
 }));
