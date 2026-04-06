@@ -337,6 +337,7 @@ export const useStepperStore = create<StepperState>((set, get) => ({
           statusText: response.statusText,
           serverMessage,
         });
+        throw new Error(serverMessage || 'No se pudo crear la transacción');
       }
 
       const data = await response.json();

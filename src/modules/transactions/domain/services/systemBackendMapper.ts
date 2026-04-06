@@ -15,7 +15,6 @@ export const systemToBackend: Record<string, { currency: string; platform: strin
 };
 
 export function mapSystemsToTotalPayload(fromId: SystemBackendId, toId: SystemBackendId, amount: number): TotalRequest {
-
   const { selectedSendingSystem, selectedReceivingSystem } = useSystemStore.getState();
 
   const staticFrom = systemToBackend[fromId];

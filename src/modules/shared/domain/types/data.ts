@@ -7,12 +7,12 @@ export interface ExchangeRate {
 export interface System {
   id: string;
   name: string;
-  logo: string; 
-  logoDark: string; 
-  isDisabled: boolean; 
-  coin: string; 
-  paymentMethod: string; 
-  coinSign: string; 
+  logo: string;
+  logoDark: string;
+  isDisabled: boolean;
+  coin: string;
+  paymentMethod: string;
+  coinSign: string;
   originalProviderId?: string;
 }
 
