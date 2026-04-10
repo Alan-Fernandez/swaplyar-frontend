@@ -41,7 +41,20 @@ const PermanentBanner = () => {
       const filtered = banners.filter(
         (b: BannerResponse) => (b.type === 'permanent' || b.type === 'alert') && b.isActive,
       );
-      setActiveBanners(filtered);
+
+      const stored = JSON.parse(localStorage.getItem('closedPermanentBanners') || '{}');
+      const now = new Date().getTime();
+
+      const trulyActive = filtered.filter((b) => {
+        const text = b.textsInfo
+          ?.filter((info: BannerText) => info.isActive && info.text)
+          .map((info: BannerText) => info.text)
+          .join(' - ');
+        const storedData = stored[b.bannerId];
+        return !(storedData && storedData.text === text && now < storedData.expiry);
+      });
+
+      setActiveBanners(trulyActive);
     };
     fetchBanners();
   }, []);
@@ -54,7 +67,11 @@ const PermanentBanner = () => {
     }
   }, [visibleBanners]);
 
-  const handleClose = (bannerId: string) => {
+  const handleClose = (bannerId: string, text: string) => {
+    const expiration = new Date().getTime() + 24 * 60 * 60 * 1000;
+    const stored = JSON.parse(localStorage.getItem('closedPermanentBanners') || '{}');
+    stored[bannerId] = { text, expiry: expiration };
+    localStorage.setItem('closedPermanentBanners', JSON.stringify(stored));
     setClosedBanners((prev: string[]) => [...prev, bannerId]);
   };
   const getStyleForBanner = (banner: BannerResponse): BannerStyle => {
@@ -131,16 +148,6 @@ const PermanentBanner = () => {
                   color: style.textColor,
                 }}
               >
-                {/* Close Button - Only for Alerts */}
-                {isAlert && (
-                  <button
-                    onClick={() => handleClose(banner.bannerId)}
-                    className="absolute right-3 top-3 z-20 text-2xl text-black"
-                  >
-                    <MdOutlineClose />
-                  </button>
-                )}
-
                 {/* Circles */}
                 {style.circles && (
                   <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -178,12 +185,24 @@ const PermanentBanner = () => {
                 )}
 
                 {/* Content */}
-                <div className={`relative z-10 flex w-full items-center gap-4 ${isAlert ? 'pr-12' : ''}`}>
+                <div className={`relative z-10 flex w-full items-center gap-4 ${text ? 'pr-12' : ''}`}>
                   <div className="flex h-[35px] w-[40px] items-center">
                     <AlertIcon colorIcon={style.textColor} />
                   </div>
-                  <h1 className="select-none font-textFont text-[16px] font-semibold leading-5 tracking-[0]">{text}</h1>
+                  <h1 className="select-none font-textFont text-[16px] font-semibold leading-5 tracking-[0] text-inherit">
+                    {text}
+                  </h1>
                 </div>
+
+                {isAlert && (
+                  <button
+                    onClick={() => handleClose(banner.bannerId, text)}
+                    className="absolute right-3 top-3 z-20 text-2xl opacity-70 transition-opacity hover:opacity-100"
+                    style={{ color: style.textColor }}
+                  >
+                    <MdOutlineClose />
+                  </button>
+                )}
               </div>
             );
           })}

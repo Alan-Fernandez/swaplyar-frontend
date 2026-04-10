@@ -12,6 +12,7 @@ import Switch from '@/src/modules/shared/presentation/components/navigation/top-
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { bannerService } from '@/src/modules/shared/presentation/utils/bannerService';
 import CerrarSesion from '@/src/modules/shared/presentation/components/icons/icons-internal/CerrarSesion/CerrarSesion';
+import { MdOutlineClose } from 'react-icons/md';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { signOut } from 'next-auth/react';
@@ -27,6 +28,7 @@ const NavbarInternal = () => {
   const isActive = pathname.split('/')[3];
 
   const [bannerTexts, setBannerTexts] = useState<string[]>([]);
+  const [isClosed, setIsClosed] = useState(false);
   const [currentTextIndex, setCurrentTextIndex] = useState(0);
   const [forceMarquee, setForceMarquee] = useState(false);
   const [containerWidth, setContainerWidth] = useState(0);
@@ -43,10 +45,30 @@ const NavbarInternal = () => {
           .filter((info) => info.isActive && info.text)
           .map((info) => info.text as string);
         setBannerTexts(activeTexts);
+
+        const combinedMessage = activeTexts.join(' - ');
+        const storedData = localStorage.getItem('closedUserBanner');
+        if (storedData) {
+          const { text, expiry } = JSON.parse(storedData);
+          const now = new Date().getTime();
+          if (text === combinedMessage && now < expiry) {
+            setIsClosed(true);
+          }
+        }
       }
     };
     fetchUserBanner();
   }, []);
+
+  const handleClose = () => {
+    const expiration = new Date().getTime() + 24 * 60 * 60 * 1000;
+    const bannerData = {
+      text: bannerTexts.join(' - '),
+      expiry: expiration,
+    };
+    localStorage.setItem('closedUserBanner', JSON.stringify(bannerData));
+    setIsClosed(true);
+  };
 
   useEffect(() => {
     if (!containerRef.current || !rulerRef.current || bannerTexts.length === 0) return;
@@ -126,31 +148,39 @@ const NavbarInternal = () => {
               ref={rulerRef}
               className="invisible absolute whitespace-nowrap px-4 font-textFont text-xs font-semibold"
             />
-            {bannerTexts.length > 0 && (
+            {bannerTexts.length > 0 && !isClosed && (
               <div className="relative flex h-[24px] w-full items-center justify-center">
-                {forceMarquee ? (
-                  <motion.p
-                    key={currentTextIndex}
-                    initial={{ x: containerWidth }}
-                    animate={{ x: -currentTextWidth }}
-                    transition={{ duration: marqueeDuration, ease: 'linear' }}
-                    onAnimationComplete={() => {
-                      setCurrentTextIndex((prev) => (prev + 1) % bannerTexts.length);
-                    }}
-                    className="absolute left-0 whitespace-nowrap font-textFont text-xs font-semibold text-lightText dark:text-darkText md:text-sm"
-                  >
-                    {displayedText}
-                  </motion.p>
-                ) : (
-                  <motion.p
-                    key={currentTextIndex}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="text-center font-textFont text-xs font-semibold text-lightText dark:text-darkText md:text-sm"
-                  >
-                    {displayedText}
-                  </motion.p>
-                )}
+                <div className="relative flex-1 overflow-hidden">
+                  {forceMarquee ? (
+                    <motion.p
+                      key={currentTextIndex}
+                      initial={{ x: containerWidth }}
+                      animate={{ x: -currentTextWidth }}
+                      transition={{ duration: marqueeDuration, ease: 'linear' }}
+                      onAnimationComplete={() => {
+                        setCurrentTextIndex((prev) => (prev + 1) % bannerTexts.length);
+                      }}
+                      className="absolute left-0 whitespace-nowrap font-textFont text-xs font-semibold text-lightText dark:text-darkText md:text-sm"
+                    >
+                      {displayedText}
+                    </motion.p>
+                  ) : (
+                    <motion.p
+                      key={currentTextIndex}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      className="text-center font-textFont text-xs font-semibold text-lightText dark:text-darkText md:text-sm"
+                    >
+                      {displayedText}
+                    </motion.p>
+                  )}
+                </div>
+                <button
+                  onClick={handleClose}
+                  className="relative z-20 ml-2 text-lg font-bold text-lightText opacity-70 transition-opacity hover:opacity-100 dark:text-darkText lg:text-xl"
+                >
+                  <MdOutlineClose />
+                </button>
               </div>
             )}
           </div>

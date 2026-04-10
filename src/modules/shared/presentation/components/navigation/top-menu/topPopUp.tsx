@@ -138,7 +138,10 @@ function TopPopUp() {
       className="relative w-full py-[3.5px] lg:py-[1.5px]"
       style={{ backgroundColor: bannerColor.bg, color: bannerColor.text }}
     >
-      <span ref={rulerRef} className="invisible absolute whitespace-nowrap px-4 font-textFont text-xs font-semibold" />
+      <span
+        ref={rulerRef}
+        className="invisible absolute whitespace-nowrap px-4 font-textFont text-xs font-semibold md:text-sm lg:text-lg"
+      />
       <div
         ref={containerRef}
         className="relative m-auto flex w-full max-w-[1204px] items-center justify-between overflow-hidden px-4 md:px-8 lg:px-4"
