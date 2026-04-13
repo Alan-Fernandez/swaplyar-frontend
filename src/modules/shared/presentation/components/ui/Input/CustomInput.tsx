@@ -27,6 +27,7 @@ const CustomInput: React.FC<CustomInputProps> = ({
   label,
   type = 'text',
   value,
+  defaultValue,
   onChange,
   error,
   name,
@@ -45,7 +46,7 @@ const CustomInput: React.FC<CustomInputProps> = ({
   const inputRef = React.useRef<HTMLInputElement | null>(null);
   const inputProps = register ? register(name, validation) : {};
   const { isDark } = useDarkTheme();
-  const resolvedValue = value ?? '';
+  const isControlled = value !== undefined;
 
   // Combinar la ref de react-hook-form con nuestra ref interna
   const { ref: registerRef } = inputProps as { ref?: (instance: HTMLInputElement | null) => void };
@@ -59,7 +60,7 @@ const CustomInput: React.FC<CustomInputProps> = ({
     [registerRef],
   );
 
-  const hasValue = resolvedValue !== '' || !!internalValue;
+  const hasValue = (isControlled ? value : internalValue) !== '';
   const isLabelFloating = isFocused || hasValue;
 
   // Verificar si el input tiene valor al montarse o actualizarse (para modo edición)
@@ -94,13 +95,14 @@ const CustomInput: React.FC<CustomInputProps> = ({
         {children && <div className={`pr-2' flex items-center ${isSelect ? 'pl-2.5' : ''}`}>{children}</div>}
         <input
           type={type}
-          value={resolvedValue}
           name={name}
           disabled={disabled}
           readOnly={readOnly}
           maxLength={maxLength}
           {...inputProps}
           ref={combinedRef}
+          value={isControlled ? value : undefined}
+          defaultValue={defaultValue}
           onChange={(e) => {
             setInternalValue(e.target.value);
             onChange?.(e);
