@@ -292,12 +292,6 @@ const config: Config = {
       top: {
         '57': '57%',
       },
-      textShadow: {
-        light: '4px 4px 10px rgba(0, 0, 0, 0.9)',
-        dark: '4px 4px 10px rgba(255, 255, 255, 0.9)',
-        customLight: '4px 4px 0px rgba(0, 0, 0, 0.25);',
-        customDark: '4px 4px 0px rgba(131, 131, 131, 0.25);',
-      },
       fontSize: {
         '3.5xl': ['2rem', '150%'],
       },
@@ -338,7 +332,6 @@ const config: Config = {
   },
   plugins: [
     require('@tailwindcss/forms'),
-    require('tailwindcss-textshadow'),
     require('tailwind-scrollbar'),
     require('tailwind-scrollbar-hide'),
     flowbite.plugin(),

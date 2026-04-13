@@ -40,7 +40,7 @@ const Counter = () => {
         end={counter}
         duration={1.5}
         separator=","
-        className="font-titleFont text-[96px]/[120%] font-bold text-buttonsLigth text-shadow-customLight dark:text-darkText dark:text-shadow-customDark sm:text-[140px]/[120%]"
+        className="counter-text-shadow-light counter-text-shadow-dark font-titleFont text-[96px]/[120%] font-bold text-buttonsLigth dark:text-darkText sm:text-[140px]/[120%]"
       />
     </div>
   );

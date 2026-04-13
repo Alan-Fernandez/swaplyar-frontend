@@ -21,6 +21,14 @@ html {
   .mask-gradient-popup {
     mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
   }
+
+  .counter-text-shadow-light {
+    text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
+  }
+
+  .dark .counter-text-shadow-dark {
+    text-shadow: 4px 4px 0 rgba(131, 131, 131, 0.25);
+  }
 }
 
 /* ===== Estilos del accordion del footer ===== */
