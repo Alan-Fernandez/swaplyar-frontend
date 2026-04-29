@@ -91,8 +91,8 @@ const StepOne = ({ blockAll }: { blockAll: boolean }) => {
 
   useEffect(() => {
     if (selectedWallet) {
-      setValue('own_account', 'false');
-      updateFormData(0, { own_account: 'false' });
+      setValue('own_account', 'NO');
+      updateFormData(0, { own_account: 'NO' });
     }
   }, [selectedWallet, setValue, updateFormData]);
 
@@ -146,7 +146,7 @@ const StepOne = ({ blockAll }: { blockAll: boolean }) => {
           placeholder={errors.first_name ? 'Nombre *' : 'Nombre'}
           disabled={blockAll}
           register={register}
-          value={watch('first_name')}
+          value={watch('first_name') ?? ''}
           validation={{
             required: 'El Nombre es obligatorio',
             pattern: {
@@ -164,7 +164,7 @@ const StepOne = ({ blockAll }: { blockAll: boolean }) => {
           placeholder={errors.last_name ? 'Apellido *' : 'Apellido'}
           disabled={blockAll}
           register={register}
-          value={watch('last_name')}
+          value={watch('last_name') ?? ''}
           validation={{
             required: 'El Apellido es obligatorio',
             pattern: {
@@ -182,7 +182,7 @@ const StepOne = ({ blockAll }: { blockAll: boolean }) => {
           placeholder={errors.email ? 'Correo Electrónico *' : 'Correo Electrónico'}
           disabled={blockAll}
           register={register}
-          value={watch('email')}
+          value={watch('email') ?? ''}
           validation={{
             required: 'El correo electrónico es obligatorio',
             pattern: {
@@ -204,7 +204,7 @@ const StepOne = ({ blockAll }: { blockAll: boolean }) => {
                 type="tel"
                 name="phone"
                 register={register}
-                value={watch('phone')}
+                value={watch('phone') ?? ''}
                 defaultValue=""
                 validation={{
                   validate: (value: string) => {
@@ -238,7 +238,7 @@ const StepOne = ({ blockAll }: { blockAll: boolean }) => {
                 control={control}
                 defaultValue={'Seleccione una opción'}
                 rules={{
-                  required: 'Este campo es obligatorio',
+                  validate: (value) => value === 'SI' || value === 'NO' || 'Este campo es obligatorio',
                 }}
                 render={({ field, fieldState }) => (
                   <SelectBoolean

@@ -60,7 +60,10 @@ export const useRewardsStore = create<RewardsStore>((set, get) => ({
   },
 
   addDiscountId: (id: string) => {
-    set((state) => ({ discounts_ids: [...state.discounts_ids, id] }));
+    set((state) => {
+      if (!id || state.discounts_ids.includes(id)) return state;
+      return { discounts_ids: [...state.discounts_ids, id] };
+    });
   },
   resetDiscounts: () => set({ discounts_ids: [] }),
 

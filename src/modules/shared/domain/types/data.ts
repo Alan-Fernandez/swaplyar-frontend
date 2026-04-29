@@ -14,6 +14,7 @@ export interface System {
   paymentMethod: string;
   coinSign: string;
   originalProviderId?: string;
+  originalPaymentPlatformId?: string;
 }
 
 export type FormValues = {

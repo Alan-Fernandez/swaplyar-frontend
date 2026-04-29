@@ -45,9 +45,9 @@ const StepTwoBank: React.FC<StepTwoBankProps> = ({
         name="receiver_first_name"
         type="text"
         placeholder={errors.receiver_first_name ? 'Nombre *' : 'Nombre'}
-        disabled={blockAll || formData.stepOne?.own_account === 'Si'}
+        disabled={blockAll || formData.stepOne?.own_account === 'SI'}
         register={register}
-        value={watch('receiver_first_name')}
+        value={watch('receiver_first_name') ?? ''}
         validation={{
           required: 'El Nombre es obligatorio',
           pattern: {
@@ -56,7 +56,7 @@ const StepTwoBank: React.FC<StepTwoBankProps> = ({
           },
         }}
         error={errors.receiver_first_name?.message as string}
-        defaultValue={formData.stepOne?.own_account !== 'Si' ? undefined : ''}
+        defaultValue={formData.stepOne?.own_account !== 'SI' ? undefined : ''}
         className="order-1"
       />
       <CustomInput
@@ -64,10 +64,12 @@ const StepTwoBank: React.FC<StepTwoBankProps> = ({
         name="receiver_last_name"
         type="text"
         placeholder={errors.receiver_last_name ? 'Apellido *' : 'Apellido'}
-        disabled={blockAll || formData.stepOne?.own_account === 'Si'}
+        disabled={blockAll || formData.stepOne?.own_account === 'SI'}
         register={register}
         value={
-          formData.stepOne?.own_account === 'Si' ? formData.stepOne?.receiver_last_name : watch('receiver_last_name')
+          formData.stepOne?.own_account === 'SI'
+            ? (formData.stepOne?.last_name ?? '')
+            : (watch('receiver_last_name') ?? '')
         }
         validation={{
           required: 'El Apellido es obligatorio',
@@ -86,7 +88,7 @@ const StepTwoBank: React.FC<StepTwoBankProps> = ({
         placeholder={errors.tax_identification ? 'DNI/CUIT/CUIL *' : 'DNI/CUIT/CUIL'}
         disabled={blockAll}
         register={register}
-        value={watch('tax_identification')}
+        value={watch('tax_identification') ?? ''}
         validation={{
           required: 'El DNI/CUIT/CUIL es obligatorio',
           pattern: {
@@ -104,7 +106,7 @@ const StepTwoBank: React.FC<StepTwoBankProps> = ({
         placeholder={errors.transfer_identification ? 'CBU/CVU/ALIAS *' : 'CBU/CVU/ALIAS'}
         disabled={blockAll}
         register={register}
-        value={watch('transfer_identification')}
+        value={watch('transfer_identification') ?? ''}
         validation={{
           required: 'El CBU/CVU/ALIAS es obligatorio',
           pattern: {
@@ -122,7 +124,7 @@ const StepTwoBank: React.FC<StepTwoBankProps> = ({
         placeholder={errors.re_transfer_identification ? 'RE-ENTER CBU/CVU/ALIAS *' : 'RE-ENTER CBU/CVU/ALIAS'}
         disabled={blockAll}
         register={register}
-        value={watch('re_transfer_identification')}
+        value={watch('re_transfer_identification') ?? ''}
         validation={{
           required: 'El RE-ENTER CBU/CVU/ALIAS es obligatorio',
           validate: (value: string) => {
@@ -140,7 +142,7 @@ const StepTwoBank: React.FC<StepTwoBankProps> = ({
         placeholder={errors.name_of_bank ? 'Nombre del Banco *' : 'Nombre del Banco'}
         disabled={blockAll}
         register={register}
-        value={watch('name_of_bank')}
+        value={watch('name_of_bank') ?? ''}
         validation={{
           required: 'El Nombre del Banco es obligatorio',
           pattern: {

@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Dialog, DialogContent, DialogTrigger } from '@/src/modules/shared/presentation/components/ui/Dialog';
 import { useDarkTheme } from '@/src/modules/shared/infrastructure/providers/theme-Provider/themeProvider';
 import { signOut, useSession } from 'next-auth/react';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import clsx from 'clsx';
 import { normalizeType } from '@/src/modules/user/application/utils/normalizeType';
@@ -20,6 +21,7 @@ import AddAccountForm from '../forms/addAccountForm';
 
 export default function WalletPage() {
   const { data: session } = useSession();
+  const router = useRouter();
   const { isDark } = useDarkTheme();
   const [walletType, setWalletType] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
@@ -86,6 +88,7 @@ export default function WalletPage() {
     try {
       await createWallet(formData, walletType, token);
       setOpen(false);
+      router.push('/es/auth/solicitud');
     } catch (error) {
       console.error('Error al agregar la cuenta:', error);
       setError('No se pudo agregar la cuenta. Inténtalo de nuevo.');

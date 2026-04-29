@@ -21,10 +21,12 @@ const StepTwoPix: React.FC<StepTwoPixProps> = ({ register, errors, blockAll, for
           name="receiver_first_name"
           type="text"
           placeholder={errors.receiver_first_name ? 'Nombre *' : 'Nombre'}
-          disabled={blockAll || formData.stepOne?.own_account === 'Si'}
+          disabled={blockAll || formData.stepOne?.own_account === 'SI'}
           register={register}
           value={
-            formData.stepOne?.own_account === 'Si' ? formData.stepOne?.sender_first_name : watch('receiver_first_name')
+            formData.stepOne?.own_account === 'SI'
+              ? (formData.stepOne?.first_name ?? '')
+              : (watch('receiver_first_name') ?? '')
           }
           validation={{
             required: 'El Nombre es obligatorio',
@@ -41,10 +43,12 @@ const StepTwoPix: React.FC<StepTwoPixProps> = ({ register, errors, blockAll, for
           name="receiver_last_name"
           type="text"
           placeholder={errors.receiver_last_name ? 'Apellido *' : 'Apellido'}
-          disabled={blockAll || formData.stepOne?.own_account === 'Si'}
+          disabled={blockAll || formData.stepOne?.own_account === 'SI'}
           register={register}
           value={
-            formData.stepOne?.own_account === 'Si' ? formData.stepOne?.sender_last_name : watch('receiver_last_name')
+            formData.stepOne?.own_account === 'SI'
+              ? (formData.stepOne?.last_name ?? '')
+              : (watch('receiver_last_name') ?? '')
           }
           validation={{
             required: 'El Apellido es obligatorio',
@@ -63,7 +67,7 @@ const StepTwoPix: React.FC<StepTwoPixProps> = ({ register, errors, blockAll, for
           placeholder={errors.pixKey ? 'PIX KEY / Correo Electronico *' : 'PIX KEY / Correo Electronico'}
           disabled={blockAll}
           register={register}
-          value={watch('pixKey')}
+          value={watch('pixKey') ?? ''}
           validation={{
             required: 'El PIX KEY / Correo electronico es obligatorio',
             validate: (value: string) => {
@@ -95,7 +99,7 @@ const StepTwoPix: React.FC<StepTwoPixProps> = ({ register, errors, blockAll, for
           placeholder={errors.individual_tax_id ? 'CPF *' : 'CPF'}
           disabled={blockAll}
           register={register}
-          value={watch('individual_tax_id') || ''}
+          value={watch('individual_tax_id') ?? ''}
           validation={{
             required: 'El CPF es obligatorio',
             validate: (value: string) =>

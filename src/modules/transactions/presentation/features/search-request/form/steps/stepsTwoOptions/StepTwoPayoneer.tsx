@@ -26,9 +26,13 @@ const StepTwoPayoneer: React.FC<StepTwoPayoneerProps> = ({
         name="receiver_first_name"
         type="text"
         placeholder={errors.receiver_first_name ? 'Nombre *' : 'Nombre'}
-        disabled={blockAll || formData.stepOne?.own_account === 'Si'}
+        disabled={blockAll || formData.stepOne?.own_account === 'SI'}
         register={register}
-        value={formData.stepOne?.own_account === 'Si' ? formData.stepOne?.first_name : watch('receiver_first_name')}
+        value={
+          formData.stepOne?.own_account === 'SI'
+            ? (formData.stepOne?.first_name ?? '')
+            : (watch('receiver_first_name') ?? '')
+        }
         validation={{
           required: 'El Nombre es obligatorio',
           pattern: {
@@ -44,10 +48,12 @@ const StepTwoPayoneer: React.FC<StepTwoPayoneerProps> = ({
         name="receiver_last_name"
         type="text"
         placeholder={errors.receiver_last_name ? 'Apellido *' : 'Apellido'}
-        disabled={blockAll || formData.stepOne?.own_account === 'Si'}
+        disabled={blockAll || formData.stepOne?.own_account === 'SI'}
         register={register}
         value={
-          formData.stepOne?.own_account === 'Si' ? formData.stepOne?.receiver_last_name : watch('receiver_last_name')
+          formData.stepOne?.own_account === 'SI'
+            ? (formData.stepOne?.last_name ?? '')
+            : (watch('receiver_last_name') ?? '')
         }
         validation={{
           required: 'El Apellido es obligatorio',
@@ -66,7 +72,7 @@ const StepTwoPayoneer: React.FC<StepTwoPayoneerProps> = ({
         placeholder={errors.bank_email ? 'Correo Electrónico de Payoneer *' : 'Correo Electrónico de Payoneer'}
         disabled={blockAll}
         register={register}
-        value={watch('bank_email')}
+        value={watch('bank_email') ?? ''}
         validation={{
           required: 'El Correo Electrónico de Payoneer es obligatorio',
           pattern: {
@@ -88,7 +94,7 @@ const StepTwoPayoneer: React.FC<StepTwoPayoneerProps> = ({
         }
         disabled={blockAll}
         register={register}
-        value={watch('re_enter_bank_email')}
+        value={watch('re_enter_bank_email') ?? ''}
         validation={{
           required: 'El Correo Electrónico de Payoneer es obligatorio',
           validate: (value: string) => {
