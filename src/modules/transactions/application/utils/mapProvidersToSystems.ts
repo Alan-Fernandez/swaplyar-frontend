@@ -9,6 +9,10 @@ const LEGACY_SYSTEM_BY_KEY: Record<string, string> = {
   'paypal:USD': 'paypal',
   'payoneer:USD': 'payoneer_usd',
   'payoneer:EUR': 'payoneer_eur',
+  'receiver-crypto:USDT': 'tether',
+  'receiver-crypto:USD': 'tether',
+  'receiver_crypto:USDT': 'tether',
+  'receiver_crypto:USD': 'tether',
   'tether:USDT': 'tether',
   'tether:USD': 'tether',
 };
@@ -56,6 +60,7 @@ export function mapProvidersToSystems(
     }
 
     const providerCode = provider.code.toLowerCase();
+    const platformCode = provider.paymentPlatform?.code?.toLowerCase();
 
     for (const currency of provider.supportedCurrencies) {
       const currencyCode = inferCurrencyCode(currency.code, currency.name);
@@ -63,7 +68,8 @@ export function mapProvidersToSystems(
         continue;
       }
 
-      const legacySystem = resolveLegacySystem(providerCode, currencyCode);
+      const legacySystem =
+        resolveLegacySystem(providerCode, currencyCode) || resolveLegacySystem(platformCode ?? '', currencyCode);
       if (!legacySystem) {
         continue;
       }
@@ -85,6 +91,7 @@ export function mapProvidersToSystems(
         paymentMethod: fallbackSystem?.paymentMethod || providerCode,
         coinSign: buildCoinSign(fallbackSystem.coin, currency.symbol),
         originalProviderId: provider.paymentProviderId || provider.id,
+        originalPaymentPlatformId: provider.paymentPlatform?.paymentPlatformId,
       });
     }
   }

@@ -33,6 +33,8 @@ import {
 import { useSession } from 'next-auth/react';
 import { useStepperStore } from '@/src/modules/transactions/application/stores/stateStepperStore';
 import { normalizeType } from '@/src/modules/user/application/utils/normalizeType';
+import { mapProvidersToSystems } from '@/src/modules/transactions/application/utils/mapProvidersToSystems';
+import { useProvidersStore } from '@/src/modules/transactions/application/stores/useProvidersStore';
 
 //agregamos combined como instancia de cupon
 export const allowedCouponInstances: CouponInstance[] = [
@@ -53,6 +55,7 @@ export default function InternalTransactionCalculator({
   errors: string[];
 }) {
   const { activeSelect, selectedSendingSystem, selectedReceivingSystem } = useSystemStore();
+  const { providers, fetchProviders, isLoadingProviders, hasFetchedProviders } = useProvidersStore();
   const { couponInstance, setData, setCouponInstanceByAmount, addDiscountId, resetDiscounts, isUsed } =
     useRewardsStore();
   const {
@@ -138,6 +141,35 @@ export default function InternalTransactionCalculator({
       fetchAndSetWallets(token);
     }
   }, [token, fetchAndSetWallets]);
+
+  useEffect(() => {
+    if (!hasFetchedProviders && !isLoadingProviders) {
+      void fetchProviders();
+    }
+  }, [fetchProviders, hasFetchedProviders, isLoadingProviders]);
+
+  const dynamicSystems = useMemo(() => {
+    return mapProvidersToSystems(providers, systems);
+  }, [providers]);
+
+  useEffect(() => {
+    if (!providers.length || !dynamicSystems.length) return;
+
+    const fullSending = selectedSendingSystem?.originalProviderId
+      ? selectedSendingSystem
+      : dynamicSystems.find((system) => system.id === selectedSendingSystem?.id);
+    const fullReceiving = selectedReceivingSystem?.originalProviderId
+      ? selectedReceivingSystem
+      : dynamicSystems.find((system) => system.id === selectedReceivingSystem?.id);
+
+    if (fullSending && fullSending !== selectedSendingSystem) {
+      handleSystemSelection(fullSending, true);
+    }
+
+    if (fullReceiving && fullReceiving !== selectedReceivingSystem) {
+      handleSystemSelection(fullReceiving, false);
+    }
+  }, [dynamicSystems, handleSystemSelection, providers.length, selectedReceivingSystem, selectedSendingSystem]);
   /*useEffect(() => {
     resetDiscounts();
   }, [resetDiscounts]);*/
@@ -312,7 +344,7 @@ export default function InternalTransactionCalculator({
           )}
 
           <TransactionSection
-            systems={systems.filter((system) => system.id !== 'pix')}
+            systems={dynamicSystems.filter((system) => system.id !== 'pix')}
             selectedSystem={selectedSendingSystem}
             onSystemSelect={(system) => handleSystemSelection(system, true)}
             showOptions={activeSelect === 'send'}
@@ -343,7 +375,7 @@ export default function InternalTransactionCalculator({
 
         <div className="relative flex w-full flex-col items-center text-[#012c8a] dark:text-darkText">
           <TransactionSection
-            systems={systems}
+            systems={dynamicSystems}
             selectedSystem={selectedReceivingSystem}
             onSystemSelect={(system) => handleSystemSelection(system, false)}
             showOptions={activeSelect === 'receive'}

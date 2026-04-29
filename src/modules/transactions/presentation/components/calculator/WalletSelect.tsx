@@ -68,10 +68,12 @@ export default function WalletSelect({ filteredWallets, selectedWalletId, onChan
   const getPrimaryText = (wallet: MappedWallet, detail: any) => {
     switch (detail.type || wallet.type) {
       case 'virtual_bank':
+      case 'virtual-bank':
         return detail.emailAccount || detail.email || '';
       case 'pix':
         return detail.pixValue || '';
       case 'receiver_crypto':
+      case 'receiver-crypto':
         const addr = detail.wallet || '';
         return addr ? `${addr.slice(0, 6)}...${addr.slice(-4)}` : '';
       case 'bank':

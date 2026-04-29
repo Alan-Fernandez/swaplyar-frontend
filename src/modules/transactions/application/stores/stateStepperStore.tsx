@@ -63,10 +63,56 @@ const findProviderForSystem = (
   const byId = providers.find((provider) => provider.paymentProviderId === system.originalProviderId);
   if (byId) return byId;
 
-  const baseId = system.id.split('_')[0].toLowerCase();
-  return providers.find(
-    (provider) => provider.code?.toLowerCase().includes(baseId) || provider.name?.toLowerCase().includes(baseId),
-  );
+  const normalize = (value?: string | null) =>
+    (value ?? '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[_\s]/g, '-');
+  const baseId = normalize(system.id.split('_')[0]);
+  const paymentMethod = normalize(system.paymentMethod);
+  const currency = normalize(system.coin);
+  const acceptsCurrency = (supportedCurrencyCode?: string | null) => {
+    const supported = normalize(supportedCurrencyCode);
+    if (supported === currency) return true;
+    return aliases.has('tether') && ['usd', 'usdt'].includes(currency) && ['usd', 'usdt'].includes(supported);
+  };
+  const aliasesBySystem: Record<string, string[]> = {
+    bank: ['bank', 'ars', 'transfer-pesos-argentinos', 'pesos-argentinos', 'banco'],
+    paypal: ['paypal'],
+    payoneer: ['payoneer'],
+    pix: ['pix'],
+    tether: ['tether', 'usdt', 'crypto', 'receiver-crypto'],
+    wise: ['wise'],
+  };
+  const aliases = new Set([baseId, paymentMethod, ...(aliasesBySystem[baseId] ?? [])].filter(Boolean));
+
+  return providers.find((provider) => {
+    const providerCode = normalize(provider.code);
+    const providerName = normalize(provider.name);
+    const platformCode = normalize(provider.paymentPlatform?.code);
+    const hasCurrencyMetadata = Boolean(provider.supportedCurrencies?.length);
+    const supportsCurrency =
+      !hasCurrencyMetadata ||
+      provider.supportedCurrencies?.some((supportedCurrency) => {
+        return acceptsCurrency(supportedCurrency.code);
+      });
+
+    if (!supportsCurrency) return false;
+
+    return Array.from(aliases).some((alias) => {
+      return (
+        providerCode === alias || providerCode.includes(alias) || providerName.includes(alias) || platformCode === alias
+      );
+    });
+  });
+};
+
+const resolvePaymentPlatformId = (
+  provider: ReturnType<typeof useProvidersStore.getState>['providers'][number] | undefined,
+  system: System | null,
+) => {
+  return provider?.paymentPlatform?.paymentPlatformId || system?.originalPaymentPlatformId || '';
 };
 
 const resolveReferenceType = (method: string | undefined): 'bank' | 'virtual-bank' | 'crypto' => {
@@ -149,7 +195,7 @@ export const useStepperStore = create<StepperState>((set, get) => ({
     accessToken?: string,
     discountsIds?: string[],
   ): Promise<ResponseCreateTransaction | false> => {
-    console.log('STEPPER STORE: discountsIds recibidos como parámetro:', discountsIds);
+    const uniqueDiscountIds = Array.from(new Set((discountsIds || []).filter(Boolean)));
     const state = get();
     const { stepOne, stepTwo, stepThree } = state.formData;
 
@@ -266,7 +312,9 @@ export const useStepperStore = create<StepperState>((set, get) => ({
       );
     }
 
-    if (!receiverProvider?.paymentPlatform?.paymentPlatformId) {
+    const receiverPaymentPlatformId = resolvePaymentPlatformId(receiverProvider, selectedReceivingSystem);
+
+    if (!receiverPaymentPlatformId) {
       throw new Error(
         'No encontramos la plataforma de pago del sistema receptor seleccionado. Reintenta en unos segundos o cambia el sistema.',
       );
@@ -319,7 +367,7 @@ export const useStepperStore = create<StepperState>((set, get) => ({
       // 🎯 2. LA CUENTA RECEPTORA (Hackeando el validador)
       financialAccounts: {
         // --- LO QUE EL VALIDADOR EXIGE PARA NO ROMPERSE ---
-        paymentPlatformId: receiverProvider.paymentPlatform.paymentPlatformId,
+        paymentPlatformId: receiverPaymentPlatformId,
         referenceId: createReferenceId(),
         referenceType: resolveReferenceType(receiverPaymentMethod.method),
 
@@ -336,7 +384,7 @@ export const useStepperStore = create<StepperState>((set, get) => ({
         currencyReceived: selectedReceivingSystem?.coin,
         received: false,
       },
-      userDiscountIds: discountsIds || [],
+      userDiscountIds: uniqueDiscountIds,
     };
 
     // Actualizamos el IF a la estructura correcta
@@ -398,6 +446,10 @@ export const useStepperStore = create<StepperState>((set, get) => ({
       }
 
       const data = await response.json();
+      const createdId = data?.id || data?.data?.id || data?.transaction?.id;
+      if (createdId) {
+        set({ idTransaction: createdId });
+      }
       return data;
     } catch (error) {
       console.error('Error en la solicitud:', error);

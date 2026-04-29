@@ -271,4 +271,79 @@ describe('useStepperStore submitAllData', () => {
     expect(dto.financialAccounts.paymentMethod.method).toBe('receiver-crypto');
     expect(dto.financialAccounts.referenceId).not.toBe('00000000-0000-0000-0000-000000000000');
   });
+
+  it('resuelve el provider receptor bank aunque el sistema venga sin originalProviderId', async () => {
+    const fetchSpy = vi.spyOn(global, 'fetch').mockResolvedValue({
+      ok: true,
+      json: vi.fn(async () => ({ id: 'tx-bank-1' })),
+    } as never);
+
+    useProvidersStore.setState({
+      providers: [
+        {
+          paymentProviderId: 'paypal-provider-id',
+          code: 'paypal',
+          name: 'PayPal',
+          isActive: true,
+          paymentPlatform: {
+            paymentPlatformId: 'virtual-platform-id',
+            code: 'virtual-bank',
+            title: 'Virtual Bank',
+          },
+          bankAccounts: [],
+          cryptoAccounts: [],
+          virtualBankAccounts: [
+            {
+              virtualBankAccountId: 'paypal-virtual-account-id',
+            },
+          ],
+          supportedCurrencies: [{ code: 'USD' }],
+        } as never,
+        {
+          paymentProviderId: 'ars-provider-id',
+          code: 'transfer-pesos-argentinos',
+          name: 'Transferencia Pesos Argentinos',
+          isActive: true,
+          paymentPlatform: {
+            paymentPlatformId: 'bank-platform-id',
+            code: 'bank',
+            title: 'Bank',
+          },
+          bankAccounts: [
+            {
+              bankAccountId: 'bank-account-id',
+            },
+          ],
+          cryptoAccounts: [],
+          virtualBankAccounts: [],
+          supportedCurrencies: [{ code: 'ARS' }],
+        } as never,
+      ],
+      isLoadingProviders: false,
+      hasFetchedProviders: true,
+      providersError: null,
+      fetchProviders: vi.fn(async () => []),
+    });
+
+    const submitAllData = useStepperStore.getState().submitAllData;
+
+    await submitAllData(
+      {
+        id: 'paypal',
+        coin: 'USD',
+        paymentMethod: 'paypal',
+      } as never,
+      {
+        id: 'bank',
+        coin: 'ARS',
+        paymentMethod: 'ars',
+      } as never,
+    );
+
+    const request = fetchSpy.mock.calls[0];
+    const formData = request?.[1]?.body as FormData;
+    const dto = JSON.parse(formData.get('createTransactionDto') as string);
+
+    expect(dto.financialAccounts.paymentPlatformId).toBe('bank-platform-id');
+  });
 });

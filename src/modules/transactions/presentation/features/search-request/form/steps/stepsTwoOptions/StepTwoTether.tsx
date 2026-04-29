@@ -56,7 +56,7 @@ const StepTwoTether: React.FC<StepTwoTetherProps> = ({
           placeholder="Dirección USDT"
           disabled={blockAll}
           register={register}
-          value={watch('usdt_direction')}
+          value={watch('usdt_direction') ?? ''}
           validation={{
             required: 'La dirección de USDT es obligatoria',
             pattern: {
@@ -74,7 +74,7 @@ const StepTwoTether: React.FC<StepTwoTetherProps> = ({
           placeholder="RE-ENTER Dirección USDT"
           disabled={blockAll}
           register={register}
-          value={watch('re_enter_usdt_direction')}
+          value={watch('re_enter_usdt_direction') ?? ''}
           validation={{
             required: 'La dirección de USDT es obligatoria',
             validate: (value: string) => {

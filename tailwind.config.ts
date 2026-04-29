@@ -1,6 +1,7 @@
 // tailwind.config.ts
 
 import type { Config } from 'tailwindcss';
+import plugin from 'tailwindcss/plugin';
 import flowbite from 'flowbite-react/tailwind';
 
 const config: Config = {
@@ -338,7 +339,18 @@ const config: Config = {
   },
   plugins: [
     require('@tailwindcss/forms'),
-    require('tailwindcss-textshadow'),
+    plugin(({ matchUtilities, theme }) => {
+      matchUtilities(
+        {
+          'text-shadow': (value) => ({
+            textShadow: value,
+          }),
+        },
+        {
+          values: theme('textShadow') as Record<string, string>,
+        },
+      );
+    }),
     require('tailwind-scrollbar'),
     require('tailwind-scrollbar-hide'),
     flowbite.plugin(),

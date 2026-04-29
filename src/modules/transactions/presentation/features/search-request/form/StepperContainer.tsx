@@ -40,7 +40,10 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
     }),
     shallow,
   );
-  const { discounts_ids } = useRewardsStore((s) => ({ discounts_ids: s.discounts_ids }), shallow);
+  const { discounts_ids, resetDiscounts } = useRewardsStore(
+    (s) => ({ discounts_ids: s.discounts_ids, resetDiscounts: s.resetDiscounts }),
+    shallow,
+  );
   const [blockAll, setBlockAll] = useState(false);
   const { isStopped, setStop } = useChronometerState((s) => ({ isStopped: s.isStopped, setStop: s.setStop }), shallow);
   const [correctSend, setCorrectSend] = useState(false);
@@ -141,6 +144,7 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
         setErrorMessage(null);
         window.scrollTo({ top: 0 });
 
+        resetDiscounts();
         resetToDefault();
       }
     } catch (error: any) {
@@ -164,6 +168,7 @@ const StepperContainer = ({ session }: StepperContainerProps) => {
     submitAllData,
     session?.accessToken,
     discounts_ids,
+    resetDiscounts,
     isDark,
     resetToDefault,
   ]);
