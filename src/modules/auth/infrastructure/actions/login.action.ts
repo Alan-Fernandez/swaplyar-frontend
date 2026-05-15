@@ -3,7 +3,7 @@ const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:300
 
 export const requestLoginCode = async (email: string) => {
   try {
-    const response = await fetch(`${BACKEND_URL}/login/email/send`, {
+    const response = await fetch(`${BACKEND_URL}/login/client/email/send`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

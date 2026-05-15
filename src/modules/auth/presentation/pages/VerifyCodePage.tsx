@@ -154,7 +154,7 @@ export const VerifyCodePage = () => {
       let URL_VERIFICATION = '';
       let bodyData;
       if (email) {
-        URL_VERIFICATION = 'login/email/send';
+        URL_VERIFICATION = 'login/client/email/send';
         bodyData = {
           email: email,
         };

@@ -12,8 +12,7 @@ export const requestLoginCode = async (email: string) => {
   try {
     console.log('🚀 [Action] Solicitando código para:', email);
 
-    // Ajusta '/auth/login' al endpoint exacto de tu NestJS que envía el email
-    const response = await fetch(`${BACKEND_URL}/auth/login`, {
+    const response = await fetch(`${BACKEND_URL}/login/client/email/send`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email }),
